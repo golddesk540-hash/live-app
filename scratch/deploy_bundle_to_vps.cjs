@@ -65,17 +65,20 @@ conn.on('ready', () => {
         DATABASE_URL="postgresql://nordleads:local-platform-password@127.0.0.1:5432/nordleads?schema=popolive" node scripts/seed_catalogs.cjs || true
 
         echo "=========================================================="
-        echo "=== 4. COMPILING APPS/API (TYPESCRIPT) ==="
+        echo "=== 4. COMPILING & LAUNCHING APPS/API (WEBSOCKET SERVER) ==="
         echo "=========================================================="
         if [ -d "/var/www/popo-live/apps/api" ]; then
           cd /var/www/popo-live/apps/api
+          npm install --prefer-offline || npm install || true
           npm run build || npx tsc || true
+          pm2 describe popolive-ws > /dev/null 2>&1 && pm2 reload popolive-ws || pm2 start dist/index.js --name "popolive-ws" || true
         fi
 
         echo "=========================================================="
         echo "=== 5. BUILDING APPS/WEB PRODUCTION NEXT.JS ==="
         echo "=========================================================="
         cd /var/www/popo-live/apps/web
+        npm install --prefer-offline || npm install || true
         npm run build
 
         echo "=========================================================="
