@@ -79,7 +79,7 @@ conn.on('ready', () => {
         echo "=========================================================="
         cd /var/www/popo-live/apps/web
         npm install --prefer-offline || npm install || true
-        npm run build
+        NODE_OPTIONS="--max-old-space-size=2048" npm run build
 
         echo "=========================================================="
         echo "=== 6. RELOADING / RESTARTING PM2 PROCESS (kigolive) ==="
