@@ -249,5 +249,17 @@ CREATE TABLE IF NOT EXISTS popolive.user_invite_codes (
 CREATE INDEX IF NOT EXISTS idx_user_invite_codes_code 
   ON popolive.user_invite_codes(invite_code);
 
+CREATE TABLE IF NOT EXISTS popolive.invitations (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  inviter_id VARCHAR(64) NOT NULL,
+  invitee_id VARCHAR(64) NOT NULL,
+  code_used VARCHAR(64) NOT NULL,
+  bonus_coins INTEGER NOT NULL DEFAULT 100,
+  bonus_paid BOOLEAN NOT NULL DEFAULT false,
+  status VARCHAR(32) NOT NULL DEFAULT 'accepted',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_inviter_invitee UNIQUE (inviter_id, invitee_id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_invitations_inviter 
   ON popolive.invitations(inviter_id);
