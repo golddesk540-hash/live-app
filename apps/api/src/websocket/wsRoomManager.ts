@@ -31,6 +31,8 @@ export class WsRoomManager {
   private socketChannels: Map<WebSocket, Set<string>> = new Map();
   // Socket -> User session
   private socketUsers: Map<WebSocket, WsUserSession> = new Map();
+  // Multi-device index: userId -> Set of active WebSockets
+  private userSockets: Map<string, Set<WebSocket>> = new Map();
 
   // In-memory viewer counts per live room: roomId -> count
   private liveViewerCounts: Map<string, number> = new Map();
@@ -48,14 +50,21 @@ export class WsRoomManager {
     this.socketUsers.set(socket, user);
     this.socketChannels.set(socket, new Set());
 
-    // Automatically join the user's personal notification channel
+    // Multi-device connection tracking
+    if (!this.userSockets.has(user.userId)) {
+      this.userSockets.set(user.userId, new Set());
+    }
+    this.userSockets.get(user.userId)!.add(socket);
+
+    // Automatically join the user's personal notification channel and global broadcast channel
     this.joinChannel(socket, `user:${user.userId}`);
+    this.joinChannel(socket, 'global');
   }
 
   /**
    * Unregisters socket and cleans up all its channel memberships
    */
-  public unregisterSocket(socket: WebSocket): { affectedLiveRooms: string[] } {
+  public unregisterSocket(socket: WebSocket): { affectedLiveRooms: string[]; userId?: string } {
     const user = this.socketUsers.get(socket);
     const subscribed = this.socketChannels.get(socket);
     const affectedLiveRooms: string[] = [];
@@ -87,10 +96,51 @@ export class WsRoomManager {
       }
     }
 
+    if (user) {
+      const uSockets = this.userSockets.get(user.userId);
+      if (uSockets) {
+        uSockets.delete(socket);
+        if (uSockets.size === 0) {
+          this.userSockets.delete(user.userId);
+        }
+      }
+    }
+
     this.socketChannels.delete(socket);
     this.socketUsers.delete(socket);
 
-    return { affectedLiveRooms };
+    return { affectedLiveRooms, userId: user?.userId };
+  }
+
+  /**
+   * Multi-device helper: Gets all active sockets for a given userId
+   */
+  public getUserSockets(userId: string): WebSocket[] {
+    const set = this.userSockets.get(userId);
+    return set ? Array.from(set) : [];
+  }
+
+  /**
+   * Checks whether a user has at least one active connection
+   */
+  public isUserConnected(userId: string): boolean {
+    const set = this.userSockets.get(userId);
+    return Boolean(set && set.size > 0);
+  }
+
+  /**
+   * Gets total concurrent connection count for a user across devices
+   */
+  public getUserConnectionCount(userId: string): number {
+    return this.userSockets.get(userId)?.size || 0;
+  }
+
+  /**
+   * Checks whether a socket is currently subscribed to a specific channel
+   */
+  public isSocketInChannel(socket: WebSocket, channel: string): boolean {
+    const channels = this.socketChannels.get(socket);
+    return Boolean(channels && channels.has(channel));
   }
 
   /**
@@ -146,20 +196,22 @@ export class WsRoomManager {
   // ---------------------------------------------------------------------------
   public joinLiveRoom(socket: WebSocket, roomId: string): number {
     const channel = `live:${roomId}`;
+    const wasAlreadyIn = this.isSocketInChannel(socket, channel);
     this.joinChannel(socket, channel);
 
     const current = this.liveViewerCounts.get(roomId) || 0;
-    const newCount = current + 1;
+    const newCount = wasAlreadyIn ? current : current + 1;
     this.liveViewerCounts.set(roomId, newCount);
     return newCount;
   }
 
   public leaveLiveRoom(socket: WebSocket, roomId: string): number {
     const channel = `live:${roomId}`;
+    const wasIn = this.isSocketInChannel(socket, channel);
     this.leaveChannel(socket, channel);
 
-    const current = this.liveViewerCounts.get(roomId) || 1;
-    const newCount = Math.max(0, current - 1);
+    const current = this.liveViewerCounts.get(roomId) || 0;
+    const newCount = wasIn ? Math.max(0, current - 1) : current;
     this.liveViewerCounts.set(roomId, newCount);
     return newCount;
   }
@@ -264,7 +316,41 @@ export class WsRoomManager {
     }
 
     this.joinChannel(socket, `dm:${convId}`);
+    this.joinChannel(socket, `conversation:${convId}`);
     return true;
+  }
+
+  public leaveDmConversation(socket: WebSocket, convId: string): void {
+    this.leaveChannel(socket, `dm:${convId}`);
+    this.leaveChannel(socket, `conversation:${convId}`);
+  }
+
+  public async getConversationRecipient(convId: string, senderUserId: string): Promise<string | null> {
+    try {
+      const pool = getDatabasePool();
+      const res = await pool.query(
+        `SELECT participant_one_id, participant_two_id FROM popolive.inbox_conversations WHERE id::text = $1 LIMIT 1`,
+        [convId]
+      );
+      if (res.rows.length > 0) {
+        const p1 = String(res.rows[0].participant_one_id);
+        const p2 = String(res.rows[0].participant_two_id);
+        return p1 === String(senderUserId) ? p2 : p1;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  public async isUserBlockedBy(senderUserId: string, recipientUserId: string): Promise<boolean> {
+    try {
+      const pool = getDatabasePool();
+      const res = await pool.query(
+        `SELECT 1 FROM popolive.user_blocks WHERE blocker_id::text = $1 AND blocked_id::text = $2 LIMIT 1`,
+        [recipientUserId, senderUserId]
+      );
+      return res.rows.length > 0;
+    } catch (_) {}
+    return false;
   }
 
   // ---------------------------------------------------------------------------

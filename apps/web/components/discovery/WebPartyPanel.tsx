@@ -73,6 +73,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
 
   // Live Database Rooms via USE_PARTY_API
   const [apiRooms, setApiRooms] = useState<FixturePartyRoom[] | null>(null);
+  const [apiPartyError, setApiPartyError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!USE_PARTY_API) return;
@@ -121,8 +122,12 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
             setApiRooms(mapped);
           }
         }
-      } catch (err) {
-        console.warn('API party rooms fetch failed, falling back to fixtures:', err);
+      } catch (err: any) {
+        console.error('API party rooms fetch failed:', err);
+        if (!isCancelled) {
+          setApiPartyError(err?.message || 'Failed to load live party rooms.');
+          setApiRooms([]);
+        }
       }
     }
     fetchLivePartyRooms();
@@ -145,8 +150,11 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
 
   // Filter party rooms by tab & country
   const filteredPartyRooms = useMemo(() => {
-    if (USE_PARTY_API && apiRooms !== null) {
-      return apiRooms;
+    if (USE_PARTY_API) {
+      if (apiRooms !== null) {
+        return apiRooms;
+      }
+      return [];
     }
     return allPartyRooms.filter((room) => {
       const matchesCountry =

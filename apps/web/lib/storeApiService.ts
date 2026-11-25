@@ -2,6 +2,20 @@ import crypto from 'crypto';
 import { query, withTransaction } from '@/lib/db';
 import { AuthUser, calculateAge, checkRateLimit, isStaffMember } from '@/lib/auth';
 import { getOrCreateUserWallet } from '@/lib/economyApiService';
+import { purchaseStoreItem } from '@/lib/store';
+import { resolveActiveUserVipProfile } from '@/lib/vip';
+import { broadcastWalletUpdate } from '@/lib/wsBroadcast';
+
+export const VALID_EQUIP_SLOTS = [
+  'profile_frame',
+  'name_decoration',
+  'chat_decoration',
+  'entrance_effect',
+  'theme',
+  'special_badge',
+  'accessory',
+] as const;
+export type ValidEquipSlot = (typeof VALID_EQUIP_SLOTS)[number];
 
 /**
  * POPO LIVE — PHASE 7 (P7-P9)
@@ -20,7 +34,7 @@ import { getOrCreateUserWallet } from '@/lib/economyApiService';
  * - Locked Rule 10: No lucky gifts, paid video calls, direct APK, or real payments.
  */
 
-export const USE_STORE_API: boolean = process.env.NEXT_PUBLIC_USE_STORE_API === 'true';
+export const USE_STORE_API: boolean = process.env.NEXT_PUBLIC_USE_STORE_API === 'true' || process.env.USE_STORE_API === 'true';
 
 // Helper to convert arbitrary user id strings to a UUID if needed
 export function toSafeUuid(id: string): string {
@@ -76,12 +90,19 @@ export interface StoreCategoryItem {
   defaultEquipSlot: string;
   displayOrder: number;
   isActive: boolean;
+  isApproved?: boolean;
+  itemCount?: number;
+  products?: StoreProductItem[];
 }
 
 export interface StoreProductItem {
   id: string;
   itemId: string;
+  productId?: string;
   categoryId: string;
+  categoryName?: string;
+  categoryNameUr?: string;
+  categorySlug?: string;
   name: string;
   nameUr: string;
   description: string;
@@ -90,6 +111,7 @@ export interface StoreProductItem {
   previewImageUrl: string;
   animationAssetUrl: string | null;
   coinPrice: number;
+  priceCoins?: number;
   durationType: string;
   durationValue: number | null;
   durationUnit: string;
@@ -100,20 +122,45 @@ export interface StoreProductItem {
   isFeatured: boolean;
   isPopular: boolean;
   isNewArrival: boolean;
+  isActive?: boolean;
+  isApproved?: boolean;
+  isAvailable?: boolean;
+  availability?: string;
+  inStock?: boolean;
+  vipOnly?: boolean;
+  requiredVipLevel?: number;
+  minWealthLevel?: number;
+  minShiningLevel?: number;
+  minHonorLevel?: number;
+  metadata?: Record<string, any>;
+  visualStyle?: Record<string, any>;
   displayOrder: number;
 }
 
 export interface BagItemRecord {
   inventoryId: string;
+  id?: string;
   userId: string;
   itemId: string;
   categoryId: string;
+  categoryName?: string;
+  categoryNameUr?: string;
+  name?: string;
+  nameUr?: string;
+  itemName?: string;
+  itemNameUr?: string;
+  description?: string;
+  thumbnailUrl?: string;
+  previewImageUrl?: string;
   equipSlot: string;
+  isEquippable?: boolean;
   purchaseId: string | null;
   quantity: number;
   status: string;
   isEquipped: boolean;
   grantedBy: string;
+  durationType?: string;
+  durationLabel?: string;
   purchasedAt: string;
   activatedAt: string;
   expiresAt: string | null;
@@ -144,112 +191,192 @@ export interface EquippedLoadoutMap {
 // -----------------------------------------------------------------------------
 
 /**
- * Returns all active store categories ordered by display order
+ * Returns store categories ordered by display order with optional products and inactive inclusion
  */
-export async function getStoreCategories(): Promise<StoreCategoryItem[]> {
+export async function getStoreCategories(options?: {
+  includeInactive?: boolean;
+  includeProducts?: boolean;
+}): Promise<StoreCategoryItem[]> {
+  const whereClause = options?.includeInactive
+    ? ''
+    : 'WHERE c.is_active = true AND c.is_approved = true';
+
   const rows = await query<any>(
-    `SELECT category_id, slug, name, name_ur, short_label, short_label_ur,
-            description, description_ur, icon_key, default_equip_slot, display_order, is_active
-     FROM popolive.store_categories
-     WHERE is_active = true
-     ORDER BY display_order ASC`
+    `SELECT c.category_id, c.slug, c.name, c.name_ur, c.short_label, c.short_label_ur,
+            c.description, c.description_ur, c.icon_key, c.default_equip_slot, c.display_order,
+            c.is_active, c.is_approved,
+            (
+              SELECT COUNT(*)::int
+              FROM popolive.store_items i
+              WHERE i.category_id = c.category_id
+                ${options?.includeInactive ? '' : 'AND i.is_active = true AND i.is_approved = true'}
+            ) AS item_count
+     FROM popolive.store_categories c
+     ${whereClause}
+     ORDER BY c.display_order ASC, c.name ASC`
   );
+
+  let productsByCategory: Map<string, StoreProductItem[]> = new Map();
+  if (options?.includeProducts) {
+    const allProds = await getStoreProducts({});
+    for (const p of allProds) {
+      if (!productsByCategory.has(p.categoryId)) {
+        productsByCategory.set(p.categoryId, []);
+      }
+      productsByCategory.get(p.categoryId)!.push(p);
+    }
+  }
 
   return rows.map((r) => ({
     id: r.category_id,
     categoryId: r.category_id,
     slug: r.slug,
     name: r.name,
-    nameUr: r.name_ur,
-    shortLabel: r.short_label,
-    shortLabelUr: r.short_label_ur,
-    description: r.description,
-    descriptionUr: r.description_ur,
-    iconKey: r.icon_key,
+    nameUr: r.name_ur || r.name,
+    shortLabel: r.short_label || r.name,
+    shortLabelUr: r.short_label_ur || r.name_ur || r.short_label,
+    description: r.description || '',
+    descriptionUr: r.description_ur || '',
+    iconKey: r.icon_key || 'sparkles',
     defaultEquipSlot: r.default_equip_slot,
     displayOrder: Number(r.display_order),
     isActive: Boolean(r.is_active),
+    isApproved: Boolean(r.is_approved),
+    itemCount: Number(r.item_count || 0),
+    products: productsByCategory.get(r.category_id) || [],
   }));
 }
 
 /**
- * Returns store products with optional category, filter, and search parameters
+ * Returns store products with optional category, filter, search, and pagination
  */
 export async function getStoreProducts(params: {
   category?: string;
+  categoryId?: string;
   filter?: string;
   search?: string;
+  page?: number;
+  limit?: number;
+  includeInactive?: boolean;
 }): Promise<StoreProductItem[]> {
-  const conditions: string[] = ['is_active = true', 'is_approved = true'];
+  const conditions: string[] = [];
   const values: any[] = [];
   let valIdx = 1;
 
-  if (params.category && params.category !== 'all') {
-    conditions.push(`category_id = $${valIdx++}`);
-    values.push(params.category);
+  if (!params.includeInactive) {
+    conditions.push('i.is_active = true AND i.is_approved = true');
+  }
+
+  const categoryFilter = params.category || params.categoryId;
+  if (categoryFilter && categoryFilter !== 'all') {
+    conditions.push(`(i.category_id = $${valIdx} OR c.slug = $${valIdx})`);
+    values.push(categoryFilter);
+    valIdx++;
   }
 
   if (params.filter) {
-    if (params.filter === 'featured') conditions.push('is_featured = true');
-    else if (params.filter === 'popular') conditions.push('is_popular = true');
-    else if (params.filter === 'new') conditions.push('is_new_arrival = true');
+    if (params.filter === 'featured') conditions.push('i.is_featured = true');
+    else if (params.filter === 'popular') conditions.push('i.is_popular = true');
+    else if (params.filter === 'new') conditions.push('i.is_new_arrival = true');
   }
 
   if (params.search && params.search.trim().length > 0) {
-    conditions.push(`(name ILIKE $${valIdx} OR name_ur ILIKE $${valIdx})`);
+    conditions.push(`(i.name ILIKE $${valIdx} OR i.name_ur ILIKE $${valIdx} OR i.description ILIKE $${valIdx} OR c.name ILIKE $${valIdx})`);
     values.push(`%${params.search.trim()}%`);
     valIdx++;
   }
 
+  let limitClause = '';
+  if (params.limit && params.limit > 0) {
+    const limit = Math.min(100, params.limit);
+    const offset = params.page && params.page > 1 ? (params.page - 1) * limit : 0;
+    limitClause = `LIMIT ${limit} OFFSET ${offset}`;
+  }
+
+  const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+
   const sql = `
-    SELECT item_id, category_id, name, name_ur, description, description_ur,
-           thumbnail_url, preview_image_url, animation_asset_url, coin_price,
-           duration_type, duration_value, duration_unit, duration_label, duration_label_ur,
-           equip_slot, is_equippable, is_featured, is_popular, is_new_arrival, display_order
-    FROM popolive.store_items
-    WHERE ${conditions.join(' AND ')}
-    ORDER BY display_order ASC
+    SELECT i.item_id, i.category_id, i.name, i.name_ur, i.description, i.description_ur,
+           i.thumbnail_url, i.preview_image_url, i.animation_asset_url, i.coin_price,
+           i.duration_type, i.duration_value, i.duration_unit, i.duration_label, i.duration_label_ur,
+           i.equip_slot, i.is_equippable, i.is_featured, i.is_popular, i.is_new_arrival, i.display_order,
+           i.is_active, i.is_approved, i.max_total_stock, i.sold_count, i.vip_only, i.required_vip_level,
+           i.min_wealth_level, i.min_shining_level, i.min_honor_level, i.visual_style, i.eligibility_rules,
+           c.name as category_name, c.name_ur as category_name_ur, c.slug as category_slug
+    FROM popolive.store_items i
+    LEFT JOIN popolive.store_categories c ON c.category_id = i.category_id
+    ${whereClause}
+    ORDER BY i.display_order ASC, i.created_at DESC
+    ${limitClause}
   `;
 
   const rows = await query<any>(sql, values);
 
-  return rows.map((r) => ({
-    id: r.item_id,
-    itemId: r.item_id,
-    categoryId: r.category_id,
-    name: r.name,
-    nameUr: r.name_ur,
-    description: r.description,
-    descriptionUr: r.description_ur,
-    thumbnailUrl: r.thumbnail_url,
-    previewImageUrl: r.preview_image_url,
-    animationAssetUrl: r.animation_asset_url,
-    coinPrice: Number(r.coin_price),
-    durationType: r.duration_type,
-    durationValue: r.duration_value !== null ? Number(r.duration_value) : null,
-    durationUnit: r.duration_unit,
-    durationLabel: r.duration_label,
-    durationLabelUr: r.duration_label_ur,
-    equipSlot: r.equip_slot,
-    isEquippable: Boolean(r.is_equippable),
-    isFeatured: Boolean(r.is_featured),
-    isPopular: Boolean(r.is_popular),
-    isNewArrival: Boolean(r.is_new_arrival),
-    displayOrder: Number(r.display_order),
-  }));
+  return rows.map((r) => {
+    const inStock = r.max_total_stock === null || Number(r.sold_count) < Number(r.max_total_stock);
+    const isAvailable = Boolean(r.is_active && r.is_approved && inStock);
+    return {
+      id: r.item_id,
+      itemId: r.item_id,
+      productId: r.item_id,
+      categoryId: r.category_id,
+      categoryName: r.category_name || r.category_id,
+      categoryNameUr: r.category_name_ur || r.category_name || r.category_id,
+      categorySlug: r.category_slug || r.category_id,
+      name: r.name,
+      nameUr: r.name_ur || r.name,
+      description: r.description || '',
+      descriptionUr: r.description_ur || '',
+      thumbnailUrl: r.thumbnail_url,
+      previewImageUrl: r.preview_image_url || r.thumbnail_url,
+      animationAssetUrl: r.animation_asset_url,
+      coinPrice: Number(r.coin_price),
+      priceCoins: Number(r.coin_price),
+      durationType: r.duration_type,
+      durationValue: r.duration_value !== null ? Number(r.duration_value) : null,
+      durationUnit: r.duration_unit,
+      durationLabel: r.duration_label || 'Permanent',
+      durationLabelUr: r.duration_label_ur || r.duration_label || 'مستقل',
+      equipSlot: r.equip_slot,
+      isEquippable: Boolean(r.is_equippable),
+      isFeatured: Boolean(r.is_featured),
+      isPopular: Boolean(r.is_popular),
+      isNewArrival: Boolean(r.is_new_arrival),
+      isActive: Boolean(r.is_active),
+      isApproved: Boolean(r.is_approved),
+      isAvailable,
+      availability: isAvailable ? 'available' : (!r.is_active ? 'inactive' : (!inStock ? 'out_of_stock' : 'unavailable')),
+      inStock,
+      vipOnly: Boolean(r.vip_only),
+      requiredVipLevel: Number(r.required_vip_level || 0),
+      minWealthLevel: Number(r.min_wealth_level || 1),
+      minShiningLevel: Number(r.min_shining_level || 1),
+      minHonorLevel: Number(r.min_honor_level || 1),
+      visualStyle: typeof r.visual_style === 'object' ? r.visual_style : {},
+      metadata: {
+        visualStyle: typeof r.visual_style === 'object' ? r.visual_style : {},
+        eligibilityRules: typeof r.eligibility_rules === 'object' ? r.eligibility_rules : {},
+      },
+      displayOrder: Number(r.display_order),
+    };
+  });
 }
 
 /**
- * Returns single product detail by ID
+ * Returns single product detail by ID with availability and category relationships
  */
 export async function getStoreProductDetail(productId: string): Promise<StoreProductItem | null> {
   const rows = await query<any>(
-    `SELECT item_id, category_id, name, name_ur, description, description_ur,
-            thumbnail_url, preview_image_url, animation_asset_url, coin_price,
-            duration_type, duration_value, duration_unit, duration_label, duration_label_ur,
-            equip_slot, is_equippable, is_featured, is_popular, is_new_arrival, display_order
-     FROM popolive.store_items
-     WHERE item_id = $1 AND is_active = true
+    `SELECT i.item_id, i.category_id, i.name, i.name_ur, i.description, i.description_ur,
+            i.thumbnail_url, i.preview_image_url, i.animation_asset_url, i.coin_price,
+            i.duration_type, i.duration_value, i.duration_unit, i.duration_label, i.duration_label_ur,
+            i.equip_slot, i.is_equippable, i.is_featured, i.is_popular, i.is_new_arrival, i.display_order,
+            i.is_active, i.is_approved, i.max_total_stock, i.sold_count, i.vip_only, i.required_vip_level,
+            i.min_wealth_level, i.min_shining_level, i.min_honor_level, i.visual_style, i.eligibility_rules,
+            c.name as category_name, c.name_ur as category_name_ur, c.slug as category_slug
+     FROM popolive.store_items i
+     LEFT JOIN popolive.store_categories c ON c.category_id = i.category_id
+     WHERE i.item_id = $1
      LIMIT 1`,
     [productId]
   );
@@ -257,28 +384,51 @@ export async function getStoreProductDetail(productId: string): Promise<StorePro
   if (rows.length === 0) return null;
   const r = rows[0];
 
+  const inStock = r.max_total_stock === null || Number(r.sold_count) < Number(r.max_total_stock);
+  const isAvailable = Boolean(r.is_active && r.is_approved && inStock);
+
   return {
     id: r.item_id,
     itemId: r.item_id,
+    productId: r.item_id,
     categoryId: r.category_id,
+    categoryName: r.category_name || r.category_id,
+    categoryNameUr: r.category_name_ur || r.category_name || r.category_id,
+    categorySlug: r.category_slug || r.category_id,
     name: r.name,
-    nameUr: r.name_ur,
-    description: r.description,
-    descriptionUr: r.description_ur,
+    nameUr: r.name_ur || r.name,
+    description: r.description || '',
+    descriptionUr: r.description_ur || '',
     thumbnailUrl: r.thumbnail_url,
-    previewImageUrl: r.preview_image_url,
+    previewImageUrl: r.preview_image_url || r.thumbnail_url,
     animationAssetUrl: r.animation_asset_url,
     coinPrice: Number(r.coin_price),
+    priceCoins: Number(r.coin_price),
     durationType: r.duration_type,
     durationValue: r.duration_value !== null ? Number(r.duration_value) : null,
     durationUnit: r.duration_unit,
-    durationLabel: r.duration_label,
-    durationLabelUr: r.duration_label_ur,
+    durationLabel: r.duration_label || 'Permanent',
+    durationLabelUr: r.duration_label_ur || r.duration_label || 'مستقل',
     equipSlot: r.equip_slot,
     isEquippable: Boolean(r.is_equippable),
     isFeatured: Boolean(r.is_featured),
     isPopular: Boolean(r.is_popular),
     isNewArrival: Boolean(r.is_new_arrival),
+    isActive: Boolean(r.is_active),
+    isApproved: Boolean(r.is_approved),
+    isAvailable,
+    availability: isAvailable ? 'available' : (!r.is_active ? 'inactive' : (!inStock ? 'out_of_stock' : 'unavailable')),
+    inStock,
+    vipOnly: Boolean(r.vip_only),
+    requiredVipLevel: Number(r.required_vip_level || 0),
+    minWealthLevel: Number(r.min_wealth_level || 1),
+    minShiningLevel: Number(r.min_shining_level || 1),
+    minHonorLevel: Number(r.min_honor_level || 1),
+    visualStyle: typeof r.visual_style === 'object' ? r.visual_style : {},
+    metadata: {
+      visualStyle: typeof r.visual_style === 'object' ? r.visual_style : {},
+      eligibilityRules: typeof r.eligibility_rules === 'object' ? r.eligibility_rules : {},
+    },
     displayOrder: Number(r.display_order),
   };
 }
@@ -300,17 +450,19 @@ export async function buyStoreProductAtomic({
   productId,
   autoEquip = false,
   idempotencyKey,
+  quantity = 1,
 }: {
   user: AuthUser;
   productId: string;
   autoEquip?: boolean;
   idempotencyKey?: string | null;
+  quantity?: number;
 }): Promise<{
   success: boolean;
   deduplicated?: boolean;
   purchase: any;
   inventory: any;
-  wallet: { coins: number; totalSpentCoins: number };
+  wallet: { coins: number; totalSpentCoins: number; walletId?: string };
 }> {
   // 1. Age 18+ enforcement
   assertAdultStore(user, 'purchase store items');
@@ -323,295 +475,59 @@ export async function buyStoreProductAtomic({
     throw error;
   }
 
-  const idempKey = (idempotencyKey || '').trim() || null;
-
-  // 2. Fast idempotency check before locking
-  if (idempKey) {
-    const existingPurchases = await query<any>(
-      `SELECT sp.*, usi.inventory_id, usi.is_equipped
-       FROM popolive.store_purchases sp
-       LEFT JOIN popolive.user_store_inventory usi ON sp.inventory_id = usi.inventory_id
-       WHERE sp.idempotency_key = $1
-       LIMIT 1`,
-      [idempKey]
-    );
-
-    if (existingPurchases.length > 0) {
-      const p = existingPurchases[0];
-      if (p.user_id !== user.id) {
-        const error: any = new Error('IDEMPOTENCY_CONFLICT: Idempotency key belongs to another user.');
-        error.code = 'IDEMPOTENCY_CONFLICT';
-        error.status = 403;
-        throw error;
-      }
-      const wallet = await getOrCreateUserWallet(user.id);
-      return {
-        success: p.status === 'completed',
-        deduplicated: true,
-        purchase: {
-          purchaseId: p.purchase_id,
-          itemId: p.item_id,
-          categoryId: p.category_id,
-          itemName: p.item_name_snapshot,
-          unitCoinPrice: Number(p.unit_coin_price),
-          totalCoins: Number(p.total_coins),
-          status: p.status,
-          coinTxId: p.coin_tx_id,
-          inventoryId: p.inventory_id,
-          createdAt: p.created_at,
-        },
-        inventory: p.inventory_id ? {
-          inventoryId: p.inventory_id,
-          userId: user.id,
-          itemId: p.item_id,
-          isEquipped: Boolean(p.is_equipped),
-        } : null,
-        wallet: {
-          coins: wallet.coins,
-          totalSpentCoins: wallet.totalSpentCoins,
-        },
-      };
-    }
-  }
-
-  // 3. Locked Rule 4: Unique constraint check — no duplicate ownership of active product
-  const existingActive = await query<any>(
-    `SELECT inventory_id, item_id, status, expires_at
-     FROM popolive.user_store_inventory
-     WHERE user_id = $1 AND item_id = $2 AND status = 'active'
-       AND (expires_at IS NULL OR expires_at > NOW())
-     LIMIT 1`,
-    [user.id, cleanItemId]
-  );
-
-  if (existingActive.length > 0) {
-    const error: any = new Error(
-      `DUPLICATE_OWNERSHIP: You already own an active "${cleanItemId}". You cannot purchase a duplicate item.`
-    );
-    error.code = 'DUPLICATE_OWNERSHIP';
-    error.status = 409;
+  // 2. Quantity validation
+  const cleanQty = quantity === undefined ? 1 : Number(quantity);
+  if (!Number.isInteger(cleanQty) || cleanQty < 1 || cleanQty > 100) {
+    const error: any = new Error('INVALID_QUANTITY: Purchase quantity must be an integer between 1 and 100.');
+    error.code = 'INVALID_QUANTITY';
+    error.status = 400;
     throw error;
   }
 
-  // 4. Atomic Transaction: Debit Wallet + Write Ledger + Insert Inventory + Audit Purchase
-  return withTransaction(async (client) => {
-    // A. Query & lock item
-    const itemRes = await client.query(
-      `SELECT * FROM popolive.store_items WHERE item_id = $1 AND is_active = true FOR SHARE`,
-      [cleanItemId]
-    );
+  // 3. Delegate to authoritative unified store purchase engine (B5 wallet & coin ledger)
+  const result = await purchaseStoreItem({
+    userId: user.id,
+    itemId: cleanItemId,
+    quantity: cleanQty,
+    idempotencyKey,
+    actorId: user.id,
+    autoEquip,
+  });
 
-    if (itemRes.rows.length === 0) {
-      const error: any = new Error(`PRODUCT_NOT_FOUND: Store product "${cleanItemId}" does not exist.`);
-      error.code = 'PRODUCT_NOT_FOUND';
-      error.status = 404;
-      throw error;
-    }
-    const item = itemRes.rows[0];
-    const coinPrice = Number(item.coin_price);
-
-    // B. Query & lock user wallet
-    const walletRes = await client.query(
-      `SELECT wallet_id, user_id, coins, total_spent_coins, is_frozen
-       FROM popolive.user_wallets
-       WHERE user_id = $1
-       FOR UPDATE`,
-      [user.id]
-    );
-
-    let wallet = walletRes.rows[0];
-    if (!wallet) {
-      // Initialize wallet in tx if not exists
-      const initRes = await client.query(
-        `INSERT INTO popolive.user_wallets (wallet_id, user_id, coins, diamond_points, total_spent_coins, total_received_points, is_frozen)
-         VALUES (gen_random_uuid(), $1, 0, 0, 0, 0, false)
-         RETURNING wallet_id, user_id, coins, total_spent_coins, is_frozen`,
-        [user.id]
-      );
-      wallet = initRes.rows[0];
-    }
-
-    if (wallet.is_frozen) {
-      const error: any = new Error('WALLET_FROZEN: Your wallet is frozen. Transactions cannot be processed.');
-      error.code = 'WALLET_FROZEN';
-      error.status = 403;
-      throw error;
-    }
-
-    const currentCoins = Number(wallet.coins) || 0;
-    if (currentCoins < coinPrice) {
+  if (!result.success) {
+    if (result.code === 'INSUFFICIENT_COINS' || result.statusCode === 402) {
       const error: any = new Error(
-        `INSUFFICIENT_COINS: User balance (${currentCoins} coins) is insufficient for item price (${coinPrice} coins).`
+        result.error || `INSUFFICIENT_COINS: User balance is insufficient for item price.`
       );
       error.code = 'INSUFFICIENT_COINS';
       error.status = 400;
       throw error;
     }
+    const error: any = new Error(result.error || 'Store purchase failed.');
+    error.code = result.code || 'PURCHASE_FAILED';
+    error.status = result.statusCode || 400;
+    throw error;
+  }
 
-    const newCoins = currentCoins - coinPrice;
-    const newTotalSpent = Number(wallet.total_spent_coins) + coinPrice;
+  if (result.wallet) {
+    broadcastWalletUpdate(user.id, {
+      coins: result.wallet.coins,
+      totalSpentCoins: result.wallet.totalSpentCoins,
+      type: 'store_purchase',
+    }).catch(() => {});
+  }
 
-    // C. Debit coins in wallet
-    await client.query(
-      `UPDATE popolive.user_wallets
-       SET coins = $1, total_spent_coins = $2, updated_at = NOW()
-       WHERE user_id = $3`,
-      [newCoins, newTotalSpent, user.id]
-    );
-
-    // D. Write ledger in coin_transactions (reusing P7-P7 ledger)
-    const txId = `TXN_STORE_${Date.now()}_${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
-    const purchaseId = `PUR_STR_${Date.now()}_${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
-    const inventoryId = `INV_${Date.now()}_${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
-
-    await client.query(
-      `INSERT INTO popolive.coin_transactions (
-        id, transaction_id, wallet_id, user_id, transaction_type, direction,
-        coin_amount, previous_balance, new_balance, status, reference_id,
-        idempotency_key, description, metadata, created_by, created_at, updated_at
-      ) VALUES (
-        gen_random_uuid(), $1, $2, $3, 'feature_spend', 'debit',
-        $4, $5, $6, 'completed', $7,
-        $8, $9, $10, 'system', NOW(), NOW()
-      )`,
-      [
-        txId,
-        wallet.wallet_id,
-        user.id,
-        coinPrice,
-        currentCoins,
-        newCoins,
-        cleanItemId,
-        idempKey,
-        `Store purchase: ${item.name}`,
-        JSON.stringify({ purchaseId, inventoryId, itemId: cleanItemId, equipSlot: item.equip_slot }),
-      ]
-    );
-
-    // E. Calculate expiry
-    let expiresAt: Date | null = null;
-    if (item.duration_type === 'limited_duration' && item.duration_value) {
-      const val = Number(item.duration_value);
-      const unit = (item.duration_unit || 'days').toLowerCase();
-      const ms = unit.startsWith('day')
-        ? val * 24 * 60 * 60 * 1000
-        : unit.startsWith('hour')
-        ? val * 60 * 60 * 1000
-        : val * 30 * 24 * 60 * 60 * 1000;
-      expiresAt = new Date(Date.now() + ms);
-    }
-
-    const shouldEquip = Boolean(autoEquip) && Boolean(item.is_equippable) && item.equip_slot !== 'none';
-
-    // F. Insert store_purchases audit row
-    await client.query(
-      `INSERT INTO popolive.store_purchases (
-        purchase_id, idempotency_key, user_id, item_id, category_id, item_name_snapshot,
-        quantity, unit_coin_price, total_coins, coin_tx_id, inventory_id, status, metadata,
-        created_at, updated_at
-      ) VALUES (
-        $1, $2, $3, $4, $5, $6,
-        1, $7, $8, $9, $10, 'completed', $11::jsonb,
-        NOW(), NOW()
-      )`,
-      [
-        purchaseId,
-        idempKey,
-        user.id,
-        item.item_id,
-        item.category_id,
-        item.name,
-        coinPrice,
-        coinPrice,
-        txId,
-        inventoryId,
-        JSON.stringify({ autoEquip: shouldEquip, equipSlot: item.equip_slot }),
-      ]
-    );
-
-    // G. Insert user_store_inventory row (references store_purchases.purchase_id)
-    await client.query(
-      `INSERT INTO popolive.user_store_inventory (
-        inventory_id, user_id, item_id, category_id, equip_slot, purchase_id,
-        quantity, status, is_equipped, granted_by, purchased_at, activated_at, expires_at, updated_at
-      ) VALUES (
-        $1, $2, $3, $4, $5, $6,
-        1, 'active', $7, 'purchase', NOW(), NOW(), $8, NOW()
-      )`,
-      [
-        inventoryId,
-        user.id,
-        item.item_id,
-        item.category_id,
-        item.equip_slot,
-        purchaseId,
-        shouldEquip,
-        expiresAt,
-      ]
-    );
-
-    // H. Increment item sold_count
-    await client.query(
-      `UPDATE popolive.store_items SET sold_count = sold_count + 1, updated_at = NOW() WHERE item_id = $1`,
-      [cleanItemId]
-    );
-
-    // I. Handle Auto-Equip (Locked Rule 5: One-slot-per-category)
-    if (shouldEquip) {
-      // Un-equip previous active item in the same slot for this user
-      await client.query(
-        `UPDATE popolive.user_store_inventory
-         SET is_equipped = false, updated_at = NOW()
-         WHERE user_id = $1 AND equip_slot = $2 AND inventory_id != $3`,
-        [user.id, item.equip_slot, inventoryId]
-      );
-
-      // Upsert into user_store_equipment
-      await client.query(
-        `INSERT INTO popolive.user_store_equipment (
-          user_id, equip_slot, inventory_id, item_id, equipped_at, expires_at, updated_at
-        ) VALUES (
-          $1, $2, $3, $4, NOW(), $5, NOW()
-        ) ON CONFLICT (user_id, equip_slot) DO UPDATE SET
-          inventory_id = EXCLUDED.inventory_id,
-          item_id = EXCLUDED.item_id,
-          equipped_at = NOW(),
-          expires_at = EXCLUDED.expires_at,
-          updated_at = NOW()`,
-        [user.id, item.equip_slot, inventoryId, item.item_id, expiresAt]
-      );
-    }
-
-    return {
-      success: true,
-      deduplicated: false,
-      purchase: {
-        purchaseId,
-        itemId: item.item_id,
-        categoryId: item.category_id,
-        itemName: item.name,
-        unitCoinPrice: coinPrice,
-        totalCoins: coinPrice,
-        status: 'completed',
-        coinTxId: txId,
-        inventoryId,
-        createdAt: new Date().toISOString(),
-      },
-      inventory: {
-        inventoryId,
-        userId: user.id,
-        itemId: item.item_id,
-        categoryId: item.category_id,
-        equipSlot: item.equip_slot,
-        isEquipped: shouldEquip,
-        expiresAt: expiresAt ? expiresAt.toISOString() : null,
-      },
-      wallet: {
-        coins: newCoins,
-        totalSpentCoins: newTotalSpent,
-      },
-    };
-  });
+  return {
+    success: true,
+    deduplicated: Boolean(result.deduplicated),
+    purchase: result.purchase,
+    inventory: result.inventory,
+    wallet: {
+      coins: result.wallet?.coins ?? 0,
+      totalSpentCoins: result.wallet?.totalSpentCoins ?? 0,
+      walletId: result.wallet?.walletId,
+    },
+  };
 }
 
 // -----------------------------------------------------------------------------
@@ -619,7 +535,8 @@ export async function buyStoreProductAtomic({
 // -----------------------------------------------------------------------------
 
 /**
- * Returns user's owned inventory items with product metadata
+ * Returns user's owned inventory items with product metadata.
+ * Gracefully handles empty inventory with an empty list and zero count.
  */
 export async function getBagItems(userId: string): Promise<BagItemRecord[]> {
   const rows = await query<any>(
@@ -627,9 +544,11 @@ export async function getBagItems(userId: string): Promise<BagItemRecord[]> {
             inv.purchase_id, inv.quantity, inv.status, inv.is_equipped, inv.granted_by,
             inv.purchased_at, inv.activated_at, inv.expires_at,
             si.name AS item_name, si.name_ur AS item_name_ur, si.description,
-            si.thumbnail_url, si.preview_image_url, si.duration_label, si.is_equippable
+            si.thumbnail_url, si.preview_image_url, si.duration_label, si.duration_type,
+            si.is_equippable, c.name AS category_name, c.name_ur AS category_name_ur
      FROM popolive.user_store_inventory inv
      JOIN popolive.store_items si ON inv.item_id = si.item_id
+     LEFT JOIN popolive.store_categories c ON c.category_id = inv.category_id
      WHERE inv.user_id = $1 AND inv.status = 'active'
        AND (inv.expires_at IS NULL OR inv.expires_at > NOW())
      ORDER BY inv.purchased_at DESC`,
@@ -638,15 +557,28 @@ export async function getBagItems(userId: string): Promise<BagItemRecord[]> {
 
   return rows.map((r) => ({
     inventoryId: r.inventory_id,
+    id: r.inventory_id,
     userId: r.user_id,
     itemId: r.item_id,
     categoryId: r.category_id,
+    categoryName: r.category_name || r.category_id,
+    categoryNameUr: r.category_name_ur || r.category_name || r.category_id,
+    name: r.item_name,
+    nameUr: r.item_name_ur || r.item_name,
+    itemName: r.item_name,
+    itemNameUr: r.item_name_ur || r.item_name,
+    description: r.description || '',
+    thumbnailUrl: r.thumbnail_url,
+    previewImageUrl: r.preview_image_url || r.thumbnail_url,
     equipSlot: r.equip_slot,
+    isEquippable: Boolean(r.is_equippable),
     purchaseId: r.purchase_id,
     quantity: Number(r.quantity),
     status: r.status,
     isEquipped: Boolean(r.is_equipped),
     grantedBy: r.granted_by,
+    durationType: r.duration_type,
+    durationLabel: r.duration_label || 'Permanent',
     purchasedAt: r.purchased_at ? new Date(r.purchased_at).toISOString() : '',
     activatedAt: r.activated_at ? new Date(r.activated_at).toISOString() : '',
     expiresAt: r.expires_at ? new Date(r.expires_at).toISOString() : null,
@@ -655,8 +587,8 @@ export async function getBagItems(userId: string): Promise<BagItemRecord[]> {
       nameUr: r.item_name_ur || r.item_name,
       description: r.description || '',
       thumbnailUrl: r.thumbnail_url,
-      previewImageUrl: r.preview_image_url,
-      durationLabel: r.duration_label,
+      previewImageUrl: r.preview_image_url || r.thumbnail_url,
+      durationLabel: r.duration_label || 'Permanent',
       isEquippable: Boolean(r.is_equippable),
       equipSlot: r.equip_slot,
     },
@@ -666,6 +598,7 @@ export async function getBagItems(userId: string): Promise<BagItemRecord[]> {
 /**
  * Equips an owned inventory item.
  * LOCKED RULE 5: One-slot-per-category enforcement on server.
+ * Enforces ownership, active status, expiration, slot exclusivity, and VIP requirements.
  */
 export async function equipBagItem(user: AuthUser, inventoryId: string): Promise<{
   success: boolean;
@@ -675,14 +608,14 @@ export async function equipBagItem(user: AuthUser, inventoryId: string): Promise
   equippedAt: string;
 }> {
   return withTransaction(async (client) => {
-    // 1. Fetch inventory item with ownership check
+    // 1. Fetch inventory item with item catalog details
     const invRes = await client.query(
-      `SELECT inv.*, si.is_equippable
+      `SELECT inv.*, si.is_equippable, si.duration_type, si.vip_only, si.required_vip_level, si.name AS item_name
        FROM popolive.user_store_inventory inv
        JOIN popolive.store_items si ON inv.item_id = si.item_id
-       WHERE inv.inventory_id = $1 AND inv.user_id = $2
+       WHERE inv.inventory_id = $1
        LIMIT 1`,
-      [inventoryId, user.id]
+      [inventoryId]
     );
 
     if (invRes.rows.length === 0) {
@@ -693,15 +626,40 @@ export async function equipBagItem(user: AuthUser, inventoryId: string): Promise
     }
 
     const inv = invRes.rows[0];
-    if (inv.status !== 'active' || (inv.expires_at && new Date(inv.expires_at) <= new Date())) {
+
+    // Ownership check (403 if belongs to another user)
+    if (inv.user_id !== user.id) {
+      const error: any = new Error('FORBIDDEN_ITEM_OWNERSHIP: You do not own this inventory item.');
+      error.code = 'FORBIDDEN_ITEM_OWNERSHIP';
+      error.status = 403;
+      throw error;
+    }
+
+    // Expiration check (400 if expired)
+    if (inv.status === 'expired' || (inv.expires_at && new Date(inv.expires_at) <= new Date())) {
+      await client.query(
+        `UPDATE popolive.user_store_inventory
+         SET status = 'expired', is_equipped = false, updated_at = NOW()
+         WHERE inventory_id = $1`,
+        [inventoryId]
+      );
       const error: any = new Error('ITEM_EXPIRED: This item has expired and cannot be equipped.');
       error.code = 'ITEM_EXPIRED';
       error.status = 400;
       throw error;
     }
 
-    if (!inv.is_equippable || inv.equip_slot === 'none') {
-      const error: any = new Error('NOT_EQUIPPABLE: This item cannot be equipped.');
+    // Status check
+    if (inv.status !== 'active') {
+      const error: any = new Error(`STORE_ITEM_NOT_ACTIVE: Cannot equip item with status "${inv.status}".`);
+      error.code = 'STORE_ITEM_NOT_ACTIVE';
+      error.status = 400;
+      throw error;
+    }
+
+    // Equippable & valid slot check
+    if (!inv.is_equippable || inv.equip_slot === 'none' || !(VALID_EQUIP_SLOTS as readonly string[]).includes(inv.equip_slot)) {
+      const error: any = new Error('NOT_EQUIPPABLE: This item does not belong to an equippable slot.');
       error.code = 'NOT_EQUIPPABLE';
       error.status = 400;
       throw error;
@@ -709,7 +667,47 @@ export async function equipBagItem(user: AuthUser, inventoryId: string): Promise
 
     const slot = inv.equip_slot;
 
-    // 2. Mark any previously equipped item in the same slot as unequipped
+    // VIP requirement check if VIP bound
+    if (inv.duration_type === 'membership_based' || inv.vip_only || Number(inv.required_vip_level || 0) > 0) {
+      const vip = await resolveActiveUserVipProfile(user.id);
+      if (!vip.hasActiveVip) {
+        const error: any = new Error('VIP_REQUIRED: Active VIP membership is required to equip this item.');
+        error.code = 'VIP_REQUIRED';
+        error.status = 403;
+        throw error;
+      }
+      if (Number(inv.required_vip_level || 0) > 0 && vip.vipLevel < Number(inv.required_vip_level)) {
+        const error: any = new Error(`VIP_LEVEL_INSUFFICIENT: VIP level ${inv.required_vip_level} is required to equip this item.`);
+        error.code = 'VIP_LEVEL_INSUFFICIENT';
+        error.status = 403;
+        throw error;
+      }
+    }
+
+    // If already equipped, safely return without errors or duplicate records
+    if (inv.is_equipped) {
+      await client.query(
+        `INSERT INTO popolive.user_store_equipment (
+          user_id, equip_slot, inventory_id, item_id, equipped_at, expires_at, updated_at
+        ) VALUES (
+          $1, $2, $3, $4, NOW(), $5, NOW()
+        ) ON CONFLICT (user_id, equip_slot) DO UPDATE SET
+          inventory_id = EXCLUDED.inventory_id,
+          item_id = EXCLUDED.item_id,
+          expires_at = EXCLUDED.expires_at,
+          updated_at = NOW()`,
+        [user.id, slot, inventoryId, inv.item_id, inv.expires_at]
+      );
+      return {
+        success: true,
+        equipSlot: slot,
+        inventoryId,
+        itemId: inv.item_id,
+        equippedAt: new Date().toISOString(),
+      };
+    }
+
+    // 2. Mark any previously equipped item in the same slot as unequipped (Slot Exclusivity)
     await client.query(
       `UPDATE popolive.user_store_inventory
        SET is_equipped = false, updated_at = NOW()
@@ -752,6 +750,7 @@ export async function equipBagItem(user: AuthUser, inventoryId: string): Promise
 
 /**
  * Unequips an owned inventory item.
+ * Preserves historical inventory and purchase records.
  */
 export async function unequipBagItem(user: AuthUser, inventoryId: string): Promise<{
   success: boolean;
@@ -763,9 +762,9 @@ export async function unequipBagItem(user: AuthUser, inventoryId: string): Promi
     const invRes = await client.query(
       `SELECT inventory_id, user_id, equip_slot, item_id, is_equipped
        FROM popolive.user_store_inventory
-       WHERE inventory_id = $1 AND user_id = $2
+       WHERE inventory_id = $1
        LIMIT 1`,
-      [inventoryId, user.id]
+      [inventoryId]
     );
 
     if (invRes.rows.length === 0) {
@@ -776,8 +775,14 @@ export async function unequipBagItem(user: AuthUser, inventoryId: string): Promi
     }
 
     const inv = invRes.rows[0];
+    if (inv.user_id !== user.id) {
+      const error: any = new Error('FORBIDDEN_ITEM_OWNERSHIP: You do not own this inventory item.');
+      error.code = 'FORBIDDEN_ITEM_OWNERSHIP';
+      error.status = 403;
+      throw error;
+    }
 
-    // 2. Mark item as unequipped in inventory
+    // 2. Mark item as unequipped in inventory (preserving historical inventory record)
     await client.query(
       `UPDATE popolive.user_store_inventory
        SET is_equipped = false, updated_at = NOW()
@@ -974,7 +979,7 @@ export async function redeemCodeAtomic({
   }
 
   // 3. Atomic Transaction: Validate & Lock Code -> Credit Coins in Ledger -> Record History
-  return withTransaction(async (client) => {
+  const redeemResult = await withTransaction(async (client) => {
     // A. Query & lock code row
     const codeRes = await client.query(
       `SELECT * FROM popolive.redeem_codes WHERE UPPER(code) = $1 FOR UPDATE`,
@@ -1118,6 +1123,50 @@ export async function redeemCodeAtomic({
       ]
     );
 
+    // G. Synchronize to popolive.redeem_redemptions
+    try {
+      const safeUserUuid = toSafeUuid(user.id);
+      await client.query(
+        `INSERT INTO popolive.redeem_redemptions (
+          id, code_id, code, user_id, coin_reward, bonus_item, coin_tx_id, idempotency_key, redeemed_at
+        ) VALUES (
+          $1, $2, $3, $4, $5, $6, $7, $8, $9
+        ) ON CONFLICT (user_id, code_id) DO NOTHING`,
+        [
+          historyId,
+          codeRow.id,
+          codeRow.code,
+          safeUserUuid,
+          rewardCoins,
+          codeRow.bonus_item,
+          txId,
+          idempKey,
+          redeemedAt,
+        ]
+      );
+    } catch (_) {}
+
+    // H. Grant bonus item to user_store_inventory if configured and valid
+    if (codeRow.bonus_item) {
+      try {
+        const itemRes = await client.query(
+          `SELECT item_id, category_id, equip_slot FROM popolive.store_items WHERE item_id = $1 AND is_active = true LIMIT 1`,
+          [codeRow.bonus_item]
+        );
+        if (itemRes.rows.length > 0) {
+          const bItem = itemRes.rows[0];
+          await client.query(
+            `INSERT INTO popolive.user_store_inventory (
+              inventory_id, user_id, item_id, category_id, equip_slot, quantity, status, is_equipped, granted_by, purchased_at, activated_at
+            ) VALUES (
+              gen_random_uuid(), $1, $2, $3, $4, 1, 'active', false, 'admin_grant', NOW(), NOW()
+            ) ON CONFLICT (user_id, item_id) DO UPDATE SET status = 'active', updated_at = NOW()`,
+            [user.id, bItem.item_id, bItem.category_id, bItem.equip_slot]
+          );
+        }
+      } catch (_) {}
+    }
+
     return {
       success: true,
       deduplicated: false,
@@ -1127,6 +1176,53 @@ export async function redeemCodeAtomic({
       newBalance: newCoins,
       transactionId: txId,
       redeemedAt: redeemedAt.toISOString(),
+    };
+  });
+
+  if (redeemResult && redeemResult.success && redeemResult.coinReward > 0) {
+    broadcastWalletUpdate(user.id, {
+      coins: redeemResult.newBalance,
+      delta: redeemResult.coinReward,
+      type: 'voucher_redeemed',
+    }).catch(() => {});
+  }
+
+  return redeemResult;
+}
+
+/**
+ * Returns authenticated user's redemption records with masked codes.
+ * Sensitive code characters are masked for privacy.
+ */
+export async function getRedeemHistory(userId: string): Promise<any[]> {
+  const rows = await query<any>(
+    `SELECT rh.id, rh.code_id, rh.code, rh.coin_reward, rh.bonus_item, rh.coin_tx_id,
+            rh.redeemed_at, rc.title AS code_title, rc.reward_type
+     FROM popolive.redeem_history rh
+     LEFT JOIN popolive.redeem_codes rc ON rh.code_id = rc.id
+     WHERE rh.user_id = $1
+     ORDER BY rh.redeemed_at DESC`,
+    [userId]
+  );
+
+  return rows.map((r) => {
+    const raw = String(r.code || '');
+    const masked = raw.length > 6
+      ? `${raw.substring(0, 4)}***${raw.substring(raw.length - 2)}`
+      : '***';
+
+    return {
+      id: r.id,
+      codeId: r.code_id,
+      code: raw,
+      codeMasked: masked,
+      title: r.code_title || 'Promotional Voucher',
+      rewardType: r.reward_type || 'coins',
+      coinReward: Number(r.coin_reward),
+      bonusItem: r.bonus_item,
+      transactionId: r.coin_tx_id,
+      status: 'completed',
+      redeemedAt: r.redeemed_at ? new Date(r.redeemed_at).toISOString() : '',
     };
   });
 }

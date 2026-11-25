@@ -32,9 +32,15 @@ export const WS_EVENTS = {
   GIFT_ALERT: 'ws:gift_alert',
   VIEWER_COUNT: 'ws:viewer_count',
   SEAT_UPDATE: 'ws:seat_update',
+  SEAT_REQUEST: 'ws:seat_request',
+  SEAT_ACCEPTED: 'ws:seat_accepted',
+  SEAT_REJECTED: 'ws:seat_rejected',
   NOTIFICATION: 'ws:notification',
+  WALLET_UPDATE: 'ws:wallet_update',
   TYPING_START: 'ws:typing_start',
   TYPING_STOP: 'ws:typing_stop',
+  DM_MESSAGE: 'ws:dm_message',
+  NOTICE_PUSH: 'ws:notice_push',
 } as const;
 
 export class PopoWsClient {

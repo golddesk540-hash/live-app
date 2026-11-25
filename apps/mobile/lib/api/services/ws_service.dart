@@ -19,9 +19,15 @@ class WsService {
   static const String eventGiftAlert = 'ws:gift_alert';
   static const String eventViewerCount = 'ws:viewer_count';
   static const String eventSeatUpdate = 'ws:seat_update';
+  static const String eventSeatRequest = 'ws:seat_request';
+  static const String eventSeatAccepted = 'ws:seat_accepted';
+  static const String eventSeatRejected = 'ws:seat_rejected';
   static const String eventNotification = 'ws:notification';
+  static const String eventWalletUpdate = 'ws:wallet_update';
   static const String eventTypingStart = 'ws:typing_start';
   static const String eventTypingStop = 'ws:typing_stop';
+  static const String eventDmMessage = 'ws:dm_message';
+  static const String eventNoticePush = 'ws:notice_push';
 
   static final WsService _instance = WsService._internal();
   static WsService get instance => _instance;

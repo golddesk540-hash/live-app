@@ -41,7 +41,14 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ pos
     return NextResponse.json({ success: true, comment });
   } catch (error: any) {
     console.error('Error adding comment:', error);
-    const status = error.message === 'POST_NOT_FOUND' ? 404 : error.message === 'COMMENT_EMPTY' ? 400 : 500;
+    const status =
+      error.message === 'POST_NOT_FOUND'
+        ? 404
+        : error.message === 'PARENT_COMMENT_NOT_FOUND'
+        ? 404
+        : error.message === 'COMMENT_EMPTY' || error.message === 'COMMENT_TOO_LONG'
+        ? 400
+        : 500;
     return NextResponse.json({ success: false, error: error.message || 'FAILED_TO_ADD_COMMENT' }, { status });
   }
 }

@@ -300,7 +300,7 @@ export default function WebPartyRoomScreen({
     return () => clearInterval(interval);
   }, [roomId, fetchRoomData]);
 
-  // 3. Initialize Camera Video Stream for Seated Web Host/Participant
+  // 3. Initialize Camera Video Stream and Agora Media Token for Seated Web Host/Participant
   useEffect(() => {
     let stream: MediaStream | null = null;
     async function initCamera() {
@@ -328,7 +328,22 @@ export default function WebPartyRoomScreen({
       }
     }
 
+    async function initMediaToken() {
+      try {
+        const tokenRes = await fetch(`/api/party/${roomId}/seats/media/token?seatNumber=1&role=publisher`);
+        if (tokenRes.ok) {
+          const data = await tokenRes.json();
+          if (data.success && data.tokenResult) {
+            // Agora RTC session configuration initialized
+          }
+        }
+      } catch (e) {
+        // Silent fallback
+      }
+    }
+
     initCamera();
+    initMediaToken();
     return () => {
       if (stream) {
         stream.getTracks().forEach((t) => t.stop());

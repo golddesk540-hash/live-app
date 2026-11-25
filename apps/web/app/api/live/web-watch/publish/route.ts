@@ -26,15 +26,19 @@ export async function POST(req: NextRequest) {
     } = body;
 
     const authUser = await getAuthenticatedUser(req).catch(() => null);
+    if (!authUser) {
+      return NextResponse.json(
+        { success: false, error: 'Authentication required to start a live broadcast.' },
+        { status: 401 }
+      );
+    }
+
     const hostUid = Math.floor(100000 + Math.random() * 899999);
     const agoraChannel = `channel_${roomId}`;
     const agoraTokenData = generateHostRtcToken(agoraChannel, hostUid);
 
     // 1. Eligibility Check (Module 4.1 Go-Live Gates)
-    // If authenticated user exists, verify face check and wealth level
-    const isEligible = authUser
-      ? (authUser.is_face_verified !== false && (authUser.wealth_level || 0) >= 0)
-      : true; // demo guest host eligible for preview
+    const isEligible = authUser.is_face_verified !== false && (authUser.wealth_level || 0) >= 0;
 
     if (!isEligible) {
       return NextResponse.json(
@@ -42,9 +46,9 @@ export async function POST(req: NextRequest) {
           success: false,
           error: 'You do not meet Go-Live eligibility gates. Face check and minimum wealth level required.',
           gates: {
-            faceCheck: Boolean(authUser?.is_face_verified),
-            wealthLevel: authUser?.wealth_level || 0,
-            hasCover: Boolean(authUser?.live_cover_url || coverUrl),
+            faceCheck: Boolean(authUser.is_face_verified),
+            wealthLevel: authUser.wealth_level || 0,
+            hasCover: Boolean(authUser.live_cover_url || coverUrl),
           },
         },
         { status: 403 }
@@ -107,11 +111,11 @@ export async function POST(req: NextRequest) {
       category,
       coverUrl,
       host: {
-        id: authUser?.id || 'demo-host-zara',
-        nickname: authUser?.nickname || 'Zara Live',
-        poppoId: authUser?.poppo_id || '8802194',
-        avatarUrl: authUser?.avatar_url || '/assets/studio/host_zara_avatar.png',
-        level: authUser?.wealth_level || 12,
+        id: authUser.id,
+        nickname: authUser.nickname || 'Host',
+        poppoId: authUser.poppo_id || '',
+        avatarUrl: authUser.avatar_url || '/avatars/default.png',
+        level: Number(authUser.wealth_level || 1),
         uid: hostUid,
       },
       agora: agoraTokenData,

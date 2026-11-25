@@ -1,4 +1,5 @@
 import { Pool } from 'pg';
+import type { PoolConfig } from 'pg';
 
 const connectionString =
   process.env.DATABASE_URL ||
@@ -6,14 +7,41 @@ const connectionString =
 
 let pool: Pool | null = null;
 
+export function getDbSslConfig(connStr: string) {
+  const env = process.env.NODE_ENV as string;
+  const isSslRequired =
+    connStr.includes('sslmode=require') ||
+    connStr.includes('ssl=true') ||
+    process.env.DB_SSL === 'true' ||
+    env === 'production' ||
+    env === 'staging';
+
+  const isLocal = connStr.includes('127.0.0.1') || connStr.includes('localhost');
+
+  if (isSslRequired && !isLocal) {
+    return {
+      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED === 'true',
+    };
+  }
+
+  return undefined;
+}
+
 export function getDbPool(): Pool {
   if (!pool) {
-    pool = new Pool({
+    const sslConfig = getDbSslConfig(connectionString);
+    const poolConfig: PoolConfig = {
       connectionString,
       max: 10,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 5000,
-    });
+    };
+
+    if (sslConfig) {
+      poolConfig.ssl = sslConfig;
+    }
+
+    pool = new Pool(poolConfig);
 
     pool.on('error', (err) => {
       console.error('Unexpected error on idle PostgreSQL client:', err);

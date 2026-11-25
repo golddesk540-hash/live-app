@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../api/api_config.dart';
+import '../../api/services/community_api_service.dart';
 import '../../design/design_fixtures.dart';
 import '../../widgets/popo_error_state.dart';
 import '../../widgets/popo_empty_state.dart';
@@ -31,6 +33,20 @@ class _EarningIdentityScreenState extends State<EarningIdentityScreen> {
     });
 
     try {
+      if (ApiConfig.useCommunityApi) {
+        final res = await CommunityApiService.instance.fetchEarningIdentity();
+        if (res.isSuccess && res.data != null) {
+          final raw = res.data is Map<String, dynamic> ? res.data : {};
+          final identity = raw['identity'] is Map<String, dynamic> ? raw['identity'] : raw;
+          if (!mounted) return;
+          setState(() {
+            _identityData = Map<String, dynamic>.from(identity);
+            _isLoading = false;
+          });
+          return;
+        }
+      }
+
       if (DesignFixtures.isError) {
         throw const DesignFixtureException(
           message: 'Failed to load host identity [ERR_KYC_SYNC_503]',
@@ -146,6 +162,32 @@ class _EarningIdentityScreenState extends State<EarningIdentityScreen> {
     if (submitted == true) {
       setState(() => _isSubmitting = true);
       try {
+        if (ApiConfig.useCommunityApi) {
+          final res = await CommunityApiService.instance.submitEarningIdentity({
+            'legalName': nameCtrl.text.trim(),
+            'documentNumber': docCtrl.text.trim(),
+            'documentType': docType,
+            'country': country,
+          });
+          if (!res.isSuccess) {
+            final err = res.error ?? 'Failed to submit identity';
+            if (!mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(err), backgroundColor: const Color(0xFFFF1A6C)),
+            );
+            return;
+          }
+          await _loadIdentity();
+          if (!mounted) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Identity documents submitted for compliance review.'),
+              backgroundColor: Color(0xFF34D399),
+            ),
+          );
+          return;
+        }
+
         await Future.delayed(const Duration(milliseconds: 200));
         if (!mounted) return;
         setState(() {

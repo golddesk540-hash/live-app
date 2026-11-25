@@ -7,6 +7,7 @@ import {
   checkIsBlocked,
   validateMessageContent,
 } from '@/lib/messageApiService';
+import { broadcastDirectMessage } from '@/lib/wsBroadcast';
 
 export const dynamic = 'force-dynamic';
 
@@ -154,6 +155,36 @@ export async function POST(
     const body = await req.json().catch(() => ({}));
     const rawText = body.text ?? body.content ?? body.messageText;
     const validatedText = validateMessageContent(rawText);
+    const idempotencyKey = body.idempotencyKey || req.headers.get('idempotency-key') || null;
+
+    if (idempotencyKey) {
+      const existingMsg = await query<any>(
+        `SELECT * FROM popolive.direct_messages WHERE idempotency_key = $1 LIMIT 1`,
+        [idempotencyKey]
+      );
+      if (existingMsg.length > 0) {
+        const m = existingMsg[0];
+        return NextResponse.json({
+          success: true,
+          message: {
+            id: m.id,
+            conversationId: m.conversation_id,
+            senderId: m.sender_id,
+            senderNickname: user.nickname,
+            senderAvatar: user.avatar_url || '/avatars/default.png',
+            recipientId: m.recipient_id,
+            text: m.message_text,
+            content: m.message_text,
+            messageType: m.message_type,
+            deliveryStatus: m.delivery_status,
+            isMe: true,
+            createdAt: m.created_at,
+            timestamp: new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          },
+          isDuplicate: true,
+        });
+      }
+    }
 
     // 5. Atomic insert and conversation update
     const result = await withTransaction(async (client) => {
@@ -161,12 +192,12 @@ export async function POST(
       const msgRes = await client.query(
         `INSERT INTO popolive.direct_messages (
           id, conversation_id, sender_id, recipient_id, message_text,
-          message_type, delivery_status, created_at
+          message_type, delivery_status, idempotency_key, created_at
         ) VALUES (
           gen_random_uuid(), $1, $2, $3, $4,
-          'text', 'sent', CURRENT_TIMESTAMP
+          'text', 'sent', $5, CURRENT_TIMESTAMP
         ) RETURNING *`,
-        [conversation.id, user.id, recipientId, validatedText]
+        [conversation.id, user.id, recipientId, validatedText, idempotencyKey]
       );
 
       const createdMsg = msgRes.rows[0];
@@ -188,24 +219,34 @@ export async function POST(
       return createdMsg;
     });
 
+    const responseMessage = {
+      id: result.id,
+      conversationId: result.conversation_id,
+      convId: result.conversation_id,
+      senderId: result.sender_id,
+      senderNickname: user.nickname,
+      senderAvatar: user.avatar_url || '/avatars/default.png',
+      recipientId: result.recipient_id,
+      text: result.message_text,
+      content: result.message_text,
+      messageText: result.message_text,
+      messageType: result.message_type,
+      deliveryStatus: result.delivery_status,
+      isMe: true,
+      createdAt: result.created_at,
+      timestamp: new Date(result.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    // Broadcast confirmed message to real-time subscribers
+    broadcastDirectMessage(conversation.id, recipientId, {
+      ...responseMessage,
+      isMe: false, // For recipient
+    }).catch(() => {});
+
     return NextResponse.json(
       {
         success: true,
-        message: {
-          id: result.id,
-          conversationId: result.conversation_id,
-          senderId: result.sender_id,
-          senderNickname: user.nickname,
-          senderAvatar: user.avatar_url || '/avatars/default.png',
-          recipientId: result.recipient_id,
-          text: result.message_text,
-          content: result.message_text,
-          messageType: result.message_type,
-          deliveryStatus: result.delivery_status,
-          isMe: true,
-          createdAt: result.created_at,
-          timestamp: new Date(result.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        },
+        message: responseMessage,
       },
       { status: 201 }
     );

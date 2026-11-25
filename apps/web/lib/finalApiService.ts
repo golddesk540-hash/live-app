@@ -142,15 +142,11 @@ export async function claimStreamerTask(
     );
 
     let progress = progressRes.rows[0];
-    if (!progress) {
-      const ins = await client.query(
-        `INSERT INTO popolive.user_daily_task_progress (
-          user_id, task_id, task_date, current_progress, target_progress, status, is_completed, is_reward_claimed
-        ) VALUES ($1, $2, CURRENT_DATE, $3, $3, 'Completed', true, false)
-        RETURNING *`,
-        [safeUserId, taskId, task.target_progress]
-      );
-      progress = ins.rows[0];
+    if (!progress || (!progress.is_completed && Number(progress.current_progress) < Number(task.target_progress))) {
+      const err: any = new Error('TASK_NOT_COMPLETED: Task requirements are not yet satisfied.');
+      err.code = 'TASK_NOT_COMPLETED';
+      err.status = 400;
+      throw err;
     }
 
     if (progress.is_reward_claimed) {
@@ -398,7 +394,7 @@ export async function saveEarningIdentity(
   return rows[0];
 }
 
-export async function getGoLiveEligibility(user: AuthUser): Promise<{ eligible: boolean; reasons: string[]; isAdult?: boolean; isActive?: boolean }> {
+export async function getGoLiveEligibility(user: AuthUser): Promise<{ eligible: boolean; isEligible?: boolean; reasons: string[]; criteria?: string[]; isAdult?: boolean; isActive?: boolean }> {
   const reasons: string[] = [];
   const safeId = toSafeUuid(user.id);
 
@@ -419,6 +415,8 @@ export async function getGoLiveEligibility(user: AuthUser): Promise<{ eligible: 
     isAdult: Boolean(u.is_adult_verified || age >= 18),
     isActive: u.status === 'active',
     reasons,
+    isEligible: reasons.length === 0,
+    criteria: reasons,
   };
 }
 
@@ -742,6 +740,18 @@ export async function requestWithdrawal(
       ]
     );
 
+    let validPayoutMethodId: string | null = null;
+    if (input.payoutMethodId) {
+      const safePmId = toSafeUuid(input.payoutMethodId);
+      const pmCheck = await client.query(
+        `SELECT id FROM popolive.agent_payout_methods WHERE id = $1`,
+        [safePmId]
+      );
+      if (pmCheck.rows.length > 0) {
+        validPayoutMethodId = safePmId;
+      }
+    }
+
     // Record withdrawal request in agent_withdrawals
     const wRes = await client.query(
       `INSERT INTO popolive.agent_withdrawals (
@@ -753,7 +763,7 @@ export async function requestWithdrawal(
       [
         ref,
         safeUserId,
-        input.payoutMethodId || null,
+        validPayoutMethodId,
         amount,
         amount / 100, // Conversion rate snapshot
         input.idempotencyKey || null,
@@ -1040,7 +1050,7 @@ export async function getUserSettings(userId: string): Promise<any> {
 export async function updateUserSettings(userId: string, updates: any): Promise<any> {
   const safeId = toSafeUuid(userId);
 
-  if (updates.language || updates.theme || updates.streamQuality) {
+  if (updates.language || updates.preferredLanguage || updates.theme || updates.displayTheme || updates.streamQuality) {
     await query(
       `UPDATE popolive.users
        SET preferred_language = COALESCE($1, preferred_language),
@@ -1048,7 +1058,12 @@ export async function updateUserSettings(userId: string, updates: any): Promise<
            stream_quality = COALESCE($3, stream_quality),
            updated_at = NOW()
        WHERE id = $4`,
-      [updates.language || null, updates.theme || null, updates.streamQuality || null, safeId]
+      [
+        updates.language || updates.preferredLanguage || null,
+        updates.theme || updates.displayTheme || null,
+        updates.streamQuality || null,
+        safeId,
+      ]
     );
   }
 
@@ -1064,7 +1079,35 @@ export async function updateUserSettings(userId: string, updates: any): Promise<
         system_announcements = COALESCE($4, popolive.user_notification_settings.system_announcements),
         promotional_notifications = COALESCE($5, popolive.user_notification_settings.promotional_notifications),
         updated_at = NOW()`,
-      [safeId, n.accountNotifications ?? null, n.securityNotifications ?? null, n.systemAnnouncements ?? null, n.promotionalNotifications ?? null]
+      [
+        safeId,
+        n.accountNotifications ?? n.account ?? null,
+        n.securityNotifications ?? n.security ?? null,
+        n.systemAnnouncements ?? n.system ?? null,
+        n.promotionalNotifications ?? n.promotional ?? null,
+      ]
+    );
+  }
+
+  if (updates.privacy) {
+    const p = updates.privacy;
+    await query(
+      `INSERT INTO popolive.user_privacy_settings (
+        user_id, profile_visibility, birthday_visibility, online_status_visibility, message_permissions, updated_at
+      ) VALUES ($1, $2, $3, $4, $5, NOW())
+      ON CONFLICT (user_id) DO UPDATE SET
+        profile_visibility = COALESCE($2, popolive.user_privacy_settings.profile_visibility),
+        birthday_visibility = COALESCE($3, popolive.user_privacy_settings.birthday_visibility),
+        online_status_visibility = COALESCE($4, popolive.user_privacy_settings.online_status_visibility),
+        message_permissions = COALESCE($5, popolive.user_privacy_settings.message_permissions),
+        updated_at = NOW()`,
+      [
+        safeId,
+        p.profileVisibility ?? null,
+        p.birthdayVisibility ?? null,
+        p.onlineStatusVisibility ?? null,
+        p.messagePermissions ?? null,
+      ]
     );
   }
 
@@ -1108,6 +1151,13 @@ export async function blockUser(blockerId: string, targetUserId: string): Promis
     `INSERT INTO popolive.user_blocks (blocker_id, blocked_id)
      VALUES ($1, $2)
      ON CONFLICT (blocker_id, blocked_id) DO NOTHING`,
+    [safeBlocker, safeTarget]
+  );
+
+  // Sever mutual follow relationships automatically
+  await query(
+    `DELETE FROM popolive.user_follows 
+     WHERE (follower_id = $1 AND following_id = $2) OR (follower_id = $2 AND following_id = $1)`,
     [safeBlocker, safeTarget]
   );
 

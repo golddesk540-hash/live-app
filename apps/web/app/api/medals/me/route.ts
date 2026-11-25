@@ -60,14 +60,14 @@ export async function PUT() {
 
 export async function PATCH() {
   return NextResponse.json(
-    { success: false, error: 'Method Not Allowed: Medals cannot be manually modified.', code: 'METHOD_NOT_ALLOWED' },
+    { success: false, error: 'Method Not Allowed: Medals cannot be manually granted. No grant endpoint exists.', code: 'METHOD_NOT_ALLOWED' },
     { status: 405 }
   );
 }
 
 export async function DELETE() {
   return NextResponse.json(
-    { success: false, error: 'Method Not Allowed: Medals cannot be manually deleted.', code: 'METHOD_NOT_ALLOWED' },
+    { success: false, error: 'Method Not Allowed: Medals cannot be manually modified.', code: 'METHOD_NOT_ALLOWED' },
     { status: 405 }
   );
 }

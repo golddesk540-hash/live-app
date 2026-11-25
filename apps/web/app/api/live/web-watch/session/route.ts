@@ -8,89 +8,68 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const roomId = searchParams.get('roomId') || '880219';
-    const isDemo = searchParams.get('preview') === 'demo' || roomId === '880219' || roomId === 'demo';
+    const roomId = searchParams.get('roomId');
+
+    if (!roomId) {
+      return NextResponse.json(
+        { success: false, error: 'roomId parameter is required' },
+        { status: 400 }
+      );
+    }
 
     const authUser = await getAuthenticatedUser(req).catch(() => null);
     const viewerUid = Math.floor(100000 + Math.random() * 899999);
     const agoraChannel = `channel_${roomId}`;
     const agoraTokenData = generateViewerRtcToken(agoraChannel, viewerUid);
 
-    // Default reference room & host data matching 04_07_web_watch_web_studio.png
-    let roomData: any = {
-      id: `room-${roomId}`,
-      roomNumber: roomId,
-      title: 'Come and chat with me 💕',
-      category: 'Live Chat',
-      coverUrl: '/assets/viewer/sample_viewer_broadcast.png',
-      status: 'live',
-      isLive: true,
-      viewerCount: 7600,
-      viewerDisplay: '7.6K',
-      coinsEarned: 500,
-      startedAt: new Date(Date.now() - 900000).toISOString(),
+    const roomSql = `
+      SELECT lr.id, lr.room_number, lr.title, lr.cover_url, lr.viewer_count,
+             lr.status, lr.is_live, lr.agora_channel_name, lr.started_at, lr.category,
+             u.id as host_user_id, u.nickname as host_nickname, u.avatar_url as host_avatar_url,
+             u.poppo_id as host_poppo_id, u.wealth_level as host_wealth_level
+      FROM popolive.live_rooms lr
+      LEFT JOIN popolive.users u ON lr.host_id = u.id
+      WHERE lr.room_number = $1 OR lr.id::text = $1
+      LIMIT 1
+    `;
+    const rows = await query(roomSql, [roomId]);
+    if (!rows || rows.length === 0) {
+      return NextResponse.json(
+        { success: false, error: 'Live room not found' },
+        { status: 404 }
+      );
+    }
+
+    const r = rows[0];
+    const viewerCountNum = Number(r.viewer_count || 0);
+    const roomData = {
+      id: r.id,
+      roomNumber: r.room_number || roomId,
+      title: r.title || 'Live Stream',
+      category: r.category || 'Live',
+      coverUrl: r.cover_url || '/avatars/default.png',
+      status: r.status || 'live',
+      isLive: Boolean(r.is_live),
+      viewerCount: viewerCountNum,
+      viewerDisplay: viewerCountNum >= 1000 ? `${(viewerCountNum / 1000).toFixed(1)}K` : String(viewerCountNum),
+      coinsEarned: 0,
+      startedAt: r.started_at ? new Date(r.started_at).toISOString() : new Date().toISOString(),
     };
 
-    let hostData: any = {
-      id: 'demo-host-zara',
-      nickname: 'Zara Live',
-      poppoId: '8802194',
-      avatarUrl: '/assets/studio/host_zara_avatar.png',
-      hostLevel: 12,
-      wealthLevel: 12,
+    const hostData = {
+      id: r.host_user_id || '',
+      nickname: r.host_nickname || 'Streamer',
+      poppoId: r.host_poppo_id || '',
+      avatarUrl: r.host_avatar_url || '/avatars/default.png',
+      hostLevel: Number(r.host_wealth_level || 1),
+      wealthLevel: Number(r.host_wealth_level || 1),
       isFollowing: false,
     };
-
-    // Try DB lookup for real room if not purely demo
-    try {
-      const roomSql = `
-        SELECT lr.id, lr.room_number, lr.title, lr.cover_url, lr.viewer_count,
-               lr.status, lr.is_live, lr.agora_channel_name, lc.name as category_name,
-               u.id as host_user_id, u.nickname as host_nickname, u.avatar_url as host_avatar_url,
-               u.poppo_id as host_poppo_id, u.wealth_level as host_wealth_level
-        FROM popolive.live_rooms lr
-        LEFT JOIN popolive.users u ON lr.host_id = u.id
-        LEFT JOIN popolive.live_categories lc ON lr.category_id = lc.id
-        WHERE lr.room_number = $1 OR lr.id::text = $1
-        LIMIT 1
-      `;
-      const rows = await query(roomSql, [roomId]);
-      if (rows && rows[0]) {
-        const r = rows[0];
-        roomData = {
-          id: r.id,
-          roomNumber: r.room_number || roomId,
-          title: r.title || roomData.title,
-          category: r.category_name || roomData.category,
-          coverUrl: r.cover_url || roomData.coverUrl,
-          status: r.status || 'live',
-          isLive: Boolean(r.is_live),
-          viewerCount: r.viewer_count || roomData.viewerCount,
-          viewerDisplay: (r.viewer_count || 7600) >= 1000 ? `${((r.viewer_count || 7600) / 1000).toFixed(1)}K` : String(r.viewer_count || 7600),
-          coinsEarned: 500,
-          startedAt: new Date(Date.now() - 900000).toISOString(),
-        };
-
-        if (r.host_user_id) {
-          hostData = {
-            id: r.host_user_id,
-            nickname: r.host_nickname || 'Zara Live',
-            poppoId: r.host_poppo_id || '8802194',
-            avatarUrl: r.host_avatar_url || '/assets/studio/host_zara_avatar.png',
-            hostLevel: r.host_wealth_level || 12,
-            wealthLevel: r.host_wealth_level || 12,
-            isFollowing: false,
-          };
-        }
-      }
-    } catch (err) {
-      console.warn('DB live room session lookup notice:', err);
-    }
 
     return NextResponse.json({
       success: true,
       roomId,
-      isDemo,
+      isDemo: false,
       room: roomData,
       host: hostData,
       viewer: {

@@ -74,8 +74,51 @@ export class PushService {
     return this.mockBlocks.has(`${userA}:${userB}`) || this.mockBlocks.has(`${userB}:${userA}`);
   }
 
+  public async checkBlocked(userA: string, userB: string): Promise<boolean> {
+    if (this.isBlocked(userA, userB)) return true;
+    try {
+      const pool = getDbPool();
+      const res = await pool.query(
+        `SELECT 1 FROM popolive.user_blocks WHERE (blocker_id = $1 AND blocked_id = $2) OR (blocker_id = $2 AND blocked_id = $1) LIMIT 1`,
+        [userA, userB]
+      );
+      if (res.rows.length > 0) return true;
+    } catch (_) {}
+    return false;
+  }
+
   public getMockTokens(userId: string): DeviceTokenRecord[] {
     return (this.mockDeviceTokens.get(userId) || []).filter((t) => t.isActive);
+  }
+
+  public async getActiveTokens(userId: string): Promise<DeviceTokenRecord[]> {
+    const list = [...this.getMockTokens(userId)];
+    try {
+      const pool = getDbPool();
+      const res = await pool.query(
+        `SELECT id, user_id, device_token, platform, device_model, app_version, is_active, created_at, last_active_at
+         FROM popolive.user_device_tokens
+         WHERE user_id = $1 AND is_active = true
+         ORDER BY last_active_at DESC`,
+        [userId]
+      );
+      for (const r of res.rows) {
+        if (!list.some((t) => t.deviceToken === r.device_token)) {
+          list.push({
+            id: r.id,
+            userId: r.user_id,
+            deviceToken: r.device_token,
+            platform: r.platform,
+            deviceModel: r.device_model,
+            appVersion: r.app_version,
+            isActive: Boolean(r.is_active),
+            createdAt: new Date(r.created_at).toISOString(),
+            lastActiveAt: new Date(r.last_active_at).toISOString(),
+          });
+        }
+      }
+    } catch (_) {}
+    return list;
   }
 
   public getMockDispatchLogs(userId?: string): PushDispatchLog[] {
@@ -94,30 +137,44 @@ export class PushService {
     const { userId, deviceToken, platform, deviceModel = 'Mobile Device', appVersion = '1.0.0' } = params;
 
     let tokens = this.mockDeviceTokens.get(userId) || [];
-    const existing = tokens.find((t) => t.deviceToken === deviceToken);
+    let existing = tokens.find((t) => t.deviceToken === deviceToken);
 
     if (existing) {
       existing.isActive = true;
       existing.lastActiveAt = new Date().toISOString();
-      return { success: true, tokenRecord: existing };
+    } else {
+      existing = {
+        id: crypto.randomUUID(),
+        userId,
+        deviceToken,
+        platform,
+        deviceModel,
+        appVersion,
+        isActive: true,
+        createdAt: new Date().toISOString(),
+        lastActiveAt: new Date().toISOString(),
+      };
+      tokens.push(existing);
+      this.mockDeviceTokens.set(userId, tokens);
     }
 
-    const newRecord: DeviceTokenRecord = {
-      id: crypto.randomUUID(),
-      userId,
-      deviceToken,
-      platform,
-      deviceModel,
-      appVersion,
-      isActive: true,
-      createdAt: new Date().toISOString(),
-      lastActiveAt: new Date().toISOString(),
-    };
+    try {
+      const pool = getDbPool();
+      await pool.query(
+        `INSERT INTO popolive.user_device_tokens (
+           user_id, device_token, platform, device_model, app_version, is_active, last_active_at
+         ) VALUES ($1, $2, $3, $4, $5, true, NOW())
+         ON CONFLICT (user_id, device_token) DO UPDATE SET
+           platform = EXCLUDED.platform,
+           device_model = EXCLUDED.device_model,
+           app_version = EXCLUDED.app_version,
+           is_active = true,
+           last_active_at = NOW()`,
+        [userId, deviceToken, platform, deviceModel, appVersion]
+      );
+    } catch (_) {}
 
-    tokens.push(newRecord);
-    this.mockDeviceTokens.set(userId, tokens);
-
-    return { success: true, tokenRecord: newRecord };
+    return { success: true, tokenRecord: existing };
   }
 
   // --- DEVICE TOKEN UNREGISTRATION (ON LOGOUT) ---
@@ -130,6 +187,15 @@ export class PushService {
       target.lastActiveAt = new Date().toISOString();
     }
 
+    try {
+      const pool = getDbPool();
+      await pool.query(
+        `UPDATE popolive.user_device_tokens SET is_active = false, last_active_at = NOW()
+         WHERE user_id = $1 AND device_token = $2`,
+        [userId, deviceToken]
+      );
+    } catch (_) {}
+
     return { success: true };
   }
 
@@ -138,7 +204,7 @@ export class PushService {
     const cached = this.mockPreferences.get(userId);
     if (cached) return cached;
 
-    const defaultPrefs: UserNotificationPreferences = {
+    let defaultPrefs: UserNotificationPreferences = {
       userId,
       directMessages: true,
       giftAlerts: true,
@@ -153,6 +219,27 @@ export class PushService {
       quietHoursEnd: '07:00',
       updatedAt: new Date().toISOString(),
     };
+
+    try {
+      const pool = getDbPool();
+      const res = await pool.query(
+        `SELECT account_notifications, security_notifications, system_announcements,
+                promotional_notifications, direct_messages, gift_alerts, live_broadcasts
+         FROM popolive.user_notification_settings
+         WHERE user_id = $1 LIMIT 1`,
+        [userId]
+      );
+      if (res.rows.length > 0) {
+        const r = res.rows[0];
+        defaultPrefs = {
+          ...defaultPrefs,
+          directMessages: r.direct_messages ?? true,
+          giftAlerts: r.gift_alerts ?? true,
+          liveBroadcasts: r.live_broadcasts ?? true,
+          systemNotices: r.system_announcements ?? true,
+        };
+      }
+    } catch (_) {}
 
     this.mockPreferences.set(userId, defaultPrefs);
     return defaultPrefs;
@@ -230,7 +317,7 @@ export class PushService {
     }
 
     // 2. Block List Check (P7-P11)
-    if (senderId && this.isBlocked(senderId, userId)) {
+    if (senderId && (await this.checkBlocked(senderId, userId))) {
       this.logDispatch({
         userId,
         notificationType: type,
@@ -322,8 +409,9 @@ export class PushService {
     validTimestamps.push(now);
     this.userPushTimestamps.set(userId, validTimestamps);
 
-    // 7. Feature Flag Check: When flag is off, produce in-app notification only
-    if (pushProvider.isTestMode() && process.env.USE_REAL_PUSH !== 'true') {
+    // 7. Device Token Retrieval & Dispatch
+    const activeTokens = await this.getActiveTokens(userId);
+    if (activeTokens.length === 0) {
       this.logDispatch({
         userId,
         notificationType: type,
@@ -331,19 +419,9 @@ export class PushService {
         body: payload.body,
         deepLink: pushProvider.validateDeepLink(payload.deepLink),
         payload: payload.data || {},
-        status: 'mock_sent',
-        suppressionReason: 'Flag USE_REAL_PUSH is disabled (in-app fallback)',
+        status: 'failed',
+        suppressionReason: 'NO_ACTIVE_DEVICE_TOKENS',
       });
-      return {
-        delivered: true,
-        status: 'mock_sent',
-        messageIds: [`mock_${Date.now()}`],
-      };
-    }
-
-    // 8. Device Token Retrieval & Dispatch
-    const activeTokens = this.getMockTokens(userId);
-    if (activeTokens.length === 0) {
       return { delivered: false, status: 'failed', reason: 'NO_ACTIVE_DEVICE_TOKENS' };
     }
 
@@ -354,17 +432,27 @@ export class PushService {
       const result = await pushProvider.sendToDevice(token, sanitized);
 
       if (result.isInvalidToken) {
-        // Auto-cleanup dead token
+        // Auto-cleanup dead token in memory & in PostgreSQL
         token.isActive = false;
+        try {
+          const pool = getDbPool();
+          await pool.query(
+            `UPDATE popolive.user_device_tokens SET is_active = false, last_active_at = NOW() WHERE device_token = $1`,
+            [token.deviceToken]
+          );
+        } catch (_) {}
       } else if (result.success && result.messageId) {
         messageIds.push(result.messageId);
       }
     }
 
-    const status: PushDeliveryStatus = messageIds.length > 0 ? 'sent' : 'failed';
+    const isReal = process.env.USE_REAL_PUSH === 'true';
+    const status: PushDeliveryStatus =
+      messageIds.length > 0 ? (isReal ? 'sent' : 'mock_sent') : 'failed';
 
     this.logDispatch({
       userId,
+      deviceToken: activeTokens[0]?.deviceToken,
       notificationType: type,
       title: sanitized.title,
       body: sanitized.body,
@@ -375,18 +463,40 @@ export class PushService {
     });
 
     return {
-      delivered: status === 'sent',
+      delivered: messageIds.length > 0,
       status,
       messageIds,
     };
   }
 
   private logDispatch(log: Omit<PushDispatchLog, 'id' | 'createdAt'>): void {
-    this.mockDispatchLogs.push({
+    const entry: PushDispatchLog = {
       id: crypto.randomUUID(),
       ...log,
       createdAt: new Date().toISOString(),
-    });
+    };
+    this.mockDispatchLogs.push(entry);
+
+    try {
+      const pool = getDbPool();
+      pool
+        .query(
+          `INSERT INTO popolive.push_notification_dispatch_logs (
+             user_id, device_token, notification_type, title, body, payload, status, suppression_reason
+           ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+          [
+            log.userId,
+            log.deviceToken || null,
+            log.notificationType,
+            log.title,
+            log.body,
+            JSON.stringify(log.payload || {}),
+            log.status,
+            log.suppressionReason || null,
+          ]
+        )
+        .catch(() => {});
+    } catch (_) {}
   }
 }
 

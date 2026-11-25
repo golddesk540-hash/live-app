@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../design/design_fixtures.dart';
 import '../../widgets/popo_error_state.dart';
 import '../../widgets/popo_empty_state.dart';
+import '../../api/api_config.dart';
+import '../../api/services/community_api_service.dart';
 
 /// Popo Live — Phase 4 Module 8: Host Task Level Screen
 /// Dynamic task level tracking, points progress, tier benefits and milestone roadmap.
@@ -30,6 +32,26 @@ class _TaskLevelScreenState extends State<TaskLevelScreen> {
     });
 
     try {
+      if (ApiConfig.useCommunityApi) {
+        final res = await CommunityApiService.instance.fetchStreamerLevel();
+        if (res.isSuccess && res.data != null) {
+          final data = res.data is Map<String, dynamic> ? res.data : (res.data['level'] ?? res.data);
+          if (!mounted) return;
+          setState(() {
+            _levelData = {
+              'currentLevel': data['currentLevel'] ?? 1,
+              'currentLevelName': data['levelName'] ?? 'Starter',
+              'taskPoints': data['taskPoints'] ?? 0,
+              'targetPoints': data['targetPoints'] ?? 100,
+              'progressRatio': ((data['progressPercentage'] as num?)?.toDouble() ?? 0.0) / 100.0,
+              'benefits': data['benefits'] ?? ['Host badge icon', 'Basic room discovery ranking'],
+            };
+            _isLoading = false;
+          });
+          return;
+        }
+      }
+
       if (DesignFixtures.isError) {
         throw const DesignFixtureException(
           message: 'Failed to load task level [ERR_TASK_LEVEL_503]',

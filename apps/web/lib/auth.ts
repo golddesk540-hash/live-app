@@ -358,7 +358,13 @@ export async function validateSessionToken(sessionToken: string): Promise<AuthUs
  */
 export function isStaffMember(user: AuthUser | null): boolean {
   if (!user) return false;
-  return Boolean(user.is_staff) || user.role === 'staff' || user.role === 'admin';
+  return (
+    Boolean(user.is_staff) ||
+    user.role === 'staff' ||
+    user.role === 'admin' ||
+    user.role === 'finance_admin' ||
+    user.role === 'super_admin'
+  );
 }
 
 export async function getUserActiveSessions(

@@ -373,13 +373,7 @@ export default function HostEarningsDashboard({
               <Globe className="w-3.5 h-3.5" />
               <span>{isUrdu ? 'EN' : 'UR'}</span>
             </button>
-            <Link
-              href="/admin/finance"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/80 transition"
-              title="Finance Admin Controls"
-            >
-              <Bell className="w-4 h-4" />
-            </Link>
+
             <Link
               href={isPreviewDemo ? '/wallet?preview=demo' : '/wallet'}
               className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/80 transition"

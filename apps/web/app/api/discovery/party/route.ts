@@ -23,85 +23,6 @@ export interface PartyRoomDto {
   displayOrder?: number;
 }
 
-const FALLBACK_PARTY_ROOMS: PartyRoomDto[] = [
-  {
-    id: 'party-room-1',
-    roomNumber: '7001',
-    title: '🎉 Fun Party Room',
-    collageUrl: '/assets/party/fun_party_collage@2x.png',
-    currentMembers: 9,
-    maxMembers: 9,
-    seatCountFormatted: '9 / 9',
-    isLive: true,
-    status: 'live',
-    category: 'Fun',
-    country: 'Popular',
-    countryCode: 'ALL',
-    flagEmoji: '🎉',
-    hostNickname: 'Sophia_Star',
-    hostAvatar: '/assets/party/fun_party_collage.png',
-    tags: ['9 Seats', 'Fun Party', 'Top Voice'],
-    displayOrder: 1,
-  },
-  {
-    id: 'party-room-2',
-    roomNumber: '7002',
-    title: 'Music Party',
-    collageUrl: '/assets/party/music_party_collage@2x.png',
-    currentMembers: 6,
-    maxMembers: 9,
-    seatCountFormatted: '6 / 9',
-    isLive: true,
-    status: 'live',
-    category: 'Music',
-    country: 'Popular',
-    countryCode: 'ALL',
-    flagEmoji: '🎵',
-    hostNickname: 'DJ_Alex',
-    hostAvatar: '/assets/party/music_party_collage.png',
-    tags: ['9 Seats', 'Live Music', 'Jam Session'],
-    displayOrder: 2,
-  },
-  {
-    id: 'party-room-3',
-    roomNumber: '7003',
-    title: 'Friends Chat',
-    collageUrl: '/assets/party/friends_chat_collage@2x.png',
-    currentMembers: 4,
-    maxMembers: 9,
-    seatCountFormatted: '4 / 9',
-    isLive: true,
-    status: 'live',
-    category: 'Chat',
-    country: 'Popular',
-    countryCode: 'ALL',
-    flagEmoji: '💬',
-    hostNickname: 'Emma_Friend',
-    hostAvatar: '/assets/party/friends_chat_collage.png',
-    tags: ['9 Seats', 'Chill', 'Chit Chat'],
-    displayOrder: 3,
-  },
-  {
-    id: 'party-room-4',
-    roomNumber: '7004',
-    title: 'Global Party',
-    collageUrl: '/assets/party/global_party_collage@2x.png',
-    currentMembers: 9,
-    maxMembers: 9,
-    seatCountFormatted: '9 / 9',
-    isLive: true,
-    status: 'live',
-    category: 'Global',
-    country: 'Global',
-    countryCode: 'ALL',
-    flagEmoji: '🌍',
-    hostNickname: 'Marco_World',
-    hostAvatar: '/assets/party/global_party_collage.png',
-    tags: ['9 Seats', 'International', 'Multi-Language'],
-    displayOrder: 4,
-  },
-];
-
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
@@ -151,62 +72,33 @@ export async function GET(req: NextRequest) {
       ORDER BY display_order ASC, created_at DESC
     `;
 
-    try {
-      const rows = await query<any>(sql, params);
-      if (rows && rows.length > 0) {
-        const rooms: PartyRoomDto[] = rows.map((r) => ({
-          id: r.id,
-          roomNumber: r.room_number,
-          title: r.title,
-          collageUrl: r.collage_url,
-          currentMembers: Number(r.current_members),
-          maxMembers: Number(r.max_members || 9),
-          seatCountFormatted: `${r.current_members} / ${r.max_members || 9}`,
-          isLive: Boolean(r.is_live),
-          status: r.status,
-          category: r.category,
-          country: r.country,
-          countryCode: r.country_code,
-          flagEmoji: r.flag_emoji,
-          hostNickname: r.host_nickname,
-          hostAvatar: r.host_avatar,
-          tags: r.tags || [],
-          displayOrder: Number(r.display_order),
-        }));
-
-        return NextResponse.json({
-          success: true,
-          rooms,
-          total: rooms.length,
-          tab: 'party',
-          source: 'database',
-        });
-      }
-    } catch (dbErr) {
-      console.warn('Database query for party_rooms failed, using reference fallback:', dbErr);
-    }
-
-    // Filter fallback rooms if search or country applied
-    let filtered = FALLBACK_PARTY_ROOMS;
-    if (countryCode && countryCode !== 'ALL') {
-      filtered = filtered.filter((r) => r.countryCode === countryCode || r.countryCode === 'ALL');
-    }
-    if (search) {
-      const lower = search.toLowerCase();
-      filtered = filtered.filter(
-        (r) =>
-          r.title.toLowerCase().includes(lower) ||
-          r.hostNickname.toLowerCase().includes(lower) ||
-          r.roomNumber.includes(lower)
-      );
-    }
+    const rows = await query<any>(sql, params);
+    const rooms: PartyRoomDto[] = (rows || []).map((r) => ({
+      id: r.id,
+      roomNumber: r.room_number,
+      title: r.title,
+      collageUrl: r.collage_url,
+      currentMembers: Number(r.current_members),
+      maxMembers: Number(r.max_members || 9),
+      seatCountFormatted: `${r.current_members} / ${r.max_members || 9}`,
+      isLive: Boolean(r.is_live),
+      status: r.status,
+      category: r.category,
+      country: r.country,
+      countryCode: r.country_code,
+      flagEmoji: r.flag_emoji,
+      hostNickname: r.host_nickname,
+      hostAvatar: r.host_avatar,
+      tags: r.tags || [],
+      displayOrder: Number(r.display_order),
+    }));
 
     return NextResponse.json({
       success: true,
-      rooms: filtered,
-      total: filtered.length,
+      rooms,
+      total: rooms.length,
       tab: 'party',
-      source: 'reference_fallback',
+      source: 'database',
     });
   } catch (error: any) {
     console.error('Error fetching party rooms:', error);
@@ -214,8 +106,8 @@ export async function GET(req: NextRequest) {
       {
         success: false,
         error: 'Failed to fetch party rooms',
-        rooms: FALLBACK_PARTY_ROOMS,
-        total: FALLBACK_PARTY_ROOMS.length,
+        rooms: [],
+        total: 0,
       },
       { status: 500 }
     );

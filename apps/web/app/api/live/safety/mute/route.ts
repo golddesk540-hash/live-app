@@ -32,7 +32,13 @@ export async function POST(req: NextRequest) {
     }
 
     const authUser = await getAuthenticatedUser(req).catch(() => null);
-    const muterId = authUser?.id || body.muterId || 'demo-viewer-me';
+    const muterId = authUser?.id || body.muterId;
+    if (!muterId) {
+      return NextResponse.json(
+        { success: false, error: 'Authentication required to mute participant' },
+        { status: 401 }
+      );
+    }
     const effectiveRole: string = authUser?.role === 'admin' ? 'admin' : (requesterRole || 'viewer');
 
     // 1. Role-based permission check:
@@ -48,7 +54,17 @@ export async function POST(req: NextRequest) {
     }
 
     // 2. A viewer cannot mute the host
-    const isTargetHost = targetUserId === 'demo-host-zara' || targetNickname.toLowerCase().includes('host') || targetNickname.toLowerCase().includes('zara');
+    let isTargetHost = false;
+    try {
+      const roomCheck = await query(
+        `SELECT host_id FROM popolive.live_rooms WHERE room_number = $1 OR id::text = $1 LIMIT 1`,
+        [roomId]
+      );
+      if (roomCheck && roomCheck[0] && roomCheck[0].host_id === targetUserId) {
+        isTargetHost = true;
+      }
+    } catch {}
+
     if (isTargetHost && effectiveRole === 'viewer') {
       return NextResponse.json(
         {

@@ -42,6 +42,57 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
     });
 
     try {
+      if (ApiConfig.useCommunityApi) {
+        final agencyRes = await CommunityApiService.instance.fetchBuilderAgency();
+        if (agencyRes.isSuccess && agencyRes.data != null) {
+          final rawAgency = agencyRes.data['agency'];
+          if (rawAgency != null) {
+            final membersRes = await CommunityApiService.instance.fetchAgencyMembers();
+            final rawMembers = (membersRes.isSuccess && membersRes.data != null && membersRes.data['members'] is List)
+                ? (membersRes.data['members'] as List)
+                : <dynamic>[];
+
+            final hostsList = rawMembers.map((m) => {
+              'id': m['membershipId'] ?? m['id'] ?? '',
+              'userId': m['hostUserId'] ?? m['userId'] ?? '',
+              'nickname': m['nickname'] ?? 'Host',
+              'avatarUrl': m['avatarUrl'] ?? '',
+              'hostLevel': m['hostLevel'] ?? 1,
+              'monthlyDiamonds': m['monthlyDiamonds'] ?? 0,
+              'status': (m['status']?.toString().toUpperCase()) ?? 'ACTIVE',
+            }).toList();
+
+            if (!mounted) return;
+            setState(() {
+              _agency = {
+                'id': rawAgency['id'],
+                'agencyCode': rawAgency['agencyCode'] ?? '',
+                'name': rawAgency['name'] ?? 'Agency',
+                'status': (rawAgency['status']?.toString().toUpperCase()) ?? 'ACTIVE',
+                'adminNickname': rawAgency['name'] ?? 'Admin',
+                'totalHosts': rawAgency['totalHosts'] ?? hostsList.length,
+                'activeHosts': hostsList.where((h) => h['status'] == 'ACTIVE').length,
+                'pendingHosts': hostsList.where((h) => h['status'] == 'PENDING').length,
+                'announcement': rawAgency['announcement'] ?? '',
+              };
+              _roleInAgency = rawAgency['isOwner'] == true ? 'admin' : 'member';
+              _hosts = hostsList;
+              _isLoading = false;
+            });
+            return;
+          } else {
+            if (!mounted) return;
+            setState(() {
+              _agency = null;
+              _roleInAgency = 'none';
+              _hosts = [];
+              _isLoading = false;
+            });
+            return;
+          }
+        }
+      }
+
       if (DesignFixtures.isError) {
         throw const DesignFixtureException(
           message: 'Agency management portal error [ERR_AGENCY_PORTAL_403]',
@@ -216,6 +267,41 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
     );
 
     if (confirm != true) return;
+
+    if (ApiConfig.useCommunityApi && _agency != null) {
+      try {
+        final res = await CommunityApiService.instance.removeAgencyMember(
+          memberId,
+          agencyId: _agency!['id'],
+        );
+        if (!mounted) return;
+        if (res.isSuccess) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Host removed from agency.'),
+              backgroundColor: Color(0xFFFF1A6C),
+            ),
+          );
+          _fetchAgencyInfo();
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(res.error ?? 'Failed to remove member'),
+              backgroundColor: const Color(0xFFFF1A6C),
+            ),
+          );
+        }
+      } catch (e) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(e.toString()),
+            backgroundColor: const Color(0xFFFF1A6C),
+          ),
+        );
+      }
+      return;
+    }
 
     try {
       final res = await AgencyService.instance.removeMember(

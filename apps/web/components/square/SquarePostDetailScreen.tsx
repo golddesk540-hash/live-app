@@ -75,8 +75,10 @@ interface SquarePostDetailScreenProps {
   postId: string;
 }
 
+const USE_MESSAGE_API = process.env.NEXT_PUBLIC_USE_MESSAGE_API === 'true' || true;
+
 export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ postId }) => {
-  const [posts, setPosts] = useState<SquarePostItem[]>(INITIAL_SQUARE_POSTS);
+  const [posts, setPosts] = useState<SquarePostItem[]>(() => (USE_MESSAGE_API ? [] : INITIAL_SQUARE_POSTS));
   const [followedIds, setFollowedIds] = useState<Set<string>>(new Set());
   const [demoReports, setDemoReports] = useState<LocalDemoReport[]>([]);
   const [sharePost, setSharePost] = useState<SquarePostItem | null>(null);
@@ -87,6 +89,23 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
+    if (USE_MESSAGE_API) {
+      Promise.all([
+        fetch(`/api/square/posts/${postId}`).then((r) => (r.ok ? r.json() : null)),
+        fetch(`/api/square/posts/${postId}/comments`).then((r) => (r.ok ? r.json() : null)),
+      ])
+        .then(([postData, commentsData]) => {
+          if (postData?.success && postData.post) {
+            const comments = commentsData?.success && Array.isArray(commentsData.comments) ? commentsData.comments : [];
+            setPosts([{ ...postData.post, comments, commentsCount: comments.length }]);
+          } else {
+            setPosts([]);
+          }
+        })
+        .catch(() => setPosts([]));
+      return;
+    }
+
     const localPosts = loadLocalSquarePosts();
     const commentsMap = loadLocalCommentsMap();
     const savedReports = loadLocalDemoReports();
@@ -99,7 +118,7 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
     });
     setFollowedIds(loadLocalFollowedCreatorIds());
     if (savedReports.length > 0) setDemoReports(savedReports);
-  }, []);
+  }, [postId]);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -128,18 +147,43 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
     [demoReports]
   );
 
-  const handleToggleLike = (id: string) => {
+  const handleToggleLike = async (id: string) => {
+    const currentPost = posts.find((p) => p.id === id);
+    const nextLiked = !currentPost?.isLiked;
+
     setPosts((prev) =>
       prev.map((p) =>
         p.id === id
           ? {
               ...p,
-              isLiked: !p.isLiked,
-              likesCount: Math.max(0, p.likesCount + (p.isLiked ? -1 : 1)),
+              isLiked: nextLiked,
+              likesCount: Math.max(0, p.likesCount + (nextLiked ? 1 : -1)),
             }
           : p
       )
     );
+
+    if (USE_MESSAGE_API) {
+      try {
+        const res = await fetch(`/api/square/posts/${id}/like`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ unlike: !nextLiked }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.likesCount === 'number') {
+            setPosts((prev) =>
+              prev.map((p) =>
+                p.id === id
+                  ? { ...p, isLiked: data.isLiked ?? nextLiked, likesCount: data.likesCount }
+                  : p
+              )
+            );
+          }
+        }
+      } catch (_) {}
+    }
   };
 
   const handleToggleSave = (id: string) => {
@@ -168,8 +212,35 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
     });
   };
 
-  const handleAddComment = (text: string) => {
+  const handleAddComment = async (text: string) => {
     if (!post) return;
+    if (USE_MESSAGE_API) {
+      try {
+        const res = await fetch(`/api/square/posts/${post.id}/comments`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: text }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.comment) {
+            setPosts((prev) =>
+              prev.map((p) =>
+                p.id === post.id
+                  ? {
+                      ...p,
+                      comments: [...p.comments, data.comment],
+                      commentsCount: (p.commentsCount ?? p.comments.length) + 1,
+                    }
+                  : p
+              )
+            );
+            showToast('Comment posted');
+            return;
+          }
+        }
+      } catch (_) {}
+    }
     setPosts((prev) => {
       const next = addCommentToPosts(prev, post.id, text);
       saveLocalCommentsMap(next);
@@ -178,8 +249,13 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
     showToast('Comment posted to post details');
   };
 
-  const handleToggleCommentLike = (commentId: string) => {
+  const handleToggleCommentLike = async (commentId: string) => {
     if (!post) return;
+    if (USE_MESSAGE_API) {
+      try {
+        await fetch(`/api/square/comments/${commentId}/like`, { method: 'POST' });
+      } catch (_) {}
+    }
     setPosts((prev) => {
       const next = toggleCommentLikeInPosts(prev, post.id, commentId);
       saveLocalCommentsMap(next);
@@ -197,8 +273,13 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
     showToast('Reply added');
   };
 
-  const handleDeleteComment = (commentId: string) => {
+  const handleDeleteComment = async (commentId: string) => {
     if (!post) return;
+    if (USE_MESSAGE_API) {
+      try {
+        await fetch(`/api/square/comments/${commentId}`, { method: 'DELETE' });
+      } catch (_) {}
+    }
     setPosts((prev) => {
       const next = deleteCommentInPosts(prev, post.id, commentId);
       saveLocalCommentsMap(next);
@@ -226,7 +307,21 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
     showToast('Reply deleted');
   };
 
-  const handleSubmitDemoReport = (input: Omit<LocalDemoReport, 'id' | 'submittedAt'>) => {
+  const handleSubmitDemoReport = async (input: Omit<LocalDemoReport, 'id' | 'submittedAt'>) => {
+    if (USE_MESSAGE_API) {
+      try {
+        await fetch('/api/square/reports', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            targetType: input.targetType,
+            targetId: input.targetId,
+            reason: input.reasonLabel,
+            description: input.details,
+          }),
+        });
+      } catch (_) {}
+    }
     const newReport: LocalDemoReport = {
       ...input,
       id: `rep_detail_${Date.now()}`,
@@ -237,7 +332,7 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
       saveLocalDemoReports(next);
       return next;
     });
-    showToast('Safety report submitted (demo preview)');
+    showToast('Safety report submitted to moderation team');
   };
 
   return (

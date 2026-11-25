@@ -9,52 +9,12 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
   try {
     const roomId = req.nextUrl.searchParams.get('roomId');
-    const isDemo = req.nextUrl.searchParams.get('preview') === 'demo' || req.nextUrl.searchParams.get('demo') === 'true' || !roomId || roomId === 'demo' || roomId === '880219';
 
-    if (isDemo) {
-      // 1:1 match to 04_04_viewer_room.png
-      return NextResponse.json({
-        success: true,
-        isDemo: true,
-        room: {
-          id: 'demo-room-404',
-          roomNumber: '880219',
-          title: 'Come and chat with me 💕',
-          category: 'Live Chat',
-          status: 'live',
-          isLive: true,
-          viewerCount: 7600,
-          viewerDisplay: '7.6K',
-          coinsEarned: 500,
-          country: 'Global',
-          countryCode: 'WW',
-          flagEmoji: '🌐',
-          startedAt: new Date(Date.now() - 754000).toISOString(),
-          isFollowing: false,
-        },
-        host: {
-          id: 'demo-host-zara',
-          nickname: 'Zara Live',
-          poppoId: '8802194',
-          avatarUrl: '/assets/studio/host_zara_avatar.png',
-          hostLevel: 12,
-          wealthLevel: 12,
-        },
-        activeGift: {
-          senderName: 'Ali Khan',
-          senderAvatar: '/assets/studio/host_zara_avatar.png',
-          giftName: 'Rose',
-          giftCount: 10,
-          icon: '🌹',
-        },
-        chatPreview: [
-          { id: 1, user: 'Sana', avatar: '/assets/studio/host_zara_avatar.png', text: 'So beautiful', emoji: '❤️' },
-          { id: 2, user: 'Rizwan', avatar: '/assets/studio/host_zara_avatar.png', text: 'Nice live', emoji: '😊' },
-          { id: 3, user: 'Mehak', avatar: '/assets/studio/host_zara_avatar.png', text: 'Love your vibe', emoji: '❤️' },
-          { id: 4, user: 'Khan G', avatar: '/assets/studio/host_zara_avatar.png', text: 'Great show', emoji: '👏' },
-        ],
-        agora: generateViewerRtcToken('channel_880219', Math.floor(100000 + Math.random() * 899999)),
-      });
+    if (!roomId) {
+      return NextResponse.json(
+        { success: false, error: 'roomId parameter is required' },
+        { status: 400 }
+      );
     }
 
     const user = await getAuthenticatedUser(req).catch(() => null);
@@ -73,7 +33,7 @@ export async function GET(req: NextRequest) {
       [roomId]
     );
 
-    if (roomRows.length === 0) {
+    if (!roomRows || roomRows.length === 0) {
       return NextResponse.json(
         { success: false, error: 'Live room not found or has ended.' },
         { status: 404 }
@@ -103,20 +63,30 @@ export async function GET(req: NextRequest) {
       viewerDisplay = `${(viewerCount / 1000).toFixed(1)}K`;
     }
 
+    // Query recent chat messages from DB
+    const chatRows = await query(
+      `SELECT id, sender_nickname as user, COALESCE(sender_avatar_url, '/avatars/default.png') as avatar, content as text
+       FROM popolive.live_room_chat_messages
+       WHERE room_id = $1
+       ORDER BY created_at DESC
+       LIMIT 10`,
+      [r.id]
+    ).catch(() => []);
+
     return NextResponse.json({
       success: true,
       isDemo: false,
       room: {
         id: r.id,
         roomNumber: r.room_number,
-        title: r.title || 'Come and chat with me 💕',
-        category: r.category || 'Live Chat',
-        coverUrl: r.cover_url || '/assets/pre-live/sample_cover_model.png',
+        title: r.title || 'Live Stream',
+        category: r.category || 'Live',
+        coverUrl: r.cover_url || '/avatars/default.png',
         status: r.status,
         isLive,
         viewerCount,
         viewerDisplay,
-        coinsEarned: 500,
+        coinsEarned: 0,
         country: r.country || 'Global',
         countryCode: r.country_code || 'WW',
         flagEmoji: r.flag_emoji || '🌐',
@@ -125,25 +95,14 @@ export async function GET(req: NextRequest) {
       },
       host: {
         id: r.host_id,
-        nickname: r.host_nickname,
-        poppoId: r.host_poppo_id,
-        avatarUrl: r.host_avatar_url || '/assets/studio/host_zara_avatar.png',
-        hostLevel: Number(r.host_wealth_level) || 12,
-        wealthLevel: Number(r.host_wealth_level) || 12,
+        nickname: r.host_nickname || 'Streamer',
+        poppoId: r.host_poppo_id || '',
+        avatarUrl: r.host_avatar_url || '/avatars/default.png',
+        hostLevel: Number(r.host_wealth_level) || 1,
+        wealthLevel: Number(r.host_wealth_level) || 1,
       },
-      activeGift: {
-        senderName: 'Ali Khan',
-        senderAvatar: '/assets/studio/host_zara_avatar.png',
-        giftName: 'Rose',
-        giftCount: 10,
-        icon: '🌹',
-      },
-      chatPreview: [
-        { id: 1, user: 'Sana', avatar: '/assets/studio/host_zara_avatar.png', text: 'So beautiful', emoji: '❤️' },
-        { id: 2, user: 'Rizwan', avatar: '/assets/studio/host_zara_avatar.png', text: 'Nice live', emoji: '😊' },
-        { id: 3, user: 'Mehak', avatar: '/assets/studio/host_zara_avatar.png', text: 'Love your vibe', emoji: '❤️' },
-        { id: 4, user: 'Khan G', avatar: '/assets/studio/host_zara_avatar.png', text: 'Great show', emoji: '👏' },
-      ],
+      activeGift: null,
+      chatPreview: (chatRows || []).reverse(),
       agora: agoraTokenData,
     });
   } catch (err: any) {

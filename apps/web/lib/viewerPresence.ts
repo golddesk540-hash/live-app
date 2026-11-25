@@ -170,6 +170,47 @@ export async function recordViewerJoin(params: {
     await redis.expire(`room:${room.id}:viewers`, 3600);
   } catch {}
 
+  // Record or touch watch history in PostgreSQL (popolive.live_room_history)
+  try {
+    const hostRows = await query<any>(
+      `SELECT u.nickname AS host_nickname, lr.cover_url
+       FROM popolive.live_rooms lr
+       LEFT JOIN popolive.users u ON lr.host_id = u.id
+       WHERE lr.id = $1`,
+      [room.id]
+    );
+    const hostNickname = hostRows[0]?.host_nickname || 'Live Host';
+    const coverUrl = hostRows[0]?.cover_url || '';
+
+    const hist = await query<any>(
+      `SELECT id, duration_seconds FROM popolive.live_room_history
+       WHERE user_id = $1 AND room_id = $2
+       ORDER BY watched_at DESC LIMIT 1`,
+      [params.userId, room.id]
+    );
+    if (hist.length > 0) {
+      await query(
+        `UPDATE popolive.live_room_history
+         SET watched_at = NOW(),
+             duration_seconds = COALESCE(duration_seconds, 0) + 30
+         WHERE id = $1`,
+        [hist[0].id]
+      );
+    } else {
+      await query(
+        `INSERT INTO popolive.live_room_history (
+           id, room_id, user_id, host_id, host_nickname, title, cover_url,
+           watched_at, duration_seconds, replay_url, is_replay_available
+         ) VALUES (
+           gen_random_uuid(), $1, $2, $3, $4, $5, $6, NOW(), 30, '', false
+         )`,
+        [room.id, params.userId, room.host_id, hostNickname, room.title, coverUrl]
+      );
+    }
+  } catch (err) {
+    console.warn('[ViewerPresence] Watch history record non-blocking warning:', err);
+  }
+
   const activeCount = await calculateActiveViewerCount(room.id);
 
   return {

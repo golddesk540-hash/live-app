@@ -1,3 +1,4 @@
+import { getAuthenticatedUser } from '@/lib/auth';
 import { NextRequest } from 'next/server';
 import { query, withTransaction } from '@/lib/db';
 import { dispatchPushNotification } from '@/lib/pushNotifications';
@@ -115,6 +116,16 @@ export interface WithdrawalRecord {
  * Resolve actor from HTTP request headers or cookies
  */
 export async function resolveUserActor(req: NextRequest): Promise<{ id: string; nickname: string; role: string; wealthLevel: number } | null> {
+  const authUser = await getAuthenticatedUser(req);
+  if (authUser) {
+    return {
+      id: authUser.id,
+      nickname: authUser.nickname || '',
+      role: authUser.role || 'user',
+      wealthLevel: authUser.wealth_level || 1,
+    };
+  }
+
   const devViewerId = req.headers.get('x-viewer-id') || req.headers.get('x-user-id');
   if (devViewerId) {
     const res = await query<any>(
@@ -131,51 +142,9 @@ export async function resolveUserActor(req: NextRequest): Promise<{ id: string; 
     }
   }
 
-  const sessionToken = req.cookies.get('poppo_session')?.value || req.cookies.get('session_token')?.value;
-  if (sessionToken) {
-    const sessionRes = await query<any>(
-      `SELECT s.user_id, u.nickname, u.role, u.wealth_level, u.status
-       FROM popolive.user_sessions s
-       JOIN popolive.users u ON u.id = s.user_id
-       WHERE s.session_token = $1 AND s.is_revoked = false AND s.expires_at > CURRENT_TIMESTAMP`,
-      [sessionToken]
-    );
-    if (sessionRes.length > 0) {
-      return {
-        id: sessionRes[0].user_id,
-        nickname: sessionRes[0].nickname,
-        role: sessionRes[0].role,
-        wealthLevel: sessionRes[0].wealth_level || 1,
-      };
-    }
-  }
-
-  const authHeader = req.headers.get('authorization');
-  if (authHeader?.startsWith('Bearer ')) {
-    const token = authHeader.substring(7);
-    const sessionRes = await query<any>(
-      `SELECT s.user_id, u.nickname, u.role, u.wealth_level, u.status
-       FROM popolive.user_sessions s
-       JOIN popolive.users u ON u.id = s.user_id
-       WHERE s.session_token = $1 AND s.is_revoked = false AND s.expires_at > CURRENT_TIMESTAMP`,
-      [token]
-    );
-    if (sessionRes.length > 0) {
-      return {
-        id: sessionRes[0].user_id,
-        nickname: sessionRes[0].nickname,
-        role: sessionRes[0].role,
-        wealthLevel: sessionRes[0].wealth_level || 1,
-      };
-    }
-  }
-
   return null;
 }
 
-/**
- * Get Agent Profile for a user
- */
 export async function getAgentProfile(userId: string): Promise<AgentProfile | null> {
   const rows = await query<any>(
     `SELECT ap.*, u.nickname, u.avatar_url, u.poppo_id, a.name as agency_name

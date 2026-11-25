@@ -36,7 +36,12 @@ class ApiConfig {
   /// Module-level feature flag controlling whether Message screens
   /// read from the live backend database (true) or design fixtures (false).
   /// Preserves full design fixture compatibility when disabled.
-  static bool useMessageApi = const bool.fromEnvironment('USE_MESSAGE_API', defaultValue: false);
+  static bool useMessageApi = const bool.fromEnvironment('USE_MESSAGE_API', defaultValue: true);
+
+  /// Module-level feature flag controlling whether Square Social Feed & Posts
+  /// read from the live backend database (true) or design fixtures (false).
+  /// Under Phase B8, Square and Messaging share backend module activation.
+  static bool get useSquareApi => useMessageApi;
 
   /// Module-level feature flag controlling whether Economy (Coins/Points/Gifts/Transactions) screens
   /// read from the live backend database (true) or design fixtures (false).
@@ -46,23 +51,23 @@ class ApiConfig {
   /// Module-level feature flag controlling whether VIP, Rewards, Rankings, Honor & Medals screens
   /// read from the live backend database (true) or design fixtures (false).
   /// Preserves full design fixture compatibility when disabled.
-  static bool useVipApi = const bool.fromEnvironment('USE_VIP_API', defaultValue: false);
+  static bool useVipApi = const bool.fromEnvironment('USE_VIP_API', defaultValue: true);
 
   /// Module-level feature flag controlling whether Store, Bag & Redeem screens
   /// read from the live backend database (true) or design fixtures (false).
   /// Preserves full design fixture compatibility when disabled.
-  static bool useStoreApi = const bool.fromEnvironment('USE_STORE_API', defaultValue: false);
+  static bool useStoreApi = const bool.fromEnvironment('USE_STORE_API', defaultValue: true);
 
   /// Module-level feature flag controlling whether Community screens
   /// (Fan Club, Guardian, Invite, Honor/Level, Poster, Watch History)
   /// read from the live backend database (true) or design fixtures (false).
   /// Preserves full design fixture compatibility when disabled.
-  static bool useCommunityApi = const bool.fromEnvironment('USE_COMMUNITY_API', defaultValue: false);
+  static bool useCommunityApi = const bool.fromEnvironment('USE_COMMUNITY_API', defaultValue: true);
 
   /// Module-level feature flag controlling whether Business Centers, Support,
   /// Settings, and Profiles final screens read from the live backend database (true)
   /// or design fixtures (false). Preserves full design fixture compatibility when disabled.
-  static bool useFinalApi = const bool.fromEnvironment('USE_FINAL_API', defaultValue: false);
+  static bool useFinalApi = const bool.fromEnvironment('USE_FINAL_API', defaultValue: true);
 
   // =========================================================================
   // Phase 8: Production Provider Feature Flags (All Default false)

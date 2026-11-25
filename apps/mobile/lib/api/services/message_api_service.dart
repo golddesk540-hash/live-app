@@ -9,8 +9,24 @@ class MessageApiService {
   MessageApiService({ApiClient? client}) : _client = client ?? ApiClient.instance;
 
   /// Retrieves active conversation threads and people row
-  Future<ApiResponse<dynamic>> getConversations() async {
-    return _client.get('/api/message/conversations');
+  Future<ApiResponse<dynamic>> getConversations({int page = 1, int limit = 50}) async {
+    return _client.get(
+      '/api/message/conversations',
+      queryParameters: {
+        'page': page,
+        'limit': limit,
+      },
+    );
+  }
+
+  /// Creates a new conversation or retrieves existing conversation with recipientId
+  Future<ApiResponse<dynamic>> createOrGetConversation(String recipientUserId) async {
+    return _client.post(
+      '/api/message/conversations',
+      body: {
+        'recipientId': recipientUserId,
+      },
+    );
   }
 
   /// Retrieves conversation details
@@ -27,6 +43,11 @@ class MessageApiService {
         'limit': limit,
       },
     );
+  }
+
+  /// Retrieves paginated message history for a conversation (alias)
+  Future<ApiResponse<dynamic>> getConversationMessages(String conversationId, {int page = 1, int limit = 20}) async {
+    return getMessages(conversationId, page: page, limit: limit);
   }
 
   /// Sends a new direct text message
@@ -52,6 +73,21 @@ class MessageApiService {
   /// Retrieves notices for a specific category (achievements, system, security, followers)
   Future<ApiResponse<dynamic>> getOfficialCategoryNotices(String category) async {
     return _client.get('/api/message/official/$category');
+  }
+
+  /// Retrieves single official notice details by ID
+  Future<ApiResponse<dynamic>> getNoticeDetail(String noticeId) async {
+    return _client.get('/api/message/official/$noticeId');
+  }
+
+  /// Marks a specific official notice as read
+  Future<ApiResponse<dynamic>> markNoticeRead(String noticeId) async {
+    return _client.post('/api/message/official/$noticeId/read');
+  }
+
+  /// Marks all notices in a category (or 'all') as read
+  Future<ApiResponse<dynamic>> markCategoryNoticesRead(String category) async {
+    return _client.post('/api/message/official/$category/read');
   }
 
   /// Retrieves total unread message counts across conversations & official notices

@@ -23,8 +23,8 @@ export async function POST(req: NextRequest) {
 
     // Rate Limiting
     const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || '127.0.0.1';
-    const rateLimitKey = `redeem_rate_${user.id}_${clientIp}`;
-    const rate = await checkRateLimit(rateLimitKey, 10, 60);
+    const rateLimitKey = `redeem_action_rate_${user.id}_${clientIp}`;
+    const rate = await checkRateLimit(rateLimitKey, 30, 60);
 
     if (!rate.allowed) {
       return NextResponse.json(

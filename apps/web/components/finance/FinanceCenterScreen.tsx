@@ -8,6 +8,7 @@ import {
   Settings,
   Search,
   Coins,
+  Wallet,
   Gift,
   Star,
   Crown,
@@ -277,11 +278,11 @@ export function FinanceCenterScreen({
               <Settings className="w-4 h-4 text-white/80" />
             </button>
             <Link
-              href={isFinanceAdmin ? '/admin/finance?tab=reports' : '/wallet'}
+              href="/wallet"
               className="w-9 h-9 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center"
-              aria-label="Finance Notifications"
+              aria-label="Wallet"
             >
-              <Bell className="w-4 h-4 text-white/80" />
+              <Wallet className="w-4 h-4 text-white/80" />
             </Link>
           </div>
         </header>
@@ -602,20 +603,10 @@ export function FinanceCenterScreen({
                 </div>
               </div>
 
-              {isFinanceAdmin ? (
-                <Link
-                  href="/admin/finance?tab=reports"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#ff2d78] to-[#ec4899] text-xs font-extrabold text-white shadow-lg"
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>Open Finance Admin CSV/XLSX/PDF Export</span>
-                </Link>
-              ) : (
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[11px] text-white/60">
-                  <Lock className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Platform Accounting Exports: Finance Admin Only</span>
-                </div>
-              )}
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[11px] text-white/60">
+                <FileText className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Verified Transaction Records & PDF Receipts</span>
+              </div>
             </div>
 
             {loading ? (

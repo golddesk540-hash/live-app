@@ -9,7 +9,11 @@ const CATEGORY_MAP: Record<string, string[]> = {
   achievements: ['achievements', 'milestone', 'reward', 'achievement'],
   system: ['system', 'platform', 'announcement'],
   security: ['security', 'account', 'security_safety'],
+  'account security': ['security', 'account', 'security_safety'],
+  'account_security': ['security', 'account', 'security_safety'],
   followers: ['followers', 'follow', 'social'],
+  'new followers': ['followers', 'follow', 'social'],
+  'new_followers': ['followers', 'follow', 'social'],
 };
 
 /**
@@ -32,12 +36,31 @@ export async function GET(
 
     assertAdultMessage(user, 'read official notices');
 
-    const identifier = params.noticeId.toLowerCase();
+    const identifier = decodeURIComponent(params.noticeId || '').trim().toLowerCase();
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(identifier);
 
-    // Check if identifier is a category slug
-    const matchingCategories = CATEGORY_MAP[identifier];
+    // Check if identifier is a category slug or custom category query
+    const matchingCategories =
+      CATEGORY_MAP[identifier] ||
+      (!isUuid && !identifier.startsWith('sn_') && !identifier.startsWith('test_')
+        ? [identifier]
+        : null);
 
     if (matchingCategories) {
+      const { searchParams } = new URL(req.url);
+      const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
+      const limit = Math.max(1, Math.min(100, parseInt(searchParams.get('limit') || '50', 10)));
+      const offset = (page - 1) * limit;
+
+      const countRes = await query<{ total: number }>(
+        `SELECT COUNT(*)::int AS total
+         FROM popolive.system_notices sn
+         WHERE sn.category = ANY($2)
+           AND (sn.target_user_id IS NULL OR sn.target_user_id = $1)`,
+        [user.id, matchingCategories]
+      );
+      const total = Number(countRes[0]?.total || 0);
+
       const notices = await query<any>(
         `SELECT 
           sn.id,
@@ -51,16 +74,23 @@ export async function GET(
           sn.full_message,
           sn.full_message_ur,
           sn.is_important,
+          sn.target_user_id,
           sn.created_at,
           EXISTS (
             SELECT 1 FROM popolive.user_notice_reads unr 
             WHERE unr.notice_id = sn.id AND unr.user_id = $1
-          ) as is_read
+          ) as is_read,
+          (
+            SELECT unr.read_at FROM popolive.user_notice_reads unr
+            WHERE unr.notice_id = sn.id AND unr.user_id = $1
+            LIMIT 1
+          ) as read_at
          FROM popolive.system_notices sn
          WHERE sn.category = ANY($2)
-         ORDER BY sn.created_at DESC
-         LIMIT 50`,
-        [user.id, matchingCategories]
+           AND (sn.target_user_id IS NULL OR sn.target_user_id = $1)
+         ORDER BY sn.is_important DESC, sn.created_at DESC
+         LIMIT $3 OFFSET $4`,
+        [user.id, matchingCategories, limit, offset]
       );
 
       return NextResponse.json({
@@ -74,23 +104,37 @@ export async function GET(
           title: n.title,
           titleUr: n.title_ur,
           shortDesc: n.short_desc,
+          shortDescUr: n.short_desc_ur,
           fullMessage: n.full_message,
+          fullMessageUr: n.full_message_ur,
           isImportant: Boolean(n.is_important),
           isRead: Boolean(n.is_read),
+          readAt: n.read_at || null,
           createdAt: n.created_at,
           timestamp: n.created_at ? new Date(n.created_at).toLocaleDateString() : '',
         })),
-        total: notices.length,
+        total,
+        pagination: {
+          page,
+          limit,
+          total,
+          hasMore: offset + notices.length < total,
+        },
       });
     }
 
-    // Otherwise query by specific notice UUID
+    // Otherwise query by specific notice UUID or reference_code
     const singleNotice = await query<any>(
       `SELECT sn.*, 
               EXISTS (
                 SELECT 1 FROM popolive.user_notice_reads unr 
                 WHERE unr.notice_id = sn.id AND unr.user_id = $1
-              ) as is_read
+              ) as is_read,
+              (
+                SELECT unr.read_at FROM popolive.user_notice_reads unr
+                WHERE unr.notice_id = sn.id AND unr.user_id = $1
+                LIMIT 1
+              ) as read_at
        FROM popolive.system_notices sn
        WHERE sn.id::text = $2 OR sn.reference_code = $2
        LIMIT 1`,
@@ -106,11 +150,28 @@ export async function GET(
 
     const n = singleNotice[0];
 
+    // Security check: If notice is targeted to a specific user, verify caller is that user
+    if (n.target_user_id && n.target_user_id.toString() !== user.id.toString()) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'TARGET_USER_MISMATCH: You do not have permission to view this notice.',
+          code: 'TARGET_USER_MISMATCH',
+        },
+        { status: 403 }
+      );
+    }
+
     // Mark notice as read for user
     await query(
       `INSERT INTO popolive.user_notice_reads (id, notice_id, user_id, read_at)
        VALUES (gen_random_uuid(), $1, $2, CURRENT_TIMESTAMP)
        ON CONFLICT (notice_id, user_id) DO NOTHING`,
+      [n.id, user.id]
+    );
+
+    const readAtRes = await query<{ read_at: string }>(
+      `SELECT read_at FROM popolive.user_notice_reads WHERE notice_id = $1 AND user_id = $2 LIMIT 1`,
       [n.id, user.id]
     );
 
@@ -124,9 +185,12 @@ export async function GET(
         title: n.title,
         titleUr: n.title_ur,
         shortDesc: n.short_desc,
+        shortDescUr: n.short_desc_ur,
         fullMessage: n.full_message,
+        fullMessageUr: n.full_message_ur,
         isImportant: Boolean(n.is_important),
         isRead: true,
+        readAt: readAtRes[0]?.read_at || new Date().toISOString(),
         createdAt: n.created_at,
       },
     });

@@ -475,10 +475,63 @@ export const CreatePostScreen: React.FC = () => {
     setViewMode('preview');
   };
 
-  const handlePublishPost = () => {
+  const USE_MESSAGE_API = process.env.NEXT_PUBLIC_USE_MESSAGE_API === 'true' || true;
+
+  const handlePublishPost = async () => {
     if (!validateBeforeContinue()) return;
 
     const persistentPost = buildPreviewPostItem(true);
+
+    if (USE_MESSAGE_API) {
+      try {
+        const photoUrls = photos.map((p) => p.compactDataUrl || p.objectUrl).filter(Boolean);
+        const res = await fetch('/api/square/posts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            content: caption,
+            mediaType:
+              postType === 'video'
+                ? 'video'
+                : photoUrls.length > 0
+                ? photoUrls.length === 1
+                  ? 'single_image'
+                  : photoUrls.length === 2
+                  ? 'two_images'
+                  : 'multi_images'
+                : 'none',
+            images: photoUrls,
+            videoUrl: video?.posterDataUrl || video?.objectUrl,
+            visibility: audience,
+            hashtags: extractHashtags(caption),
+          }),
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.post) {
+            photos.forEach((p) => revokeBlobUrl(p.objectUrl));
+            if (video) revokeBlobUrl(video.objectUrl);
+
+            setPublishedPost(data.post);
+            setPhotos([]);
+            setVideo(null);
+            setCaption('');
+            setShowEmojiPicker(false);
+            setViewMode('published');
+            showToast('Post published to Square!');
+            return;
+          }
+        }
+        const err = await res.json().catch(() => ({}));
+        showToast(`Failed to publish: ${err.error || 'Server error'}`);
+        return;
+      } catch (err: any) {
+        showToast(`Failed to publish: ${err.message || 'Network error'}`);
+        return;
+      }
+    }
+
     saveLocalSquarePost(persistentPost);
 
     // Release active editor blob URLs once saved cleanly with compact posters/DataURLs

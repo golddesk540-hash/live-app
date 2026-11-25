@@ -4,6 +4,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { getAuthenticatedUser } from '@/lib/auth';
 import { query } from '@/lib/db';
+import { storageService } from '@/lib/storageService';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,6 +33,15 @@ export async function POST(req: NextRequest) {
       const formData = await req.formData().catch(() => null);
       if (!formData) {
         return NextResponse.json({ error: 'No form data submitted.' }, { status: 400 });
+      }
+
+      // Prevent unauthorized modification of another user's profile media
+      const targetUserId = formData.get('userId') as string | null;
+      if (targetUserId && targetUserId !== user.id) {
+        return NextResponse.json(
+          { error: 'Forbidden: You cannot modify another user\'s profile media.', code: 'FORBIDDEN' },
+          { status: 403 }
+        );
       }
 
       const file = formData.get('file') as File | null;
@@ -69,6 +79,15 @@ export async function POST(req: NextRequest) {
       buffer = Buffer.from(arrayBuffer);
     } else if (contentType.includes('application/json')) {
       const json = await req.json().catch(() => ({}));
+
+      // Prevent unauthorized modification of another user's profile media
+      if (json.userId && json.userId !== user.id) {
+        return NextResponse.json(
+          { error: 'Forbidden: You cannot modify another user\'s profile media.', code: 'FORBIDDEN' },
+          { status: 403 }
+        );
+      }
+
       const base64Data = json.imageBase64 || json.image;
 
       if (!base64Data || typeof base64Data !== 'string') {
@@ -100,8 +119,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Unsupported Content-Type.' }, { status: 400 });
     }
 
-    if (!buffer) {
+    if (!buffer || buffer.length === 0) {
       return NextResponse.json({ error: 'Failed to process image buffer.' }, { status: 400 });
+    }
+
+    // Inspect magic bytes for deep MIME verification
+    const sniffedMime = storageService.detectMimeType(buffer);
+    if (!sniffedMime) {
+      return NextResponse.json(
+        { error: 'Invalid image content. Magic bytes signature does not match JPEG, PNG, or WebP.' },
+        { status: 400 }
+      );
     }
 
     const safeFilename = `avatar_${user.id}_${crypto.randomBytes(4).toString('hex')}_${Date.now()}${ext}`;

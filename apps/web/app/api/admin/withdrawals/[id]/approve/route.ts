@@ -14,7 +14,7 @@ export async function POST(
       return auth.response!;
     }
 
-    const withdrawal = adminDeskService.approveWithdrawal(
+    const withdrawal = await adminDeskService.approveWithdrawal(
       auth.actor,
       params.id,
       auth.clientIp

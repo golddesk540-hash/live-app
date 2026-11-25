@@ -468,13 +468,7 @@ export function TopupRechargeScreen({ previewMode = true }: TopupRechargeScreenP
             >
               <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-200" />
             </button>
-            <Link
-              href="/admin/finance"
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/5 hover:bg-white/10 border border-purple-400/25 flex items-center justify-center transition"
-              title="Finance Admin"
-            >
-              <Settings className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-purple-200" />
-            </Link>
+
           </div>
         </header>
 

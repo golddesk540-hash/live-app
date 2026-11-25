@@ -8,6 +8,7 @@ import '../../widgets/popo_error_state.dart';
 import '../../widgets/popo_empty_state.dart';
 import '../../api/api_config.dart';
 import '../../api/services/live_api_service.dart';
+import '../../api/services/ws_service.dart';
 import '../pk/pk_battle_type_screen.dart';
 
 /// Professional Live Room Viewer Screen for Audience Experience
@@ -92,6 +93,14 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
       _fetchViewerCoinBalance();
     }
 
+    // Connect WebSocket real-time channel if real WS is enabled
+    if (ApiConfig.useRealWebsocket && !Platform.environment.containsKey('FLUTTER_TEST')) {
+      WsService.instance.joinLiveRoom(widget.roomId);
+      WsService.instance.on(WsService.eventChatMessage, _onWsChatMessage);
+      WsService.instance.on(WsService.eventGiftAlert, _onWsGiftAlert);
+      WsService.instance.on(WsService.eventViewerCount, _onWsViewerCount);
+    }
+
     // Elapsed live watch timer (disabled in automated flutter test environment)
     if (!Platform.environment.containsKey('FLUTTER_TEST')) {
       _durationTimer = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -110,6 +119,12 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
     _liveChatPollTimer?.cancel();
     if (ApiConfig.useLiveApi && !Platform.environment.containsKey('FLUTTER_TEST')) {
       _leaveLiveRoom();
+    }
+    if (ApiConfig.useRealWebsocket && !Platform.environment.containsKey('FLUTTER_TEST')) {
+      WsService.instance.off(WsService.eventChatMessage, _onWsChatMessage);
+      WsService.instance.off(WsService.eventGiftAlert, _onWsGiftAlert);
+      WsService.instance.off(WsService.eventViewerCount, _onWsViewerCount);
+      WsService.instance.leaveLiveRoom(widget.roomId);
     }
     _chatController.dispose();
     _chatScrollController.dispose();
@@ -245,11 +260,70 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
     _liveChatPollTimer?.cancel();
     _fetchLiveChatMessages(isInitial: true);
 
-    // Poll for new live room chat messages every 2.5 seconds
+    // Poll for new live room chat messages every 2.5 seconds (only when real WS is not connected)
     _liveChatPollTimer = Timer.periodic(const Duration(milliseconds: 2500), (_) {
       if (!mounted) return;
+      if (WsService.instance.isConnected) return; // deconflict polling when real WS is connected
       _fetchLiveChatMessages();
     });
+  }
+
+  void _onWsChatMessage(dynamic data) {
+    if (!mounted || data == null || data is! Map) return;
+    final id = data['id']?.toString() ?? '';
+    if (id.isNotEmpty && !_seenChatMessageIds.contains(id)) {
+      _seenChatMessageIds.add(id);
+      final content = data['content']?.toString() ?? data['messageText']?.toString() ?? '';
+      final nickname = data['senderNickname']?.toString() ?? 'Viewer';
+      final avatar = data['senderAvatar']?.toString() ?? data['senderAvatarUrl']?.toString() ?? '/avatars/default.png';
+      final role = data['senderRole']?.toString();
+      final isVip = role == 'vip';
+      final isHost = role == 'host';
+      final isStaff = role == 'staff' || role == 'admin';
+
+      setState(() {
+        _chatMessages.add(
+          FixtureChatMessage(
+            id: id,
+            senderNickname: nickname,
+            senderAvatar: avatar,
+            senderLevel: isHost ? 20 : (isStaff ? 15 : 1),
+            isVip: isVip,
+            content: content,
+            timestamp: DateTime.now().toIso8601String().substring(11, 16),
+          ),
+        );
+      });
+      _scrollToBottom();
+    }
+  }
+
+  void _onWsGiftAlert(dynamic data) {
+    if (!mounted || data == null || data is! Map) return;
+    final giftMap = data['gift'] is Map ? data['gift'] as Map : {};
+    final senderMap = data['sender'] is Map ? data['sender'] as Map : {};
+    final giftName = giftMap['name']?.toString() ?? 'Gift';
+    final senderName = senderMap['nickname']?.toString() ?? 'Supporter';
+
+    setState(() {
+      _floatingGiftBanner = '$senderName sent $giftName! 🎁';
+    });
+    _floatingGiftTimer?.cancel();
+    _floatingGiftTimer = Timer(const Duration(seconds: 4), () {
+      if (mounted) {
+        setState(() => _floatingGiftBanner = null);
+      }
+    });
+  }
+
+  void _onWsViewerCount(dynamic data) {
+    if (!mounted || data == null || data is! Map) return;
+    final count = int.tryParse(data['count']?.toString() ?? '');
+    if (count != null && mounted) {
+      setState(() {
+        _liveViewerCount = count;
+      });
+    }
   }
 
   Future<void> _fetchLiveChatMessages({bool isInitial = false}) async {

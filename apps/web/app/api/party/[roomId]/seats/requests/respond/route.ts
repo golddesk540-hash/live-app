@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
 import { getAuthenticatedUser } from '@/lib/auth';
+import {
+  broadcastPartySeatAcceptedEvent,
+  broadcastPartySeatRejectedEvent,
+  broadcastPartySeatsUpdate,
+} from '@/lib/wsBroadcast';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,6 +82,14 @@ export async function POST(
          WHERE id = $1`,
         [requestId]
       );
+
+      // Broadcast rejection event to party room subscribers
+      broadcastPartySeatRejectedEvent(roomId, {
+        requestId,
+        seatNumber,
+        userId: request.user_id,
+        status: 'rejected',
+      }).catch(() => {});
 
       return NextResponse.json({
         success: true,
@@ -156,6 +169,18 @@ export async function POST(
        ORDER BY seat_number ASC`,
       [roomId]
     );
+
+    // Broadcast acceptance and updated seats to party room subscribers
+    broadcastPartySeatAcceptedEvent(roomId, {
+      requestId,
+      seatNumber,
+      user: {
+        id: request.user_id,
+        name: request.user_name,
+        avatar: request.user_avatar,
+      },
+    }).catch(() => {});
+    broadcastPartySeatsUpdate(roomId, allSeats).catch(() => {});
 
     return NextResponse.json({
       success: true,

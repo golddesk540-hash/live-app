@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getAuthenticatedUser } from '@/lib/auth';
 import { getHonorLevels } from '@/lib/vipApiService';
 
 export const dynamic = 'force-dynamic';
@@ -14,13 +15,24 @@ export async function GET(
 ) {
   try {
     const resolvedParams = await Promise.resolve(params);
-    const userId = resolvedParams.userId;
+    let userId = (resolvedParams.userId || '').trim();
 
     if (!userId) {
       return NextResponse.json(
         { success: false, error: 'User ID is required.', code: 'INVALID_USER_ID' },
         { status: 400 }
       );
+    }
+
+    if (userId.toLowerCase() === 'me') {
+      const user = await getAuthenticatedUser(req);
+      if (!user) {
+        return NextResponse.json(
+          { success: false, error: 'Authentication required to retrieve honor status.', code: 'UNAUTHORIZED' },
+          { status: 401 }
+        );
+      }
+      userId = user.id;
     }
 
     const levels = await getHonorLevels(userId);

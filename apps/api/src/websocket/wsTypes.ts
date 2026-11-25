@@ -12,6 +12,7 @@ export interface WsUserSession {
   nickname: string;
   avatarUrl: string;
   role: string;
+  isStaff?: boolean;
   expiresAt: number; // Unix timestamp in seconds
 }
 
@@ -83,16 +84,23 @@ export type WsInboundEventType =
   | 'ws:join_dm'
   | 'ws:typing'
   | 'ws:chat_message'
+  | 'ws:dm_message'
   | 'ws:ping';
 
 // Server -> Client Outbound Events
 export type WsOutboundEventType =
   | 'ws:authenticated'
   | 'ws:chat_message'
+  | 'ws:dm_message'
   | 'ws:gift_alert'
   | 'ws:viewer_count'
   | 'ws:seat_update'
+  | 'ws:seat_request'
+  | 'ws:seat_accepted'
+  | 'ws:seat_rejected'
   | 'ws:notification'
+  | 'ws:notice_push'
+  | 'ws:wallet_update'
   | 'ws:typing_start'
   | 'ws:typing_stop'
   | 'ws:pong'

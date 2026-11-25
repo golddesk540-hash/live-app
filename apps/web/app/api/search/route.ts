@@ -57,160 +57,6 @@ function formatViewers(count: number): string {
   return count.toString();
 }
 
-// Fallback demo data if DB is offline
-const DEMO_USERS: SearchUserResult[] = [
-  {
-    id: 'demo-user-1',
-    poppoId: '8802194',
-    nickname: 'Zara Live',
-    avatarUrl: '/avatars/default.png',
-    hostLevel: 18,
-    wealthLevel: 12,
-    isLive: true,
-    liveRoomId: '100220',
-    followersCount: 14200,
-    profileUrl: '/user/8802194',
-  },
-  {
-    id: 'demo-user-2',
-    poppoId: '7730192',
-    nickname: 'Sana',
-    avatarUrl: '/avatars/default.png',
-    hostLevel: 24,
-    wealthLevel: 15,
-    isLive: true,
-    liveRoomId: '100221',
-    followersCount: 28900,
-    profileUrl: '/user/7730192',
-  },
-  {
-    id: 'demo-user-3',
-    poppoId: '6453488',
-    nickname: 'RivalStar_PK',
-    avatarUrl: '/avatars/default.png',
-    hostLevel: 15,
-    wealthLevel: 9,
-    isLive: true,
-    liveRoomId: '100068',
-    followersCount: 8400,
-    profileUrl: '/user/6453488',
-  },
-];
-
-const DEMO_ROOMS: SearchRoomResult[] = [
-  {
-    id: 'demo-room-1',
-    roomId: '100220',
-    roomNumber: '100220',
-    title: 'Zara Live Night Vibes ✨',
-    coverUrl: '/avatars/default.png',
-    category: 'live',
-    isLive: true,
-    isPk: false,
-    viewerCount: 1420,
-    viewersFormatted: '1.4K',
-    country: 'Pakistan',
-    countryCode: 'PK',
-    flagEmoji: '🇵🇰',
-    host: {
-      nickname: 'Zara Live',
-      avatarUrl: '/avatars/default.png',
-      poppoId: '8802194',
-    },
-  },
-  {
-    id: 'demo-room-2',
-    roomId: '100221',
-    roomNumber: '100221',
-    title: 'Sana - Singing & Chit Chat 🎤',
-    coverUrl: '/avatars/default.png',
-    category: 'live',
-    isLive: true,
-    isPk: false,
-    viewerCount: 2890,
-    viewersFormatted: '2.8K',
-    country: 'Pakistan',
-    countryCode: 'PK',
-    flagEmoji: '🇵🇰',
-    host: {
-      nickname: 'Sana',
-      avatarUrl: '/avatars/default.png',
-      poppoId: '7730192',
-    },
-  },
-  {
-    id: 'demo-room-3',
-    roomId: '100222',
-    roomNumber: '100222',
-    title: 'PK Room: Top Broadcaster Battle ⚔️',
-    coverUrl: '/avatars/default.png',
-    category: 'pk',
-    isLive: true,
-    isPk: true,
-    viewerCount: 5320,
-    viewersFormatted: '5.3K',
-    country: 'Pakistan',
-    countryCode: 'PK',
-    flagEmoji: '🇵🇰',
-    host: {
-      nickname: 'Sana',
-      avatarUrl: '/avatars/default.png',
-      poppoId: '7730192',
-    },
-  },
-];
-
-const DEMO_PARTY: SearchPartyResult[] = [
-  {
-    id: 'party-1',
-    roomNumber: '7001',
-    title: '🎉 Fun Party Room',
-    collageUrl: '/assets/party/fun_party_collage@2x.png',
-    currentMembers: 9,
-    maxMembers: 9,
-    seatCountFormatted: '9 / 9',
-    category: 'Fun',
-    isLive: true,
-    hostNickname: 'Sophia_Star',
-  },
-  {
-    id: 'party-2',
-    roomNumber: '7002',
-    title: 'Music Party',
-    collageUrl: '/assets/party/music_party_collage@2x.png',
-    currentMembers: 6,
-    maxMembers: 9,
-    seatCountFormatted: '6 / 9',
-    category: 'Music',
-    isLive: true,
-    hostNickname: 'DJ_Alex',
-  },
-  {
-    id: 'party-3',
-    roomNumber: '7003',
-    title: 'Friends Chat',
-    collageUrl: '/assets/party/friends_chat_collage@2x.png',
-    currentMembers: 4,
-    maxMembers: 9,
-    seatCountFormatted: '4 / 9',
-    category: 'Chat',
-    isLive: true,
-    hostNickname: 'Emma_Friend',
-  },
-  {
-    id: 'party-4',
-    roomNumber: '7004',
-    title: 'Global Party',
-    collageUrl: '/assets/party/global_party_collage@2x.png',
-    currentMembers: 9,
-    maxMembers: 9,
-    seatCountFormatted: '9 / 9',
-    category: 'Global',
-    isLive: true,
-    hostNickname: 'Marco_World',
-  },
-];
-
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
@@ -233,8 +79,7 @@ export async function GET(req: NextRequest) {
     let matchedRooms: SearchRoomResult[] = [];
     let matchedParty: SearchPartyResult[] = [];
 
-    try {
-      // 1. Search Users
+    // 1. Search Users
       if (typeFilter === 'all' || typeFilter === 'users') {
         const usersSql = `
           SELECT 
@@ -368,47 +213,6 @@ export async function GET(req: NextRequest) {
         },
         source: 'database',
       });
-    } catch (dbErr) {
-      console.warn('Search query DB fallback invoked:', dbErr);
-    }
-
-    // In-memory demo fallback filtering
-    const qLower = rawQ.toLowerCase();
-    const demoFilteredUsers = DEMO_USERS.filter(
-      (u) => u.nickname.toLowerCase().includes(qLower) || u.poppoId.includes(qLower)
-    );
-    const demoFilteredRooms = DEMO_ROOMS.filter(
-      (r) =>
-        r.title.toLowerCase().includes(qLower) ||
-        r.host.nickname.toLowerCase().includes(qLower) ||
-        r.roomNumber.includes(qLower)
-    );
-    const demoFilteredParty = DEMO_PARTY.filter(
-      (p) =>
-        p.title.toLowerCase().includes(qLower) ||
-        p.hostNickname.toLowerCase().includes(qLower) ||
-        p.roomNumber.includes(qLower)
-    );
-
-    const fallbackTotal =
-      demoFilteredUsers.length + demoFilteredRooms.length + demoFilteredParty.length;
-
-    return NextResponse.json({
-      success: true,
-      query: rawQ,
-      counts: {
-        users: demoFilteredUsers.length,
-        rooms: demoFilteredRooms.length,
-        party: demoFilteredParty.length,
-        total: fallbackTotal,
-      },
-      results: {
-        users: demoFilteredUsers,
-        rooms: demoFilteredRooms,
-        party: demoFilteredParty,
-      },
-      source: 'demo_fallback',
-    });
   } catch (err: any) {
     console.error('Search API fatal error:', err);
     return NextResponse.json(

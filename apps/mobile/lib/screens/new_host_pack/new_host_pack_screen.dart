@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../api/api_config.dart';
+import '../../api/services/community_api_service.dart';
 import '../../design/design_fixtures.dart';
 import '../../widgets/popo_error_state.dart';
 import '../../widgets/popo_empty_state.dart';
@@ -32,6 +34,20 @@ class _NewHostPackScreenState extends State<NewHostPackScreen> {
     });
 
     try {
+      if (ApiConfig.useCommunityApi) {
+        final res = await CommunityApiService.instance.fetchStarterPack();
+        if (res.isSuccess && res.data != null) {
+          final raw = res.data is Map<String, dynamic> ? res.data : {};
+          final pack = raw['starterPack'] is Map<String, dynamic> ? raw['starterPack'] : raw;
+          if (!mounted) return;
+          setState(() {
+            _packData = Map<String, dynamic>.from(pack);
+            _isLoading = false;
+          });
+          return;
+        }
+      }
+
       if (DesignFixtures.isError) {
         throw const DesignFixtureException(
           message: 'Failed to load starter pack: Server busy [ERR_PACK_SYNC_503]',
@@ -57,6 +73,36 @@ class _NewHostPackScreenState extends State<NewHostPackScreen> {
 
   Future<void> _handleClaimPack() async {
     setState(() => _isClaiming = true);
+
+    if (ApiConfig.useCommunityApi) {
+      final res = await CommunityApiService.instance.claimStarterPack();
+      if (!res.isSuccess) {
+        final err = res.error ?? 'Failed to claim starter pack';
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(err),
+            backgroundColor: const Color(0xFFEF4444),
+          ),
+        );
+        setState(() => _isClaiming = false);
+        return;
+      }
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Starter pack claimed! +200 Points, +50 Coins and Rising Star badge added.'),
+          backgroundColor: Color(0xFF34D399),
+          duration: Duration(seconds: 3),
+        ),
+      );
+      await _loadStarterPack();
+      if (mounted) {
+        setState(() => _isClaiming = false);
+      }
+      return;
+    }
+
     await Future.delayed(const Duration(milliseconds: 200));
     DesignFixtures.claimStarterPack();
     if (!mounted) return;

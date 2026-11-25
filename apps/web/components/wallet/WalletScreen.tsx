@@ -333,13 +333,7 @@ export default function WalletScreen({
             >
               <Gift className="w-4 h-4" />
             </Link>
-            <Link
-              href="/admin/finance"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/80 transition"
-              title={isRtl ? 'فنانس ایڈمن پینل' : 'Admin Finance Control'}
-            >
-              <Bell className="w-4 h-4" />
-            </Link>
+
             <button
               type="button"
               onClick={() => setLang(lang === 'en' ? 'ur' : 'en')}

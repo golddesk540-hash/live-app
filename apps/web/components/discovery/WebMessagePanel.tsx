@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { USE_MESSAGE_API } from '@/lib/clientFlags';
+import { wsClient, WS_EVENTS } from '@/lib/wsClient';
 import {
   MessageSquare,
   Search,
@@ -59,8 +60,9 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [showNewChatModal, setShowNewChatModal] = useState(false);
 
-  // Chats list state (initialized from DesignFixtures)
+  // Chats list state (initialized from DesignFixtures only when USE_MESSAGE_API is false)
   const initialChats = useMemo(() => {
+    if (USE_MESSAGE_API) return [];
     try {
       return DesignFixtures.inboxChats;
     } catch {
@@ -69,39 +71,167 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
   }, []);
 
   const [chats, setChats] = useState<FixtureChatThread[]>(initialChats);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [officialCategories, setOfficialCategories] = useState<any[]>([]);
+  const [categoryNotices, setCategoryNotices] = useState<any[]>([]);
+  const [loadingNotices, setLoadingNotices] = useState(false);
 
-  // Load conversations from database if USE_MESSAGE_API is enabled
+  // Load conversations and official notice summaries from database if USE_MESSAGE_API is enabled
+  const loadApiConversations = async (signal?: AbortSignal) => {
+    setIsLoading(true);
+    setLoadError(null);
+    try {
+      const [convRes, officialRes] = await Promise.all([
+        fetch('/api/message/conversations', { signal }),
+        fetch('/api/message/official', { signal }),
+      ]);
+
+      if (convRes.ok) {
+        const data = await convRes.json();
+        if (data.success && Array.isArray(data.conversations)) {
+          const mapped: FixtureChatThread[] = data.conversations.map((c: any) => ({
+            threadId: c.threadId || c.id,
+            peerUserId: c.peerUser?.id || c.peerUserId || c.peerId,
+            peerNickname: c.peerUser?.nickname || c.peerNickname || 'User',
+            peerAvatar: c.peerUser?.avatar || c.peerAvatar || '/avatars/default.png',
+            lastMessage: c.lastMessage || '',
+            lastMessageTime: c.lastMessageTime || '',
+            unreadCount: c.unreadCount || 0,
+            isPinned: Boolean(c.isPinned),
+          }));
+          setChats(mapped);
+        } else {
+          setLoadError(data.error || 'Failed to load conversations');
+        }
+      } else {
+        setLoadError('Failed to load conversations');
+      }
+
+      if (officialRes.ok) {
+        const offData = await officialRes.json();
+        if (offData.success && Array.isArray(offData.officialRows)) {
+          setOfficialCategories(offData.officialRows);
+        }
+      }
+    } catch (err: any) {
+      if (err.name !== 'AbortError') {
+        setLoadError(err.message || 'Failed to load conversations');
+      }
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   useEffect(() => {
     if (!USE_MESSAGE_API) return;
+    const controller = new AbortController();
+    loadApiConversations(controller.signal);
+    return () => {
+      controller.abort();
+    };
+  }, []);
+
+  // Fetch official category notices when activeNoticeCategory is selected
+  useEffect(() => {
+    if (!USE_MESSAGE_API || !activeNoticeCategory) return;
+    const currentCategory = activeNoticeCategory;
     let isCancelled = false;
-    async function loadApiConversations() {
+    async function loadCategoryNotices() {
+      setLoadingNotices(true);
       try {
-        const res = await fetch('/api/message/conversations');
+        let slug = currentCategory.toLowerCase().trim();
+        if (slug === 'account security') slug = 'security';
+        if (slug === 'new followers') slug = 'followers';
+
+        const res = await fetch(`/api/message/official/${slug}`);
         if (res.ok) {
           const data = await res.json();
-          if (!isCancelled && data.success && Array.isArray(data.conversations)) {
-            const mapped: FixtureChatThread[] = data.conversations.map((c: any) => ({
-              threadId: c.threadId || c.id,
-              peerUserId: c.peerUserId || c.peerId,
-              peerNickname: c.peerNickname,
-              peerAvatar: c.peerAvatar,
-              lastMessage: c.lastMessage || '',
-              lastMessageTime: c.lastMessageTime || '',
-              unreadCount: c.unreadCount || 0,
-              isPinned: Boolean(c.isPinned),
-            }));
-            setChats(mapped);
+          if (!isCancelled && data.success && Array.isArray(data.notices)) {
+            setCategoryNotices(data.notices);
           }
         }
       } catch (err) {
-        console.warn('API conversations load warning, fallback to fixtures:', err);
+        console.warn('Failed to load official category notices:', err);
+      } finally {
+        if (!isCancelled) setLoadingNotices(false);
       }
     }
-    loadApiConversations();
+    loadCategoryNotices();
     return () => {
       isCancelled = true;
     };
-  }, []);
+  }, [activeNoticeCategory]);
+
+  const handleMarkNoticeRead = async (noticeId: string) => {
+    try {
+      await fetch(`/api/message/official/${noticeId}/read`, { method: 'POST' });
+      setCategoryNotices((prev) =>
+        prev.map((n) => (n.id === noticeId ? { ...n, isRead: true } : n))
+      );
+      setOfficialCategories((prev) =>
+        prev.map((cat) => {
+          if (cat.title === activeNoticeCategory && cat.unreadCount > 0) {
+            return { ...cat, unreadCount: cat.unreadCount - 1 };
+          }
+          return cat;
+        })
+      );
+    } catch (_) {}
+  };
+
+  const handleMarkAllCategoryRead = async () => {
+    if (!activeNoticeCategory) return;
+    let slug = activeNoticeCategory.toLowerCase().trim();
+    if (slug === 'account security') slug = 'security';
+    if (slug === 'new followers') slug = 'followers';
+
+    try {
+      await fetch(`/api/message/official/${slug}/read`, { method: 'POST' });
+      setCategoryNotices((prev) => prev.map((n) => ({ ...n, isRead: true })));
+      setOfficialCategories((prev) =>
+        prev.map((cat) =>
+          cat.title === activeNoticeCategory ? { ...cat, unreadCount: 0 } : cat
+        )
+      );
+    } catch (_) {}
+  };
+
+  // Fetch thread messages when activeThreadId changes and USE_MESSAGE_API is enabled
+  useEffect(() => {
+    if (!USE_MESSAGE_API || !activeThreadId) return;
+    const currentThreadId = activeThreadId;
+    let isCancelled = false;
+    async function loadThreadMessages() {
+      try {
+        const res = await fetch(`/api/message/conversations/${currentThreadId}/messages`);
+        if (res.ok) {
+          const data = await res.json();
+          if (!isCancelled && data.success && Array.isArray(data.messages)) {
+            const mapped: LocalChatMessage[] = data.messages.map((m: any) => ({
+              id: m.id,
+              senderId: m.senderId,
+              senderNickname: m.senderNickname || 'User',
+              senderAvatar: m.senderAvatar || '/avatars/default.png',
+              text: m.text,
+              timestamp: m.timestamp || 'Just now',
+              isMe: Boolean(m.isMe),
+            }));
+            setThreadMessages((prev) => ({
+              ...prev,
+              [currentThreadId]: mapped,
+            }));
+          }
+        }
+      } catch (err) {
+        console.warn('API message load error:', err);
+      }
+    }
+    loadThreadMessages();
+    return () => {
+      isCancelled = true;
+    };
+  }, [activeThreadId]);
 
   // Local message histories per thread (allows in-state message sending)
   const [threadMessages, setThreadMessages] = useState<Record<string, LocalChatMessage[]>>(() => {
@@ -123,6 +253,89 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
   });
 
   const [composerText, setComposerText] = useState('');
+  const [peerIsTyping, setPeerIsTyping] = useState(false);
+
+  // Real-time WebSocket event subscriptions for active thread and notifications
+  useEffect(() => {
+    if (!activeThreadId) return;
+    const currentThreadId = activeThreadId;
+
+    // Join DM channel on socket
+    wsClient.send(WS_EVENTS.JOIN_DM, { convId: currentThreadId });
+
+    const handleDmMessage = (data: any) => {
+      const msgConvId = data?.conversationId || data?.convId;
+      if (msgConvId === currentThreadId && data?.id) {
+        setThreadMessages((prev) => {
+          const list = prev[currentThreadId] || [];
+          if (list.some((m) => m.id === data.id)) return prev;
+          const newMsg: LocalChatMessage = {
+            id: data.id,
+            senderId: data.senderId,
+            senderNickname: data.senderNickname || 'User',
+            senderAvatar: data.senderAvatar || '/avatars/default.png',
+            text: data.text || data.content || data.messageText || '',
+            timestamp: data.timestamp || 'Just now',
+            isMe: Boolean(data.isMe),
+          };
+          return {
+            ...prev,
+            [currentThreadId]: [...list, newMsg],
+          };
+        });
+        setPeerIsTyping(false);
+      }
+    };
+
+    const handleTypingStart = (data: any) => {
+      const msgConvId = data?.conversationId || data?.convId;
+      if (msgConvId === currentThreadId) {
+        setPeerIsTyping(true);
+      }
+    };
+
+    const handleTypingStop = (data: any) => {
+      const msgConvId = data?.conversationId || data?.convId;
+      if (msgConvId === currentThreadId) {
+        setPeerIsTyping(false);
+      }
+    };
+
+    const handleNoticePush = (data: any) => {
+      if (data?.notice) {
+        const notice = data.notice;
+        setOfficialCategories((prev) =>
+          prev.map((cat) => {
+            const matches = cat.dbCategories?.includes(notice.category) || cat.id === notice.category;
+            if (matches) {
+              return {
+                ...cat,
+                unreadCount: (cat.unreadCount || 0) + 1,
+                lastNoticeTitle: notice.title,
+                lastNoticeTime: 'Just now',
+              };
+            }
+            return cat;
+          })
+        );
+      }
+    };
+
+    wsClient.on(WS_EVENTS.DM_MESSAGE, handleDmMessage);
+    wsClient.on(WS_EVENTS.CHAT_MESSAGE, handleDmMessage);
+    wsClient.on(WS_EVENTS.TYPING_START, handleTypingStart);
+    wsClient.on(WS_EVENTS.TYPING_STOP, handleTypingStop);
+    wsClient.on(WS_EVENTS.NOTICE_PUSH, handleNoticePush);
+
+    return () => {
+      wsClient.off(WS_EVENTS.DM_MESSAGE, handleDmMessage);
+      wsClient.off(WS_EVENTS.CHAT_MESSAGE, handleDmMessage);
+      wsClient.off(WS_EVENTS.TYPING_START, handleTypingStart);
+      wsClient.off(WS_EVENTS.TYPING_STOP, handleTypingStop);
+      wsClient.off(WS_EVENTS.NOTICE_PUSH, handleNoticePush);
+      setPeerIsTyping(false);
+    };
+  }, [activeThreadId]);
 
   // People row data
   const peopleList = useMemo(() => {
@@ -215,8 +428,11 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
             return;
           }
         }
-      } catch (err) {
-        console.warn('API message send failed, fallback to local state:', err);
+        alert('Failed to send message: Server error');
+        return;
+      } catch (err: any) {
+        alert(`Failed to send message: ${err?.message || 'Network error'}`);
+        return;
       }
     }
 
@@ -256,7 +472,45 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
   };
 
   // Start chat with person from People row
-  const handleStartChatWithPerson = (person: FixtureUserRelation) => {
+  const handleStartChatWithPerson = async (person: FixtureUserRelation) => {
+    if (USE_MESSAGE_API) {
+      try {
+        const res = await fetch('/api/message/conversations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ recipientId: person.userId }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && data.conversation) {
+            const conv = data.conversation;
+            const convId = conv.id;
+            const newChat: FixtureChatThread = {
+              threadId: convId,
+              senderId: '',
+              receiverId: person.userId,
+              peerUserId: person.userId,
+              peerNickname: conv.peerUser?.nickname || person.nickname,
+              peerAvatar: conv.peerUser?.avatar || person.avatarUrl,
+              lastMessage: conv.lastMessage || 'Started a new conversation',
+              lastMessageTime: conv.lastMessageTime || 'Just now',
+              unreadCount: 0,
+              isOnline: person.isOnline,
+            };
+            setChats((prev) => {
+              if (prev.some((c) => c.threadId === convId)) return prev;
+              return [newChat, ...prev];
+            });
+            handleSelectChat(convId);
+            setShowNewChatModal(false);
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Failed to create/get conversation:', err);
+      }
+    }
+
     const existing = chats.find(
       (c) => c.peerUserId === person.userId || c.peerNickname === person.nickname
     );
@@ -318,7 +572,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
             <button
               type="button"
               onClick={() => setActiveNoticeCategory(null)}
-              className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors"
+              className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors cursor-pointer"
               title="Back to Inbox"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -336,90 +590,109 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
             </div>
           </div>
 
-          <span className="text-xs font-bold px-3 py-1 rounded-full bg-pink-50 text-[#FF1A6C] border border-pink-200">
-            Verified Notice
-          </span>
+          <div className="flex items-center gap-2">
+            {USE_MESSAGE_API && (
+              <button
+                type="button"
+                onClick={handleMarkAllCategoryRead}
+                className="text-xs font-bold px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors cursor-pointer"
+              >
+                Mark Read
+              </button>
+            )}
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-pink-50 text-[#FF1A6C] border border-pink-200">
+              Verified Notice
+            </span>
+          </div>
         </div>
 
-        {/* Notice Content Card */}
-        <div className="p-6 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-4">
-          <div className="flex items-start justify-between gap-3 border-b border-gray-100 pb-4">
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
-                {notice?.badgeLabel || activeNoticeCategory}
-              </span>
-              <h3 className="text-base sm:text-lg font-bold text-gray-900 mt-2">
-                {notice?.title || `${activeNoticeCategory} Notification`}
-              </h3>
-            </div>
-            <span className="text-xs text-gray-400 shrink-0">{notice?.timestamp}</span>
-          </div>
-
-          <p className="text-sm text-gray-700 leading-relaxed">
-            {notice?.preview}
-          </p>
-
-          {/* Category specific details */}
-          {activeNoticeCategory === 'Achievements' && (
-            <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-2">
-              <div className="flex items-center gap-2 text-amber-900 font-bold text-xs">
-                <Trophy className="w-4 h-4 text-amber-600" />
-                <span>Broadcaster Milestone Rewards</span>
+        {/* Live Notices List (when USE_MESSAGE_API is enabled) */}
+        {USE_MESSAGE_API ? (
+          <div className="space-y-3">
+            {loadingNotices ? (
+              <div className="p-8 text-center text-xs text-gray-400 bg-white rounded-3xl border border-gray-200">
+                Loading official notices...
               </div>
-              <p className="text-xs text-amber-800">
-                You have received a special Top Broadcaster profile frame and +5,000 shining points.
-              </p>
-            </div>
-          )}
-
-          {activeNoticeCategory === 'Account Security' && (
-            <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
-              <div className="flex items-center gap-2 text-emerald-900 font-bold text-xs">
-                <Shield className="w-4 h-4 text-emerald-600" />
-                <span>Security Status: Protected</span>
+            ) : categoryNotices.length === 0 ? (
+              <div className="p-8 text-center text-xs text-gray-400 bg-white rounded-3xl border border-gray-200">
+                No {activeNoticeCategory} notices available.
               </div>
-              <p className="text-xs text-emerald-800">
-                2-Factor authentication active. All sessions are encrypted with TLS 1.3 standards.
-              </p>
-            </div>
-          )}
-
-          {activeNoticeCategory === 'New Followers' && (
-            <div className="space-y-2 pt-2">
-              <p className="text-xs font-bold text-gray-700">Recent Broadcasters who followed you:</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {peopleList.slice(0, 4).map((p) => (
-                  <div
-                    key={p.userId}
-                    className="flex items-center justify-between p-2.5 rounded-2xl bg-gray-50 border border-gray-100"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <img src={p.avatarUrl} alt={p.nickname} className="w-8 h-8 rounded-full object-cover" />
-                      <span className="text-xs font-bold text-gray-800">{p.nickname}</span>
+            ) : (
+              categoryNotices.map((n) => (
+                <div
+                  key={n.id}
+                  onClick={() => handleMarkNoticeRead(n.id)}
+                  className={`p-5 rounded-3xl bg-white border ${
+                    n.isRead ? 'border-gray-200/90' : 'border-pink-300 ring-1 ring-pink-200'
+                  } shadow-xs space-y-2.5 cursor-pointer hover:bg-gray-50/50 transition-colors`}
+                >
+                  <div className="flex items-start justify-between gap-3 border-b border-gray-100 pb-3">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
+                        {n.badgeLabel || n.category}
+                      </span>
+                      {!n.isRead && (
+                        <span className="w-2 h-2 rounded-full bg-[#FF1A6C]" title="Unread" />
+                      )}
+                      <h3 className="text-sm font-bold text-gray-900">
+                        {n.title}
+                      </h3>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleStartChatWithPerson(p)}
-                      className="px-2.5 py-1 rounded-lg bg-[#FF1A6C] text-white text-[11px] font-bold"
-                    >
-                      Chat
-                    </button>
+                    <span className="text-xs text-gray-400 shrink-0">{n.timestamp}</span>
                   </div>
-                ))}
-              </div>
-            </div>
-          )}
 
-          <div className="pt-4 border-t border-gray-100 flex justify-end">
-            <button
-              type="button"
-              onClick={() => setActiveNoticeCategory(null)}
-              className="px-4 py-2 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition-colors"
-            >
-              Back to Messages
-            </button>
+                  <p className="text-xs text-gray-700 leading-relaxed">
+                    {n.shortDesc || n.fullMessage}
+                  </p>
+
+                  {n.fullMessage && n.fullMessage !== n.shortDesc && (
+                    <div className="p-3 bg-gray-50 rounded-xl text-xs text-gray-600">
+                      {n.fullMessage}
+                    </div>
+                  )}
+                </div>
+              ))
+            )}
+            <div className="pt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setActiveNoticeCategory(null)}
+                className="px-4 py-2 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                Back to Messages
+              </button>
+            </div>
           </div>
-        </div>
+        ) : (
+          /* Notice Content Card for Fixtures */
+          <div className="p-6 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-4">
+            <div className="flex items-start justify-between gap-3 border-b border-gray-100 pb-4">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-gray-100 text-gray-600">
+                  {notice?.badgeLabel || activeNoticeCategory}
+                </span>
+                <h3 className="text-base sm:text-lg font-bold text-gray-900 mt-2">
+                  {notice?.title || `${activeNoticeCategory} Notification`}
+                </h3>
+              </div>
+              <span className="text-xs text-gray-400 shrink-0">{notice?.timestamp}</span>
+            </div>
+
+            <p className="text-sm text-gray-700 leading-relaxed">
+              {notice?.preview}
+            </p>
+
+            <div className="pt-4 border-t border-gray-100 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setActiveNoticeCategory(null)}
+                className="px-4 py-2 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold transition-colors cursor-pointer"
+              >
+                Back to Messages
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
@@ -528,12 +801,30 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
           ))}
         </div>
 
+        {/* Peer Typing Indicator */}
+        {peerIsTyping && currentChat && (
+          <div className="px-4 py-1.5 flex items-center gap-2 text-xs text-purple-600 bg-purple-50 border-t border-purple-100 italic animate-pulse">
+            <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-ping" />
+            <span>{currentChat.peerNickname} is typing...</span>
+          </div>
+        )}
+
         {/* Message Composer */}
-        <form onSubmit={handleSendMessage} className="p-3 bg-white border-t border-gray-100 flex items-center gap-2">
+        <form onSubmit={(e) => {
+          if (activeThreadId) {
+            wsClient.send(WS_EVENTS.TYPING, { convId: activeThreadId, isTyping: false });
+          }
+          handleSendMessage(e);
+        }} className="p-3 bg-white border-t border-gray-100 flex items-center gap-2">
           <input
             type="text"
             value={composerText}
-            onChange={(e) => setComposerText(e.target.value)}
+            onChange={(e) => {
+              setComposerText(e.target.value);
+              if (activeThreadId) {
+                wsClient.send(WS_EVENTS.TYPING, { convId: activeThreadId, isTyping: e.target.value.length > 0 });
+              }
+            }}
             placeholder="Write a message..."
             className="flex-1 bg-gray-100 border border-gray-200 rounded-xl px-4 py-2.5 text-xs text-gray-900 focus:outline-none focus:border-[#FF1A6C]"
           />
@@ -627,83 +918,156 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
       </div>
 
       {/* 3. FOUR (4) OFFICIAL MESSAGE ROWS */}
-      <div className="p-4 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-2">
-        <span className="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider px-1">
-          Official Channels
-        </span>
+      {(() => {
+        const getOfficial = (idOrTitle: string) => {
+          const lower = idOrTitle.toLowerCase();
+          return officialCategories.find(
+            (c: any) =>
+              c.id?.toLowerCase() === lower ||
+              c.title?.toLowerCase().includes(lower) ||
+              c.category?.toLowerCase() === lower
+          );
+        };
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          {/* Official 1: Achievements */}
-          <div
-            onClick={() => setActiveNoticeCategory('Achievements')}
-            className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50/50 border border-amber-200/80 hover:border-amber-300 transition-all cursor-pointer flex items-center justify-between"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-amber-400 text-white flex items-center justify-center shrink-0 shadow-xs">
-                <Trophy className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-xs font-black text-amber-950 truncate">Achievements</h3>
-                <p className="text-[11px] text-amber-800/80 truncate">Million Diamond Milestone Unlocked! 🏆</p>
-              </div>
-            </div>
-            <span className="w-2 h-2 rounded-full bg-[#FF1A6C] shrink-0" />
-          </div>
+        const ach = getOfficial('achievements');
+        const sys = getOfficial('system');
+        const sec = getOfficial('security');
+        const fol = getOfficial('followers');
 
-          {/* Official 2: System */}
-          <div
-            onClick={() => setActiveNoticeCategory('System')}
-            className="p-3.5 rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50/50 border border-indigo-200/80 hover:border-indigo-300 transition-all cursor-pointer flex items-center justify-between"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500 text-white flex items-center justify-center shrink-0 shadow-xs">
-                <Bell className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-xs font-black text-indigo-950 truncate">System</h3>
-                <p className="text-[11px] text-indigo-800/80 truncate">Server Upgrade & Live Stream Enhancements ⚡</p>
-              </div>
-            </div>
-            <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
-          </div>
-
-          {/* Official 3: Account Security */}
-          <div
-            onClick={() => setActiveNoticeCategory('Account Security')}
-            className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50/50 border border-emerald-200/80 hover:border-emerald-300 transition-all cursor-pointer flex items-center justify-between"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs">
-                <Shield className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-xs font-black text-emerald-950 truncate">Account Security</h3>
-                <p className="text-[11px] text-emerald-800/80 truncate">New Device Sign-in Verified 🛡️</p>
-              </div>
-            </div>
-            <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
-          </div>
-
-          {/* Official 4: New Followers */}
-          <div
-            onClick={() => setActiveNoticeCategory('New Followers')}
-            className="p-3.5 rounded-2xl bg-gradient-to-r from-pink-50 to-rose-50/50 border border-pink-200/80 hover:border-pink-300 transition-all cursor-pointer flex items-center justify-between"
-          >
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-[#FF1A6C] text-white flex items-center justify-center shrink-0 shadow-xs">
-                <UserPlus className="w-5 h-5" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-xs font-black text-pink-950 truncate">New Followers</h3>
-                <p className="text-[11px] text-pink-800/80 truncate">24 New Followers This Morning 💖</p>
-              </div>
-            </div>
-            <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FF1A6C] text-white shrink-0">
-              24
+        return (
+          <div className="p-4 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-2">
+            <span className="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider px-1">
+              Official Channels
             </span>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {/* Official 1: Achievements */}
+              <div
+                onClick={() => setActiveNoticeCategory('Achievements')}
+                className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50/50 border border-amber-200/80 hover:border-amber-300 transition-all cursor-pointer flex items-center justify-between"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Trophy className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-black text-amber-950 truncate">Achievements</h3>
+                    <p className="text-[11px] text-amber-800/80 truncate">
+                      {USE_MESSAGE_API
+                        ? ach?.lastNoticeTitle || 'No new notices'
+                        : 'Million Diamond Milestone Unlocked! 🏆'}
+                    </p>
+                  </div>
+                </div>
+                {USE_MESSAGE_API ? (
+                  (ach?.unreadCount ?? 0) > 0 ? (
+                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FF1A6C] text-white shrink-0">
+                      {ach.unreadCount}
+                    </span>
+                  ) : null
+                ) : (
+                  <span className="w-2 h-2 rounded-full bg-[#FF1A6C] shrink-0" />
+                )}
+              </div>
+
+              {/* Official 2: System */}
+              <div
+                onClick={() => setActiveNoticeCategory('System')}
+                className="p-3.5 rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50/50 border border-indigo-200/80 hover:border-indigo-300 transition-all cursor-pointer flex items-center justify-between"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Bell className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-black text-indigo-950 truncate">System</h3>
+                    <p className="text-[11px] text-indigo-800/80 truncate">
+                      {USE_MESSAGE_API
+                        ? sys?.lastNoticeTitle || 'No new notices'
+                        : 'Server Upgrade & Live Stream Enhancements ⚡'}
+                    </p>
+                  </div>
+                </div>
+                {USE_MESSAGE_API ? (
+                  (sys?.unreadCount ?? 0) > 0 ? (
+                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FF1A6C] text-white shrink-0">
+                      {sys.unreadCount}
+                    </span>
+                  ) : (
+                    <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
+                  )
+                ) : (
+                  <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
+                )}
+              </div>
+
+              {/* Official 3: Account Security */}
+              <div
+                onClick={() => setActiveNoticeCategory('Account Security')}
+                className="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50/50 border border-emerald-200/80 hover:border-emerald-300 transition-all cursor-pointer flex items-center justify-between"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Shield className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-black text-emerald-950 truncate">Account Security</h3>
+                    <p className="text-[11px] text-emerald-800/80 truncate">
+                      {USE_MESSAGE_API
+                        ? sec?.lastNoticeTitle || 'No new notices'
+                        : 'New Device Sign-in Verified 🛡️'}
+                    </p>
+                  </div>
+                </div>
+                {USE_MESSAGE_API ? (
+                  (sec?.unreadCount ?? 0) > 0 ? (
+                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FF1A6C] text-white shrink-0">
+                      {sec.unreadCount}
+                    </span>
+                  ) : (
+                    <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
+                  )
+                ) : (
+                  <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
+                )}
+              </div>
+
+              {/* Official 4: New Followers */}
+              <div
+                onClick={() => setActiveNoticeCategory('New Followers')}
+                className="p-3.5 rounded-2xl bg-gradient-to-r from-pink-50 to-rose-50/50 border border-pink-200/80 hover:border-pink-300 transition-all cursor-pointer flex items-center justify-between"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#FF1A6C] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <UserPlus className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-black text-pink-950 truncate">New Followers</h3>
+                    <p className="text-[11px] text-pink-800/80 truncate">
+                      {USE_MESSAGE_API
+                        ? fol?.lastNoticeTitle || 'No new notices'
+                        : '24 New Followers This Morning 💖'}
+                    </p>
+                  </div>
+                </div>
+                {USE_MESSAGE_API ? (
+                  (fol?.unreadCount ?? 0) > 0 ? (
+                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FF1A6C] text-white shrink-0">
+                      {fol.unreadCount}
+                    </span>
+                  ) : (
+                    <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
+                  )
+                ) : (
+                  <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FF1A6C] text-white shrink-0">
+                    24
+                  </span>
+                )}
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        );
+      })()}
 
       {/* 4. TWELVE (12) INDIVIDUAL CHAT CONVERSATIONS */}
       <div className="p-4 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-2">
@@ -714,48 +1078,71 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
           <span className="text-[11px] text-gray-400">Tap conversation to chat</span>
         </div>
 
-        <div className="divide-y divide-gray-100">
-          {filteredChats.map((chat) => (
-            <div
-              key={chat.threadId}
-              onClick={() => handleSelectChat(chat.threadId)}
-              className="flex items-center justify-between p-3.5 rounded-2xl hover:bg-gray-50/80 transition-colors cursor-pointer group select-none gap-3"
-              data-testid={`inbox-thread-${chat.threadId}`}
+        {loadError && (
+          <div className="p-3 bg-red-50 text-red-600 text-xs rounded-xl flex items-center justify-between">
+            <span>{loadError}</span>
+            <button
+              onClick={() => {
+                setLoadError(null);
+                loadApiConversations();
+              }}
+              className="font-bold underline cursor-pointer"
             >
-              <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div className="relative shrink-0">
-                  <img
-                    src={chat.peerAvatar}
-                    alt={chat.peerNickname}
-                    className="w-12 h-12 rounded-full object-cover ring-1 ring-gray-200"
-                  />
-                  {chat.isOnline && (
-                    <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" />
-                  )}
-                </div>
+              Retry
+            </button>
+          </div>
+        )}
 
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#FF1A6C] transition-colors truncate">
-                      {chat.peerNickname}
-                    </h3>
-                    <span className="text-[10px] text-gray-400 shrink-0 ml-2">
-                      {chat.lastMessageTime}
-                    </span>
+        {isLoading && filteredChats.length === 0 ? (
+          <div className="py-8 text-center text-xs text-gray-400">Loading conversations...</div>
+        ) : filteredChats.length === 0 ? (
+          <div className="py-8 text-center text-xs text-gray-400">
+            {searchQuery.trim() ? 'No matching chat conversations found' : 'No conversations yet'}
+          </div>
+        ) : (
+          <div className="divide-y divide-gray-100">
+            {filteredChats.map((chat) => (
+              <div
+                key={chat.threadId}
+                onClick={() => handleSelectChat(chat.threadId)}
+                className="flex items-center justify-between p-3.5 rounded-2xl hover:bg-gray-50/80 transition-colors cursor-pointer group select-none gap-3"
+                data-testid={`inbox-thread-${chat.threadId}`}
+              >
+                <div className="flex items-center gap-3 min-w-0 flex-1">
+                  <div className="relative shrink-0">
+                    <img
+                      src={chat.peerAvatar}
+                      alt={chat.peerNickname}
+                      className="w-12 h-12 rounded-full object-cover ring-1 ring-gray-200"
+                    />
+                    {chat.isOnline && (
+                      <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" />
+                    )}
                   </div>
 
-                  <p className="text-xs text-gray-500 truncate">{chat.lastMessage}</p>
-                </div>
-              </div>
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#FF1A6C] transition-colors truncate">
+                        {chat.peerNickname}
+                      </h3>
+                      <span className="text-[10px] text-gray-400 shrink-0 ml-2">
+                        {chat.lastMessageTime}
+                      </span>
+                    </div>
 
-              {chat.unreadCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-[#FF1A6C] text-white text-[10px] font-black shrink-0">
-                  {chat.unreadCount}
-                </span>
-              )}
-            </div>
-          ))}
-        </div>
+                    <p className="text-xs text-gray-500 truncate">{chat.lastMessage}</p>
+                  </div>
+                </div>
+
+                {chat.unreadCount > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-[#FF1A6C] text-white text-[10px] font-black shrink-0">
+                    {chat.unreadCount}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* 5. NEW CHAT MODAL */}

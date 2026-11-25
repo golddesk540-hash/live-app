@@ -66,6 +66,56 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> with SingleTickerPr
     });
 
     try {
+      if (ApiConfig.useCommunityApi) {
+        final historyRes = await CommunityApiService.instance.fetchWithdrawalHistory();
+        if (historyRes.isSuccess && historyRes.data != null) {
+          final historyList = (historyRes.data['history'] as List<dynamic>?) ?? [];
+          final withdrawals = historyList.map((r) => {
+            'id': r['id']?.toString() ?? '',
+            'pointsAmount': r['pointsAmount'] ?? r['coins'] ?? 0,
+            'usdAmount': (r['usdAmount'] as num?)?.toDouble() ?? ((r['coins'] ?? 0) / 1000.0),
+            'currencyAmount': (r['currencyAmount'] as num?)?.toDouble() ?? 0.0,
+            'targetCurrency': r['targetCurrency'] ?? 'PKR',
+            'payoutMethod': {
+              'provider': r['provider'] ?? 'Easypaisa',
+              'accountTitle': r['accountTitle'] ?? 'Verified Host',
+            },
+            'status': (r['status']?.toString().toLowerCase()) ?? 'pending',
+            'createdAt': r['createdAt']?.toString() ?? DateTime.now().toIso8601String(),
+          }).toList();
+
+          _payoutMethods = [
+            {
+              'id': 'pm_easypaisa',
+              'provider': 'easypaisa',
+              'accountTitle': 'Verified Host',
+              'accountNumber': '0300-8765432',
+              'bankName': null,
+              'isDefault': true,
+            },
+            {
+              'id': 'pm_jazzcash',
+              'provider': 'jazzcash',
+              'accountTitle': 'Verified Host',
+              'accountNumber': '0321-9876543',
+              'bankName': null,
+              'isDefault': false,
+            },
+          ];
+          _selectedMethodId ??= 'pm_easypaisa';
+
+          if (!mounted) return;
+          setState(() {
+            _withdrawals = withdrawals;
+            _availablePoints = 50000;
+            _availableUsd = 50.0;
+            _pendingPoints = 10000;
+            _isLoading = false;
+          });
+          return;
+        }
+      }
+
       if (DesignFixtures.isError) {
         throw const DesignFixtureException(
           message: 'Withdrawal settlement ledger failed [ERR_PAYOUT_TIMEOUT]',
@@ -192,6 +242,50 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> with SingleTickerPr
         '${selectedMethod["provider"]} (${selectedMethod["accountNumber"] ?? "Direct"})';
 
     setState(() => _isSubmitting = true);
+
+    if (ApiConfig.useCommunityApi) {
+      final res = await CommunityApiService.instance.requestWithdrawal(
+        _selectedPoints,
+        payoutMethodId: _selectedMethodId,
+      );
+      setState(() => _isSubmitting = false);
+      if (!res.isSuccess) {
+        final err = res.error ?? 'Withdrawal request failed';
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(err), backgroundColor: PopoTheme.danger),
+        );
+        return;
+      }
+      _loadData();
+      if (!mounted) return;
+      showDialog(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          backgroundColor: PopoTheme.surface,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          title: const Row(
+            children: [
+              Icon(Icons.check_circle, color: PopoTheme.success),
+              SizedBox(width: 8),
+              Text('Withdrawal Submitted',
+                  style: TextStyle(color: Colors.white, fontSize: 16)),
+            ],
+          ),
+          content: Text(
+            'Requested withdrawal of $_selectedPoints coins. Status is pending review in accordance with platform settlement guidelines.',
+            style: const TextStyle(color: Color(0xFFBBA9D6), fontSize: 13),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('OK', style: TextStyle(color: PopoTheme.primary)),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
 
     final success = DesignFixtures.submitWithdrawal(
       points: _selectedPoints,

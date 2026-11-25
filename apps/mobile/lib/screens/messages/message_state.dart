@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import '../../api/api_config.dart';
 import '../../api/services/message_api_service.dart';
+import '../../api/services/ws_service.dart';
 import '../../design/design_fixtures.dart';
 
 /// Single chat message in a 1:1 conversation
@@ -97,20 +98,42 @@ class MessageStateManager extends ChangeNotifier {
 
   MessageStateManager._internal() {
     resetToFixtures();
+    _setupWsListeners();
+  }
+
+  void _setupWsListeners() {
+    WsService.instance.on(WsService.eventNoticePush, (data) {
+      if (ApiConfig.useMessageApi) {
+        fetchLiveOfficialNotices();
+      }
+    });
   }
 
   final List<LocalChatThread> _threads = [];
   final Map<String, List<LocalOfficialNoticeItem>> _categoryNotices = {};
+  final Map<String, int> _categoryUnreadCounts = {};
+  final Map<String, String> _categoryLatestNotice = {};
+  final Map<String, String> _categoryLatestTime = {};
+  bool _isLoadingInbox = false;
+  String? _inboxError;
 
   List<LocalChatThread> get threads => List.unmodifiable(_threads);
 
   Map<String, List<LocalOfficialNoticeItem>> get categoryNotices =>
       Map.unmodifiable(_categoryNotices);
 
+  bool get isLoadingInbox => _isLoadingInbox;
+  String? get inboxError => _inboxError;
+
   /// Resets state from current design fixture data
   void resetToFixtures() {
     _threads.clear();
     _categoryNotices.clear();
+    _categoryUnreadCounts.clear();
+    _categoryLatestNotice.clear();
+    _categoryLatestTime.clear();
+    _inboxError = null;
+    _isLoadingInbox = false;
 
     // Check design state
     if (DesignFixtures.isError || DesignFixtures.isEmpty) {
@@ -118,27 +141,30 @@ class MessageStateManager extends ChangeNotifier {
       return;
     }
 
-    // Populate from D0 Fixtures
-    final fixtureChats = DesignFixtures.inboxChats;
-    for (final fc in fixtureChats) {
-      final initialMessages = _createStarterMessages(fc);
-      _threads.add(
-        LocalChatThread(
-          threadId: fc.threadId,
-          peerUserId: fc.peerUserId,
-          peerNickname: fc.peerNickname,
-          peerAvatar: fc.peerAvatar,
-          lastMessage: fc.lastMessage,
-          lastMessageTime: fc.lastMessageTime,
-          unreadCount: fc.unreadCount,
-          isOnline: fc.isOnline,
-          messages: initialMessages,
-        ),
-      );
-    }
+    // In Live API mode, conversations and official notices must strictly come from PostgreSQL.
+    // Never fall back to fixtures when USE_MESSAGE_API is enabled.
+    if (!ApiConfig.useMessageApi) {
+      // Populate from D0 Fixtures
+      final fixtureChats = DesignFixtures.inboxChats;
+      for (final fc in fixtureChats) {
+        final initialMessages = _createStarterMessages(fc);
+        _threads.add(
+          LocalChatThread(
+            threadId: fc.threadId,
+            peerUserId: fc.peerUserId,
+            peerNickname: fc.peerNickname,
+            peerAvatar: fc.peerAvatar,
+            lastMessage: fc.lastMessage,
+            lastMessageTime: fc.lastMessageTime,
+            unreadCount: fc.unreadCount,
+            isOnline: fc.isOnline,
+            messages: initialMessages,
+          ),
+        );
+      }
 
-    // Populate official notice records
-    final fixtureNotices = DesignFixtures.officialNotices;
+      // Populate official notice records (fixtures only when API is disabled)
+      final fixtureNotices = DesignFixtures.officialNotices;
 
     // 1. Achievements
     final fnAchieve = fixtureNotices.firstWhere(
@@ -313,11 +339,12 @@ class MessageStateManager extends ChangeNotifier {
             'Sana Ali will be notified instantaneously whenever your live room opens.',
       ),
     ];
+    }
 
     notifyListeners();
   }
 
-  /// Finds or creates a chat thread with a fixture user
+  /// Finds or creates a chat thread with a fixture user (only used when USE_MESSAGE_API is false)
   LocalChatThread getOrCreateThread(FixtureUserProfile user) {
     final existingIdx = _threads.indexWhere((t) => t.peerUserId == user.userId);
     if (existingIdx != -1) {
@@ -350,7 +377,76 @@ class MessageStateManager extends ChangeNotifier {
     return newThread;
   }
 
-  /// Sends a new message in a thread
+  /// Opens or retrieves a chat thread for a user.
+  /// When USE_MESSAGE_API is enabled, creates/fetches from PostgreSQL backend.
+  Future<LocalChatThread?> openLiveThread(
+    String recipientUserId, {
+    String? nickname,
+    String? avatar,
+  }) async {
+    if (!ApiConfig.useMessageApi) {
+      final fixtureUser = DesignFixtures.peopleNearby.firstWhere(
+        (p) => p.userId == recipientUserId,
+        orElse: () => FixtureUserProfile(
+          userId: recipientUserId,
+          nickname: nickname ?? 'User',
+          age: 22,
+          gender: 'female',
+          country: 'Pakistan',
+          countryFlag: '🇵🇰',
+          bio: '',
+          avatarUrl: avatar ?? DesignFixtures.defaultAvatars[0],
+          followersCount: 0,
+          followingCount: 0,
+          diamondsReceived: 0,
+          isOnline: true,
+        ),
+      );
+      return getOrCreateThread(fixtureUser);
+    }
+
+    // Live API mode: create or fetch conversation from database
+    final res = await MessageApiService().createOrGetConversation(recipientUserId);
+    if (res.isSuccess && res.data != null) {
+      final conv = (res.data['conversation'] as Map<String, dynamic>?) ??
+          (res.data as Map<String, dynamic>);
+      final threadId = conv['id']?.toString() ?? conv['threadId']?.toString() ?? '';
+      final peerUser = conv['peerUser'] as Map<String, dynamic>?;
+      final peerNick = peerUser?['nickname']?.toString() ??
+          conv['peerNickname']?.toString() ??
+          nickname ??
+          'User';
+      final peerAv = peerUser?['avatar']?.toString() ??
+          conv['peerAvatar']?.toString() ??
+          avatar ??
+          '';
+
+      final existingIdx = _threads.indexWhere((t) => t.threadId == threadId);
+      if (existingIdx != -1) {
+        return _threads[existingIdx];
+      }
+
+      final newThread = LocalChatThread(
+        threadId: threadId,
+        peerUserId: recipientUserId,
+        peerNickname: peerNick,
+        peerAvatar: peerAv,
+        lastMessage: conv['lastMessage']?.toString() ?? 'Started a new conversation',
+        lastMessageTime: conv['lastMessageTime']?.toString() ?? 'Just now',
+        unreadCount: (conv['unreadCount'] as num?)?.toInt() ?? 0,
+        isOnline: true,
+        messages: [],
+      );
+
+      _threads.insert(0, newThread);
+      notifyListeners();
+      return newThread;
+    } else {
+      throw Exception(res.error ?? 'Failed to open conversation');
+    }
+  }
+
+  /// Sends a new message in a thread (local/fixture only)
   void sendMessage(String threadId, String text) {
     if (text.trim().isEmpty) return;
 
@@ -384,18 +480,35 @@ class MessageStateManager extends ChangeNotifier {
   /// Fetches live conversations from database backend when USE_MESSAGE_API is enabled
   Future<void> fetchLiveInbox() async {
     if (!ApiConfig.useMessageApi) return;
+    _isLoadingInbox = true;
+    _inboxError = null;
+    notifyListeners();
+
     try {
       final res = await MessageApiService().getConversations();
+      _isLoadingInbox = false;
       if (res.isSuccess && res.data != null) {
         final list = (res.data['conversations'] as List?) ?? [];
         _threads.clear();
         for (final c in list) {
+          final peerUser = c['peerUser'] as Map<String, dynamic>?;
+          final peerNick = peerUser?['nickname']?.toString() ??
+              c['peerNickname']?.toString() ??
+              'User';
+          final peerAv = peerUser?['avatar']?.toString() ??
+              c['peerAvatar']?.toString() ??
+              '';
+          final peerId = peerUser?['id']?.toString() ??
+              c['peerUserId']?.toString() ??
+              c['peerId']?.toString() ??
+              '';
+
           _threads.add(
             LocalChatThread(
               threadId: c['threadId']?.toString() ?? c['id']?.toString() ?? '',
-              peerUserId: c['peerUserId']?.toString() ?? c['peerId']?.toString() ?? '',
-              peerNickname: c['peerNickname']?.toString() ?? 'User',
-              peerAvatar: c['peerAvatar']?.toString() ?? '',
+              peerUserId: peerId,
+              peerNickname: peerNick,
+              peerAvatar: peerAv,
               lastMessage: c['lastMessage']?.toString() ?? '',
               lastMessageTime: c['lastMessageTime']?.toString() ?? '',
               unreadCount: (c['unreadCount'] as num?)?.toInt() ?? 0,
@@ -404,9 +517,14 @@ class MessageStateManager extends ChangeNotifier {
             ),
           );
         }
-        notifyListeners();
+      } else {
+        _inboxError = res.error ?? 'Failed to load conversations';
       }
-    } catch (_) {}
+    } catch (e) {
+      _isLoadingInbox = false;
+      _inboxError = e.toString();
+    }
+    notifyListeners();
   }
 
   /// Fetches live messages for a thread from database backend
@@ -416,74 +534,181 @@ class MessageStateManager extends ChangeNotifier {
       final res = await MessageApiService().getMessages(threadId);
       if (res.isSuccess && res.data != null) {
         final list = (res.data['messages'] as List?) ?? [];
-        final idx = _threads.indexWhere((t) => t.threadId == threadId);
-        if (idx != -1) {
-          _threads[idx].messages.clear();
-          for (final m in list) {
-            _threads[idx].messages.add(
-              LocalChatMessage(
-                id: m['id']?.toString() ?? '',
-                senderId: m['senderId']?.toString() ?? '',
-                senderName: m['senderNickname']?.toString() ?? '',
-                text: m['text']?.toString() ?? m['content']?.toString() ?? '',
-                timestamp: m['timestamp']?.toString() ?? '',
-                isMine: m['isMe'] == true,
-              ),
-            );
-          }
-          notifyListeners();
+        int idx = _threads.indexWhere((t) => t.threadId == threadId);
+        if (idx == -1) {
+          // Add stub thread if opened directly
+          _threads.insert(
+            0,
+            LocalChatThread(
+              threadId: threadId,
+              peerUserId: '',
+              peerNickname: 'User',
+              peerAvatar: '',
+              lastMessage: '',
+              lastMessageTime: '',
+              isOnline: true,
+              messages: [],
+            ),
+          );
+          idx = 0;
         }
+
+        _threads[idx].messages.clear();
+        for (final m in list) {
+          _threads[idx].messages.add(
+            LocalChatMessage(
+              id: m['id']?.toString() ?? '',
+              senderId: m['senderId']?.toString() ?? '',
+              senderName: m['senderNickname']?.toString() ?? '',
+              text: m['text']?.toString() ?? m['content']?.toString() ?? '',
+              timestamp: m['timestamp']?.toString() ?? '',
+              isMine: m['isMe'] == true,
+            ),
+          );
+        }
+        notifyListeners();
       }
     } catch (_) {}
   }
 
-  /// Sends a message via API or local fallback
+  /// Sends a message via API.
+  /// Zero tolerance: In Live API mode, throws on failure — never falls back to local fake state.
   Future<void> sendLiveMessage(String threadId, String text) async {
     if (text.trim().isEmpty) return;
     if (ApiConfig.useMessageApi) {
-      try {
-        final res = await MessageApiService().sendMessage(threadId, text);
-        if (res.isSuccess && res.data != null && res.data['message'] != null) {
-          final m = res.data['message'];
-          final idx = _threads.indexWhere((t) => t.threadId == threadId);
-          if (idx != -1) {
-            final thread = _threads[idx];
-            thread.messages.add(
-              LocalChatMessage(
-                id: m['id']?.toString() ?? '',
-                senderId: m['senderId']?.toString() ?? '',
-                senderName: m['senderNickname']?.toString() ?? '',
-                text: m['text']?.toString() ?? text.trim(),
-                timestamp: m['timestamp']?.toString() ?? 'Just now',
-                isMine: true,
-              ),
-            );
-            thread.lastMessage = text.trim();
-            thread.lastMessageTime = 'Just now';
-            if (idx > 0) {
-              _threads.removeAt(idx);
-              _threads.insert(0, thread);
-            }
-            notifyListeners();
-            return;
+      final res = await MessageApiService().sendMessage(threadId, text.trim());
+      if (res.isSuccess && res.data != null && res.data['message'] != null) {
+        final m = res.data['message'];
+        final idx = _threads.indexWhere((t) => t.threadId == threadId);
+        if (idx != -1) {
+          final thread = _threads[idx];
+          thread.messages.add(
+            LocalChatMessage(
+              id: m['id']?.toString() ?? '',
+              senderId: m['senderId']?.toString() ?? '',
+              senderName: m['senderNickname']?.toString() ?? '',
+              text: m['text']?.toString() ?? text.trim(),
+              timestamp: m['timestamp']?.toString() ?? 'Just now',
+              isMine: true,
+            ),
+          );
+          thread.lastMessage = text.trim();
+          thread.lastMessageTime = 'Just now';
+          if (idx > 0) {
+            _threads.removeAt(idx);
+            _threads.insert(0, thread);
           }
+          notifyListeners();
+          return;
         }
-      } catch (_) {}
+      }
+      throw Exception(res.error ?? 'Failed to send message');
     }
-    // Fallback to local
+
+    // Local fixture mode only
     sendMessage(threadId, text);
   }
 
-  /// Marks a thread as read
+  /// Fetches live official notice categories and unread counts from PostgreSQL
+  Future<void> fetchLiveOfficialNotices() async {
+    if (!ApiConfig.useMessageApi) return;
+    try {
+      final res = await MessageApiService().getOfficialNotices();
+      if (res.isSuccess && res.data != null) {
+        final list = (res.data['officialRows'] as List?) ??
+            (res.data['notices'] as List?) ??
+            [];
+        for (final row in list) {
+          final catTitle = row['title']?.toString() ?? '';
+          final unread = (row['unreadCount'] as num?)?.toInt() ?? 0;
+          _categoryUnreadCounts[catTitle] = unread;
+          if (row['lastNoticeTitle'] != null) {
+            _categoryLatestNotice[catTitle] = row['lastNoticeTitle'].toString();
+          }
+          if (row['lastNoticeTime'] != null) {
+            _categoryLatestTime[catTitle] = row['lastNoticeTime'].toString();
+          }
+        }
+        notifyListeners();
+      }
+    } catch (_) {}
+  }
+
+  /// Fetches live notices for a specific category from PostgreSQL
+  Future<void> fetchLiveCategoryNotices(String category) async {
+    if (!ApiConfig.useMessageApi) return;
+    try {
+      String slug = category.toLowerCase().trim();
+      if (slug == 'account security') slug = 'security';
+      if (slug == 'new followers') slug = 'followers';
+
+      final res = await MessageApiService().getOfficialCategoryNotices(slug);
+      if (res.isSuccess && res.data != null) {
+        final list = (res.data['notices'] as List?) ?? [];
+        final items = <LocalOfficialNoticeItem>[];
+        for (final n in list) {
+          items.add(
+            LocalOfficialNoticeItem(
+              id: n['id']?.toString() ?? '',
+              category: category,
+              title: n['title']?.toString() ?? '',
+              preview: n['shortDesc']?.toString() ??
+                  n['fullMessage']?.toString() ??
+                  '',
+              timestamp: n['timestamp']?.toString() ?? '',
+              isRead: n['isRead'] == true,
+              isUrgent: n['isImportant'] == true,
+              detailText: n['fullMessage']?.toString(),
+              iconEmoji: _emojiForCategory(category),
+            ),
+          );
+        }
+        _categoryNotices[category] = items;
+        _categoryUnreadCounts[category] = items.where((i) => !i.isRead).length;
+        notifyListeners();
+      }
+    } catch (_) {}
+  }
+
+  /// Category icon emoji mapping
+  static String _emojiForCategory(String category) {
+    final cat = category.toLowerCase();
+    if (cat.contains('achieve')) return '🏆';
+    if (cat.contains('system') || cat.contains('platform')) return '⚡';
+    if (cat.contains('secur') || cat.contains('account')) return '🛡️';
+    if (cat.contains('follow')) return '💖';
+    return '📢';
+  }
+
+  /// Marks a thread as read and persists in PostgreSQL
   void markThreadAsRead(String threadId) {
     final idx = _threads.indexWhere((t) => t.threadId == threadId);
     if (idx != -1 && _threads[idx].unreadCount > 0) {
       _threads[idx].unreadCount = 0;
       notifyListeners();
     }
+    if (ApiConfig.useMessageApi) {
+      MessageApiService().markConversationRead(threadId).catchError((_) => null);
+    }
   }
 
-  /// Marks all notices in a category as read
+  /// Marks a specific official notice as read and persists in PostgreSQL
+  Future<void> markNoticeAsRead(String noticeId, String category) async {
+    final list = _categoryNotices[category];
+    if (list != null) {
+      final idx = list.indexWhere((n) => n.id == noticeId);
+      if (idx != -1 && !list[idx].isRead) {
+        list[idx].isRead = true;
+        _categoryUnreadCounts[category] = list.where((i) => !i.isRead).length;
+        notifyListeners();
+      }
+    }
+    if (ApiConfig.useMessageApi) {
+      MessageApiService().markNoticeRead(noticeId).catchError((_) => null);
+    }
+  }
+
+  /// Marks all notices in a category as read and persists in PostgreSQL
   void markCategoryNoticesRead(String category) {
     final list = _categoryNotices[category];
     if (list != null) {
@@ -498,13 +723,35 @@ class MessageStateManager extends ChangeNotifier {
         notifyListeners();
       }
     }
+    _categoryUnreadCounts[category] = 0;
+    notifyListeners();
+
+    if (ApiConfig.useMessageApi) {
+      String slug = category.toLowerCase().trim();
+      if (slug == 'account security') slug = 'security';
+      if (slug == 'new followers') slug = 'followers';
+      MessageApiService().markCategoryNoticesRead(slug).catchError((_) => null);
+    }
   }
 
   /// Unread count for an official notice category
   int getCategoryUnreadCount(String category) {
+    if (ApiConfig.useMessageApi && _categoryUnreadCounts.containsKey(category)) {
+      return _categoryUnreadCounts[category] ?? 0;
+    }
     final list = _categoryNotices[category];
     if (list == null) return 0;
     return list.where((n) => !n.isRead).length;
+  }
+
+  /// Returns latest notice preview for an official category
+  String? getCategoryLatestNotice(String category) {
+    return _categoryLatestNotice[category];
+  }
+
+  /// Returns latest notice timestamp for an official category
+  String? getCategoryLatestTime(String category) {
+    return _categoryLatestTime[category];
   }
 
   /// Generates starter dialogue for fixture threads

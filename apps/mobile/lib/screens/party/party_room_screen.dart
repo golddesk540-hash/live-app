@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../api/api.dart';
+import '../../api/services/ws_service.dart';
 import '../../design/design_fixtures.dart';
 import '../../theme/theme.dart';
 
@@ -116,13 +117,63 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
     } catch (_) {}
 
     _chatMessages.addAll(sampleMessages);
+
+    // Connect real-time WebSocket party room channel if enabled
+    if (ApiConfig.useRealWebsocket) {
+      final pRoomId = _room.roomNumber.isNotEmpty
+          ? _room.roomNumber
+          : (_room.id.isNotEmpty ? _room.id : (widget.roomId ?? ''));
+      if (pRoomId.isNotEmpty) {
+        WsService.instance.joinPartyRoom(pRoomId);
+        WsService.instance.on(WsService.eventSeatUpdate, _onWsSeatUpdate);
+      }
+    }
   }
 
   @override
   void dispose() {
+    if (ApiConfig.useRealWebsocket) {
+      final pRoomId = _room.roomNumber.isNotEmpty
+          ? _room.roomNumber
+          : (_room.id.isNotEmpty ? _room.id : (widget.roomId ?? ''));
+      if (pRoomId.isNotEmpty) {
+        WsService.instance.off(WsService.eventSeatUpdate, _onWsSeatUpdate);
+        WsService.instance.leavePartyRoom(pRoomId);
+      }
+    }
     _chatController.dispose();
     _chatScrollController.dispose();
     super.dispose();
+  }
+
+  void _onWsSeatUpdate(dynamic data) {
+    if (!mounted || data == null || data is! Map) return;
+    final seatsList = data['seats'];
+    if (seatsList is List) {
+      setState(() {
+        for (final s in seatsList) {
+          if (s is Map) {
+            final seatNum = int.tryParse(s['seatNumber']?.toString() ?? '');
+            if (seatNum != null && seatNum >= 1 && seatNum <= 9) {
+              final isOcc = s['status']?.toString() == 'occupied' ||
+                  (s['participantId'] != null && s['participantId'].toString().isNotEmpty);
+              if (isOcc) {
+                _seats[seatNum - 1] = FixturePartySeat(
+                  index: seatNum,
+                  nickname: s['participantName']?.toString() ?? 'Speaker',
+                  avatarUrl: s['participantAvatar']?.toString() ?? '/avatars/default.png',
+                  isOccupied: true,
+                  isMuted: s['isMuted'] == true,
+                  userId: s['participantId']?.toString(),
+                );
+              } else {
+                _seats[seatNum - 1] = FixturePartySeat.empty(seatNum);
+              }
+            }
+          }
+        }
+      });
+    }
   }
 
   // ==========================================

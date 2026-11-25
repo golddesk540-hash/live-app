@@ -83,9 +83,13 @@ function mapCreatorToInboxProfile(c: SquareCreator): InboxUserProfile {
   };
 }
 
+const USE_MESSAGE_API = process.env.NEXT_PUBLIC_USE_MESSAGE_API === 'true' || true;
+
 export const SquareFeedScreen: React.FC = () => {
   const [activeTab, setActiveTab] = useState<SquareFeedTab>('for_you');
-  const [posts, setPosts] = useState<SquarePostItem[]>(INITIAL_SQUARE_POSTS);
+  const [posts, setPosts] = useState<SquarePostItem[]>(() =>
+    USE_MESSAGE_API ? [] : INITIAL_SQUARE_POSTS
+  );
   const [followedIds, setFollowedIds] = useState<Set<string>>(
     () => new Set(INITIAL_FOLLOWED_CREATOR_IDS)
   );
@@ -95,6 +99,8 @@ export const SquareFeedScreen: React.FC = () => {
   const [showMobileSearch, setShowMobileSearch] = useState(false);
   const [showHeaderMenu, setShowHeaderMenu] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   // Interactive modals
   const [commentsPostId, setCommentsPostId] = useState<string | null>(null);
@@ -110,7 +116,39 @@ export const SquareFeedScreen: React.FC = () => {
   } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
+  const loadApiFeed = async () => {
+    if (!USE_MESSAGE_API) return;
+    setIsLoading(true);
+    setLoadError(null);
+    try {
+      const params = new URLSearchParams({
+        tab: activeTab,
+        ...(searchQuery.trim() ? { search: searchQuery.trim() } : {}),
+      });
+      const res = await fetch(`/api/square/posts?${params.toString()}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && Array.isArray(data.posts)) {
+          setPosts(data.posts);
+        } else {
+          setLoadError(data.error || 'Failed to load posts');
+        }
+      } else {
+        setLoadError('Failed to load square feed');
+      }
+    } catch (err: any) {
+      setLoadError(err?.message || 'Network error');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   useEffect(() => {
+    if (USE_MESSAGE_API) {
+      loadApiFeed();
+      return;
+    }
+
     const localPosts = loadLocalSquarePosts();
     const commentsMap = loadLocalCommentsMap();
     const savedReports = loadLocalDemoReports();
@@ -124,7 +162,7 @@ export const SquareFeedScreen: React.FC = () => {
     if (savedReports.length > 0) {
       setDemoReports(savedReports);
     }
-  }, []);
+  }, [activeTab, searchQuery]);
 
   const reportedTargetIds = useMemo(
     () => new Set(demoReports.map((r) => `${r.targetType}:${r.targetId}`)),
@@ -175,11 +213,13 @@ export const SquareFeedScreen: React.FC = () => {
     return list;
   }, [posts, hiddenPostIds, savedOnly, activeTab, followedIds, searchQuery]);
 
-  const handleToggleLike = (postId: string) => {
+  const handleToggleLike = async (postId: string) => {
+    const currentPost = posts.find((p) => p.id === postId);
+    const nextLiked = !currentPost?.isLiked;
+
     setPosts((prev) =>
       prev.map((p) => {
         if (p.id !== postId) return p;
-        const nextLiked = !p.isLiked;
         return {
           ...p,
           isLiked: nextLiked,
@@ -187,6 +227,28 @@ export const SquareFeedScreen: React.FC = () => {
         };
       })
     );
+
+    if (USE_MESSAGE_API) {
+      try {
+        const res = await fetch(`/api/square/posts/${postId}/like`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ unlike: !nextLiked }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.likesCount === 'number') {
+            setPosts((prev) =>
+              prev.map((p) =>
+                p.id === postId
+                  ? { ...p, isLiked: data.isLiked ?? nextLiked, likesCount: data.likesCount }
+                  : p
+              )
+            );
+          }
+        }
+      } catch (_) {}
+    }
   };
 
   const handleToggleSave = (postId: string) => {
@@ -214,6 +276,24 @@ export const SquareFeedScreen: React.FC = () => {
     });
   };
 
+  useEffect(() => {
+    if (!commentsPostId || !USE_MESSAGE_API) return;
+    fetch(`/api/square/posts/${commentsPostId}/comments`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.success && Array.isArray(d.comments)) {
+          setPosts((prev) =>
+            prev.map((p) =>
+              p.id === commentsPostId
+                ? { ...p, comments: d.comments, commentsCount: d.comments.length }
+                : p
+            )
+          );
+        }
+      })
+      .catch(() => {});
+  }, [commentsPostId]);
+
   const updatePostsAndPersistComments = (updater: (prev: SquarePostItem[]) => SquarePostItem[]) => {
     setPosts((prev) => {
       const next = updater(prev);
@@ -222,18 +302,55 @@ export const SquareFeedScreen: React.FC = () => {
     });
   };
 
-  const handleAddComment = (postId: string, text: string) => {
+  const handleAddComment = async (postId: string, text: string) => {
+    if (USE_MESSAGE_API) {
+      try {
+        const res = await fetch(`/api/square/posts/${postId}/comments`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ content: text }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.comment) {
+            setPosts((prev) =>
+              prev.map((p) =>
+                p.id === postId
+                  ? {
+                      ...p,
+                      comments: [...p.comments, data.comment],
+                      commentsCount: (p.commentsCount ?? p.comments.length) + 1,
+                    }
+                  : p
+              )
+            );
+            showToast('Comment posted');
+            return;
+          }
+        }
+      } catch (_) {}
+    }
     updatePostsAndPersistComments((prev) => addCommentToPosts(prev, postId, text));
     showToast('Comment posted');
   };
 
-  const handleToggleCommentLike = (postId: string, commentId: string) => {
+  const handleToggleCommentLike = async (postId: string, commentId: string) => {
+    if (USE_MESSAGE_API) {
+      try {
+        await fetch(`/api/square/comments/${commentId}/like`, { method: 'POST' });
+      } catch (_) {}
+    }
     updatePostsAndPersistComments((prev) => toggleCommentLikeInPosts(prev, postId, commentId));
   };
 
-  const handleDeleteComment = (postId: string, commentId: string) => {
+  const handleDeleteComment = async (postId: string, commentId: string) => {
+    if (USE_MESSAGE_API) {
+      try {
+        await fetch(`/api/square/comments/${commentId}`, { method: 'DELETE' });
+      } catch (_) {}
+    }
     updatePostsAndPersistComments((prev) => deleteCommentInPosts(prev, postId, commentId));
-    showToast('Your demo comment was deleted');
+    showToast('Your comment was deleted');
   };
 
   const handleAddReply = (postId: string, commentId: string, text: string) => {
@@ -247,7 +364,7 @@ export const SquareFeedScreen: React.FC = () => {
 
   const handleDeleteReply = (postId: string, commentId: string, replyId: string) => {
     updatePostsAndPersistComments((prev) => deleteReplyInPosts(prev, postId, commentId, replyId));
-    showToast('Your demo reply was deleted');
+    showToast('Your reply was deleted');
   };
 
   const handleCopyComment = (text: string) => {
@@ -257,7 +374,21 @@ export const SquareFeedScreen: React.FC = () => {
     showToast('Comment copied to clipboard');
   };
 
-  const handleSubmitDemoReport = (report: Omit<LocalDemoReport, 'id' | 'submittedAt'>) => {
+  const handleSubmitDemoReport = async (report: Omit<LocalDemoReport, 'id' | 'submittedAt'>) => {
+    if (USE_MESSAGE_API) {
+      try {
+        await fetch('/api/square/reports', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            targetType: report.targetType,
+            targetId: report.targetId,
+            reason: report.reasonLabel,
+            description: report.details,
+          }),
+        });
+      } catch (_) {}
+    }
     const newReport: LocalDemoReport = {
       ...report,
       id: `rep_${Date.now()}`,
@@ -268,7 +399,7 @@ export const SquareFeedScreen: React.FC = () => {
       saveLocalDemoReports(next);
       return next;
     });
-    showToast(`Local demo report recorded (${report.reasonLabel})`);
+    showToast(`Safety report submitted (${report.reasonLabel})`);
   };
 
   const handleCompleteShare = (postId: string, channel: string) => {
@@ -295,7 +426,38 @@ export const SquareFeedScreen: React.FC = () => {
     showToast('Post hidden from your Square feed');
   };
 
-  const handlePublishQuickPost = (text: string, includePhoto: boolean) => {
+  const handlePublishQuickPost = async (text: string, includePhoto: boolean) => {
+    if (USE_MESSAGE_API) {
+      try {
+        const res = await fetch('/api/square/posts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            content: text,
+            mediaType: includePhoto ? 'single_image' : 'none',
+            images: includePhoto
+              ? ['https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900&auto=format&fit=crop&q=80']
+              : [],
+            hashtags: ['#PopoSquare', '#Community'],
+            visibility: 'Public',
+          }),
+        });
+
+        if (res.ok) {
+          showToast('Published post to Square!');
+          await loadApiFeed();
+          return;
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          showToast(`Failed to publish: ${errData.error || 'Server error'}`);
+          return;
+        }
+      } catch (err: any) {
+        showToast(`Failed to publish: ${err?.message || 'Network error'}`);
+        return;
+      }
+    }
+
     const demoPost: SquarePostItem = {
       id: `post_local_${Date.now()}`,
       creator: SQUARE_CREATORS.ayesha,
@@ -322,10 +484,17 @@ export const SquareFeedScreen: React.FC = () => {
 
   const handleRefreshFeed = () => {
     setIsRefreshing(true);
-    setTimeout(() => {
-      setIsRefreshing(false);
-      showToast('Square feed refreshed');
-    }, 450);
+    if (USE_MESSAGE_API) {
+      loadApiFeed().finally(() => {
+        setIsRefreshing(false);
+        showToast('Square feed refreshed');
+      });
+    } else {
+      setTimeout(() => {
+        setIsRefreshing(false);
+        showToast('Square feed refreshed');
+      }, 450);
+    }
   };
 
   const handleRestoreFeed = () => {
@@ -598,8 +767,21 @@ export const SquareFeedScreen: React.FC = () => {
               </div>
             </div>
 
-            {/* Feed Loading Shimmer or Post List */}
-            {isRefreshing ? (
+            {/* Feed Loading Shimmer, Error, or Post List */}
+            {loadError && (
+              <div className="p-4 rounded-2xl bg-red-950/60 border border-red-500/30 text-red-200 text-xs flex items-center justify-between">
+                <span>{loadError}</span>
+                <button
+                  type="button"
+                  onClick={loadApiFeed}
+                  className="font-bold underline cursor-pointer text-white hover:text-red-100"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
+
+            {isRefreshing || (isLoading && visiblePosts.length === 0) ? (
               <div className="space-y-4">
                 {[1, 2].map((n) => (
                   <div

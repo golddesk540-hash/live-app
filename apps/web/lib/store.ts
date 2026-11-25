@@ -912,11 +912,11 @@ export async function purchaseStoreItem(params: {
   }
 
   const quantity = params.quantity === undefined ? 1 : Number(params.quantity);
-  if (!Number.isInteger(quantity) || quantity !== 1) {
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 100) {
     throw new StoreValidationError(
       400,
-      'INVALID_STORE_QUANTITY',
-      'Store item purchases currently require an integer quantity of 1 per transaction.'
+      'INVALID_QUANTITY',
+      'Store item purchases require a positive integer quantity between 1 and 100.'
     );
   }
 

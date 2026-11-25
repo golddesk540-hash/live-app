@@ -9,6 +9,8 @@ import '../../widgets/popo_card.dart';
 import '../../auth/auth_state.dart';
 import '../auth/login_screen.dart';
 import '../../services/notifications/notification_preferences_service.dart';
+import '../../api/api_config.dart';
+import '../../api/services/community_api_service.dart';
 
 /// Settings screen managing language preference, application information, and secure logout
 class SettingsScreen extends StatelessWidget {
@@ -234,7 +236,12 @@ class SettingsScreen extends StatelessWidget {
                         groupValue: currentLang,
                         activeColor: PopoTheme.primary,
                         onChanged: (val) {
-                          if (val != null) PopoStrings.setLanguage(val);
+                          if (val != null) {
+                            PopoStrings.setLanguage(val);
+                            if (ApiConfig.useFinalApi) {
+                              CommunityApiService.instance.updateUserSettings(language: val);
+                            }
+                          }
                         },
                       ),
                       RadioListTile<String>(
@@ -249,7 +256,12 @@ class SettingsScreen extends StatelessWidget {
                         groupValue: currentLang,
                         activeColor: PopoTheme.primary,
                         onChanged: (val) {
-                          if (val != null) PopoStrings.setLanguage(val);
+                          if (val != null) {
+                            PopoStrings.setLanguage(val);
+                            if (ApiConfig.useFinalApi) {
+                              CommunityApiService.instance.updateUserSettings(language: val);
+                            }
+                          }
                         },
                       ),
                     ],
@@ -263,6 +275,10 @@ class SettingsScreen extends StatelessWidget {
 
                 // Blocked Users Card (R4)
                 const _BlockedUsersCard(),
+                const SizedBox(height: 16),
+
+                // Help Center & Support Card
+                const _HelpCenterCard(),
                 const SizedBox(height: 16),
 
                 // App Info Card
@@ -284,6 +300,10 @@ class SettingsScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+                const SizedBox(height: 16),
+
+                // Close Account Section
+                const _CloseAccountCard(),
                 const SizedBox(height: 32),
 
                 // Logout Button
@@ -676,6 +696,240 @@ class _BlockedUsersCardState extends State<_BlockedUsersCard> {
             ),
             const Icon(Icons.arrow_forward_ios_rounded,
                 color: PopoTheme.textSecondary, size: 14),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HelpCenterCard extends StatelessWidget {
+  const _HelpCenterCard({Key? key}) : super(key: key);
+
+  void _openHelpSheet(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Container(
+        padding: const EdgeInsets.all(20),
+        decoration: const BoxDecoration(
+          color: Color(0xFF1B1829),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          border: Border(
+            top: BorderSide(color: Color(0x44FFB800), width: 1.5),
+          ),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 44,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.white24,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  children: const [
+                    Icon(Icons.help_outline_rounded, color: Color(0xFFFFB800), size: 22),
+                    SizedBox(width: 8),
+                    Text(
+                      'Help & Support Center',
+                      style: TextStyle(
+                        color: PopoTheme.textPrimary,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+                IconButton(
+                  icon: const Icon(Icons.close_rounded, color: PopoTheme.textSecondary),
+                  onPressed: () => Navigator.of(ctx).pop(),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Browse FAQs or open a support ticket to reach our 24/7 care team.',
+              style: TextStyle(color: PopoTheme.textSecondary, fontSize: 12),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: PopoTheme.primary,
+                foregroundColor: Colors.white,
+                minimumSize: const Size.fromHeight(44),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              ),
+              icon: const Icon(Icons.support_agent_rounded, size: 18),
+              label: const Text('Contact Official Support'),
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Support ticket system initialized.'),
+                    backgroundColor: PopoTheme.surface,
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: 16),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopoCard(
+      key: const Key('settings_help_center_card'),
+      padding: const EdgeInsets.all(16),
+      child: InkWell(
+        onTap: () => _openHelpSheet(context),
+        borderRadius: BorderRadius.circular(12),
+        child: Row(
+          children: const [
+            Icon(Icons.help_outline_rounded, color: Color(0xFFFFB800), size: 20),
+            SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Help & Customer Support',
+                    style: TextStyle(
+                      color: PopoTheme.textPrimary,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(height: 2),
+                  Text(
+                    'FAQs, tickets, and safety guidelines',
+                    style: TextStyle(
+                      color: PopoTheme.textSecondary,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.arrow_forward_ios_rounded, color: PopoTheme.textSecondary, size: 14),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CloseAccountCard extends StatelessWidget {
+  const _CloseAccountCard({Key? key}) : super(key: key);
+
+  void _confirmCloseAccount(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: PopoTheme.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: PopoTheme.danger),
+        ),
+        title: const Row(
+          children: [
+            Icon(Icons.warning_amber_rounded, color: PopoTheme.danger, size: 24),
+            SizedBox(width: 8),
+            Text(
+              'Close Account',
+              style: TextStyle(
+                color: PopoTheme.textPrimary,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ],
+        ),
+        content: const Text(
+          'Closing your account will soft-delete your profile and revoke all active sessions. Ledgers and transaction records will be retained in accordance with financial compliance regulations. Are you sure you wish to proceed?',
+          style: TextStyle(color: PopoTheme.textSecondary, fontSize: 13),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Cancel', style: TextStyle(color: PopoTheme.textSecondary)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: PopoTheme.danger,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            ),
+            onPressed: () async {
+              Navigator.of(ctx).pop();
+              if (ApiConfig.useFinalApi) {
+                await CommunityApiService.instance.closeAccount(reason: 'User confirmed closure in settings');
+              }
+              await AuthState.instance.logout();
+              if (context.mounted) {
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+                  (route) => false,
+                );
+              }
+            },
+            child: const Text('Confirm Closure'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopoCard(
+      key: const Key('settings_close_account_card'),
+      padding: const EdgeInsets.all(16),
+      child: InkWell(
+        onTap: () => _confirmCloseAccount(context),
+        borderRadius: BorderRadius.circular(12),
+        child: Row(
+          children: const [
+            Icon(Icons.person_off_outlined, color: PopoTheme.danger, size: 20),
+            SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Close Account',
+                    style: TextStyle(
+                      color: PopoTheme.danger,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(height: 2),
+                  Text(
+                    'Deactivate profile and revoke sessions',
+                    style: TextStyle(
+                      color: PopoTheme.textSecondary,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.arrow_forward_ios_rounded, color: PopoTheme.textSecondary, size: 14),
           ],
         ),
       ),

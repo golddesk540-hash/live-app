@@ -11,23 +11,19 @@ export async function POST(req: NextRequest) {
     const body = await req.json().catch(() => ({}));
     const authUser = await getAuthenticatedUser(req).catch(() => null);
 
-    const isDemo = req.nextUrl.searchParams.get('preview') === 'demo' || body.preview === 'demo';
-
-    // 1. Host Authentication & Resolution (Never trust client-supplied host ID when authenticated)
-    if (!authUser && !isDemo) {
+    // 1. Host Authentication & Resolution
+    if (!authUser) {
       return NextResponse.json(
         { success: false, error: 'Authentication required to create a party room.', code: 'UNAUTHORIZED' },
         { status: 401 }
       );
     }
 
-    if (authUser) {
-      assertAdult(authUser, 'create a Party room');
-    }
+    assertAdult(authUser, 'create a Party room');
 
-    const hostId = authUser ? authUser.id : 'demo-host-zara';
-    const hostNickname = authUser?.nickname || body.hostNickname || 'Zara Live';
-    const hostAvatar = authUser?.avatar_url || body.hostAvatar || '/assets/studio/host_zara_avatar.png';
+    const hostId = authUser.id;
+    const hostNickname = authUser.nickname || 'Host';
+    const hostAvatar = authUser.avatar_url || '/avatars/default.png';
 
     // 2. Validate Party Title
     let title = typeof body.title === 'string' ? body.title.trim() : '';

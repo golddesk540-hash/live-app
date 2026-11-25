@@ -54,6 +54,41 @@ class _CoinSellerScreenState extends State<CoinSellerScreen> with SingleTickerPr
     });
 
     try {
+      if (ApiConfig.useCommunityApi) {
+        final res = await CommunityApiService.instance.fetchCoinSeller();
+        if (res.isSuccess && res.data != null) {
+          final seller = res.data['coinSeller'] is Map<String, dynamic> ? res.data['coinSeller'] : null;
+          final balance = (seller?['sellerCoinBalance'] as num?)?.toInt() ?? 250000;
+          final comm = (seller?['commissionRate'] as num?)?.toDouble() ?? 8.0;
+          final salesCount = (seller?['totalSalesCount'] as num?)?.toInt() ?? 0;
+
+          final coinPkgs = DesignFixtures.coinPackages;
+          final pkgs = coinPkgs
+              .map((p) => {
+                    'packageId': p.id,
+                    'totalCoins': p.coins,
+                    'baseCoins': p.coins,
+                    'bonusCoins': 0,
+                    'priceAmount': p.priceUsd,
+                  })
+              .toList();
+
+          if (!mounted) return;
+          setState(() {
+            _sellerCoinBalance = balance;
+            _commissionRate = comm;
+            _totalSalesCount = salesCount;
+            _totalCoinsSold = salesCount * 10000;
+            _packages = pkgs;
+            if (_packages.isNotEmpty && _selectedPackageId == null) {
+              _selectedPackageId = _packages[0]['packageId']?.toString();
+            }
+            _isLoading = false;
+          });
+          return;
+        }
+      }
+
       if (DesignFixtures.isError) {
         throw const DesignFixtureException(
           message: 'Authorized coin seller directory offline [ERR_SELLER_503]',

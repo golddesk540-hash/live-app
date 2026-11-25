@@ -9,41 +9,22 @@ export async function GET(
 ) {
   try {
     const roomId = params.roomId;
-    let room: any = null;
+    const rows = await query(
+      `SELECT id, room_number, title, collage_url, current_members, max_members, max_seats, is_live, status, category, category_id, room_type, is_private, host_nickname, host_avatar, created_at
+       FROM popolive.party_rooms
+       WHERE room_number = $1 OR id::text = $1
+       LIMIT 1`,
+      [roomId]
+    );
 
-    try {
-      const rows = await query(
-        `SELECT id, room_number, title, collage_url, current_members, max_members, max_seats, is_live, status, category, category_id, room_type, is_private, host_nickname, host_avatar, created_at
-         FROM popolive.party_rooms
-         WHERE room_number = $1 OR id::text = $1
-         LIMIT 1`,
-        [roomId]
+    if (!rows || rows.length === 0) {
+      return NextResponse.json(
+        { success: false, error: 'Party room not found.' },
+        { status: 404 }
       );
-      if (rows && rows.length > 0) {
-        room = rows[0];
-      }
-    } catch (err) {
-      console.warn('DB party room fetch note:', err);
     }
 
-    if (!room) {
-      // Fallback demo room
-      room = {
-        id: 'party-demo',
-        room_number: roomId,
-        title: 'Friends Talk Party',
-        category: 'Chill & Chat',
-        category_id: 'chill_chat',
-        room_type: 'public',
-        is_private: false,
-        host_nickname: 'Zara Live',
-        host_avatar: '/assets/studio/host_zara_avatar.png',
-        max_seats: 9,
-        current_members: 1,
-        status: 'live',
-        created_at: new Date().toISOString(),
-      };
-    }
+    const room = rows[0];
 
     return NextResponse.json({
       success: true,

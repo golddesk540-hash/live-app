@@ -31,6 +31,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
     MessageStateManager.instance.addListener(_onStateChange);
     if (ApiConfig.useMessageApi) {
       MessageStateManager.instance.fetchLiveInbox();
+      MessageStateManager.instance.fetchLiveOfficialNotices();
     }
   }
 
@@ -52,13 +53,30 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
       backgroundColor: Colors.transparent,
       builder: (ctx) {
         return ContactPickerSheet(
-          onSelectUser: (user) {
-            final thread = MessageStateManager.instance.getOrCreateThread(user);
-            Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => ChatThreadScreen(threadId: thread.threadId),
-              ),
-            );
+          onSelectUser: (user) async {
+            try {
+              final thread = await MessageStateManager.instance.openLiveThread(
+                user.userId,
+                nickname: user.nickname,
+                avatar: user.avatarUrl,
+              );
+              if (thread != null && mounted) {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => ChatThreadScreen(threadId: thread.threadId),
+                  ),
+                );
+              }
+            } catch (e) {
+              if (mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Failed to open conversation: $e'),
+                    backgroundColor: Colors.redAccent,
+                  ),
+                );
+              }
+            }
           },
         );
       },
@@ -138,16 +156,34 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      onPressed: () {
+                      onPressed: () async {
                         Navigator.of(ctx).pop();
-                        final thread = MessageStateManager.instance
-                            .getOrCreateThread(user);
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                ChatThreadScreen(threadId: thread.threadId),
-                          ),
-                        );
+                        try {
+                          final thread = await MessageStateManager.instance
+                              .openLiveThread(
+                            user.userId,
+                            nickname: user.nickname,
+                            avatar: user.avatarUrl,
+                          );
+                          if (thread != null && mounted) {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    ChatThreadScreen(threadId: thread.threadId),
+                              ),
+                            );
+                          }
+                        } catch (e) {
+                          if (mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content:
+                                    Text('Failed to open conversation: $e'),
+                                backgroundColor: Colors.redAccent,
+                              ),
+                            );
+                          }
+                        }
                       },
                       child: const Text(
                         'Direct Message',
@@ -202,8 +238,29 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // 1. Error state handling
-    if (DesignFixtures.isError) {
+    final state = MessageStateManager.instance;
+
+    // 1. Live API Error State
+    if (ApiConfig.useMessageApi && state.inboxError != null) {
+      return Scaffold(
+        backgroundColor: PopoTheme.background,
+        appBar: _buildHeader(),
+        body: Center(
+          child: PopoErrorState(
+            key: const Key('message_error_state'),
+            title: 'Failed to load conversations',
+            message: state.inboxError!,
+            retryText: 'Retry',
+            onRetry: () {
+              state.fetchLiveInbox();
+            },
+          ),
+        ),
+      );
+    }
+
+    // 2. Fixture Error state handling (when not using API)
+    if (!ApiConfig.useMessageApi && DesignFixtures.isError) {
       return Scaffold(
         backgroundColor: PopoTheme.background,
         appBar: _buildHeader(),
@@ -223,8 +280,8 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
       );
     }
 
-    // 2. Empty state handling
-    if (DesignFixtures.isEmpty) {
+    // 3. Fixture Empty state handling (when not using API)
+    if (!ApiConfig.useMessageApi && DesignFixtures.isEmpty) {
       return Scaffold(
         backgroundColor: PopoTheme.background,
         appBar: _buildHeader(),
@@ -242,7 +299,6 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
       );
     }
 
-    final state = MessageStateManager.instance;
     final allThreads = state.threads;
     final fixtureUsers = DesignFixtures.userProfiles;
 
@@ -270,9 +326,14 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
         child: RefreshIndicator(
           color: PopoTheme.primary,
           onRefresh: () async {
-            setState(() {
-              MessageStateManager.instance.resetToFixtures();
-            });
+            if (ApiConfig.useMessageApi) {
+              await MessageStateManager.instance.fetchLiveInbox();
+              await MessageStateManager.instance.fetchLiveOfficialNotices();
+            } else {
+              setState(() {
+                MessageStateManager.instance.resetToFixtures();
+              });
+            }
           },
           child: ListView(
             padding: const EdgeInsets.symmetric(vertical: 8),
@@ -345,13 +406,22 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                 const SizedBox(height: 6),
 
                 // Recent Chats List
-                if (filteredThreads.isEmpty) ...[
+                if (state.isLoadingInbox && filteredThreads.isEmpty) ...[
                   const Padding(
-                    padding: EdgeInsets.all(24),
+                    padding: EdgeInsets.all(40),
+                    child: Center(
+                      child: CircularProgressIndicator(color: PopoTheme.primary),
+                    ),
+                  ),
+                ] else if (filteredThreads.isEmpty) ...[
+                  Padding(
+                    padding: const EdgeInsets.all(24),
                     child: Center(
                       child: Text(
-                        'No matching chat conversations found',
-                        style: TextStyle(
+                        _searchQuery.isNotEmpty
+                            ? 'No matching chat conversations found'
+                            : 'No conversations yet',
+                        style: const TextStyle(
                           color: PopoTheme.textSecondary,
                           fontSize: 13,
                         ),
@@ -695,7 +765,11 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                                   ),
                                   const Spacer(),
                                   Text(
-                                    notice.timestamp,
+                                    (ApiConfig.useMessageApi &&
+                                            state.getCategoryLatestTime(title) !=
+                                                null)
+                                        ? state.getCategoryLatestTime(title)!
+                                        : (ApiConfig.useMessageApi ? '' : notice.timestamp),
                                     style: const TextStyle(
                                       color: PopoTheme.textSecondary,
                                       fontSize: 11,
@@ -708,7 +782,15 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                                 children: [
                                   Expanded(
                                     child: Text(
-                                      notice.preview,
+                                      (ApiConfig.useMessageApi &&
+                                              state.getCategoryLatestNotice(
+                                                      title) !=
+                                                  null)
+                                          ? state.getCategoryLatestNotice(
+                                              title)!
+                                          : (ApiConfig.useMessageApi
+                                              ? 'No new notices'
+                                              : notice.preview),
                                       style: const TextStyle(
                                         color: PopoTheme.textSecondary,
                                         fontSize: 12,

@@ -4,6 +4,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { getAuthenticatedUser } from '@/lib/auth';
 import { query } from '@/lib/db';
+import { storageService } from '@/lib/storageService';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,6 +33,15 @@ export async function POST(req: NextRequest) {
       const formData = await req.formData().catch(() => null);
       if (!formData) {
         return NextResponse.json({ success: false, error: 'No form data submitted.' }, { status: 400 });
+      }
+
+      // Prevent unauthorized modification of another user's cover
+      const targetUserId = formData.get('userId') as string | null;
+      if (targetUserId && targetUserId !== user.id) {
+        return NextResponse.json(
+          { success: false, error: 'Forbidden: You cannot modify another user\'s profile media.', code: 'FORBIDDEN' },
+          { status: 403 }
+        );
       }
 
       const file = formData.get('file') as File | null;
@@ -69,6 +79,14 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ success: false, error: 'Missing imageBase64 in request body.' }, { status: 400 });
       }
 
+      // Prevent unauthorized modification of another user's cover
+      if (body.userId && body.userId !== user.id) {
+        return NextResponse.json(
+          { success: false, error: 'Forbidden: You cannot modify another user\'s profile media.', code: 'FORBIDDEN' },
+          { status: 403 }
+        );
+      }
+
       const base64Data = body.imageBase64;
       const matches = base64Data.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
       if (!matches) {
@@ -101,6 +119,15 @@ export async function POST(req: NextRequest) {
 
     if (!buffer || buffer.length === 0) {
       return NextResponse.json({ success: false, error: 'Empty file payload.' }, { status: 400 });
+    }
+
+    // Inspect magic bytes for deep MIME verification
+    const sniffedMime = storageService.detectMimeType(buffer);
+    if (!sniffedMime) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid image content. Magic bytes signature does not match JPEG, PNG, or WebP.' },
+        { status: 400 }
+      );
     }
 
     // Save to disk in public/uploads/covers/

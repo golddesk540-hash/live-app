@@ -268,6 +268,34 @@ async function validateDatabaseSchema(client, schemaName = 'popolive') {
   return result;
 }
 
+function getPoolConfig(connectionString, nodeEnv = process.env.NODE_ENV || 'development') {
+  const isSsl =
+    connectionString.includes('sslmode=require') ||
+    connectionString.includes('ssl=true') ||
+    process.env.DB_SSL === 'true' ||
+    nodeEnv === 'production' ||
+    nodeEnv === 'staging';
+
+  const isLocal =
+    connectionString.includes('127.0.0.1') ||
+    connectionString.includes('localhost');
+
+  const poolConfig = {
+    connectionString,
+    max: 5,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 5000,
+  };
+
+  if (isSsl && !isLocal) {
+    poolConfig.ssl = {
+      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED === 'true',
+    };
+  }
+
+  return poolConfig;
+}
+
 /**
  * Migration Runner Main Function
  */
@@ -289,12 +317,8 @@ async function run(options = {}) {
   console.log(`Execution:   ${isStatusOnly ? 'STATUS INVENTORY' : isVerifyOnly ? 'VALIDATE ONLY' : isDryRun ? 'DRY RUN' : 'APPLY MIGRATIONS + VALIDATE'}`);
   console.log('======================================================================\n');
 
-  const pool = new Pool({
-    connectionString,
-    max: 5,
-    idleTimeoutMillis: 30000,
-    connectionTimeoutMillis: 5000,
-  });
+  const poolConfig = getPoolConfig(connectionString, nodeEnv);
+  const pool = new Pool(poolConfig);
 
   const client = await pool.connect();
 
@@ -470,4 +494,5 @@ module.exports = {
   validateDatabaseSchema,
   sanitizeConnectionString,
   computeChecksum,
+  getPoolConfig,
 };

@@ -528,14 +528,7 @@ export default function GiftCatalogScreen() {
               )}
             </button>
 
-            {/* Admin link */}
-            <Link
-              href="/admin/gifts"
-              className="hidden sm:inline-flex items-center gap-1 rounded-full bg-[#1f0d42] border border-[#3e1f73] px-2.5 py-1.5 text-[11px] font-semibold text-purple-200 hover:border-pink-400 transition-colors"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-pink-400" />
-              <span>{t.adminLink}</span>
-            </Link>
+
           </div>
         </header>
 
@@ -868,14 +861,7 @@ export default function GiftCatalogScreen() {
               <Wallet className="w-3.5 h-3.5" />
               <span>{t.walletLink}</span>
             </Link>
-            <span className="text-purple-700">•</span>
-            <Link
-              href="/admin/gifts"
-              className="inline-flex items-center gap-1 text-purple-300 hover:text-pink-300 transition-colors"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>{t.adminLink}</span>
-            </Link>
+
           </div>
         </footer>
       </div>

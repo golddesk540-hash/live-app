@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'vip_history_screen.dart';
+import '../../api/api_config.dart';
+import '../../api/services/vip_api_service.dart';
 import '../../design/design_fixtures.dart';
 
 /// ============================================================================
@@ -71,6 +73,109 @@ class _VipMembershipScreenState extends State<VipMembershipScreen> {
   Future<void> _loadData() async {
     setState(() => _loading = true);
     try {
+      if (ApiConfig.useVipApi) {
+        final plansRes = await VipApiService.instance.fetchVipPlans();
+        final activeRes = await VipApiService.instance.fetchActiveVip();
+
+        if (plansRes.isSuccess && plansRes.data != null) {
+          final data = plansRes.data;
+          final rawPlans = (data is Map && data['plans'] is List)
+              ? (data['plans'] as List)
+              : <dynamic>[];
+          final rawProviders = (data is Map && data['providers'] is List)
+              ? (data['providers'] as List)
+              : <dynamic>[];
+
+          final mappedPlans = rawPlans.map<Map<String, dynamic>>((p) {
+            final m = p as Map<String, dynamic>;
+            final benefitsList = <Map<String, dynamic>>[];
+            if (m['benefitKeys'] is List) {
+              for (final k in m['benefitKeys']) {
+                benefitsList.add({
+                  'title': k.toString().replaceAll('_', ' ').toUpperCase(),
+                  'description': 'VIP Privilege',
+                  'icon': 'star',
+                });
+              }
+            }
+            return {
+              'planId': m['planId'] ?? m['id'] ?? '',
+              'name': m['planName'] ?? m['name'] ?? 'VIP Plan',
+              'planName': m['planName'] ?? m['name'] ?? 'VIP Plan',
+              'tierLevel': m['vipLevel'] ?? 1,
+              'price': (m['priceAmount'] is num) ? (m['priceAmount'] as num).toDouble() : 0.0,
+              'coinPrice': (m['coinPrice'] is num) ? (m['coinPrice'] as num).toInt() : 0,
+              'durationDays': (m['durationDays'] is num) ? (m['durationDays'] as num).toInt() : 30,
+              'isPopular': m['isPopular'] == true,
+              'badgeLabel': m['badgeLabel'] ?? 'VIP',
+              'allowCoinPurchase': m['allowCoinPurchase'] == true,
+              'benefits': benefitsList.isNotEmpty
+                  ? benefitsList
+                  : [
+                      {
+                        'title': 'VIP Privileges',
+                        'description': 'Exclusive perks and special badges',
+                        'icon': 'star'
+                      }
+                    ],
+            };
+          }).toList();
+
+          Map<String, dynamic>? mappedProfile;
+          if (activeRes.isSuccess && activeRes.data != null) {
+            final aData = activeRes.data is Map ? activeRes.data as Map : {};
+            final vipObj = (aData['vip'] is Map
+                ? aData['vip']
+                : (aData['membership'] is Map ? aData['membership'] : aData)) as Map<String, dynamic>;
+            final isActive = vipObj['isActive'] == true || vipObj['hasActiveVip'] == true;
+            mappedProfile = {
+              'hasActiveVip': isActive,
+              'planName': vipObj['planName'] ?? (isActive ? 'VIP Active' : 'Standard'),
+              'badgeLabel': vipObj['badgeLabel'] ?? (isActive ? 'VIP' : 'Standard'),
+              'expiryDate': vipObj['expiryDate'] ?? vipObj['expiresAt'],
+              'daysRemaining': vipObj['daysRemaining'] ?? 0,
+              'progressPercentage': 1.0,
+              'status': isActive ? 'Active' : (vipObj['status'] ?? 'None'),
+              'membershipId': vipObj['membershipId'],
+            };
+          } else {
+            mappedProfile = {
+              'hasActiveVip': false,
+              'planName': null,
+              'badgeLabel': 'None',
+              'status': 'none',
+              'daysRemaining': 0,
+            };
+          }
+
+          if (!mounted) return;
+          setState(() {
+            _plans = mappedPlans;
+            _providers = rawProviders
+                .map<Map<String, dynamic>>((pr) => Map<String, dynamic>.from(pr as Map))
+                .toList();
+            _vipProfile = mappedProfile;
+            if (_plans.isNotEmpty && _selectedPlanId == null) {
+              _selectedPlanId = _plans.first['planId'];
+            }
+            _loading = false;
+          });
+          return;
+        } else {
+          if (!mounted) return;
+          setState(() {
+            _plans = [];
+            _vipProfile = {'hasActiveVip': false, 'status': 'none', 'daysRemaining': 0};
+            _loading = false;
+            if (!plansRes.isSuccess) {
+              _bannerIsErr = true;
+              _bannerMsg = plansRes.error?.message ?? 'Failed to load VIP plans from server';
+            }
+          });
+          return;
+        }
+      }
+
       if (DesignFixtures.isError) {
         throw const DesignFixtureException(
           message:
@@ -213,6 +318,29 @@ class _VipMembershipScreenState extends State<VipMembershipScreen> {
       _bannerMsg = null;
     });
     try {
+      if (ApiConfig.useVipApi) {
+        final subRes = await VipApiService.instance.subscribeVipPlan(
+          plan['planId'].toString(),
+          idempotencyKey: 'mob_vip_${DateTime.now().millisecondsSinceEpoch}',
+        );
+        if (!mounted) return;
+        if (!subRes.isSuccess || subRes.data?['success'] != true) {
+          setState(() {
+            _bannerIsErr = true;
+            _bannerMsg = subRes.error?.message ?? subRes.data?['error'] ?? 'VIP Subscription failed';
+            _busy = false;
+          });
+          return;
+        }
+        setState(() {
+          _bannerIsErr = false;
+          _bannerMsg = 'VIP activated successfully!';
+          _busy = false;
+        });
+        await _loadData();
+        return;
+      }
+
       final path =
           orderType == 'renewal' ? '/api/vip/renew' : '/api/vip/purchase';
       final res = await http.post(

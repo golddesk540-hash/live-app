@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../../api/api_config.dart';
 import '../../design/design_fixtures.dart';
 
 /// Single comment on a Square post
@@ -61,7 +62,7 @@ class SquareStateManager extends ChangeNotifier {
   void resetToFixtures() {
     _posts.clear();
 
-    if (DesignFixtures.isError || DesignFixtures.isEmpty) {
+    if (ApiConfig.useMessageApi || DesignFixtures.isError || DesignFixtures.isEmpty) {
       notifyListeners();
       return;
     }

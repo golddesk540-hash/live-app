@@ -75,6 +75,7 @@ export async function GET(req: NextRequest) {
                   ) as is_read
            FROM popolive.system_notices sn
            WHERE sn.category = ANY($2)
+             AND (sn.target_user_id IS NULL OR sn.target_user_id = $1)
            ORDER BY sn.created_at DESC
            LIMIT 1`,
           [user.id, cat.dbCategories]
@@ -85,6 +86,7 @@ export async function GET(req: NextRequest) {
           `SELECT COUNT(*) as count
            FROM popolive.system_notices sn
            WHERE sn.category = ANY($2)
+             AND (sn.target_user_id IS NULL OR sn.target_user_id = $1)
              AND NOT EXISTS (
                SELECT 1 FROM popolive.user_notice_reads unr 
                WHERE unr.notice_id = sn.id AND unr.user_id = $1

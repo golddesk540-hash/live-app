@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../api/api_config.dart';
+import '../../api/services/community_api_service.dart';
 import '../../design/design_fixtures.dart';
 import '../../widgets/popo_error_state.dart';
 import '../../widgets/popo_empty_state.dart';
 
 /// Popo Live — Section 5 (R3) Fan Club Screen
 /// Displays Fan Club header, join/leave controls, member list, and fan club badge.
-/// All state mutations update DesignFixtures state only.
 class FanClubScreen extends StatefulWidget {
   const FanClubScreen({super.key});
 
@@ -16,6 +17,66 @@ class FanClubScreen extends StatefulWidget {
 class _FanClubScreenState extends State<FanClubScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _selectedClubId = 'club_amina';
+  bool _isLoading = false;
+  String? _apiError;
+  List<FixtureFanClub> _liveClubs = [];
+
+  @override
+  void initState() {
+    super.initState();
+    if (ApiConfig.useCommunityApi) {
+      _loadLiveClubs();
+    }
+  }
+
+  Future<void> _loadLiveClubs() async {
+    setState(() {
+      _isLoading = true;
+      _apiError = null;
+    });
+
+    try {
+      final res = await CommunityApiService.instance.fetchFanClubs();
+      if (res.isSuccess && res.data != null) {
+        final data = res.data;
+        final rawClubs = (data is Map && (data['clubs'] is List || data['fanClubs'] is List))
+            ? ((data['clubs'] ?? data['fanClubs']) as List)
+            : [];
+        setState(() {
+          _liveClubs = rawClubs.map((r) => FixtureFanClub(
+            id: r['clubId'] ?? r['id'] ?? '',
+            name: r['name'] ?? '',
+            hostName: r['hostNickname'] ?? 'Host',
+            hostAvatar: r['hostAvatarUrl'] ?? '',
+            memberCount: r['memberCount'] ?? 0,
+            badgeLabel: r['badgeLabel'] ?? '',
+            badgeIcon: '⭐',
+            description: r['description'] ?? '',
+            accentTone: r['accentTone'] ?? 'gold',
+            coverImage: r['coverImageUrl'] ?? '',
+            clubLevel: r['clubLevel'] ?? 1,
+            isJoined: r['isJoined'] ?? false,
+            rules: const ['Be respectful', 'Active engagement'],
+            members: const [],
+          )).toList();
+          if (_liveClubs.isNotEmpty) {
+            _selectedClubId = _liveClubs.first.id;
+          }
+          _isLoading = false;
+        });
+      } else {
+        setState(() {
+          _apiError = res.error?.message ?? 'Failed to load fan clubs';
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      setState(() {
+        _apiError = e.toString();
+        _isLoading = false;
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -23,7 +84,60 @@ class _FanClubScreenState extends State<FanClubScreen> {
     super.dispose();
   }
 
-  void _toggleJoin(FixtureFanClub club) {
+  Future<void> _toggleJoin(FixtureFanClub club) async {
+    if (ApiConfig.useCommunityApi) {
+      final isCurrentlyJoined = club.isJoined;
+      final res = isCurrentlyJoined
+          ? await CommunityApiService.instance.leaveFanClub(club.id)
+          : await CommunityApiService.instance.joinFanClub(club.id);
+
+      if (res.isSuccess) {
+        final willBeJoined = !isCurrentlyJoined;
+        setState(() {
+          final idx = _liveClubs.indexWhere((c) => c.id == club.id);
+          if (idx != -1) {
+            _liveClubs[idx] = FixtureFanClub(
+              id: club.id,
+              name: club.name,
+              hostName: club.hostName,
+              hostAvatar: club.hostAvatar,
+              memberCount: club.memberCount + (willBeJoined ? 1 : -1),
+              badgeLabel: club.badgeLabel,
+              badgeIcon: club.badgeIcon,
+              description: club.description,
+              accentTone: club.accentTone,
+              coverImage: club.coverImage,
+              clubLevel: club.clubLevel,
+              isJoined: willBeJoined,
+              rules: club.rules,
+              members: club.members,
+            );
+          }
+        });
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              willBeJoined
+                  ? 'Joined ${club.name}! Fan club badge unlocked.'
+                  : 'Left ${club.name}.',
+            ),
+            backgroundColor: willBeJoined ? const Color(0xFF00E676) : const Color(0xFF1F0E3D),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      } else {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(res.error?.message ?? 'Failed to update membership'),
+            backgroundColor: Colors.redAccent,
+          ),
+        );
+      }
+      return;
+    }
+
     final willBeJoined = DesignFixtures.toggleFanClubMembership(club.id);
     setState(() {});
     ScaffoldMessenger.of(context).showSnackBar(
@@ -51,8 +165,35 @@ class _FanClubScreenState extends State<FanClubScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (ApiConfig.useCommunityApi && _isLoading) {
+      return const Scaffold(
+        backgroundColor: Color(0xFF0D041C),
+        body: Center(
+          child: CircularProgressIndicator(color: Color(0xFFFF2D55)),
+        ),
+      );
+    }
+    if (ApiConfig.useCommunityApi && _apiError != null) {
+      return Scaffold(
+        backgroundColor: const Color(0xFF0D041C),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF120624),
+          title: const Text('Fan Club',
+              style: TextStyle(fontWeight: FontWeight.w800, color: Colors.white)),
+        ),
+        body: Center(
+          child: PopoErrorState(
+            title: 'Failed to load Fan Clubs',
+            message: _apiError!,
+            retryText: 'Retry',
+            onRetry: _loadLiveClubs,
+          ),
+        ),
+      );
+    }
+
     // 1. Error state handling
-    if (DesignFixtures.isError) {
+    if (!ApiConfig.useCommunityApi && DesignFixtures.isError) {
       return Scaffold(
         backgroundColor: const Color(0xFF0D041C),
         appBar: AppBar(
@@ -72,10 +213,10 @@ class _FanClubScreenState extends State<FanClubScreen> {
       );
     }
 
-    final clubs = DesignFixtures.fanClubs;
+    final clubs = ApiConfig.useCommunityApi ? _liveClubs : DesignFixtures.fanClubs;
 
     // 2. Empty state handling
-    if (DesignFixtures.isEmpty || clubs.isEmpty) {
+    if ((!ApiConfig.useCommunityApi && DesignFixtures.isEmpty) || clubs.isEmpty) {
       return Scaffold(
         backgroundColor: const Color(0xFF0D041C),
         appBar: AppBar(

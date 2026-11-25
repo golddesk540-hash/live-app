@@ -42,6 +42,7 @@ import {
   isIpWhitelisted,
   verify2FACode,
 } from './adminDeskAuth';
+import { kycPayoutService, kycProvider } from '../kycPayout';
 
 export class AdminDeskService {
   private adminUsers: Map<string, AdminUser> = new Map();
@@ -127,8 +128,8 @@ export class AdminDeskService {
         poppoId: '7001001',
         email: 'user1@example.com',
         phone: '+923001234567',
-        nickname: 'Zara Star Host',
-        avatarUrl: '/avatars/zara.png',
+        nickname: 'Broadcaster Star 101',
+        avatarUrl: '/avatars/streamer.png',
         gender: 'female',
         status: 'active',
         hostLevel: 45,
@@ -172,7 +173,7 @@ export class AdminDeskService {
       roomId: 'room-live-101',
       title: 'Late Night Singing Party 🎤',
       hostId: 'user-p8-001',
-      hostNickname: 'Zara Star Host',
+      hostNickname: 'Broadcaster Star 101',
       category: 'music',
       status: 'live',
       viewerCount: 245,
@@ -252,7 +253,7 @@ export class AdminDeskService {
     this.kycQueue.set('kyc-sub-701', {
       id: 'kyc-sub-701',
       userId: 'user-p8-001',
-      userName: 'Zara Khan',
+      userName: 'Applicant 701',
       documentType: 'passport',
       status: 'pending',
       submittedAt: '2026-02-10T08:00:00Z',
@@ -760,15 +761,36 @@ export class AdminDeskService {
     return vip;
   }
 
-  public approveWithdrawal(
+  public isRealAdmin(): boolean {
+    return process.env.USE_REAL_ADMIN === 'true';
+  }
+
+  public async approveWithdrawal(
     actor: AdminJwtPayload,
     withdrawalId: string,
     ipAddress?: string
-  ): any {
+  ): Promise<any> {
     if (!hasPermission(actor.role, 'withdrawals:moderate')) {
       throw new Error('FORBIDDEN: Insufficient permissions to approve withdrawals');
     }
-    const wth = this.withdrawals.get(withdrawalId);
+    let wth = this.withdrawals.get(withdrawalId);
+    if (!wth) {
+      const kycWth = kycPayoutService.getMockWithdrawals().find(
+        (w) => w.id === withdrawalId || w.withdrawalReference === withdrawalId
+      );
+      if (kycWth) {
+        wth = {
+          id: kycWth.id,
+          withdrawalRef: kycWth.withdrawalReference,
+          userId: kycWth.userId,
+          amountPoints: kycWth.coinsAmount,
+          payoutAmountUsd: kycWth.fiatAmount,
+          status: kycWth.status,
+          createdAt: kycWth.createdAt,
+        };
+        this.withdrawals.set(withdrawalId, wth);
+      }
+    }
     if (!wth) {
       throw new Error(`WITHDRAWAL_NOT_FOUND: Withdrawal ${withdrawalId} not found`);
     }
@@ -777,6 +799,11 @@ export class AdminDeskService {
     wth.status = 'paid';
     wth.approvedAt = new Date().toISOString();
     wth.approvedBy = actor.email;
+
+    // Trigger payout service approval
+    try {
+      await kycPayoutService.approveWithdrawal(wth.withdrawalRef || wth.id, actor.sub);
+    } catch (_) {}
 
     this.logAudit(
       'WITHDRAWAL_APPROVED_AND_PAID',
@@ -792,16 +819,33 @@ export class AdminDeskService {
     return wth;
   }
 
-  public rejectWithdrawal(
+  public async rejectWithdrawal(
     actor: AdminJwtPayload,
     withdrawalId: string,
     reason: string,
     ipAddress?: string
-  ): any {
+  ): Promise<any> {
     if (!hasPermission(actor.role, 'withdrawals:moderate')) {
       throw new Error('FORBIDDEN: Insufficient permissions to reject withdrawals');
     }
-    const wth = this.withdrawals.get(withdrawalId);
+    let wth = this.withdrawals.get(withdrawalId);
+    if (!wth) {
+      const kycWth = kycPayoutService.getMockWithdrawals().find(
+        (w) => w.id === withdrawalId || w.withdrawalReference === withdrawalId
+      );
+      if (kycWth) {
+        wth = {
+          id: kycWth.id,
+          withdrawalRef: kycWth.withdrawalReference,
+          userId: kycWth.userId,
+          amountPoints: kycWth.coinsAmount,
+          payoutAmountUsd: kycWth.fiatAmount,
+          status: kycWth.status,
+          createdAt: kycWth.createdAt,
+        };
+        this.withdrawals.set(withdrawalId, wth);
+      }
+    }
     if (!wth) {
       throw new Error(`WITHDRAWAL_NOT_FOUND: Withdrawal ${withdrawalId} not found`);
     }
@@ -811,6 +855,11 @@ export class AdminDeskService {
     wth.rejectedAt = new Date().toISOString();
     wth.rejectedBy = actor.email;
     wth.rejectionReason = reason;
+
+    // Trigger payout service rejection & atomic refund
+    try {
+      await kycPayoutService.rejectWithdrawal(wth.withdrawalRef || wth.id, actor.sub, reason);
+    } catch (_) {}
 
     // Atomic ledger refund is triggered for the rejected points
     this.logAudit(
@@ -989,7 +1038,21 @@ export class AdminDeskService {
     if (!hasPermission(actor.role, 'kyc:moderate')) {
       throw new Error('FORBIDDEN: Insufficient permissions to moderate KYC');
     }
-    const submission = this.kycQueue.get(submissionId);
+    let submission = this.kycQueue.get(submissionId);
+    if (!submission) {
+      const kycRec = kycPayoutService.getMockKyc(submissionId);
+      if (kycRec) {
+        submission = {
+          id: submissionId,
+          userId: kycRec.userId,
+          userName: kycRec.legalName || 'Verified Host',
+          documentType: 'national_id',
+          status: 'pending',
+          submittedAt: kycRec.createdAt,
+        };
+        this.kycQueue.set(submissionId, submission);
+      }
+    }
     if (!submission) {
       throw new Error(`KYC_NOT_FOUND: Submission ${submissionId} not found`);
     }
@@ -998,6 +1061,23 @@ export class AdminDeskService {
     submission.status = 'approved';
     submission.reviewedAt = new Date().toISOString();
     submission.reviewedBy = actor.email;
+
+    // Trigger kyc verification passed
+    kycPayoutService.handleKycWebhook({
+      eventId: `admin_approve_${Date.now()}`,
+      userId: submission.userId,
+      verificationId: `ver_admin_${Date.now()}`,
+      eventType: 'verification.passed',
+      legalName: submission.userName,
+      documentCountry: 'PK',
+      signature: kycProvider.computeWebhookSignature({
+        eventId: `admin_approve_${Date.now()}`,
+        userId: submission.userId,
+        verificationId: `ver_admin_${Date.now()}`,
+        eventType: 'verification.passed',
+      }),
+      timestamp: new Date().toISOString(),
+    }).catch?.(() => {});
 
     this.logAudit(
       'KYC_SUBMISSION_APPROVED',
@@ -1022,7 +1102,21 @@ export class AdminDeskService {
     if (!hasPermission(actor.role, 'kyc:moderate')) {
       throw new Error('FORBIDDEN: Insufficient permissions to moderate KYC');
     }
-    const submission = this.kycQueue.get(submissionId);
+    let submission = this.kycQueue.get(submissionId);
+    if (!submission) {
+      const kycRec = kycPayoutService.getMockKyc(submissionId);
+      if (kycRec) {
+        submission = {
+          id: submissionId,
+          userId: kycRec.userId,
+          userName: kycRec.legalName || 'Verified Host',
+          documentType: 'national_id',
+          status: 'pending',
+          submittedAt: kycRec.createdAt,
+        };
+        this.kycQueue.set(submissionId, submission);
+      }
+    }
     if (!submission) {
       throw new Error(`KYC_NOT_FOUND: Submission ${submissionId} not found`);
     }
@@ -1032,6 +1126,22 @@ export class AdminDeskService {
     submission.reviewedAt = new Date().toISOString();
     submission.reviewedBy = actor.email;
     submission.rejectionReason = reason;
+
+    // Trigger kyc verification failed
+    kycPayoutService.handleKycWebhook({
+      eventId: `admin_reject_${Date.now()}`,
+      userId: submission.userId,
+      verificationId: `ver_admin_${Date.now()}`,
+      eventType: 'verification.failed',
+      rejectionReason: reason,
+      signature: kycProvider.computeWebhookSignature({
+        eventId: `admin_reject_${Date.now()}`,
+        userId: submission.userId,
+        verificationId: `ver_admin_${Date.now()}`,
+        eventType: 'verification.failed',
+      }),
+      timestamp: new Date().toISOString(),
+    }).catch?.(() => {});
 
     this.logAudit(
       'KYC_SUBMISSION_REJECTED',

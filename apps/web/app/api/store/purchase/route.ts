@@ -26,11 +26,12 @@ export async function POST(req: NextRequest) {
 
     const idempotencyKey =
       req.headers.get('x-idempotency-key') ||
+      req.headers.get('idempotency-key') ||
       (typeof body.idempotencyKey === 'string' ? body.idempotencyKey : null);
 
     const result = await purchaseStoreItem({
       userId: scope.targetUserId,
-      itemId: String(body.itemId || ''),
+      itemId: String(body.itemId || body.productId || ''),
       quantity: body.quantity,
       idempotencyKey,
       actorId: scope.actor.actorId,

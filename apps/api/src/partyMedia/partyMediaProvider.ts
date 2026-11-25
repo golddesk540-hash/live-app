@@ -10,6 +10,7 @@
  */
 
 import crypto from 'crypto';
+import { RtcTokenBuilder, RtcRole } from 'agora-token';
 import {
   PartyParticipantRole,
   PartyAudioPermissions,
@@ -165,21 +166,104 @@ export class PartyMediaProviderService {
     this.closedRooms.add(roomId);
   }
 
+  private processedEventIds: Set<string> = new Set();
+
+  public isDuplicateEvent(eventId: string): boolean {
+    if (!eventId) return false;
+    return this.processedEventIds.has(eventId);
+  }
+
+  public markEventProcessed(eventId: string): void {
+    if (!eventId) return;
+    this.processedEventIds.add(eventId);
+    if (this.processedEventIds.size > 5000) {
+      const iter = this.processedEventIds.values();
+      for (let i = 0; i < 1000; i++) {
+        const val = iter.next().value;
+        if (val) this.processedEventIds.delete(val);
+      }
+    }
+  }
+
+  /**
+   * Generates cryptographically signed Agora RTC token for 9-seat party voice room
+   */
+  public generateAgoraRtcToken(
+    channelName: string,
+    uid: number,
+    role: 'publisher' | 'subscriber' = 'subscriber',
+    expireTimeInSeconds = 3600
+  ): { success: boolean; token?: string; appId?: string; error?: string; code?: string } {
+    const appId = process.env.AGORA_PARTY_APP_ID || process.env.AGORA_APP_ID || '';
+    const appCert = process.env.AGORA_PARTY_CERTIFICATE || process.env.AGORA_APP_CERTIFICATE || '';
+
+    if (!appId || !appCert || !/^[a-fA-F0-9]{32}$/.test(appId) || !/^[a-fA-F0-9]{32}$/.test(appCert)) {
+      if (this.isRealPartyMediaEnabled()) {
+        return {
+          success: false,
+          error: 'Invalid or missing Agora credentials for real party media.',
+          code: 'INVALID_CREDENTIALS',
+        };
+      }
+      return {
+        success: true,
+        appId: appId || 'agora_dev_appid_pending',
+        token: `rtc_token_preview_${channelName}_${uid}`,
+      };
+    }
+
+    try {
+      const currentTimestamp = Math.floor(Date.now() / 1000);
+      const privilegeExpiredTs = currentTimestamp + expireTimeInSeconds;
+      const rtcRole = role === 'publisher' ? RtcRole.PUBLISHER : RtcRole.SUBSCRIBER;
+
+      const token = RtcTokenBuilder.buildTokenWithUid(
+        appId,
+        appCert,
+        channelName,
+        uid,
+        rtcRole,
+        privilegeExpiredTs,
+        privilegeExpiredTs
+      );
+
+      return {
+        success: true,
+        appId,
+        token,
+      };
+    } catch (err: any) {
+      return {
+        success: false,
+        error: `Failed to build Agora token: ${err.message}`,
+        code: 'TOKEN_BUILD_ERROR',
+      };
+    }
+  }
+
   /**
    * Inbound Webhook Signature Verification
    */
   public verifyWebhookSignature(payloadString: string, signatureHeader?: string | null): boolean {
     if (!signatureHeader) return false;
+    const secret =
+      process.env.AGORA_WEBHOOK_SECRET ||
+      process.env.PARTY_WEBHOOK_SECRET ||
+      PARTY_WEBHOOK_SECRET;
     const expected = crypto
-      .createHmac('sha256', PARTY_WEBHOOK_SECRET)
+      .createHmac('sha256', secret)
       .update(payloadString)
       .digest('hex');
     return signatureHeader === expected;
   }
 
   public signWebhookPayload(payloadString: string): string {
+    const secret =
+      process.env.AGORA_WEBHOOK_SECRET ||
+      process.env.PARTY_WEBHOOK_SECRET ||
+      PARTY_WEBHOOK_SECRET;
     return crypto
-      .createHmac('sha256', PARTY_WEBHOOK_SECRET)
+      .createHmac('sha256', secret)
       .update(payloadString)
       .digest('hex');
   }

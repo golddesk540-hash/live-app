@@ -36,7 +36,14 @@ export async function POST(req: NextRequest) {
     });
   } catch (error: any) {
     console.error('Error submitting square report:', error);
-    const status = error.message === 'INVALID_REPORT_REASON' ? 400 : 500;
+    const status =
+      error.message === 'TARGET_NOT_FOUND'
+        ? 404
+        : error.message === 'INVALID_REPORT_REASON' ||
+          error.message === 'INVALID_TARGET_TYPE' ||
+          error.message === 'INVALID_TARGET_ID'
+        ? 400
+        : 500;
     return NextResponse.json({ success: false, error: error.message || 'FAILED_TO_SUBMIT_REPORT' }, { status });
   }
 }

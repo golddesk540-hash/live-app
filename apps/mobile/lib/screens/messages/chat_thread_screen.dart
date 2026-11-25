@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../api/api_config.dart';
+import '../../api/services/ws_service.dart';
 import '../../theme/popo_theme.dart';
 import 'message_state.dart';
 
@@ -18,11 +20,23 @@ class ChatThreadScreen extends StatefulWidget {
 class _ChatThreadScreenState extends State<ChatThreadScreen> {
   final TextEditingController _inputController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  bool _peerIsTyping = false;
 
   @override
   void initState() {
     super.initState();
     MessageStateManager.instance.addListener(_onStateChange);
+    if (ApiConfig.useMessageApi) {
+      MessageStateManager.instance.fetchLiveMessages(widget.threadId);
+    }
+
+    // Subscribe to real-time DM events
+    WsService.instance.joinDmConversation(widget.threadId);
+    WsService.instance.on(WsService.eventDmMessage, _onDmMessageReceived);
+    WsService.instance.on(WsService.eventChatMessage, _onDmMessageReceived);
+    WsService.instance.on(WsService.eventTypingStart, _onTypingStart);
+    WsService.instance.on(WsService.eventTypingStop, _onTypingStop);
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         MessageStateManager.instance.markThreadAsRead(widget.threadId);
@@ -33,9 +47,49 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
   @override
   void dispose() {
     MessageStateManager.instance.removeListener(_onStateChange);
+    WsService.instance.off(WsService.eventDmMessage, _onDmMessageReceived);
+    WsService.instance.off(WsService.eventChatMessage, _onDmMessageReceived);
+    WsService.instance.off(WsService.eventTypingStart, _onTypingStart);
+    WsService.instance.off(WsService.eventTypingStop, _onTypingStop);
     _inputController.dispose();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  void _onDmMessageReceived(dynamic data) {
+    if (data is Map<String, dynamic>) {
+      final convId = data['conversationId']?.toString() ?? data['convId']?.toString();
+      if (convId == widget.threadId) {
+        MessageStateManager.instance.fetchLiveMessages(widget.threadId);
+        if (mounted) {
+          setState(() {
+            _peerIsTyping = false;
+          });
+        }
+      }
+    }
+  }
+
+  void _onTypingStart(dynamic data) {
+    if (data is Map<String, dynamic>) {
+      final convId = data['convId']?.toString() ?? data['conversationId']?.toString();
+      if (convId == widget.threadId && mounted) {
+        setState(() {
+          _peerIsTyping = true;
+        });
+      }
+    }
+  }
+
+  void _onTypingStop(dynamic data) {
+    if (data is Map<String, dynamic>) {
+      final convId = data['convId']?.toString() ?? data['conversationId']?.toString();
+      if (convId == widget.threadId && mounted) {
+        setState(() {
+          _peerIsTyping = false;
+        });
+      }
+    }
   }
 
   void _onStateChange() {
@@ -53,13 +107,29 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
     });
   }
 
-  void _sendMessage() {
+  void _sendMessage() async {
     final text = _inputController.text.trim();
     if (text.isEmpty) return;
 
-    MessageStateManager.instance.sendMessage(widget.threadId, text);
     _inputController.clear();
-    _scrollToBottom();
+    WsService.instance.sendTyping(widget.threadId, isTyping: false);
+    try {
+      if (ApiConfig.useMessageApi) {
+        await MessageStateManager.instance.sendLiveMessage(widget.threadId, text);
+      } else {
+        MessageStateManager.instance.sendMessage(widget.threadId, text);
+      }
+      _scrollToBottom();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Failed to send message: $e'),
+            backgroundColor: Colors.redAccent,
+          ),
+        );
+      }
+    }
   }
 
   void _showProfileSheet(LocalChatThread thread) {
@@ -306,6 +376,35 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                     ),
             ),
 
+            // Peer Typing Indicator
+            if (_peerIsTyping)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                color: PopoTheme.surface,
+                child: Row(
+                  children: [
+                    Container(
+                      width: 6,
+                      height: 6,
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFB388FF),
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      '${thread.peerNickname} is typing...',
+                      style: const TextStyle(
+                        color: Color(0xFFB388FF),
+                        fontSize: 11,
+                        fontStyle: FontStyle.italic,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
             // Message Composer
             _buildComposer(),
           ],
@@ -439,6 +538,9 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                 key: const Key('chat_thread_input'),
                 controller: _inputController,
                 style: const TextStyle(color: Colors.white, fontSize: 14),
+                onChanged: (val) {
+                  WsService.instance.sendTyping(widget.threadId, isTyping: val.trim().isNotEmpty);
+                },
                 decoration: const InputDecoration(
                   hintText: 'Type a message...',
                   hintStyle: TextStyle(

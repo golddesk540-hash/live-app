@@ -25,32 +25,6 @@ export async function GET(req: NextRequest) {
     }));
 
     if (!user) {
-      if (isDemo) {
-        return NextResponse.json({
-          success: true,
-          isDemo: true,
-          user: {
-            id: 'demo-user-id',
-            poppoId: '8899001',
-            nickname: 'Zara Live',
-            wealthLevel: 12,
-            isFaceVerified: true,
-            liveCoverUrl: '/assets/pre-live/sample_cover_model.png',
-          },
-          gates: {
-            isEligible: true,
-            missingGates: [],
-          },
-          savedSetup: {
-            title: 'Come and chat with me 💕',
-            categoryId: 'live_chat',
-            categoryName: 'Live Chat',
-            coverUrl: '/assets/pre-live/sample_cover_model.png',
-          },
-          categories,
-        });
-      }
-
       return NextResponse.json(
         { success: false, error: 'Authentication required to access Pre-Live Setup.' },
         { status: 401 }

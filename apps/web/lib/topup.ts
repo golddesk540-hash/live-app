@@ -1382,6 +1382,14 @@ export async function adminRefundTopupOrder(params: {
       status: 403,
     });
   }
+
+  // USE_REAL_ADMIN Write Protection
+  if (process.env.USE_REAL_ADMIN !== 'true') {
+    throw Object.assign(
+      new Error('ADMIN_WRITE_DISABLED: Real admin desk modifications are locked by USE_REAL_ADMIN flag.'),
+      { code: 'ADMIN_WRITE_DISABLED', status: 403 }
+    );
+  }
   if (!params.reason || params.reason.trim().length < 5) {
     throw Object.assign(new Error('Refund reason (minimum 5 characters) is mandatory.'), {
       code: 'REASON_REQUIRED',

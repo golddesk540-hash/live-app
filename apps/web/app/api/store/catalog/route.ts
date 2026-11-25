@@ -40,6 +40,7 @@ export async function GET(req: NextRequest) {
       isPreviewDemo: scope.isPreviewDemo,
       wallet: wallet ? { walletId: wallet.walletId, coins: wallet.coins, points: wallet.points } : null,
       ...catalog,
+      products: catalog.items,
     });
   } catch (err: any) {
     return storeErrorJson(err, 'Failed to load Virtual Store catalog.');

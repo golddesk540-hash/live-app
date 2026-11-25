@@ -40,23 +40,33 @@ export async function GET(
 
     const unreadCount = isParticipantOne ? Number(conversation.unread_count_one || 0) : Number(conversation.unread_count_two || 0);
 
+    const payload = {
+      id: conversation.id,
+      threadId: conversation.id,
+      conversationId: conversation.id,
+      peerId: recipientId,
+      peerUserId: recipientId,
+      peerNickname: peer.nickname || 'Popo User',
+      peerAvatar: peer.avatar_url || '/avatars/default.png',
+      peerUser: {
+        id: recipientId,
+        nickname: peer.nickname || 'Popo User',
+        avatar: peer.avatar_url || '/avatars/default.png',
+      },
+      peerStatus: peer.status || 'active',
+      peerWealthLevel: Number(peer.wealth_level || 1),
+      peerIsVerified: Boolean(peer.is_face_verified),
+      lastMessage: conversation.last_message_text,
+      lastMessageAt: conversation.last_message_at,
+      unreadCount,
+      status: conversation.status,
+      createdAt: conversation.created_at,
+    };
+
     return NextResponse.json({
       success: true,
-      conversation: {
-        id: conversation.id,
-        threadId: conversation.id,
-        peerId: recipientId,
-        peerNickname: peer.nickname || 'Popo User',
-        peerAvatar: peer.avatar_url || '/avatars/default.png',
-        peerStatus: peer.status || 'active',
-        peerWealthLevel: Number(peer.wealth_level || 1),
-        peerIsVerified: Boolean(peer.is_face_verified),
-        lastMessage: conversation.last_message_text,
-        lastMessageAt: conversation.last_message_at,
-        unreadCount,
-        status: conversation.status,
-        createdAt: conversation.created_at,
-      },
+      conversation: payload,
+      thread: payload,
     });
   } catch (error: any) {
     const status = error.status || 500;

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
 import { getAuthenticatedUser } from '@/lib/auth';
+import { broadcastPartySeatRequestEvent } from '@/lib/wsBroadcast';
 
 export const dynamic = 'force-dynamic';
 
@@ -186,6 +187,20 @@ export async function POST(
     );
 
     const seatRequest = insertRes && insertRes[0] ? insertRes[0] : null;
+
+    // Broadcast seat request event to party room subscribers
+    broadcastPartySeatRequestEvent(roomId, {
+      id: seatRequest?.id,
+      roomNumber: roomId,
+      seatNumber,
+      user: {
+        id: userId,
+        name: userName,
+        avatar: userAvatar,
+      },
+      status: 'pending',
+      createdAt: seatRequest?.created_at,
+    }).catch(() => {});
 
     return NextResponse.json(
       {

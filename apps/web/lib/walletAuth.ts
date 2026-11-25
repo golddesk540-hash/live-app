@@ -34,17 +34,14 @@ export async function resolveWalletActor(req: NextRequest): Promise<WalletActorC
     };
   }
 
-  const headerRole = req.headers.get('x-user-role');
-  const role = headerRole || 'anonymous';
-  const isFinance = isAuthorizedFinanceAdmin(role);
-  const isAdmin = role === 'admin' || role === 'staff' || isFinance;
-
+  // Security Gate: Never trust unverified client headers (x-user-role / x-viewer-id) for staff privileges.
+  // Anonymous / unauthenticated callers always receive unprivileged context.
   return {
     user: null,
-    actorId: req.headers.get('x-viewer-id') || 'anonymous',
-    actorRole: role,
-    isFinanceAdmin: isFinance,
-    isAdminReadOnly: isAdmin,
+    actorId: 'anonymous',
+    actorRole: 'anonymous',
+    isFinanceAdmin: false,
+    isAdminReadOnly: false,
     ipAddress,
   };
 }

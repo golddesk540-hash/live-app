@@ -21,6 +21,20 @@ export async function GET(req: NextRequest) {
 
     assertAdultMessage(user, 'access messaging inbox');
 
+    const { searchParams } = new URL(req.url);
+    const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
+    const limit = Math.max(1, Math.min(100, parseInt(searchParams.get('limit') || '50', 10)));
+    const offset = (page - 1) * limit;
+
+    // Total count for pagination metadata
+    const countRes = await query<{ total: number }>(
+      `SELECT COUNT(*)::int AS total
+       FROM popolive.inbox_conversations
+       WHERE participant_one_id::text = $1 OR participant_two_id::text = $1`,
+      [user.id]
+    );
+    const totalCount = countRes[0]?.total ?? 0;
+
     // 1. Query user conversations joined with peer user details
     const convRows = await query<any>(
       `SELECT 
@@ -55,14 +69,26 @@ export async function GET(req: NextRequest) {
          END
        )
        WHERE c.participant_one_id::text = $1 OR c.participant_two_id::text = $1
-       ORDER BY c.last_message_at DESC NULLS LAST, c.updated_at DESC`,
-      [user.id]
+       ORDER BY c.last_message_at DESC NULLS LAST, c.updated_at DESC
+       LIMIT $2 OFFSET $3`,
+      [user.id, limit, offset]
     );
 
     const conversations = convRows.map((r) => {
       const isParticipantOne = r.participant_one_id.toString() === user.id.toString();
       const unreadCount = isParticipantOne ? Number(r.unread_count_one || 0) : Number(r.unread_count_two || 0);
       const isPinned = isParticipantOne ? Boolean(r.is_pinned_one) : Boolean(r.is_pinned_two);
+
+      const peerUser = {
+        id: r.peer_id,
+        userId: r.peer_id,
+        nickname: r.peer_nickname || 'Popo User',
+        avatar: r.peer_avatar || '/avatars/default.png',
+        avatarUrl: r.peer_avatar || '/avatars/default.png',
+        status: r.peer_user_status || 'active',
+        wealthLevel: Number(r.peer_wealth_level || 1),
+        isVerified: Boolean(r.peer_is_verified),
+      };
 
       return {
         id: r.conversation_id,
@@ -71,6 +97,7 @@ export async function GET(req: NextRequest) {
         peerUserId: r.peer_id,
         peerNickname: r.peer_nickname || 'Popo User',
         peerAvatar: r.peer_avatar || '/avatars/default.png',
+        peerUser,
         peerStatus: r.peer_user_status || 'active',
         peerWealthLevel: Number(r.peer_wealth_level || 1),
         peerIsVerified: Boolean(r.peer_is_verified),
@@ -112,7 +139,13 @@ export async function GET(req: NextRequest) {
       conversations,
       chats: conversations,
       people,
-      total: conversations.length,
+      total: totalCount,
+      pagination: {
+        page,
+        limit,
+        total: totalCount,
+        hasMore: offset + conversations.length < totalCount,
+      },
     });
   } catch (error: any) {
     const status = error.status || 500;
@@ -156,8 +189,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Verify recipient user exists
-    const recRows = await query<any>(`SELECT id, nickname, avatar_url FROM popolive.users WHERE id::text = $1 LIMIT 1`, [recipientId]);
+    // Verify recipient user exists (supports UUID or poppo_id)
+    const recRows = await query<any>(
+      `SELECT id, nickname, avatar_url FROM popolive.users WHERE id::text = $1 OR poppo_id = $1 LIMIT 1`,
+      [recipientId]
+    );
     if (recRows.length === 0) {
       return NextResponse.json(
         { success: false, error: 'Recipient user not found.', code: 'RECIPIENT_NOT_FOUND' },
@@ -165,9 +201,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const realRecipientId = recRows[0].id;
+    if (realRecipientId.toString() === user.id.toString()) {
+      return NextResponse.json(
+        { success: false, error: 'Cannot create a conversation with yourself.', code: 'CANNOT_CHAT_SELF' },
+        { status: 400 }
+      );
+    }
+
     // Find or create conversation in canonical order (p1 < p2 to respect unique constraint)
-    const p1 = user.id < recipientId ? user.id : recipientId;
-    const p2 = user.id < recipientId ? recipientId : user.id;
+    const p1 = user.id < realRecipientId ? user.id : realRecipientId;
+    const p2 = user.id < realRecipientId ? realRecipientId : user.id;
 
     const existingRes = await query<any>(
       `SELECT id, participant_one_id, participant_two_id, last_message_text, last_message_at, unread_count_one, unread_count_two
@@ -177,12 +221,21 @@ export async function POST(req: NextRequest) {
       [p1, p2]
     );
 
+    const peerUser = {
+      id: recRows[0].id,
+      nickname: recRows[0].nickname,
+      avatar: recRows[0].avatar_url || '/avatars/default.png',
+    };
+
     if (existingRes.length > 0) {
       return NextResponse.json({
         success: true,
         conversationId: existingRes[0].id,
         isExisting: true,
-        conversation: existingRes[0],
+        conversation: {
+          ...existingRes[0],
+          peerUser,
+        },
       });
     }
 
@@ -192,7 +245,10 @@ export async function POST(req: NextRequest) {
         status, created_at, updated_at
       ) VALUES (
         gen_random_uuid(), $1, $2, 0, 0, 'active', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
-      ) RETURNING id, participant_one_id, participant_two_id, status, created_at`,
+      )
+      ON CONFLICT (participant_one_id, participant_two_id) DO UPDATE
+        SET updated_at = CURRENT_TIMESTAMP
+      RETURNING id, participant_one_id, participant_two_id, status, created_at`,
       [p1, p2]
     );
 
@@ -201,9 +257,12 @@ export async function POST(req: NextRequest) {
         success: true,
         conversationId: insertRes[0].id,
         isExisting: false,
-        conversation: insertRes[0],
+        conversation: {
+          ...insertRes[0],
+          peerUser,
+        },
       },
-      { status: 201 }
+      { status: 200 }
     );
   } catch (error: any) {
     const status = error.status || 500;

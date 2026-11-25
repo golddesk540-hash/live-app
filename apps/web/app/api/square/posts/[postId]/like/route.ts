@@ -38,6 +38,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Promise<{ p
     return NextResponse.json({ ...result });
   } catch (error: any) {
     console.error('Error unliking post:', error);
-    return NextResponse.json({ success: false, error: error.message || 'FAILED_TO_UNLIKE_POST' }, { status: 500 });
+    const status = error.message === 'POST_NOT_FOUND' ? 404 : 500;
+    return NextResponse.json({ success: false, error: error.message || 'FAILED_TO_UNLIKE_POST' }, { status });
   }
 }

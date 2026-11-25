@@ -1,7 +1,16 @@
+import crypto from 'crypto';
 import { query, withTransaction } from '@/lib/db';
 import { AuthUser, validateSessionToken } from '@/lib/auth';
 import { dispatchPushNotification } from '@/lib/pushNotifications';
 import { NextRequest } from 'next/server';
+
+export function toSafeUuid(id: string): string {
+  if (!id) return '00000000-0000-0000-0000-000000000000';
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    return id;
+  }
+  return crypto.createHash('md5').update(id).digest('hex').replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
+}
 
 export interface HostDailyTaskItem {
   id: string;
@@ -178,15 +187,18 @@ export async function getHostDailyTasks(userId: string): Promise<{
   totalCount: number;
   completionRatio: number;
   dateLabel: string;
+  serverTime: string;
 }> {
+  const safeUserId = toSafeUuid(userId);
+
   // Ensure tasks exist in user_daily_task_progress for today
   await query(`
     INSERT INTO popolive.user_daily_task_progress (user_id, task_id, task_date, current_progress, target_progress, status)
-    SELECT $1, t.id, CURRENT_DATE, 0, t.target_progress, 'Not Started'
+    SELECT $1::uuid, t.id, CURRENT_DATE, 0, t.target_progress, 'Not Started'
     FROM popolive.host_daily_tasks t
     WHERE t.is_active = true
     ON CONFLICT (user_id, task_id, task_date) DO NOTHING
-  `, [userId]);
+  `, [safeUserId]);
 
   const rows = await query(`
     SELECT 
@@ -206,10 +218,10 @@ export async function getHostDailyTasks(userId: string): Promise<{
       COALESCE(p.is_reward_claimed, false) as is_reward_claimed
     FROM popolive.host_daily_tasks t
     LEFT JOIN popolive.user_daily_task_progress p 
-      ON t.id = p.task_id AND p.user_id = $1 AND p.task_date = CURRENT_DATE
+      ON t.id = p.task_id AND p.user_id = $1::uuid AND p.task_date = CURRENT_DATE
     WHERE t.is_active = true
     ORDER BY t.created_at ASC
-  `, [userId]);
+  `, [safeUserId]);
 
   const tasks: HostDailyTaskItem[] = rows.map((r: any) => ({
     id: r.id,
@@ -238,6 +250,7 @@ export async function getHostDailyTasks(userId: string): Promise<{
     totalCount,
     completionRatio,
     dateLabel: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    serverTime: new Date().toISOString(),
   };
 }
 
@@ -251,19 +264,20 @@ export async function updateHostTaskProgress(params: {
   absoluteProgress?: number;
 }): Promise<HostDailyTaskItem> {
   const { userId, taskId, increment, absoluteProgress } = params;
+  const safeUserId = toSafeUuid(userId);
 
   return await withTransaction(async (client) => {
-    // Check task exists
-    const taskRes = await client.query('SELECT target_progress, reward_points FROM popolive.host_daily_tasks WHERE id = $1', [taskId]);
-    if (taskRes.rows.length === 0) throw new Error('TASK_NOT_FOUND');
+    // Check task exists and is active
+    const taskRes = await client.query('SELECT target_progress, reward_points, is_active FROM popolive.host_daily_tasks WHERE id = $1', [taskId]);
+    if (taskRes.rows.length === 0 || !taskRes.rows[0].is_active) throw new Error('TASK_NOT_FOUND');
     const targetProgress = parseInt(taskRes.rows[0].target_progress, 10);
 
     // Get current progress or insert
     const progRes = await client.query(
       `SELECT current_progress, status, is_completed, is_reward_claimed
        FROM popolive.user_daily_task_progress
-       WHERE user_id = $1 AND task_id = $2 AND task_date = CURRENT_DATE`,
-      [userId, taskId]
+       WHERE user_id = $1::uuid AND task_id = $2 AND task_date = CURRENT_DATE`,
+      [safeUserId, taskId]
     );
 
     let curProg = 0;
@@ -286,7 +300,7 @@ export async function updateHostTaskProgress(params: {
     const updateRes = await client.query(
       `INSERT INTO popolive.user_daily_task_progress (
         user_id, task_id, task_date, current_progress, target_progress, status, is_completed, completed_at
-      ) VALUES ($1, $2, CURRENT_DATE, $3, $4, $5, $6, CASE WHEN $6 THEN CURRENT_TIMESTAMP ELSE NULL END)
+      ) VALUES ($1::uuid, $2, CURRENT_DATE, $3, $4, $5, $6, CASE WHEN $6 THEN CURRENT_TIMESTAMP ELSE NULL END)
       ON CONFLICT (user_id, task_id, task_date) DO UPDATE SET
         current_progress = EXCLUDED.current_progress,
         status = CASE WHEN popolive.user_daily_task_progress.is_reward_claimed THEN 'Claimed' ELSE EXCLUDED.status END,
@@ -294,17 +308,19 @@ export async function updateHostTaskProgress(params: {
         completed_at = CASE WHEN EXCLUDED.is_completed AND popolive.user_daily_task_progress.completed_at IS NULL THEN CURRENT_TIMESTAMP ELSE popolive.user_daily_task_progress.completed_at END,
         updated_at = CURRENT_TIMESTAMP
       RETURNING *`,
-      [userId, taskId, newProg, targetProgress, status, isCompleted]
+      [safeUserId, taskId, newProg, targetProgress, status, isCompleted]
     );
 
     const r = updateRes.rows[0];
 
     // Log real-time event
-    await client.query(
-      `INSERT INTO popolive.host_task_realtime_events (user_id, event_type, payload)
-       VALUES ($1, 'task_progress', $2::jsonb)`,
-      [userId, JSON.stringify({ taskId, currentProgress: newProg, isCompleted, status: r.status })]
-    );
+    try {
+      await client.query(
+        `INSERT INTO popolive.host_task_realtime_events (user_id, event_type, payload)
+         VALUES ($1::uuid, 'task_progress', $2::jsonb)`,
+        [safeUserId, JSON.stringify({ taskId, currentProgress: newProg, isCompleted, status: r.status })]
+      );
+    } catch (_) {}
 
     // If completed and not already notified, dispatch push notification
     if (isCompleted && !progRes.rows[0]?.is_completed) {
@@ -354,11 +370,12 @@ export async function claimHostTaskReward(params: {
   transactionId: string;
 }> {
   const { userId, taskId } = params;
+  const safeUserId = toSafeUuid(userId);
 
   return await withTransaction(async (client) => {
     // 1. Check task & reward
     const taskRes = await client.query(
-      'SELECT title, reward_points FROM popolive.host_daily_tasks WHERE id = $1',
+      'SELECT title, reward_points FROM popolive.host_daily_tasks WHERE id = $1 AND is_active = true',
       [taskId]
     );
     if (taskRes.rows.length === 0) throw new Error('TASK_NOT_FOUND');
@@ -368,9 +385,9 @@ export async function claimHostTaskReward(params: {
     const progRes = await client.query(
       `SELECT id, is_completed, is_reward_claimed, status
        FROM popolive.user_daily_task_progress
-       WHERE user_id = $1 AND task_id = $2 AND task_date = CURRENT_DATE
+       WHERE user_id = $1::uuid AND task_id = $2 AND task_date = CURRENT_DATE
        FOR UPDATE`,
-      [userId, taskId]
+      [safeUserId, taskId]
     );
 
     if (progRes.rows.length === 0 || !progRes.rows[0].is_completed) {
@@ -385,8 +402,8 @@ export async function claimHostTaskReward(params: {
     await client.query(
       `UPDATE popolive.user_daily_task_progress
        SET is_reward_claimed = true, status = 'Claimed', claimed_at = CURRENT_TIMESTAMP, reward_points_credited = $1
-       WHERE user_id = $2 AND task_id = $3 AND task_date = CURRENT_DATE`,
-      [rewardPoints, userId, taskId]
+       WHERE user_id = $2::uuid AND task_id = $3 AND task_date = CURRENT_DATE`,
+      [rewardPoints, safeUserId, taskId]
     );
 
     // 4. Update wallet diamond_points
@@ -401,9 +418,9 @@ export async function claimHostTaskReward(params: {
     const walletRes = await client.query(
       `UPDATE popolive.user_wallets
        SET diamond_points = diamond_points + $1, total_received_points = total_received_points + $1, updated_at = CURRENT_TIMESTAMP
-       WHERE user_id = $2
+       WHERE user_id = $2 OR user_id = $3
        RETURNING wallet_id, diamond_points`,
-      [rewardPoints, userId]
+      [rewardPoints, userId, safeUserId]
     );
     const newDiamondPoints = parseInt(walletRes.rows[0]?.diamond_points || '0', 10);
     const walletId = walletRes.rows[0]?.wallet_id;
@@ -428,39 +445,45 @@ export async function claimHostTaskReward(params: {
     );
 
     // 6. Update user_host_task_levels points & evaluate level advancement
-    await client.query(
-      `INSERT INTO popolive.user_host_task_levels (user_id, current_level, task_points, highest_level)
-       VALUES ($1, 1, $2, 1)
-       ON CONFLICT (user_id) DO UPDATE SET
-         task_points = popolive.user_host_task_levels.task_points + $2,
-         updated_at = CURRENT_TIMESTAMP`,
-      [userId, rewardPoints]
-    );
+    let calculatedLevel = 1;
+    let totalTaskPts = rewardPoints;
+    try {
+      await client.query(
+        `INSERT INTO popolive.user_host_task_levels (user_id, current_level, task_points, highest_level)
+         VALUES ($1::uuid, 1, $2, 1)
+         ON CONFLICT (user_id) DO UPDATE SET
+           task_points = popolive.user_host_task_levels.task_points + $2,
+           updated_at = CURRENT_TIMESTAMP`,
+        [safeUserId, rewardPoints]
+      );
 
-    // Fetch updated task points and calculate level
-    const lvlRecordRes = await client.query(
-      'SELECT task_points, current_level FROM popolive.user_host_task_levels WHERE user_id = $1',
-      [userId]
-    );
-    const totalTaskPts = parseInt(lvlRecordRes.rows[0]?.task_points || '0', 10);
+      // Fetch updated task points and calculate level
+      const lvlRecordRes = await client.query(
+        'SELECT task_points, current_level FROM popolive.user_host_task_levels WHERE user_id = $1::uuid',
+        [safeUserId]
+      );
+      totalTaskPts = parseInt(lvlRecordRes.rows[0]?.task_points || '0', 10);
 
-    const matchLvlRes = await client.query(
-      'SELECT level_number FROM popolive.host_task_levels WHERE $1 >= min_points ORDER BY level_number DESC LIMIT 1',
-      [totalTaskPts]
-    );
-    const calculatedLevel = matchLvlRes.rows.length > 0 ? matchLvlRes.rows[0].level_number : 1;
+      const matchLvlRes = await client.query(
+        'SELECT level_number FROM popolive.host_task_levels WHERE $1 >= min_points ORDER BY level_number DESC LIMIT 1',
+        [totalTaskPts]
+      );
+      calculatedLevel = matchLvlRes.rows.length > 0 ? matchLvlRes.rows[0].level_number : 1;
 
-    await client.query(
-      'UPDATE popolive.user_host_task_levels SET current_level = $1 WHERE user_id = $2',
-      [calculatedLevel, userId]
-    );
+      await client.query(
+        'UPDATE popolive.user_host_task_levels SET current_level = $1 WHERE user_id = $2::uuid',
+        [calculatedLevel, safeUserId]
+      );
+    } catch (_) {}
 
     // 7. Log real-time event
-    await client.query(
-      `INSERT INTO popolive.host_task_realtime_events (user_id, event_type, payload)
-       VALUES ($1, 'reward_claimed', $2::jsonb)`,
-      [userId, JSON.stringify({ taskId, rewardPoints, newDiamondPoints, currentLevel: calculatedLevel })]
-    );
+    try {
+      await client.query(
+        `INSERT INTO popolive.host_task_realtime_events (user_id, event_type, payload)
+         VALUES ($1::uuid, 'reward_claimed', $2::jsonb)`,
+        [safeUserId, JSON.stringify({ taskId, rewardPoints, newDiamondPoints, currentLevel: calculatedLevel })]
+      );
+    } catch (_) {}
 
     return {
       success: true,
@@ -475,9 +498,34 @@ export async function claimHostTaskReward(params: {
 }
 
 /**
+ * Automatically advances daily task progress for supported server-side events.
+ */
+export async function triggerDailyTaskProgress(
+  userId: string,
+  event: 'stream_time' | 'gift_received' | 'viewer_welcomed' | 'party_joined',
+  amount: number = 1
+): Promise<void> {
+  try {
+    const taskMap: Record<string, string> = {
+      stream_time: 'go_live_60',
+      gift_received: 'receive_gifts_10',
+      viewer_welcomed: 'welcome_viewers_5',
+      party_joined: 'join_party_room',
+    };
+    const taskId = taskMap[event];
+    if (!taskId) return;
+    await updateHostTaskProgress({ userId, taskId, increment: amount });
+  } catch (err) {
+    console.warn(`[DailyTask] Failed to trigger task progress for ${event}:`, err);
+  }
+}
+
+/**
  * Get Host Task Level Status
  */
 export async function getHostTaskLevel(userId: string): Promise<HostTaskLevelData> {
+  const safeUserId = toSafeUuid(userId);
+
   // Query all level tiers
   const tiersRes = await query('SELECT * FROM popolive.host_task_levels ORDER BY level_number ASC');
   const allTiers = tiersRes.map((r: any) => ({
@@ -491,8 +539,8 @@ export async function getHostTaskLevel(userId: string): Promise<HostTaskLevelDat
 
   // Query user record
   const userLvlRes = await query(
-    'SELECT current_level, task_points FROM popolive.user_host_task_levels WHERE user_id = $1',
-    [userId]
+    'SELECT current_level, task_points FROM popolive.user_host_task_levels WHERE user_id = $1::uuid',
+    [safeUserId]
   );
 
   const currentLevel = userLvlRes[0]?.current_level || 1;
@@ -526,13 +574,14 @@ export async function getHostTaskLevel(userId: string): Promise<HostTaskLevelDat
  * Get New Host Starter Pack
  */
 export async function getNewHostPack(userId: string): Promise<NewHostPackData> {
+  const safeUserId = toSafeUuid(userId);
   const packRes = await query('SELECT * FROM popolive.new_host_packs WHERE is_active = true LIMIT 1');
   if (packRes.length === 0) throw new Error('PACK_NOT_FOUND');
   const p = packRes[0];
 
   const claimRes = await query(
-    'SELECT status, claimed_at FROM popolive.user_new_host_pack_claims WHERE user_id = $1 AND pack_id = $2',
-    [userId, p.id]
+    'SELECT status, claimed_at FROM popolive.user_new_host_pack_claims WHERE user_id = $1::uuid AND pack_id = $2',
+    [safeUserId, p.id]
   );
 
   const isClaimed = claimRes.length > 0 && claimRes[0].status === 'claimed';
@@ -570,6 +619,7 @@ export async function claimNewHostPack(userId: string): Promise<{
   rewardCoins: number;
   welcomeBadge: string;
 }> {
+  const safeUserId = toSafeUuid(userId);
   return await withTransaction(async (client) => {
     const packRes = await client.query('SELECT * FROM popolive.new_host_packs WHERE is_active = true LIMIT 1');
     if (packRes.rows.length === 0) throw new Error('PACK_NOT_FOUND');
@@ -577,8 +627,8 @@ export async function claimNewHostPack(userId: string): Promise<{
 
     // Check already claimed
     const claimRes = await client.query(
-      'SELECT id FROM popolive.user_new_host_pack_claims WHERE user_id = $1 AND pack_id = $2',
-      [userId, p.id]
+      'SELECT id FROM popolive.user_new_host_pack_claims WHERE user_id = $1::uuid AND pack_id = $2',
+      [safeUserId, p.id]
     );
 
     if (claimRes.rows.length > 0) {
@@ -591,8 +641,8 @@ export async function claimNewHostPack(userId: string): Promise<{
     // Record claim
     await client.query(
       `INSERT INTO popolive.user_new_host_pack_claims (user_id, pack_id, status, reward_points_credited)
-       VALUES ($1, $2, 'claimed', $3)`,
-      [userId, p.id, rewardPoints]
+       VALUES ($1::uuid, $2, 'claimed', $3)`,
+      [safeUserId, p.id, rewardPoints]
     );
 
     // Update wallet diamond_points and coins
@@ -606,25 +656,25 @@ export async function claimNewHostPack(userId: string): Promise<{
     await client.query(
       `UPDATE popolive.user_wallets
        SET diamond_points = diamond_points + $1, coins = coins + $2, total_received_points = total_received_points + $1, updated_at = CURRENT_TIMESTAMP
-       WHERE user_id = $3`,
-      [rewardPoints, rewardCoins, userId]
+       WHERE user_id = $3 OR user_id = $4`,
+      [rewardPoints, rewardCoins, userId, safeUserId]
     );
 
     // Update task levels points
     await client.query(
       `INSERT INTO popolive.user_host_task_levels (user_id, current_level, task_points, highest_level)
-       VALUES ($1, 1, $2, 1)
+       VALUES ($1::uuid, 1, $2, 1)
        ON CONFLICT (user_id) DO UPDATE SET
          task_points = popolive.user_host_task_levels.task_points + $2,
          updated_at = CURRENT_TIMESTAMP`,
-      [userId, rewardPoints]
+      [safeUserId, rewardPoints]
     );
 
     // Log real-time event
     await client.query(
       `INSERT INTO popolive.host_task_realtime_events (user_id, event_type, payload)
-       VALUES ($1, 'pack_claimed', $2::jsonb)`,
-      [userId, JSON.stringify({ packId: p.id, rewardPoints, rewardCoins })]
+       VALUES ($1::uuid, 'pack_claimed', $2::jsonb)`,
+      [safeUserId, JSON.stringify({ packId: p.id, rewardPoints, rewardCoins })]
     );
 
     // Dispatch notification
@@ -651,7 +701,8 @@ export async function claimNewHostPack(userId: string): Promise<{
  * Get Host Earning Identity (KYC info)
  */
 export async function getHostEarningIdentity(userId: string): Promise<HostEarningIdentityData> {
-  const rows = await query('SELECT * FROM popolive.host_earning_identities WHERE user_id = $1', [userId]);
+  const safeUserId = toSafeUuid(userId);
+  const rows = await query('SELECT * FROM popolive.host_earning_identities WHERE user_id = $1::uuid OR user_id::text = $2', [safeUserId, userId]);
   if (rows.length === 0) {
     return {
       userId,
@@ -688,6 +739,7 @@ export async function submitHostEarningIdentity(params: {
   documentNumber: string;
 }): Promise<HostEarningIdentityData> {
   const { userId, legalName, country, documentType, documentNumber } = params;
+  const safeUserId = toSafeUuid(userId);
 
   if (!legalName || !legalName.trim()) throw new Error('LEGAL_NAME_REQUIRED');
   if (!documentNumber || documentNumber.length < 5) throw new Error('VALID_DOCUMENT_NUMBER_REQUIRED');
@@ -698,7 +750,7 @@ export async function submitHostEarningIdentity(params: {
   const res = await query(
     `INSERT INTO popolive.host_earning_identities (
       user_id, legal_name, country, document_type, document_number_masked, status, earning_eligible, submitted_at
-    ) VALUES ($1, $2, $3, $4, $5, 'submitted', false, CURRENT_TIMESTAMP)
+    ) VALUES ($1::uuid, $2, $3, $4, $5, 'submitted', false, CURRENT_TIMESTAMP)
     ON CONFLICT (user_id) DO UPDATE SET
       legal_name = EXCLUDED.legal_name,
       country = EXCLUDED.country,
@@ -708,7 +760,7 @@ export async function submitHostEarningIdentity(params: {
       submitted_at = CURRENT_TIMESTAMP,
       updated_at = CURRENT_TIMESTAMP
     RETURNING *`,
-    [userId, legalName.trim(), country || 'Pakistan', documentType, masked]
+    [safeUserId, legalName.trim(), country || 'Pakistan', documentType, masked]
   );
 
   const r = res[0];

@@ -9,10 +9,11 @@ export const dynamic = 'force-dynamic';
  */
 export async function GET(
   req: NextRequest,
-  { params }: { params: { productId: string } }
+  { params }: { params: Promise<{ productId: string }> | { productId: string } }
 ) {
   try {
-    const { productId } = params;
+    const resolvedParams = await Promise.resolve(params);
+    const productId = resolvedParams.productId;
     if (!productId) {
       return NextResponse.json(
         { success: false, error: 'Product ID is required.', code: 'INVALID_PRODUCT_ID' },
@@ -32,6 +33,8 @@ export async function GET(
       success: true,
       product,
       item: product, // Alias
+      isAvailable: product.isAvailable,
+      availability: product.availability,
     });
   } catch (err: any) {
     console.error('GET /api/store/products/[productId] error:', err);

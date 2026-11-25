@@ -33,12 +33,19 @@ export async function POST(req: NextRequest) {
     }
 
     const {
-      roomId = '880219',
+      roomId,
       reportedUserId,
-      reportedNickname = 'Zara Live',
+      reportedNickname = 'Participant',
       reason,
       description = '',
     } = body;
+
+    if (!reportedUserId) {
+      return NextResponse.json(
+        { success: false, error: 'reportedUserId is required' },
+        { status: 400 }
+      );
+    }
 
     // 1. Validate required fields
     if (!reason || typeof reason !== 'string' || !VALID_REASON_IDS.has(reason.trim().toLowerCase())) {
@@ -65,8 +72,14 @@ export async function POST(req: NextRequest) {
 
     // 2. Identify Reporter
     const authUser = await getAuthenticatedUser(req).catch(() => null);
-    const reporterId = authUser?.id || body.reporterId || 'guest-reporter-' + Math.floor(1000 + Math.random() * 9000);
-    const targetUserId = reportedUserId || 'demo-host-zara';
+    const reporterId = authUser?.id || body.reporterId;
+    if (!reporterId) {
+      return NextResponse.json(
+        { success: false, error: 'Authentication required to submit report' },
+        { status: 401 }
+      );
+    }
+    const targetUserId = reportedUserId;
 
     // Disallow self-reporting
     if (reporterId === targetUserId) {
@@ -154,12 +167,11 @@ export async function GET(req: NextRequest) {
 
     const authUser = await getAuthenticatedUser(req).catch(() => null);
 
-    // Enforce role-based safety permissions: Host or Admin can inspect room reports
-    const isStaffOrHost = authUser?.role === 'admin' || authUser?.role === 'staff' || authUser?.id === 'demo-host-zara';
+    const isStaffOrHost = authUser?.role === 'admin' || authUser?.role === 'staff';
 
-    if (!isStaffOrHost && searchParams.get('preview') !== 'demo') {
+    if (!isStaffOrHost) {
       return NextResponse.json(
-        { success: false, error: 'Unauthorized. Only the room host or safety staff can review room reports.' },
+        { success: false, error: 'Unauthorized. Only safety staff can review room reports.' },
         { status: 403 }
       );
     }

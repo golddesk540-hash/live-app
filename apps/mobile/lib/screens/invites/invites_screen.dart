@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../api/api_config.dart';
+import '../../api/services/community_api_service.dart';
 import '../../design/design_fixtures.dart';
 import '../../theme/popo_theme.dart';
 import '../../widgets/popo_error_state.dart';
@@ -7,7 +9,7 @@ import '../../widgets/popo_empty_state.dart';
 
 /// Popo Live — Section 5 (R3) Invites Screen
 /// Displays personal fixture invite code/link, invitation statistics,
-/// share actions, and joined friends list from DesignFixtures.
+/// share actions, and joined friends list from DesignFixtures or live Community API.
 class InvitesScreen extends StatefulWidget {
   const InvitesScreen({super.key});
 
@@ -17,6 +19,66 @@ class InvitesScreen extends StatefulWidget {
 
 class _InvitesScreenState extends State<InvitesScreen> {
   int _selectedTab = 0; // 0: Invite Code, 1: Joined Friends (4)
+  bool _isLoading = false;
+  String? _apiError;
+  FixtureInvitationInfo? _liveInfo;
+
+  @override
+  void initState() {
+    super.initState();
+    if (ApiConfig.useCommunityApi) {
+      _loadLiveInvites();
+    }
+  }
+
+  Future<void> _loadLiveInvites() async {
+    setState(() {
+      _isLoading = true;
+      _apiError = null;
+    });
+
+    try {
+      final codeRes = await CommunityApiService.instance.fetchInviteCode();
+      final peopleRes = await CommunityApiService.instance.fetchInvitedPeople();
+
+      if (codeRes.isSuccess && codeRes.data != null) {
+        final cData = codeRes.data;
+        final pData = peopleRes.data;
+        final peopleList = (pData is Map && (pData['invitedPeople'] is List || pData['people'] is List))
+            ? ((pData['invitedPeople'] ?? pData['people']) as List)
+            : [];
+
+        setState(() {
+          _liveInfo = FixtureInvitationInfo(
+            inviteCode: cData['inviteCode'] ?? cData['code'] ?? '',
+            shareLink: cData['shareUrl'] ?? '',
+            totalInvited: cData['totalInvitedCount'] ?? 0,
+            totalBonusCoins: cData['totalCoinsEarned'] ?? 0,
+            bonusPerInvite: cData['bonusPerInviteCoins'] ?? 100,
+            joinedUsers: peopleList.map((p) => FixtureInvitedUser(
+              id: p['inviteeId'] ?? p['invitationId'] ?? '',
+              nickname: p['nickname'] ?? 'User',
+              avatar: p['avatarUrl'] ?? '',
+              invitedAt: p['registeredAt'] ?? '',
+              status: p['bonusPaid'] == true ? 'Registered & Active' : 'Pending Verification',
+              bonusGranted: p['bonusCoins'] ?? 100,
+            )).toList(),
+          );
+          _isLoading = false;
+        });
+      } else {
+        setState(() {
+          _apiError = codeRes.error?.message ?? 'Failed to load invitations';
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      setState(() {
+        _apiError = e.toString();
+        _isLoading = false;
+      });
+    }
+  }
 
   Future<void> _copyText(String value, String label) async {
     await Clipboard.setData(ClipboardData(text: value));
@@ -42,8 +104,35 @@ class _InvitesScreenState extends State<InvitesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (ApiConfig.useCommunityApi && _isLoading) {
+      return const Scaffold(
+        backgroundColor: Color(0xFF0D031B),
+        body: Center(
+          child: CircularProgressIndicator(color: PopoTheme.primary),
+        ),
+      );
+    }
+    if (ApiConfig.useCommunityApi && _apiError != null) {
+      return Scaffold(
+        backgroundColor: const Color(0xFF0D031B),
+        appBar: AppBar(
+          backgroundColor: const Color(0xFF120624),
+          title: const Text('Invite Friends',
+              style: TextStyle(fontWeight: FontWeight.w800, color: Colors.white)),
+        ),
+        body: Center(
+          child: PopoErrorState(
+            title: 'Failed to load invitations',
+            message: _apiError!,
+            retryText: 'Retry',
+            onRetry: _loadLiveInvites,
+          ),
+        ),
+      );
+    }
+
     // 1. Error state
-    if (DesignFixtures.isError) {
+    if (!ApiConfig.useCommunityApi && DesignFixtures.isError) {
       return Scaffold(
         backgroundColor: const Color(0xFF0D031B),
         appBar: AppBar(
@@ -63,10 +152,20 @@ class _InvitesScreenState extends State<InvitesScreen> {
       );
     }
 
-    final info = DesignFixtures.invitationInfo;
+    final info = ApiConfig.useCommunityApi
+        ? (_liveInfo ??
+            const FixtureInvitationInfo(
+              inviteCode: '',
+              shareLink: '',
+              totalInvited: 0,
+              totalBonusCoins: 0,
+              bonusPerInvite: 100,
+              joinedUsers: [],
+            ))
+        : DesignFixtures.invitationInfo;
 
     // 2. Empty state
-    if (DesignFixtures.isEmpty ||
+    if ((!ApiConfig.useCommunityApi && DesignFixtures.isEmpty) ||
         (info.joinedUsers.isEmpty && info.totalInvited == 0)) {
       return Scaffold(
         backgroundColor: const Color(0xFF0D031B),

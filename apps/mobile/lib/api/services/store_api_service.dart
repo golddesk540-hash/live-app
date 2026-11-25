@@ -62,6 +62,11 @@ class StoreApiService {
     return _client.get('/api/bag');
   }
 
+  /// Fetches purchase history for the authenticated user
+  Future<ApiResponse<dynamic>> fetchPurchases() async {
+    return _client.get('/api/store/purchases');
+  }
+
   /// Equips an owned bag item (enforcing one-slot-per-category)
   Future<ApiResponse<dynamic>> equipItem(String inventoryId) async {
     return _client.post('/api/bag/items/$inventoryId/equip');
@@ -97,6 +102,11 @@ class StoreApiService {
       },
       headers: headers,
     );
+  }
+
+  /// Fetches voucher redemption history for the authenticated user
+  Future<ApiResponse<dynamic>> fetchRedeemHistory() async {
+    return _client.get('/api/redeem/history');
   }
 
   /// Fetches equipped items for a profile display

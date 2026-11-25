@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
 import { ToggleSeatMediaDto } from '@/lib/party';
+import { broadcastPartySeatsUpdate } from '@/lib/wsBroadcast';
 
 export const dynamic = 'force-dynamic';
 
@@ -87,6 +88,17 @@ export async function POST(
       updatedRow = res[0];
       message = `Camera switched to ${cameraFacing} facing on Seat #${seatNumber}`;
     }
+
+    // Fetch and broadcast updated seats to party room subscribers
+    const allSeats = await query(
+      `SELECT id, room_number, seat_number, participant_id, participant_name, participant_avatar, 
+              is_host, is_muted, is_camera_on, status, occupied_at, updated_at
+       FROM popolive.party_seats
+       WHERE room_number = $1
+       ORDER BY seat_number ASC`,
+      [roomId]
+    );
+    broadcastPartySeatsUpdate(roomId, allSeats).catch(() => {});
 
     return NextResponse.json({
       success: true,

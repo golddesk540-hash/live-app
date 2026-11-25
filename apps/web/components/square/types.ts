@@ -71,5 +71,6 @@ export interface SquarePostItem {
   isSaved: boolean;
   sharesCount: number;
   comments: SquareCommentItem[];
+  commentsCount?: number;
   categoryScore: number;
 }

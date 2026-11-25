@@ -1,5 +1,6 @@
 import { query } from './db';
 import { AuthUser } from './auth';
+import { broadcastLiveChatMessage } from './wsBroadcast';
 
 export interface ChatMessageRecord {
   id: string;
@@ -131,7 +132,7 @@ export async function sendLiveRoomChatMessage(params: {
     ]
   ).catch(() => {});
 
-  return {
+  const chatRecord: ChatMessageRecord = {
     id: m.id,
     roomId: m.room_id,
     roomNumber: room.room_number,
@@ -147,6 +148,23 @@ export async function sendLiveRoomChatMessage(params: {
     hostLevel: params.user.host_level || 1,
     createdAt: new Date(m.created_at).toISOString(),
   };
+
+  // Broadcast committed message to WebSocket live room subscribers
+  broadcastLiveChatMessage(m.room_id, room.room_number, {
+    id: m.id,
+    channel: `live:${m.room_id}`,
+    roomId: m.room_id,
+    roomNumber: room.room_number,
+    senderId: m.sender_id,
+    senderNickname: m.sender_nickname,
+    senderAvatar: m.sender_avatar_url,
+    senderRole: m.sender_role,
+    messageText: m.content,
+    emoji: params.emoji,
+    createdAt: chatRecord.createdAt,
+  }).catch(() => {});
+
+  return chatRecord;
 }
 
 /**

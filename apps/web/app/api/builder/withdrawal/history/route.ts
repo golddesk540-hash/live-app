@@ -19,6 +19,7 @@ export async function GET(req: NextRequest) {
     const res = await getWithdrawalHistory(user.id, page, limit);
     return NextResponse.json({
       success: true,
+      history: res.withdrawals,
       ...res,
     });
   } catch (err: any) {

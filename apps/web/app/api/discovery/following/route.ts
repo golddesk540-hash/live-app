@@ -12,65 +12,6 @@ function formatMetric(num: number): string {
   return num.toString();
 }
 
-const REFERENCE_FOLLOWED_USERS = [
-  {
-    id: 'follow-ref-1',
-    userId: '8802194',
-    nickname: 'Zara Live',
-    poppoId: '8802194',
-    avatarUrl: '/assets/following/zara_live@2x.png',
-    isLive: true,
-    roomId: '100220',
-    roomNumber: '100220',
-    roomTitle: 'Zara Live Night Vibes ✨',
-    viewerCount: 1800,
-    viewersFormatted: '1.8K',
-    liveNotificationsEnabled: true,
-  },
-  {
-    id: 'follow-ref-2',
-    userId: '7730192',
-    nickname: 'Sana Khan',
-    poppoId: '7730192',
-    avatarUrl: '/assets/following/sana_khan@2x.png',
-    isLive: true,
-    roomId: '100221',
-    roomNumber: '100221',
-    roomTitle: 'Sana Khan Live Broadcast 🎤',
-    viewerCount: 892,
-    viewersFormatted: '892',
-    liveNotificationsEnabled: true,
-  },
-  {
-    id: 'follow-ref-3',
-    userId: '6541290',
-    nickname: 'Alina',
-    poppoId: '6541290',
-    avatarUrl: '/assets/following/alina@2x.png',
-    isLive: true,
-    roomId: '100223',
-    roomNumber: '100223',
-    roomTitle: 'Alina Chit Chat & Chill 🌸',
-    viewerCount: 725,
-    viewersFormatted: '725',
-    liveNotificationsEnabled: true,
-  },
-  {
-    id: 'follow-ref-4',
-    userId: '5432109',
-    nickname: 'Mehak',
-    poppoId: '5432109',
-    avatarUrl: '/assets/following/mehak@2x.png',
-    isLive: true,
-    roomId: '100224',
-    roomNumber: '100224',
-    roomTitle: 'Mehak Singing Session 🎶',
-    viewerCount: 602,
-    viewersFormatted: '602',
-    liveNotificationsEnabled: true,
-  },
-];
-
 export async function GET(req: NextRequest) {
   try {
     const authHeader = req.headers.get('authorization');
@@ -100,55 +41,15 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // When USE_LIVE_API is active, strict PostgreSQL authentication is enforced
-    if (USE_LIVE_API) {
-      if (!viewer) {
-        return NextResponse.json(
-          {
-            success: false,
-            error: hasCredentials ? 'Unauthorized: Invalid or expired session' : 'Unauthorized. Please log in to view followed broadcasters.',
-            code: 'UNAUTHORIZED',
-          },
-          { status: 401 }
-        );
-      }
-    } else {
-      // Offline / fixture preview mode when USE_LIVE_API is false
-      if (!viewer) {
-        return NextResponse.json({
-          success: true,
-          authenticated: false,
-          isDemo: true,
-          users: REFERENCE_FOLLOWED_USERS,
-          liveRooms: REFERENCE_FOLLOWED_USERS.map((u) => ({
-            id: u.roomId,
-            roomId: u.roomId,
-            roomNumber: u.roomNumber,
-            title: u.roomTitle,
-            coverUrl: u.avatarUrl,
-            category: 'live',
-            status: 'live',
-            isLive: true,
-            viewerCount: u.viewerCount,
-            viewersFormatted: u.viewersFormatted,
-            coinsEarned: 0,
-            coinsFormatted: '0',
-            country: 'Pakistan',
-            countryCode: 'PK',
-            flagEmoji: '🇵🇰',
-            isFollowing: true,
-            hostId: u.userId,
-            hostNickname: u.nickname,
-            hostName: u.nickname,
-            hostAvatar: u.avatarUrl,
-            hostPoppoId: u.poppoId,
-            host: { id: u.userId, nickname: u.nickname, poppoId: u.poppoId, avatarUrl: u.avatarUrl },
-          })),
-          offlineUsers: [],
-          totalFollowed: REFERENCE_FOLLOWED_USERS.length,
-          liveCount: REFERENCE_FOLLOWED_USERS.length,
-        });
-      }
+    if (!viewer) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: hasCredentials ? 'Unauthorized: Invalid or expired session' : 'Unauthorized. Please log in to view followed broadcasters.',
+          code: 'UNAUTHORIZED',
+        },
+        { status: 401 }
+      );
     }
 
     let whereClause = 'uf.follower_id = $1 AND u.status = $2';
@@ -302,25 +203,9 @@ export async function GET(req: NextRequest) {
     });
   } catch (err: any) {
     console.error('Error in following API:', err);
-    if (USE_LIVE_API) {
-      return NextResponse.json(
-        { success: false, error: 'Database connection failure', details: err.message },
-        { status: 500 }
-      );
-    }
     return NextResponse.json(
-      {
-        success: true,
-        authenticated: false,
-        isDemo: true,
-        users: REFERENCE_FOLLOWED_USERS,
-        liveRooms: [],
-        offlineUsers: [],
-        totalFollowed: 4,
-        liveCount: 4,
-        error: err.message,
-      },
-      { status: 200 }
+      { success: false, error: 'Database connection failure', details: err.message },
+      { status: 500 }
     );
   }
 }

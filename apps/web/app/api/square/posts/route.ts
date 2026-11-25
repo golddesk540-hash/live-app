@@ -83,15 +83,28 @@ export async function POST(req: NextRequest) {
       visibility,
     });
 
-    return NextResponse.json({
-      success: true,
-      post,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        post,
+      },
+      { status: 201 }
+    );
   } catch (error: any) {
     console.error('Error creating square post:', error);
+    const isClientError =
+      error.message === 'POST_CONTENT_EMPTY' ||
+      error.message === 'POST_CONTENT_TOO_LONG' ||
+      error.message === 'INVALID_ATTACHMENT' ||
+      error.message === 'EMPTY_POST';
+
     return NextResponse.json(
-      { success: false, error: error.message || 'FAILED_TO_CREATE_POST' },
-      { status: error.message === 'POST_CONTENT_EMPTY' ? 400 : 500 }
+      {
+        success: false,
+        error: error.message || 'FAILED_TO_CREATE_POST',
+        code: error.message || 'FAILED_TO_CREATE_POST',
+      },
+      { status: isClientError ? 400 : 500 }
     );
   }
 }

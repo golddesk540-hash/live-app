@@ -1,12 +1,15 @@
 import { query, withTransaction } from '@/lib/db';
 import { dispatchPushNotification } from '@/lib/pushNotifications';
-import { AuthUser, validateSessionToken } from '@/lib/auth';
+import { AuthUser, getAuthenticatedUser, validateSessionToken } from '@/lib/auth';
 import { NextRequest } from 'next/server';
 
 /**
- * Resolves requesting user from cookies (poppo_session, session_token), Bearer header, or test header
+ * Resolves requesting user from cookies (session_token, poppo_session), Bearer header, or test header
  */
 export async function resolveSquareActor(req: NextRequest): Promise<AuthUser | null> {
+  const authUser = await getAuthenticatedUser(req);
+  if (authUser) return authUser;
+
   const cookieToken = req.cookies.get('poppo_session')?.value || req.cookies.get('session_token')?.value;
   if (cookieToken) {
     const user = await validateSessionToken(cookieToken);
@@ -249,7 +252,7 @@ export async function getSquareFeed(params: {
   const total = parseInt(countRes[0]?.total || '0', 10);
 
   // Query posts
-  values.push(limit, offset);
+  values.push(userId || null, limit, offset);
   const postsSql = `
     SELECT 
       p.id,
@@ -277,13 +280,13 @@ export async function getSquareFeed(params: {
       COALESCE(u.wealth_level, 1) as author_level,
       EXISTS(
         SELECT 1 FROM popolive.square_post_likes pl
-        WHERE pl.post_id = p.id AND pl.user_id = ${userId ? `'${userId}'` : 'NULL'}
+        WHERE pl.post_id = p.id AND pl.user_id = $${paramIdx}
       ) as is_liked
     FROM popolive.square_posts p
     JOIN popolive.users u ON p.author_id = u.id
     ${whereClause}
     ORDER BY ${orderBy}
-    LIMIT $${paramIdx} OFFSET $${paramIdx + 1}
+    LIMIT $${paramIdx + 1} OFFSET $${paramIdx + 2}
   `;
 
   const rows = await query(postsSql, values);
@@ -383,13 +386,31 @@ export async function createSquarePost(params: {
   } = params;
 
   if (!content || !content.trim()) {
-    if (images.length === 0 && !videoUrl) {
+    if ((!images || images.length === 0) && !videoUrl) {
       throw new Error('POST_CONTENT_EMPTY');
     }
   }
 
-  if (content.length > 500) {
+  if (content && content.length > 500) {
     throw new Error('POST_CONTENT_TOO_LONG');
+  }
+
+  if (images !== undefined && images !== null) {
+    if (!Array.isArray(images)) {
+      throw new Error('INVALID_ATTACHMENT');
+    }
+    if (images.length > 9) {
+      throw new Error('INVALID_ATTACHMENT');
+    }
+    for (const img of images) {
+      if (typeof img !== 'string' || !img.trim() || img.length > 2048) {
+        throw new Error('INVALID_ATTACHMENT');
+      }
+    }
+  }
+
+  if (videoUrl !== undefined && videoUrl !== null && typeof videoUrl !== 'string') {
+    throw new Error('INVALID_ATTACHMENT');
   }
 
   let determinedMediaType = mediaType;
@@ -409,12 +430,12 @@ export async function createSquarePost(params: {
   const res = await query(
     `INSERT INTO popolive.square_posts (
       author_id, content, media_type, images, video_url, video_thumbnail_url,
-      video_duration, video_title, live_room_label, live_room_id, hashtags, visibility
-    ) VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7, $8, $9, $10, $11, $12)
+      video_duration, video_title, live_room_label, live_room_id, hashtags, visibility, status
+    ) VALUES ($1, $2, $3, $4::jsonb, $5, $6, $7, $8, $9, $10, $11, $12, 'published')
     RETURNING id, author_id, content, media_type, images, video_url, created_at`,
     [
       userId,
-      content.trim(),
+      (content || '').trim(),
       determinedMediaType,
       JSON.stringify(images),
       videoUrl || null,
@@ -437,13 +458,17 @@ export async function createSquarePost(params: {
     [JSON.stringify({ postId: post.id, authorId: userId, content: post.content })]
   );
 
-  return post;
+  const fullPost = await getSquarePostById(post.id, userId);
+  return fullPost || post;
 }
 
 /**
  * Get Post by ID
  */
 export async function getSquarePostById(postId: string, currentUserId?: string): Promise<SquarePostItem | null> {
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(postId);
+  if (!isUuid) return null;
+
   const sql = `
     SELECT 
       p.id,
@@ -472,14 +497,14 @@ export async function getSquarePostById(postId: string, currentUserId?: string):
       COALESCE(u.wealth_level, 1) as author_level,
       EXISTS(
         SELECT 1 FROM popolive.square_post_likes pl
-        WHERE pl.post_id = p.id AND pl.user_id = ${currentUserId ? `'${currentUserId}'` : 'NULL'}
+        WHERE pl.post_id = p.id AND pl.user_id = $2
       ) as is_liked
     FROM popolive.square_posts p
     JOIN popolive.users u ON p.author_id = u.id
     WHERE p.id = $1 AND p.status = 'published'
   `;
 
-  const rows = await query(sql, [postId]);
+  const rows = await query(sql, [postId, currentUserId || null]);
   if (rows.length === 0) return null;
 
   const r = rows[0];
@@ -537,6 +562,9 @@ export async function getSquarePostById(postId: string, currentUserId?: string):
  * Delete a post (by author or admin)
  */
 export async function deleteSquarePost(postId: string, userId: string): Promise<boolean> {
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(postId);
+  if (!isUuid) throw new Error('POST_NOT_FOUND');
+
   const rows = await query('SELECT author_id FROM popolive.square_posts WHERE id = $1', [postId]);
   if (rows.length === 0) throw new Error('POST_NOT_FOUND');
   if (rows[0].author_id !== userId) throw new Error('FORBIDDEN_NOT_POST_AUTHOR');
@@ -549,16 +577,19 @@ export async function deleteSquarePost(postId: string, userId: string): Promise<
  * Like a Square Post
  */
 export async function likeSquarePost(postId: string, userId: string) {
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(postId);
+  if (!isUuid) throw new Error('POST_NOT_FOUND');
+
   return await withTransaction(async (client) => {
-    // Check post exists
-    const postRes = await client.query('SELECT author_id, likes_count FROM popolive.square_posts WHERE id = $1', [postId]);
+    // Check post exists and is published
+    const postRes = await client.query('SELECT author_id, likes_count FROM popolive.square_posts WHERE id = $1 AND status = $2', [postId, 'published']);
     if (postRes.rows.length === 0) throw new Error('POST_NOT_FOUND');
     const post = postRes.rows[0];
 
-    // Insert like (idempotent)
+    // Insert like (idempotent unique constraint uq_square_post_likes)
     const likeRes = await client.query(
-      `INSERT INTO popolive.square_post_likes (post_id, user_id)
-       VALUES ($1, $2)
+      `INSERT INTO popolive.square_post_likes (id, post_id, user_id, created_at)
+       VALUES (gen_random_uuid(), $1, $2, CURRENT_TIMESTAMP)
        ON CONFLICT (post_id, user_id) DO NOTHING
        RETURNING id`,
       [postId, userId]
@@ -568,9 +599,11 @@ export async function likeSquarePost(postId: string, userId: string) {
     let newLikesCount = parseInt(post.likes_count || '0', 10);
 
     if (inserted) {
+      // Calculate count from actual SQL records in square_post_likes
       const updateRes = await client.query(
         `UPDATE popolive.square_posts
-         SET likes_count = likes_count + 1
+         SET likes_count = (SELECT COUNT(*)::int FROM popolive.square_post_likes WHERE post_id = $1),
+             updated_at = CURRENT_TIMESTAMP
          WHERE id = $1
          RETURNING likes_count`,
         [postId]
@@ -590,12 +623,16 @@ export async function likeSquarePost(postId: string, userId: string) {
           },
         }).catch(() => null);
       }
+    } else {
+      // Already liked: fetch current exact count
+      const countRes = await client.query('SELECT COUNT(*)::int as count FROM popolive.square_post_likes WHERE post_id = $1', [postId]);
+      newLikesCount = parseInt(countRes.rows[0]?.count || '0', 10);
     }
 
     // Log real-time event
     await client.query(
-      `INSERT INTO popolive.square_realtime_events (event_type, target_user_id, payload)
-       VALUES ('post_liked', $1, $2::jsonb)`,
+      `INSERT INTO popolive.square_realtime_events (id, event_type, target_user_id, payload, created_at)
+       VALUES (gen_random_uuid(), 'post_liked', $1, $2::jsonb, CURRENT_TIMESTAMP)`,
       [post.author_id, JSON.stringify({ postId, userId, likesCount: newLikesCount })]
     );
 
@@ -607,7 +644,14 @@ export async function likeSquarePost(postId: string, userId: string) {
  * Unlike a Square Post
  */
 export async function unlikeSquarePost(postId: string, userId: string) {
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(postId);
+  if (!isUuid) throw new Error('POST_NOT_FOUND');
+
   return await withTransaction(async (client) => {
+    // Check post exists and is published
+    const postRes = await client.query('SELECT author_id, likes_count FROM popolive.square_posts WHERE id = $1 AND status = $2', [postId, 'published']);
+    if (postRes.rows.length === 0) throw new Error('POST_NOT_FOUND');
+
     const deleteRes = await client.query(
       'DELETE FROM popolive.square_post_likes WHERE post_id = $1 AND user_id = $2 RETURNING id',
       [postId, userId]
@@ -619,15 +663,16 @@ export async function unlikeSquarePost(postId: string, userId: string) {
     if (deleted) {
       const updateRes = await client.query(
         `UPDATE popolive.square_posts
-         SET likes_count = GREATEST(0, likes_count - 1)
+         SET likes_count = (SELECT COUNT(*)::int FROM popolive.square_post_likes WHERE post_id = $1),
+             updated_at = CURRENT_TIMESTAMP
          WHERE id = $1
          RETURNING likes_count`,
         [postId]
       );
       newLikesCount = parseInt(updateRes.rows[0]?.likes_count || '0', 10);
     } else {
-      const postRes = await client.query('SELECT likes_count FROM popolive.square_posts WHERE id = $1', [postId]);
-      newLikesCount = parseInt(postRes.rows[0]?.likes_count || '0', 10);
+      const countRes = await client.query('SELECT COUNT(*)::int as count FROM popolive.square_post_likes WHERE post_id = $1', [postId]);
+      newLikesCount = parseInt(countRes.rows[0]?.count || '0', 10);
     }
 
     return { success: true, isLiked: false, likesCount: newLikesCount };
@@ -638,6 +683,9 @@ export async function unlikeSquarePost(postId: string, userId: string) {
  * Get Comments for a Post
  */
 export async function getSquarePostComments(postId: string, currentUserId?: string): Promise<SquareCommentItem[]> {
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(postId);
+  if (!isUuid) return [];
+
   const sql = `
     SELECT 
       c.id,
@@ -650,9 +698,11 @@ export async function getSquarePostComments(postId: string, currentUserId?: stri
       u.nickname as author_name,
       u.poppo_id as author_poppo_id,
       u.avatar_url as author_avatar_url,
+      COALESCE(u.wealth_level, 1) as author_level,
+      u.role as author_role,
       EXISTS(
         SELECT 1 FROM popolive.square_comment_likes cl
-        WHERE cl.comment_id = c.id AND cl.user_id = ${currentUserId ? `'${currentUserId}'` : 'NULL'}
+        WHERE cl.comment_id = c.id AND cl.user_id = $2
       ) as is_liked
     FROM popolive.square_comments c
     JOIN popolive.users u ON c.author_id = u.id
@@ -660,7 +710,7 @@ export async function getSquarePostComments(postId: string, currentUserId?: stri
     ORDER BY c.created_at ASC
   `;
 
-  const rows = await query(sql, [postId]);
+  const rows = await query(sql, [postId, currentUserId || null]);
 
   const allComments: SquareCommentItem[] = rows.map((r: any) => ({
     id: r.id,
@@ -710,32 +760,64 @@ export async function createSquareComment(params: {
 }) {
   const { postId, userId, content, parentCommentId } = params;
 
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(postId);
+  if (!isUuid) {
+    throw new Error('POST_NOT_FOUND');
+  }
+
   if (!content || !content.trim()) {
     throw new Error('COMMENT_EMPTY');
   }
 
-  if (content.length > 300) {
+  if (content.trim().length > 500) {
     throw new Error('COMMENT_TOO_LONG');
   }
 
   return await withTransaction(async (client) => {
-    // Check post exists
-    const postRes = await client.query('SELECT author_id FROM popolive.square_posts WHERE id = $1', [postId]);
+    // Check post exists and is published
+    const postRes = await client.query(
+      "SELECT author_id, comments_count FROM popolive.square_posts WHERE id = $1 AND status = 'published'",
+      [postId]
+    );
     if (postRes.rows.length === 0) throw new Error('POST_NOT_FOUND');
     const post = postRes.rows[0];
 
+    // Check parent comment if reply
+    if (parentCommentId) {
+      const parentCheck = await client.query(
+        "SELECT id, author_id FROM popolive.square_comments WHERE id = $1 AND post_id = $2 AND status = 'active'",
+        [parentCommentId, postId]
+      );
+      if (parentCheck.rows.length === 0) {
+        throw new Error('PARENT_COMMENT_NOT_FOUND');
+      }
+    }
+
     // Insert comment
     const commentRes = await client.query(
-      `INSERT INTO popolive.square_comments (post_id, author_id, parent_comment_id, content)
-       VALUES ($1, $2, $3, $4)
+      `INSERT INTO popolive.square_comments (id, post_id, author_id, parent_comment_id, content, status, created_at, updated_at)
+       VALUES (gen_random_uuid(), $1, $2, $3, $4, 'active', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
        RETURNING id, post_id, author_id, parent_comment_id, content, likes_count, created_at`,
       [postId, userId, parentCommentId || null, content.trim()]
     );
 
     const comment = commentRes.rows[0];
 
-    // Increment post comments_count
-    await client.query('UPDATE popolive.square_posts SET comments_count = comments_count + 1 WHERE id = $1', [postId]);
+    // Update post comments_count with exact authoritative count
+    await client.query(
+      `UPDATE popolive.square_posts
+       SET comments_count = (SELECT COUNT(*)::int FROM popolive.square_comments WHERE post_id = $1 AND status = 'active'),
+           updated_at = CURRENT_TIMESTAMP
+       WHERE id = $1`,
+      [postId]
+    );
+
+    // Fetch author details
+    const userRes = await client.query(
+      'SELECT nickname, poppo_id, avatar_url, wealth_level, role FROM popolive.users WHERE id = $1',
+      [userId]
+    );
+    const authorUser = userRes.rows[0];
 
     // Push notification to post author
     if (post.author_id !== userId) {
@@ -770,12 +852,31 @@ export async function createSquareComment(params: {
 
     // Log real-time event
     await client.query(
-      `INSERT INTO popolive.square_realtime_events (event_type, target_user_id, payload)
-       VALUES ('new_comment', $1, $2::jsonb)`,
+      `INSERT INTO popolive.square_realtime_events (id, event_type, target_user_id, payload, created_at)
+       VALUES (gen_random_uuid(), 'new_comment', $1, $2::jsonb, CURRENT_TIMESTAMP)`,
       [post.author_id, JSON.stringify({ postId, commentId: comment.id, content: comment.content })]
     );
 
-    return comment;
+    return {
+      id: comment.id,
+      postId: comment.post_id,
+      authorId: comment.author_id,
+      authorName: authorUser?.nickname || 'Popo User',
+      authorHandle: `@${(authorUser?.nickname || 'user').toLowerCase().replace(/\s+/g, '.')}`,
+      authorPoppoId: authorUser?.poppo_id || '900010',
+      authorAvatarUrl: authorUser?.avatar_url || undefined,
+      authorInitials: getInitials(authorUser?.nickname || 'User'),
+      authorColor: '#FF1768',
+      text: comment.content,
+      content: comment.content,
+      timestamp: 'Just now',
+      likes: parseInt(comment.likes_count || '0', 10),
+      isLiked: false,
+      isOwn: true,
+      parentCommentId: comment.parent_comment_id || undefined,
+      replies: [],
+      createdAt: comment.created_at,
+    };
   });
 }
 
@@ -783,14 +884,45 @@ export async function createSquareComment(params: {
  * Delete Comment
  */
 export async function deleteSquareComment(commentId: string, userId: string) {
-  return await withTransaction(async (client) => {
-    const comRes = await client.query('SELECT post_id, author_id FROM popolive.square_comments WHERE id = $1', [commentId]);
-    if (comRes.rows.length === 0) throw new Error('COMMENT_NOT_FOUND');
-    if (comRes.rows[0].author_id !== userId) throw new Error('FORBIDDEN_NOT_COMMENT_AUTHOR');
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(commentId);
+  if (!isUuid) throw new Error('COMMENT_NOT_FOUND');
 
-    const postId = comRes.rows[0].post_id;
-    await client.query("UPDATE popolive.square_comments SET status = 'deleted_by_author' WHERE id = $1", [commentId]);
-    await client.query('UPDATE popolive.square_posts SET comments_count = GREATEST(0, comments_count - 1) WHERE id = $1', [postId]);
+  return await withTransaction(async (client) => {
+    const comRes = await client.query(
+      `SELECT c.id, c.post_id, c.author_id, c.status, p.author_id as post_author_id
+       FROM popolive.square_comments c
+       JOIN popolive.square_posts p ON c.post_id = p.id
+       WHERE c.id = $1 AND c.status = 'active'`,
+      [commentId]
+    );
+    if (comRes.rows.length === 0) throw new Error('COMMENT_NOT_FOUND');
+
+    const commentRow = comRes.rows[0];
+
+    // Check authorization: author of comment, author of post, or admin/moderator
+    const isCommentAuthor = commentRow.author_id === userId;
+    const isPostAuthor = commentRow.post_author_id === userId;
+
+    if (!isCommentAuthor && !isPostAuthor) {
+      const userRes = await client.query('SELECT role FROM popolive.users WHERE id = $1', [userId]);
+      const role = userRes.rows[0]?.role || '';
+      const isStaff = ['admin', 'staff', 'moderator', 'superadmin'].includes(role.toLowerCase());
+      if (!isStaff) {
+        throw new Error('FORBIDDEN_NOT_COMMENT_AUTHOR');
+      }
+    }
+
+    const postId = commentRow.post_id;
+    await client.query("UPDATE popolive.square_comments SET status = 'deleted_by_author', updated_at = CURRENT_TIMESTAMP WHERE id = $1", [commentId]);
+
+    // Recalculate post comments_count from active comments
+    await client.query(
+      `UPDATE popolive.square_posts
+       SET comments_count = (SELECT COUNT(*)::int FROM popolive.square_comments WHERE post_id = $1 AND status = 'active'),
+           updated_at = CURRENT_TIMESTAMP
+       WHERE id = $1`,
+      [postId]
+    );
 
     return true;
   });
@@ -800,7 +932,19 @@ export async function deleteSquareComment(commentId: string, userId: string) {
  * Like/Unlike Comment
  */
 export async function toggleCommentLike(commentId: string, userId: string) {
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(commentId);
+  if (!isUuid) throw new Error('COMMENT_NOT_FOUND');
+
   return await withTransaction(async (client) => {
+    // Check comment exists and is active
+    const commentCheck = await client.query(
+      "SELECT id, post_id, author_id FROM popolive.square_comments WHERE id = $1 AND status = 'active'",
+      [commentId]
+    );
+    if (commentCheck.rows.length === 0) {
+      throw new Error('COMMENT_NOT_FOUND');
+    }
+
     const checkRes = await client.query(
       'SELECT id FROM popolive.square_comment_likes WHERE comment_id = $1 AND user_id = $2',
       [commentId, userId]
@@ -809,14 +953,27 @@ export async function toggleCommentLike(commentId: string, userId: string) {
     if (checkRes.rows.length > 0) {
       await client.query('DELETE FROM popolive.square_comment_likes WHERE comment_id = $1 AND user_id = $2', [commentId, userId]);
       const upd = await client.query(
-        'UPDATE popolive.square_comments SET likes_count = GREATEST(0, likes_count - 1) WHERE id = $1 RETURNING likes_count',
+        `UPDATE popolive.square_comments
+         SET likes_count = (SELECT COUNT(*)::int FROM popolive.square_comment_likes WHERE comment_id = $1),
+             updated_at = CURRENT_TIMESTAMP
+         WHERE id = $1
+         RETURNING likes_count`,
         [commentId]
       );
       return { isLiked: false, likesCount: parseInt(upd.rows[0]?.likes_count || '0', 10) };
     } else {
-      await client.query('INSERT INTO popolive.square_comment_likes (comment_id, user_id) VALUES ($1, $2)', [commentId, userId]);
+      await client.query(
+        `INSERT INTO popolive.square_comment_likes (id, comment_id, user_id, created_at)
+         VALUES (gen_random_uuid(), $1, $2, CURRENT_TIMESTAMP)
+         ON CONFLICT (comment_id, user_id) DO NOTHING`,
+        [commentId, userId]
+      );
       const upd = await client.query(
-        'UPDATE popolive.square_comments SET likes_count = likes_count + 1 WHERE id = $1 RETURNING likes_count',
+        `UPDATE popolive.square_comments
+         SET likes_count = (SELECT COUNT(*)::int FROM popolive.square_comment_likes WHERE comment_id = $1),
+             updated_at = CURRENT_TIMESTAMP
+         WHERE id = $1
+         RETURNING likes_count`,
         [commentId]
       );
       return { isLiked: true, likesCount: parseInt(upd.rows[0]?.likes_count || '0', 10) };
@@ -829,12 +986,33 @@ export async function toggleCommentLike(commentId: string, userId: string) {
  */
 export async function submitSquareReport(params: {
   reporterId: string;
-  targetType: 'post' | 'comment';
+  targetType: string;
   targetId: string;
   reason: string;
   description?: string;
 }) {
   const { reporterId, targetType, targetId, reason, description } = params;
+
+  if (!['post', 'comment', 'user'].includes(targetType)) {
+    throw new Error('INVALID_TARGET_TYPE');
+  }
+
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(targetId);
+  if (!isUuid) {
+    throw new Error('INVALID_TARGET_ID');
+  }
+
+  // Validate target existence
+  if (targetType === 'post') {
+    const postCheck = await query('SELECT id FROM popolive.square_posts WHERE id = $1', [targetId]);
+    if (postCheck.length === 0) throw new Error('TARGET_NOT_FOUND');
+  } else if (targetType === 'comment') {
+    const commentCheck = await query('SELECT id FROM popolive.square_comments WHERE id = $1', [targetId]);
+    if (commentCheck.length === 0) throw new Error('TARGET_NOT_FOUND');
+  } else if (targetType === 'user') {
+    const userCheck = await query('SELECT id FROM popolive.users WHERE id = $1', [targetId]);
+    if (userCheck.length === 0) throw new Error('TARGET_NOT_FOUND');
+  }
 
   const validReasons = [
     'Spam',
@@ -843,22 +1021,40 @@ export async function submitSquareReport(params: {
     'Inappropriate content',
     'Violence or threats',
     'Fake or misleading information',
+    'Fraud or scam',
     'Other',
   ];
 
-  if (!validReasons.includes(reason)) {
+  const reasonMap: Record<string, string> = {
+    'spam': 'Spam',
+    'harassment': 'Harassment or bullying',
+    'harassment or bullying': 'Harassment or bullying',
+    'hate speech': 'Hate speech',
+    'inappropriate': 'Inappropriate content',
+    'inappropriate content': 'Inappropriate content',
+    'violence': 'Violence or threats',
+    'violence or threats': 'Violence or threats',
+    'fraud': 'Fraud or scam',
+    'fraud or scam': 'Fraud or scam',
+    'fake or misleading information': 'Fake or misleading information',
+    'other': 'Other',
+  };
+
+  const normalizedReason = reasonMap[reason.trim().toLowerCase()] || validReasons.find((r) => r.toLowerCase() === reason.trim().toLowerCase()) || (validReasons.includes(reason) ? reason : null);
+
+  if (!normalizedReason) {
     throw new Error('INVALID_REPORT_REASON');
   }
 
   const res = await query(
-    `INSERT INTO popolive.square_reports (reporter_id, target_type, target_id, reason, description)
-     VALUES ($1, $2, $3, $4, $5)
+    `INSERT INTO popolive.square_reports (id, reporter_id, target_type, target_id, reason, description, status, created_at)
+     VALUES (gen_random_uuid(), $1, $2, $3, $4, $5, 'pending', CURRENT_TIMESTAMP)
      ON CONFLICT (reporter_id, target_type, target_id) DO UPDATE SET
        reason = EXCLUDED.reason,
        description = EXCLUDED.description,
        status = 'pending'
      RETURNING id, status, created_at`,
-    [reporterId, targetType, targetId, reason, description || null]
+    [reporterId, targetType, targetId, normalizedReason, description || null]
   );
 
   return res[0];

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../widgets/popo_error_state.dart';
 import '../../services/host/host_task_service.dart';
 import '../../design/design_fixtures.dart';
+import '../../api/api_config.dart';
+import '../../api/services/community_api_service.dart';
 
 /// Popo Live — Module 9.2 Daily Host Tasks Screen
 /// Authoritative host task tracking, completion status, and diamond points reward claiming.
@@ -81,6 +83,41 @@ class _DailyHostTasksScreenState extends State<DailyHostTasksScreen> {
     });
 
     try {
+      if (ApiConfig.useCommunityApi) {
+        final res = await CommunityApiService.instance.fetchDailyTasks();
+        if (res.isSuccess && res.data != null) {
+          final data = res.data;
+          final List<dynamic> rawTasks = data['tasks'] ?? [];
+          final tasks = rawTasks.map((t) {
+            final isCompleted = (t['isCompleted'] == true) || (t['status'] == 'Completed');
+            final isClaimed = (t['isRewardClaimed'] == true) || (t['status'] == 'Claimed');
+            return _DailyTaskViewItem(
+              id: t['id']?.toString() ?? '',
+              title: t['title']?.toString() ?? '',
+              category: t['categoryLabel']?.toString() ?? t['category']?.toString() ?? 'Live Streaming',
+              current: (t['currentProgress'] as num?)?.toInt() ?? 0,
+              target: (t['targetProgress'] as num?)?.toInt() ?? 1,
+              unit: t['unit']?.toString() ?? '',
+              status: isClaimed ? 'Claimed' : (isCompleted ? 'Completed' : ((t['currentProgress'] as num?)?.toInt() ?? 0) > 0 ? 'In Progress' : 'Not Started'),
+              rewardPoints: (t['rewardPoints'] as num?)?.toInt() ?? 0,
+              isRewardClaimed: isClaimed,
+            );
+          }).toList();
+
+          if (!mounted) return;
+          setState(() {
+            _dateLabel = data['dateLabel']?.toString() ?? 'Today';
+            _tasks = tasks;
+            _completedCount = tasks.where((t) => t.isRewardClaimed || t.status == 'Completed').length;
+            _totalCount = tasks.length;
+            _completionRatio = _totalCount > 0 ? _completedCount / _totalCount : 0.0;
+            _isEligible = true;
+            _isLoading = false;
+          });
+          return;
+        }
+      }
+
       if (DesignFixtures.isError) {
         throw const DesignFixtureException(
           message: 'Task progress sync failed: Server busy [ERR_TASK_SYNC_503]',
@@ -141,6 +178,31 @@ class _DailyHostTasksScreenState extends State<DailyHostTasksScreen> {
   }
 
   Future<void> _claimReward(String taskId) async {
+    if (ApiConfig.useCommunityApi) {
+      final res = await CommunityApiService.instance.claimTaskReward(taskId);
+      if (res.isSuccess && res.data != null) {
+        final pts = res.data['rewardPoints'] ?? 100;
+        await _loadBackendTasks();
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Claimed +$pts Diamond Points! Credited to your wallet.'),
+            backgroundColor: const Color(0xFF10B981),
+          ),
+        );
+        return;
+      } else {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(res.error ?? 'Failed to claim task reward'),
+            backgroundColor: Colors.red,
+          ),
+        );
+        return;
+      }
+    }
+
     DesignFixtures.claimTaskReward(taskId);
     _loadBackendTasks();
     if (!mounted) return;

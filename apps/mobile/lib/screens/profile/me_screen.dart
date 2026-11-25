@@ -8,6 +8,7 @@ import '../../api/api_config.dart';
 import '../../api/services/economy_api_service.dart';
 import '../../api/services/vip_api_service.dart';
 import '../../api/services/store_api_service.dart';
+import '../../api/services/community_api_service.dart';
 import '../../api/services/final_api_service.dart';
 import '../../widgets/popo_card.dart';
 import '../../widgets/popo_icon_button.dart';
@@ -395,7 +396,103 @@ class _MeScreenState extends State<MeScreen> {
               style: TextStyle(color: PopoTheme.textSecondary, fontSize: 12),
             ),
             const SizedBox(height: 16),
-            ...guardians.map((g) => Container(
+            if (ApiConfig.useCommunityApi)
+              FutureBuilder<dynamic>(
+                future: CommunityApiService.instance.fetchMyGuardians(),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(
+                      child: Padding(
+                        padding: EdgeInsets.all(24.0),
+                        child: CircularProgressIndicator(color: Color(0xFFFF9100)),
+                      ),
+                    );
+                  }
+                  final data = snapshot.data?.data;
+                  final guardiansList = (data is Map && data['guardians'] is List)
+                      ? data['guardians'] as List
+                      : (data is Map && data['protecting'] is List)
+                          ? data['protecting'] as List
+                          : [];
+                  if (guardiansList.isEmpty) {
+                    return Container(
+                      padding: const EdgeInsets.all(20),
+                      alignment: Alignment.center,
+                      child: const Text(
+                        'No guardians assigned yet. Broadcasters can invite VIP supporters to become guardians.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: PopoTheme.textSecondary, fontSize: 13),
+                      ),
+                    );
+                  }
+                  return Column(
+                    children: guardiansList.map((g) {
+                      final nickname = g['guardianNickname'] ?? 'Guardian';
+                      final avatar = g['guardianAvatar'] ?? '';
+                      final tier = g['tier'] ?? 'Guardian Angel';
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 10),
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: PopoTheme.surface,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: PopoTheme.borderSubtle),
+                        ),
+                        child: Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 20,
+                              backgroundImage: avatar.isNotEmpty ? NetworkImage(avatar) : null,
+                              child: avatar.isEmpty ? const Icon(Icons.person) : null,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    nickname,
+                                    style: const TextStyle(
+                                      color: PopoTheme.textPrimary,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                  Text(
+                                    tier,
+                                    style: const TextStyle(
+                                      color: Color(0xFFFF9100),
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: const Color(0x22FF9100),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: const Text(
+                                'Active Shield',
+                                style: TextStyle(
+                                  color: Color(0xFFFF9100),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }).toList(),
+                  );
+                },
+              )
+            else
+              ...guardians.map((g) => Container(
                   margin: const EdgeInsets.only(bottom: 10),
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
@@ -466,7 +563,7 @@ class _MeScreenState extends State<MeScreen> {
 
   // Destination 2: Medal Wall of Fame
   void _openMedalWallDestination(BuildContext context) {
-    final medals = DesignFixtures.medals;
+    final useLive = ApiConfig.useCommunityApi;
 
     showModalBottomSheet<void>(
       context: context,
@@ -525,60 +622,145 @@ class _MeScreenState extends State<MeScreen> {
             const SizedBox(height: 16),
             SizedBox(
               height: 280,
-              child: GridView.builder(
-                itemCount: medals.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 4,
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 8,
-                  childAspectRatio: 0.85,
-                ),
-                itemBuilder: (context, index) {
-                  final medal = medals[index];
-                  return Container(
-                    padding: const EdgeInsets.all(6),
-                    decoration: BoxDecoration(
-                      color: PopoTheme.surface,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: medal.isUnlocked
-                            ? const Color(0x66FFD54F)
-                            : PopoTheme.borderSubtle,
+              child: useLive
+                  ? FutureBuilder<ApiResponse<dynamic>>(
+                      future: CommunityApiService.instance.fetchMedalsMe(),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState == ConnectionState.waiting) {
+                          return const Center(
+                            child: CircularProgressIndicator(
+                              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFFFD54F)),
+                            ),
+                          );
+                        }
+                        List<dynamic> liveMedals = [];
+                        if (snapshot.hasData && snapshot.data!.isSuccess && snapshot.data!.data != null) {
+                          final data = snapshot.data!.data;
+                          if (data is Map && data['medals'] is List) {
+                            liveMedals = data['medals'] as List<dynamic>;
+                          }
+                        }
+                        if (liveMedals.isEmpty) {
+                          return const Center(
+                            child: Text(
+                              'No medals available.',
+                              style: TextStyle(color: Colors.white54, fontSize: 12),
+                            ),
+                          );
+                        }
+                        return GridView.builder(
+                          itemCount: liveMedals.length,
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 4,
+                            mainAxisSpacing: 10,
+                            crossAxisSpacing: 8,
+                            childAspectRatio: 0.85,
+                          ),
+                          itemBuilder: (context, index) {
+                            final medal = liveMedals[index] as Map<String, dynamic>;
+                            final name = medal['name']?.toString() ?? 'Medal';
+                            final emoji = medal['iconEmoji']?.toString() ?? '🎖️';
+                            final isUnlocked = medal['isUnlocked'] == true;
+
+                            return Container(
+                              padding: const EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                color: PopoTheme.surface,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: isUnlocked
+                                      ? const Color(0x66FFD54F)
+                                      : PopoTheme.borderSubtle,
+                                ),
+                              ),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(emoji, style: const TextStyle(fontSize: 24)),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    name,
+                                    style: TextStyle(
+                                      color: isUnlocked
+                                          ? PopoTheme.textPrimary
+                                          : PopoTheme.textSecondary,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  Text(
+                                    isUnlocked ? 'Earned' : 'Locked',
+                                    style: TextStyle(
+                                      color: isUnlocked
+                                          ? const Color(0xFFFFD54F)
+                                          : Colors.white24,
+                                      fontSize: 9,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    )
+                  : GridView.builder(
+                      itemCount: DesignFixtures.medals.length,
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 4,
+                        mainAxisSpacing: 10,
+                        crossAxisSpacing: 8,
+                        childAspectRatio: 0.85,
                       ),
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(medal.iconEmoji,
-                            style: const TextStyle(fontSize: 24)),
-                        const SizedBox(height: 4),
-                        Text(
-                          medal.name,
-                          style: TextStyle(
-                            color: medal.isUnlocked
-                                ? PopoTheme.textPrimary
-                                : PopoTheme.textSecondary,
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
+                      itemBuilder: (context, index) {
+                        final medal = DesignFixtures.medals[index];
+                        return Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: PopoTheme.surface,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: medal.isUnlocked
+                                  ? const Color(0x66FFD54F)
+                                  : PopoTheme.borderSubtle,
+                            ),
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          textAlign: TextAlign.center,
-                        ),
-                        Text(
-                          medal.isUnlocked ? 'Earned' : 'Locked',
-                          style: TextStyle(
-                            color: medal.isUnlocked
-                                ? const Color(0xFFFFD54F)
-                                : Colors.white24,
-                            fontSize: 9,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(medal.iconEmoji,
+                                  style: const TextStyle(fontSize: 24)),
+                              const SizedBox(height: 4),
+                              Text(
+                                medal.name,
+                                style: TextStyle(
+                                  color: medal.isUnlocked
+                                      ? PopoTheme.textPrimary
+                                      : PopoTheme.textSecondary,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                              ),
+                              Text(
+                                medal.isUnlocked ? 'Earned' : 'Locked',
+                                style: TextStyle(
+                                  color: medal.isUnlocked
+                                      ? const Color(0xFFFFD54F)
+                                      : Colors.white24,
+                                  fontSize: 9,
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
             ),
             const SizedBox(height: 14),
           ],
@@ -1012,8 +1194,6 @@ class _MeScreenState extends State<MeScreen> {
 
   // Destination 7: Watch History
   void _openWatchHistory(BuildContext context) {
-    final rooms = DesignFixtures.liveRooms;
-
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -1069,63 +1249,173 @@ class _MeScreenState extends State<MeScreen> {
               style: TextStyle(color: PopoTheme.textSecondary, fontSize: 12),
             ),
             const SizedBox(height: 16),
-            ...rooms.take(3).map((r) => Container(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: PopoTheme.surface,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: PopoTheme.borderSubtle),
-                  ),
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 18,
-                        backgroundImage: r.coverUrl.isNotEmpty
-                            ? NetworkImage(r.coverUrl)
-                            : null,
-                        child: r.coverUrl.isEmpty ? const Icon(Icons.tv) : null,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
+            if (ApiConfig.useCommunityApi)
+              FutureBuilder<dynamic>(
+                future: CommunityApiService.instance.fetchWatchHistory(),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 24),
+                      child: Center(child: CircularProgressIndicator(color: Color(0xFFBA68C8))),
+                    );
+                  }
+                  final response = snapshot.data;
+                  final List<dynamic> items = (response != null && response.data != null && response.data['history'] is List)
+                      ? response.data['history'] as List<dynamic>
+                      : [];
+
+                  if (items.isEmpty) {
+                    return const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 28),
+                      child: Center(
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            Icon(Icons.history_rounded, color: Colors.white24, size: 36),
+                            SizedBox(height: 8),
                             Text(
-                              r.title,
-                              style: const TextStyle(
-                                  color: PopoTheme.textPrimary,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                              'No Watch History Yet',
+                              style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.bold),
                             ),
+                            SizedBox(height: 4),
                             Text(
-                              'Host: ${r.hostNickname} • ${r.country}',
-                              style: const TextStyle(
-                                  color: PopoTheme.textSecondary, fontSize: 10),
+                              'Rooms you visit will appear here in chronological order.',
+                              style: TextStyle(color: Colors.white38, fontSize: 11),
                             ),
                           ],
                         ),
                       ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 4),
+                    );
+                  }
+
+                  return Column(
+                    children: items.take(10).map((r) {
+                      final title = r['title'] ?? 'Live Stream';
+                      final host = r['hostNickname'] ?? 'Host';
+                      final cover = (r['coverUrl'] ?? '').toString();
+                      final isReplay = r['isReplayAvailable'] == true;
+                      final durationMin = ((r['durationSeconds'] ?? 60) as num).toInt() ~/ 60;
+
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 10),
+                        padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: const Color(0x22BA68C8),
-                          borderRadius: BorderRadius.circular(8),
+                          color: PopoTheme.surface,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: PopoTheme.borderSubtle),
                         ),
-                        child: const Text(
-                          'Watched',
-                          style: TextStyle(
+                        child: Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 18,
+                              backgroundImage: cover.isNotEmpty ? NetworkImage(cover) : null,
+                              child: cover.isEmpty ? const Icon(Icons.tv) : null,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    title,
+                                    style: const TextStyle(
+                                      color: PopoTheme.textPrimary,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  Text(
+                                    'Host: $host • ${durationMin > 0 ? "$durationMin min" : "<1 min"}',
+                                    style: const TextStyle(
+                                      color: PopoTheme.textSecondary,
+                                      fontSize: 10,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              decoration: BoxDecoration(
+                                color: isReplay ? const Color(0x33FF4081) : const Color(0x22BA68C8),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Text(
+                                isReplay ? 'Replay' : 'Watched',
+                                style: TextStyle(
+                                  color: isReplay ? const Color(0xFFFF80AB) : const Color(0xFFBA68C8),
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }).toList(),
+                  );
+                },
+              )
+            else
+              ...DesignFixtures.liveRooms.take(3).map((r) => Container(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: PopoTheme.surface,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: PopoTheme.borderSubtle),
+                    ),
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 18,
+                          backgroundImage: r.coverUrl.isNotEmpty ? NetworkImage(r.coverUrl) : null,
+                          child: r.coverUrl.isEmpty ? const Icon(Icons.tv) : null,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                r.title,
+                                style: const TextStyle(
+                                  color: PopoTheme.textPrimary,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                'Host: ${r.hostNickname} • ${r.country}',
+                                style: const TextStyle(
+                                  color: PopoTheme.textSecondary,
+                                  fontSize: 10,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: const Color(0x22BA68C8),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: const Text(
+                            'Watched',
+                            style: TextStyle(
                               color: Color(0xFFBA68C8),
                               fontSize: 10,
-                              fontWeight: FontWeight.bold),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                )),
+                      ],
+                    ),
+                  )),
             const SizedBox(height: 14),
           ],
         ),
@@ -1265,12 +1555,25 @@ class _MeScreenState extends State<MeScreen> {
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16)),
                     ),
-                    onPressed: () {
+                    onPressed: () async {
                       Navigator.of(ctx).pop();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                            content: Text('Poster saved to Photos!')),
-                      );
+                      if (ApiConfig.useCommunityApi) {
+                        final genRes = await CommunityApiService.instance.generatePoster();
+                        if (genRes.isSuccess) {
+                          final sizeKb = ((genRes.data['sizeBytes'] ?? 0) as num) / 1024;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text('Poster generated (${sizeKb.toStringAsFixed(1)} KB)! 📸')),
+                          );
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Poster saved to Photos!')),
+                          );
+                        }
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Poster saved to Photos!')),
+                        );
+                      }
                     },
                     child: const Text('Save Poster'),
                   ),
@@ -1321,6 +1624,7 @@ class _MeScreenState extends State<MeScreen> {
   // Destination 9: Redeem Code Voucher Sheet
   void _openRedeemCodeSheet(BuildContext context) {
     final controller = TextEditingController(text: 'POPO-WELCOME-2026');
+    bool isSubmitting = false;
 
     showModalBottomSheet<void>(
       context: context,
@@ -1417,38 +1721,221 @@ class _MeScreenState extends State<MeScreen> {
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16)),
                     ),
-                    onPressed: () {
-                      final code = controller.text.trim();
-                      final result = DesignFixtures.redeemCode(code);
-                      Navigator.of(ctx).pop();
+                    onPressed: isSubmitting
+                        ? null
+                        : () async {
+                            final code = controller.text.trim();
+                            if (code.isEmpty) return;
 
-                      if (result.isValid) {
-                        setState(() {}); // Refresh wallet coin display
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(result.message),
-                            backgroundColor: Colors.green[800],
-                            duration: const Duration(seconds: 3),
-                          ),
-                        );
-                      } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(result.message),
-                            backgroundColor: PopoTheme.danger,
-                            duration: const Duration(seconds: 3),
-                          ),
-                        );
-                      }
-                    },
-                    child: const Text('Redeem Voucher Now',
-                        style: TextStyle(fontWeight: FontWeight.bold)),
+                            if (ApiConfig.useStoreApi) {
+                              setSheetState(() => isSubmitting = true);
+                              try {
+                                final res = await StoreApiService.instance.redeemCode(code);
+                                if (!mounted) return;
+                                Navigator.of(ctx).pop();
+
+                                if (res.isSuccess && res.data != null && res.data['success'] == true) {
+                                  final data = res.data;
+                                  final coins = data['coinReward'] ?? 0;
+                                  final msg = data['message'] ?? 'Successfully redeemed $coins coins!';
+                                  _showRedeemSuccessSheet(context, code: code, coins: coins, message: msg);
+                                  setState(() {});
+                                } else {
+                                  final errCode = res.error?.code ?? res.data?['code'] ?? 'INVALID_CODE';
+                                  final errMsg = res.error?.message ?? res.data?['error'] ?? 'Invalid promotional code. Please check your voucher code and try again.';
+                                  _showInvalidRedeemSheet(context, errorCode: errCode, message: errMsg);
+                                }
+                              } catch (e) {
+                                if (!mounted) return;
+                                Navigator.of(ctx).pop();
+                                _showInvalidRedeemSheet(context, errorCode: 'REDEEM_ERROR', message: e.toString().replaceFirst('Exception: ', ''));
+                              }
+                              return;
+                            }
+
+                            final result = DesignFixtures.redeemCode(code);
+                            Navigator.of(ctx).pop();
+
+                            if (result.isValid) {
+                              setState(() {});
+                              _showRedeemSuccessSheet(context, code: code, coins: result.coinReward, message: result.message);
+                            } else {
+                              _showInvalidRedeemSheet(context, errorCode: 'INVALID_CODE', message: result.message);
+                            }
+                          },
+                    child: isSubmitting
+                        ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
+                          )
+                        : const Text('Redeem Voucher Now',
+                            style: TextStyle(fontWeight: FontWeight.bold)),
                   ),
                 ),
               ],
             ),
           );
         },
+      ),
+    );
+  }
+
+  void _showInvalidRedeemSheet(BuildContext context, {required String errorCode, required String message}) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Container(
+        key: const Key('me_invalid_redeem_sheet'),
+        padding: const EdgeInsets.all(24),
+        decoration: const BoxDecoration(
+          color: Color(0xFF1B1829),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          border: Border(top: BorderSide(color: Color(0x66F43F5E), width: 1.5)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 44,
+              height: 4,
+              decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(2)),
+            ),
+            const SizedBox(height: 20),
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: const Color(0xFFF43F5E).withOpacity(0.15),
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFFF43F5E), width: 1.5),
+              ),
+              child: const Icon(Icons.close_rounded, color: Color(0xFFF43F5E), size: 36),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              errorCode == 'CODE_EXPIRED'
+                  ? 'Voucher Code Expired'
+                  : errorCode == 'ALREADY_REDEEMED'
+                      ? 'Already Redeemed'
+                      : errorCode == 'CODE_INACTIVE'
+                          ? 'Voucher Inactive'
+                          : 'Invalid Voucher Code',
+              style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              message,
+              style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white70,
+                      side: const BorderSide(color: Colors.white24),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    ),
+                    onPressed: () => Navigator.of(ctx).pop(),
+                    child: const Text('Close'),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFFF9800),
+                      foregroundColor: Colors.black,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    ),
+                    onPressed: () {
+                      Navigator.of(ctx).pop();
+                      _openRedeemCodeSheet(context);
+                    },
+                    child: const Text('Try Another', style: TextStyle(fontWeight: FontWeight.bold)),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showRedeemSuccessSheet(BuildContext context, {required String code, required dynamic coins, required String message}) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Container(
+        key: const Key('me_success_redeem_sheet'),
+        padding: const EdgeInsets.all(24),
+        decoration: const BoxDecoration(
+          color: Color(0xFF1B1829),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          border: Border(top: BorderSide(color: Color(0x6610B981), width: 1.5)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 44,
+              height: 4,
+              decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(2)),
+            ),
+            const SizedBox(height: 20),
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                color: const Color(0xFF10B981).withOpacity(0.15),
+                shape: BoxShape.circle,
+                border: Border.all(color: const Color(0xFF10B981), width: 1.5),
+              ),
+              child: const Icon(Icons.check_rounded, color: Color(0xFF10B981), size: 36),
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Voucher Redeemed!',
+              style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '+$coins Coins Added to Wallet',
+              style: const TextStyle(color: Color(0xFF10B981), fontSize: 15, fontWeight: FontWeight.bold),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              message,
+              style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 24),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF10B981),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                ),
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: const Text('Awesome!', style: TextStyle(fontWeight: FontWeight.bold)),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

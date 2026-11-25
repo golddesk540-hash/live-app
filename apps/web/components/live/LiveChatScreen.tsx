@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import SafetyToolsScreen from './SafetyToolsScreen';
+import { wsClient, WS_EVENTS } from '@/lib/wsClient';
 
 interface ChatMessage {
   id: string;
@@ -88,7 +89,7 @@ export default function LiveChatScreen() {
     messagesEndRef.current?.scrollIntoView({ behavior });
   };
 
-  // Initial load & Polling messages
+  // Initial load, real-time WebSocket listeners, and deconflicted fallback polling
   useEffect(() => {
     let isMounted = true;
 
@@ -113,9 +114,51 @@ export default function LiveChatScreen() {
 
     fetchInitial();
 
-    // Poll for new messages every 2.5 seconds
+    // 1. Subscribe to real-time WebSocket room
+    wsClient.joinLiveRoom(roomId);
+
+    // 2. Handle real-time chat messages
+    const handleChatMessage = (msg: any) => {
+      if (!isMounted || !msg) return;
+      setMessages((prev) => {
+        // Prevent duplicate delivery
+        if (prev.some((m) => m.id === msg.id)) return prev;
+        const formatted: ChatMessage = {
+          id: msg.id,
+          roomId: msg.roomId || roomId,
+          senderId: msg.senderId,
+          senderNickname: msg.senderNickname || 'Viewer',
+          senderAvatarUrl: msg.senderAvatar || '/avatars/default.png',
+          senderRole: msg.senderRole || 'viewer',
+          messageText: msg.messageText || '',
+          emoji: msg.emoji,
+          createdAt: msg.createdAt || new Date().toISOString(),
+        };
+        const combined = [...prev, formatted];
+        lastFetchedTimeRef.current = formatted.createdAt;
+        setTimeout(() => scrollToBottom('smooth'), 50);
+        return combined;
+      });
+    };
+
+    // 3. Handle real-time gift alerts
+    const handleGiftAlert = (alertData: any) => {
+      if (!isMounted || !alertData) return;
+      const giftName = alertData.gift?.name || 'Gift';
+      const senderName = alertData.sender?.nickname || 'Supporter';
+      setGiftEffect(`${senderName} sent ${alertData.gift?.quantity || 1}x ${giftName}! 🎁`);
+      setTimeout(() => setGiftEffect(null), 4000);
+    };
+
+    wsClient.on(WS_EVENTS.CHAT_MESSAGE, handleChatMessage);
+    wsClient.on(WS_EVENTS.GIFT_ALERT, handleGiftAlert);
+
+    // 4. Fallback polling: ONLY poll if WebSocket is disconnected or flag is disabled
     const interval = setInterval(async () => {
       if (!isMounted) return;
+      // When real WebSocket connection is active, suppress polling to prevent duplicate traffic
+      if (wsClient.isConnected()) return;
+
       try {
         const afterParam = lastFetchedTimeRef.current ? `&after=${encodeURIComponent(lastFetchedTimeRef.current)}` : '';
         const res = await fetch(`/api/live/chat/messages?roomId=${encodeURIComponent(roomId)}${afterParam}`);
@@ -141,6 +184,9 @@ export default function LiveChatScreen() {
     return () => {
       isMounted = false;
       clearInterval(interval);
+      wsClient.off(WS_EVENTS.CHAT_MESSAGE, handleChatMessage);
+      wsClient.off(WS_EVENTS.GIFT_ALERT, handleGiftAlert);
+      wsClient.leaveLiveRoom(roomId);
     };
   }, [roomId]);
 

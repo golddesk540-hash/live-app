@@ -17,7 +17,7 @@ export async function POST(
     const body = await req.json().catch(() => ({}));
     const reason = body.reason || 'Withdrawal rejected by finance team';
 
-    const withdrawal = adminDeskService.rejectWithdrawal(
+    const withdrawal = await adminDeskService.rejectWithdrawal(
       auth.actor,
       params.id,
       reason,

@@ -20,10 +20,31 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 1. Get user achievement payload
+    // 1. Validate optional request input
+    let body: any = {};
+    try {
+      const text = await req.text();
+      if (text && text.trim().length > 0) {
+        body = JSON.parse(text);
+      }
+    } catch (_) {
+      return NextResponse.json(
+        { success: false, error: 'Invalid JSON payload provided.', code: 'INVALID_INPUT' },
+        { status: 400 }
+      );
+    }
+
+    if (body.badgeLabel !== undefined && (typeof body.badgeLabel !== 'string' || body.badgeLabel.length > 50)) {
+      return NextResponse.json(
+        { success: false, error: 'badgeLabel must be a string with maximum 50 characters.', code: 'INVALID_INPUT' },
+        { status: 400 }
+      );
+    }
+
+    // 2. Get user achievement payload
     const payload = await getAchievementPosterPayload(user);
 
-    // 2. Generate and store PNG poster
+    // 3. Generate and store PNG poster
     const posterData = {
       userId: user.id,
       nickname: user.nickname || 'User',
@@ -31,7 +52,7 @@ export async function POST(req: NextRequest) {
       wealthLevel: payload.honorSummary?.wealthLevel || 1,
       hostLevel: payload.honorSummary?.honorLevel || 1,
       medalsCount: payload.highlightMedals?.length || 0,
-      badgeLabel: payload.honorSummary?.honorName || 'Rising Star',
+      badgeLabel: body.badgeLabel || payload.honorSummary?.honorName || 'Rising Star',
     };
 
     const result = await storageService.generateAndStorePoster(user.id, posterData);
@@ -41,6 +62,7 @@ export async function POST(req: NextRequest) {
       message: 'Achievement poster generated successfully',
       posterUrl: result.posterUrl,
       sizeBytes: result.sizeBytes,
+      isLocal: !storageService.isRealPosterGenEnabled(),
       metadata: payload,
     });
   } catch (err: any) {

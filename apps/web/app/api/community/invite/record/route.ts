@@ -38,9 +38,15 @@ export async function POST(req: NextRequest) {
       message: 'Invitation recorded successfully.',
     });
   } catch (err: any) {
-    if (err.code === 'DUPLICATE_INVITATION') {
+    if (err.code === 'SELF_INVITE_NOT_ALLOWED' || err.code === 'INVALID_INPUT') {
       return NextResponse.json(
-        { success: false, error: err.message, code: 'DUPLICATE_INVITATION' },
+        { success: false, error: err.message, code: err.code },
+        { status: 400 }
+      );
+    }
+    if (err.code === 'DUPLICATE_INVITATION' || err.code === 'ALREADY_INVITED') {
+      return NextResponse.json(
+        { success: false, error: err.message, code: err.code },
         { status: 409 }
       );
     }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../api/api_config.dart';
 import '../../theme/popo_theme.dart';
 import 'message_state.dart';
 
@@ -24,6 +25,9 @@ class _OfficialNoticeScreenState extends State<OfficialNoticeScreen> {
   void initState() {
     super.initState();
     MessageStateManager.instance.addListener(_onStateChange);
+    if (ApiConfig.useMessageApi) {
+      MessageStateManager.instance.fetchLiveCategoryNotices(widget.category);
+    }
   }
 
   @override
@@ -181,174 +185,180 @@ class _OfficialNoticeScreenState extends State<OfficialNoticeScreen> {
     int index,
     Color categoryColor,
   ) {
-    return Container(
-      decoration: BoxDecoration(
-        color: PopoTheme.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: notice.isRead
-              ? PopoTheme.borderSubtle
-              : categoryColor.withOpacity(0.4),
-          width: notice.isRead ? 0.8 : 1.2,
+    return InkWell(
+      onTap: () {
+        MessageStateManager.instance.markNoticeAsRead(notice.id, widget.category);
+      },
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        decoration: BoxDecoration(
+          color: PopoTheme.surface,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: notice.isRead
+                ? PopoTheme.borderSubtle
+                : categoryColor.withOpacity(0.4),
+            width: notice.isRead ? 0.8 : 1.2,
+          ),
         ),
-      ),
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Header row with icon, title, unread dot, and timestamp
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (notice.iconEmoji != null) ...[
-                Text(
-                  notice.iconEmoji!,
-                  style: const TextStyle(fontSize: 20),
-                ),
-                const SizedBox(width: 8),
-              ],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            notice.title,
-                            key: Key('notice_item_title_$index'),
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 14,
-                              fontWeight: notice.isRead
-                                  ? FontWeight.w600
-                                  : FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        if (notice.isUrgent) ...[
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 6,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.redAccent.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(6),
-                              border: Border.all(
-                                color: Colors.redAccent,
-                                width: 0.8,
-                              ),
-                            ),
-                            child: const Text(
-                              'Alert',
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header row with icon, title, unread dot, and timestamp
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (notice.iconEmoji != null) ...[
+                  Text(
+                    notice.iconEmoji!,
+                    style: const TextStyle(fontSize: 20),
+                  ),
+                  const SizedBox(width: 8),
+                ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              notice.title,
+                              key: Key('notice_item_title_$index'),
                               style: TextStyle(
-                                color: Colors.redAccent,
-                                fontSize: 9,
-                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                                fontSize: 14,
+                                fontWeight: notice.isRead
+                                    ? FontWeight.w600
+                                    : FontWeight.bold,
                               ),
                             ),
                           ),
-                          const SizedBox(width: 6),
-                        ],
-                        if (!notice.isRead)
-                          Container(
-                            width: 8,
-                            height: 8,
-                            decoration: BoxDecoration(
-                              color: categoryColor,
-                              shape: BoxShape.circle,
+                          if (notice.isUrgent) ...[
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.redAccent.withOpacity(0.2),
+                                borderRadius: BorderRadius.circular(6),
+                                border: Border.all(
+                                  color: Colors.redAccent,
+                                  width: 0.8,
+                                ),
+                              ),
+                              child: const Text(
+                                'Alert',
+                                style: TextStyle(
+                                  color: Colors.redAccent,
+                                  fontSize: 9,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      notice.timestamp,
-                      style: const TextStyle(
-                        color: PopoTheme.textSecondary,
-                        fontSize: 11,
+                            const SizedBox(width: 6),
+                          ],
+                          if (!notice.isRead)
+                            Container(
+                              width: 8,
+                              height: 8,
+                              decoration: BoxDecoration(
+                                color: categoryColor,
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                        ],
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 3),
+                      Text(
+                        notice.timestamp,
+                        style: const TextStyle(
+                          color: PopoTheme.textSecondary,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+
+            // Preview / Description
+            Text(
+              notice.preview,
+              key: Key('notice_item_preview_$index'),
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 13,
+                height: 1.35,
+              ),
+            ),
+
+            if (notice.detailText != null) ...[
+              const SizedBox(height: 8),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: PopoTheme.background,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: PopoTheme.borderSubtle),
+                ),
+                child: Text(
+                  notice.detailText!,
+                  style: const TextStyle(
+                    color: Colors.white60,
+                    fontSize: 12,
+                    height: 1.3,
+                  ),
                 ),
               ),
             ],
-          ),
-          const SizedBox(height: 10),
 
-          // Preview / Description
-          Text(
-            notice.preview,
-            key: Key('notice_item_preview_$index'),
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 13,
-              height: 1.35,
-            ),
-          ),
-
-          if (notice.detailText != null) ...[
-            const SizedBox(height: 8),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: PopoTheme.background,
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: PopoTheme.borderSubtle),
-              ),
-              child: Text(
-                notice.detailText!,
-                style: const TextStyle(
-                  color: Colors.white60,
-                  fontSize: 12,
-                  height: 1.3,
-                ),
-              ),
-            ),
-          ],
-
-          // Follow back action row if New Followers category
-          if (widget.category == 'New Followers') ...[
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: PopoTheme.primary),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 6,
-                    ),
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Followed back successfully! 💖'),
-                        duration: Duration(seconds: 1),
-                        backgroundColor: PopoTheme.surface,
+            // Follow back action row if New Followers category
+            if (widget.category == 'New Followers') ...[
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      side: const BorderSide(color: PopoTheme.primary),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
                       ),
-                    );
-                  },
-                  child: const Text(
-                    'Follow Back',
-                    style: TextStyle(
-                      color: PopoTheme.primary,
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
+                      ),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Followed back successfully! 💖'),
+                          duration: Duration(seconds: 1),
+                          backgroundColor: PopoTheme.surface,
+                        ),
+                      );
+                    },
+                    child: const Text(
+                      'Follow Back',
+                      style: TextStyle(
+                        color: PopoTheme.primary,
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }

@@ -27,16 +27,28 @@ export function assertAdultMessage(user: AuthUser, actionName: string = 'use dir
 /**
  * Enforces Conversation Membership (Rule 2)
  * A user can only read or write in conversations they belong to.
+ * Distinguishes 404 CONVERSATION_NOT_FOUND from 403 NOT_CONVERSATION_MEMBER.
  */
 export async function assertConversationMember(conversationId: string, userId: string) {
-  const rows = await query<any>(
-    `SELECT * FROM popolive.inbox_conversations
-     WHERE id::text = $1 AND (participant_one_id::text = $2 OR participant_two_id::text = $2)
-     LIMIT 1`,
-    [conversationId, userId]
+  const existsRows = await query<any>(
+    `SELECT * FROM popolive.inbox_conversations WHERE id::text = $1 LIMIT 1`,
+    [conversationId]
   );
 
-  if (rows.length === 0) {
+  if (existsRows.length === 0) {
+    const error: any = new Error(
+      'CONVERSATION_NOT_FOUND: The requested conversation does not exist.'
+    );
+    error.code = 'CONVERSATION_NOT_FOUND';
+    error.status = 404;
+    throw error;
+  }
+
+  const conversation = existsRows[0];
+  const isParticipantOne = conversation.participant_one_id.toString() === userId.toString();
+  const isParticipantTwo = conversation.participant_two_id.toString() === userId.toString();
+
+  if (!isParticipantOne && !isParticipantTwo) {
     const error: any = new Error(
       'NOT_CONVERSATION_MEMBER: You do not have permission to access or post to this conversation.'
     );
@@ -45,8 +57,6 @@ export async function assertConversationMember(conversationId: string, userId: s
     throw error;
   }
 
-  const conversation = rows[0];
-  const isParticipantOne = conversation.participant_one_id.toString() === userId.toString();
   const recipientId = isParticipantOne
     ? conversation.participant_two_id.toString()
     : conversation.participant_one_id.toString();

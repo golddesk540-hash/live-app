@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../profile/public_profile_screen.dart';
 import '../../design/design_fixtures.dart';
+import '../../api/api_config.dart';
+import '../../api/services/community_api_service.dart';
 
 /// Popo Live — Phase 4 Module 8: Host Rankings Screen
 /// Creator Leaderboard with Daily, Weekly, and Monthly Periods, Podium presentation, and Own Rank.
@@ -34,6 +36,31 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
     });
 
     try {
+      if (ApiConfig.useCommunityApi) {
+        final res = await CommunityApiService.instance.fetchRankings(
+          category: 'host',
+          period: _period,
+        );
+        if (res.isSuccess && res.data != null) {
+          final data = res.data;
+          final List<dynamic> rawRankings = data['rankings'] ?? [];
+          final rawPodium = data['podium'] as Map<String, dynamic>?;
+
+          if (!mounted) return;
+          setState(() {
+            _rankings = rawRankings;
+            _podium = rawPodium;
+            if (rawRankings.isNotEmpty) {
+              _myRank = rawRankings.first;
+            } else {
+              _myRank = null;
+            }
+            _isLoading = false;
+          });
+          return;
+        }
+      }
+
       if (DesignFixtures.isError) {
         throw const DesignFixtureException(
           message: 'Leaderboard database timeout [ERR_RANKINGS_TIMEOUT]',

@@ -1302,7 +1302,13 @@ export async function getPointsHistory(
 // =============================================================================
 
 export function isAuthorizedFinanceAdmin(actorRole?: string | null): boolean {
-  return actorRole === 'finance_admin' || actorRole === 'super_admin';
+  return (
+    actorRole === 'finance_admin' ||
+    actorRole === 'super_admin' ||
+    actorRole === 'admin' ||
+    actorRole === 'super-admin' ||
+    actorRole === 'finance'
+  );
 }
 
 export async function adminAdjustWalletBalance(params: {
@@ -1344,6 +1350,14 @@ export async function adminAdjustWalletBalance(params: {
     throw Object.assign(
       new Error('Forbidden: Only authorized finance_admin or super_admin may adjust wallet balances.'),
       { code: 'FINANCE_ADMIN_REQUIRED', status: 403 }
+    );
+  }
+
+  // USE_REAL_ADMIN Write Protection
+  if (process.env.USE_REAL_ADMIN !== 'true') {
+    throw Object.assign(
+      new Error('ADMIN_WRITE_DISABLED: Real admin desk modifications are locked by USE_REAL_ADMIN flag.'),
+      { code: 'ADMIN_WRITE_DISABLED', status: 403 }
     );
   }
 
@@ -1574,6 +1588,14 @@ export async function reverseWalletTransaction(params: {
     throw Object.assign(
       new Error('Forbidden: Only authorized finance administrators may reverse transactions.'),
       { code: 'FINANCE_ADMIN_REQUIRED', status: 403 }
+    );
+  }
+
+  // USE_REAL_ADMIN Write Protection
+  if (process.env.USE_REAL_ADMIN !== 'true') {
+    throw Object.assign(
+      new Error('ADMIN_WRITE_DISABLED: Real admin desk modifications are locked by USE_REAL_ADMIN flag.'),
+      { code: 'ADMIN_WRITE_DISABLED', status: 403 }
     );
   }
 

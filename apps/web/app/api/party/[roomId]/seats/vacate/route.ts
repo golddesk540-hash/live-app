@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
 import { getAuthenticatedUser } from '@/lib/auth';
+import { broadcastPartySeatsUpdate } from '@/lib/wsBroadcast';
 
 export const dynamic = 'force-dynamic';
 
@@ -79,6 +80,9 @@ export async function POST(
        ORDER BY seat_number ASC`,
       [roomId]
     );
+
+    // Broadcast updated seats to party room subscribers
+    broadcastPartySeatsUpdate(roomId, allSeats).catch(() => {});
 
     return NextResponse.json({
       success: true,

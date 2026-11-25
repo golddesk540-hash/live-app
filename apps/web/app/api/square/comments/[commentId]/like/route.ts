@@ -15,6 +15,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ com
     return NextResponse.json({ success: true, ...result });
   } catch (error: any) {
     console.error('Error toggling comment like:', error);
-    return NextResponse.json({ success: false, error: error.message || 'FAILED_TO_LIKE_COMMENT' }, { status: 500 });
+    const status = error.message === 'COMMENT_NOT_FOUND' ? 404 : 500;
+    return NextResponse.json({ success: false, error: error.message || 'FAILED_TO_LIKE_COMMENT' }, { status });
   }
 }

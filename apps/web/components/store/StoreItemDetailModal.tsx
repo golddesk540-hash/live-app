@@ -71,7 +71,11 @@ export function StoreItemDetailModal({
       });
       const data = await res.json();
       if (!res.ok || !data.success) {
-        setErrorMsg(data.error || (isRtl ? 'خریداری مکمل نہیں ہو سکی۔' : 'Purchase could not be completed.'));
+        if (data.code === 'INSUFFICIENT_COINS' || data.errorCode === 'INSUFFICIENT_COINS' || res.status === 402) {
+          setErrorMsg(isRtl ? 'ناکافی کوائنز' : 'Insufficient coins balance.');
+        } else {
+          setErrorMsg(data.error || (isRtl ? 'خریداری مکمل نہیں ہو سکی۔' : 'Purchase could not be completed.'));
+        }
       } else {
         setSuccessMsg(
           isRtl

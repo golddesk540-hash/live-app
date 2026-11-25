@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../api/api_config.dart';
+import '../../api/services/store_api_service.dart';
 import '../../design/design_fixtures.dart';
 
 /// ============================================================================
@@ -88,6 +90,93 @@ class _StoreScreenState extends State<StoreScreen> {
 
   Future<void> _loadCatalog() async {
     try {
+      if (ApiConfig.useStoreApi) {
+        final catsRes = await StoreApiService.instance.fetchCategories();
+        final prodsRes = await StoreApiService.instance.fetchProducts(
+          category: _selectedCategoryId == 'all' ? null : _selectedCategoryId,
+          filter: _shelfFilter == 'all' ? null : _shelfFilter,
+          search: _searchQuery.trim().isEmpty ? null : _searchQuery.trim(),
+        );
+
+        if (!mounted) return;
+
+        if (catsRes.isSuccess && prodsRes.isSuccess) {
+          final rawCats = (catsRes.data is Map && catsRes.data['categories'] is List)
+              ? (catsRes.data['categories'] as List)
+              : <dynamic>[];
+          final rawProds = (prodsRes.data is Map && prodsRes.data['products'] is List)
+              ? (prodsRes.data['products'] as List)
+              : (prodsRes.data is Map && prodsRes.data['items'] is List)
+                  ? (prodsRes.data['items'] as List)
+                  : <dynamic>[];
+
+          final mappedCats = [
+            {'id': 'all', 'categoryId': 'all', 'name': 'All', 'nameUr': 'تمام'},
+            ...rawCats.map<Map<String, dynamic>>((c) {
+              final m = c as Map<String, dynamic>;
+              final catId = m['categoryId'] ?? m['id'] ?? '';
+              return {
+                'id': catId,
+                'categoryId': catId,
+                'name': m['name'] ?? '',
+                'nameUr': m['nameUr'] ?? m['name'] ?? '',
+                'shortLabel': m['shortLabel'] ?? m['name'] ?? '',
+              };
+            }),
+          ];
+
+          final mappedItems = rawProds.map<Map<String, dynamic>>((p) {
+            final m = p as Map<String, dynamic>;
+            final coinPrice = (m['coinPrice'] is num)
+                ? (m['coinPrice'] as num).toInt()
+                : (m['priceCoins'] is num)
+                    ? (m['priceCoins'] as num).toInt()
+                    : int.tryParse('${m['coinPrice'] ?? 0}') ?? 0;
+            return {
+              'id': m['itemId'] ?? m['id'] ?? '',
+              'itemId': m['itemId'] ?? m['id'] ?? '',
+              'productId': m['itemId'] ?? m['id'] ?? '',
+              'name': m['name'] ?? '',
+              'nameUr': m['nameUr'] ?? m['name'] ?? '',
+              'title': m['name'] ?? '',
+              'titleUr': m['nameUr'] ?? m['name'] ?? '',
+              'category': m['categoryName'] ?? m['categoryId'] ?? '',
+              'categoryId': m['categoryId'] ?? '',
+              'description': m['description'] ?? '',
+              'descriptionUr': m['descriptionUr'] ?? m['description'] ?? '',
+              'priceCoins': coinPrice,
+              'coinPrice': coinPrice,
+              'durationDays': (m['durationValue'] is num) ? (m['durationValue'] as num).toInt() : 30,
+              'durationLabel': m['durationLabel'] ?? 'Permanent',
+              'durationLabelUr': m['durationLabelUr'] ?? m['durationLabel'] ?? 'مستقل',
+              'thumbnailUrl': m['thumbnailUrl'] ?? '',
+              'previewImageUrl': m['previewImageUrl'] ?? m['thumbnailUrl'] ?? '',
+              'previewUrl': m['previewImageUrl'] ?? m['thumbnailUrl'] ?? '',
+              'animationAssetUrl': m['animationAssetUrl'],
+              'isHot': m['isPopular'] == true,
+              'isFeatured': m['isFeatured'] == true,
+              'isAvailable': m['isAvailable'] != false,
+              'isOwned': false,
+              'userEligibility': m['userEligibility'],
+            };
+          }).toList();
+
+          setState(() {
+            _categories = mappedCats;
+            _items = mappedItems;
+            _statusMessage = null;
+          });
+          return;
+        } else {
+          setState(() {
+            _categories = [{'id': 'all', 'categoryId': 'all', 'name': 'All', 'nameUr': 'تمام'}];
+            _items = [];
+            _statusMessage = prodsRes.error?.message ?? catsRes.error?.message ?? 'Failed to load store catalog';
+          });
+          return;
+        }
+      }
+
       if (DesignFixtures.isError) {
         throw const DesignFixtureException(
           message:
@@ -158,6 +247,79 @@ class _StoreScreenState extends State<StoreScreen> {
 
   Future<void> _loadInventory() async {
     try {
+      if (ApiConfig.useStoreApi) {
+        // 1. Fetch Bag Items from live API
+        final bagRes = await StoreApiService.instance.fetchBagItems();
+        List<Map<String, dynamic>> loadedBag = [];
+        if (bagRes.isSuccess && bagRes.data != null) {
+          final rawItems = bagRes.data['items'] ?? bagRes.data['inventory'] ?? [];
+          if (rawItems is List) {
+            loadedBag = rawItems.map<Map<String, dynamic>>((it) {
+              final m = it is Map<String, dynamic> ? it : <String, dynamic>{};
+              final itMeta = m['item'] is Map<String, dynamic> ? m['item'] as Map<String, dynamic> : <String, dynamic>{};
+              final name = '${m['name'] ?? m['itemName'] ?? itMeta['name'] ?? ''}';
+              final nameUr = '${m['nameUr'] ?? m['itemNameUr'] ?? itMeta['nameUr'] ?? name}';
+              final cat = '${m['categoryName'] ?? m['category'] ?? itMeta['category'] ?? ''}';
+              final slot = '${m['equipSlot'] ?? itMeta['equipSlot'] ?? 'none'}';
+              final thumb = '${m['thumbnailUrl'] ?? itMeta['thumbnailUrl'] ?? ''}';
+              final prev = '${m['previewImageUrl'] ?? itMeta['previewImageUrl'] ?? thumb}';
+              final isEquippable = m['isEquippable'] == true || itMeta['isEquippable'] == true || (slot != 'none');
+              return {
+                'inventoryId': '${m['inventoryId'] ?? m['id'] ?? ''}',
+                'itemId': '${m['itemId'] ?? ''}',
+                'name': name,
+                'nameUr': nameUr,
+                'itemName': name,
+                'itemNameUr': nameUr,
+                'category': cat,
+                'categoryId': '${m['categoryId'] ?? ''}',
+                'equipSlot': slot,
+                'isEquippable': isEquippable,
+                'quantity': (m['quantity'] is num) ? (m['quantity'] as num).toInt() : 1,
+                'isEquipped': m['isEquipped'] == true,
+                'status': '${m['status'] ?? 'active'}',
+                'expiresAt': m['expiresAt'],
+                'thumbnailUrl': thumb,
+                'item': {
+                  'title': name,
+                  'category': cat,
+                  'previewUrl': prev,
+                },
+              };
+            }).toList();
+          }
+        }
+
+        // 2. Fetch Purchase History from live API
+        List<Map<String, dynamic>> loadedPurchases = [];
+        try {
+          final historyRes = await StoreApiService.instance.fetchPurchases();
+          if (historyRes.isSuccess && historyRes.data != null) {
+            final rawHistory = historyRes.data['purchases'] ?? historyRes.data['items'] ?? [];
+            if (rawHistory is List) {
+              loadedPurchases = rawHistory.map<Map<String, dynamic>>((h) {
+                final hm = h as Map<String, dynamic>;
+                return {
+                  'purchaseId': hm['purchaseId'] ?? hm['id'] ?? '',
+                  'itemId': hm['itemId'] ?? hm['productId'] ?? '',
+                  'name': hm['itemName'] ?? hm['name'] ?? '',
+                  'totalCoins': hm['totalCoins'] ?? hm['paidCoins'] ?? 0,
+                  'status': hm['status'] ?? 'completed',
+                  'createdAt': hm['createdAt'] ?? '',
+                };
+              }).toList();
+            }
+          }
+        } catch (_) {}
+
+        if (!mounted) return;
+        setState(() {
+          _inventoryItems = loadedBag;
+          _purchaseHistory = loadedPurchases;
+        });
+        return;
+      }
+
       if (DesignFixtures.isError) {
         throw const DesignFixtureException(
           message: 'Backpack inventory retrieval failed [ERR_BAG_TIMEOUT]',
@@ -172,7 +334,11 @@ class _StoreScreenState extends State<StoreScreen> {
                   'inventoryId': b.id,
                   'name': b.name,
                   'nameUr': b.name,
+                  'itemName': b.name,
+                  'itemNameUr': b.name,
                   'category': b.category,
+                  'equipSlot': 'profile_frame',
+                  'isEquippable': true,
                   'quantity': b.quantity,
                   'isEquipped': b.isEquipped,
                   'expiresInText': b.expiresInText,
@@ -200,7 +366,73 @@ class _StoreScreenState extends State<StoreScreen> {
   }
 
   Future<void> _purchaseItem(Map<String, dynamic> item, bool autoEquip) async {
-    final price = (item['priceCoins'] as num?)?.toInt() ?? 0;
+    final price = (item['priceCoins'] as num?)?.toInt() ?? (item['coinPrice'] as num?)?.toInt() ?? 0;
+    final productId = '${item['id'] ?? item['itemId'] ?? item['productId'] ?? ''}';
+
+    if (ApiConfig.useStoreApi) {
+      if (_walletCoins < price) {
+        setState(() {
+          _statusMessage = _isUrdu ? 'ناکافی کوائنز' : 'Insufficient coins balance.';
+        });
+        return;
+      }
+
+      setState(() => _loading = true);
+      final idempKey = 'mob_pur_${productId}_${DateTime.now().millisecondsSinceEpoch}';
+      try {
+        final res = await StoreApiService.instance.buyProduct(
+          productId,
+          autoEquip: autoEquip,
+          idempotencyKey: idempKey,
+        );
+
+        if (res.isSuccess && res.data != null) {
+          final data = res.data is Map<String, dynamic> ? res.data as Map<String, dynamic> : <String, dynamic>{};
+          final wallet = data['wallet'] as Map<String, dynamic>?;
+          if (wallet != null && wallet['coins'] is num) {
+            _walletCoins = (wallet['coins'] as num).toInt();
+          } else {
+            _walletCoins = (_walletCoins - price).clamp(0, 999999999);
+          }
+
+          if (mounted) {
+            setState(() {
+              _loading = false;
+              _statusMessage = _isUrdu
+                  ? 'آئٹم کامیابی سے خریدا اور انوینٹری میں شامل کر دیا گیا!'
+                  : 'Purchased cleanly & added to inventory!';
+            });
+            await _loadAll();
+          }
+          return;
+        } else {
+          final errData = res.data is Map<String, dynamic> ? res.data as Map<String, dynamic> : null;
+          final errCode = errData?['code'] ?? res.error?.code ?? '';
+          final errMsg = errData?['error'] ?? res.error?.message ?? res.message ?? 'Purchase failed.';
+
+          if (mounted) {
+            setState(() {
+              _loading = false;
+              if (errCode == 'INSUFFICIENT_COINS' || res.statusCode == 400 || res.statusCode == 402 || errMsg.toLowerCase().contains('insufficient')) {
+                _statusMessage = _isUrdu ? 'ناکافی کوائنز' : 'Insufficient coins balance.';
+              } else {
+                _statusMessage = errMsg;
+              }
+            });
+          }
+          return;
+        }
+      } catch (e) {
+        if (mounted) {
+          setState(() {
+            _loading = false;
+            _statusMessage = e.toString().replaceFirst('Exception: ', '');
+          });
+        }
+        return;
+      }
+    }
+
     if (_walletCoins < price) {
       setState(() {
         _statusMessage =
@@ -223,6 +455,33 @@ class _StoreScreenState extends State<StoreScreen> {
     final invId = '${inv['inventoryId']}';
     setState(() => _busyInventoryId = invId);
     try {
+      if (ApiConfig.useStoreApi) {
+        final res = equip
+            ? await StoreApiService.instance.equipItem(invId)
+            : await StoreApiService.instance.unequipItem(invId);
+        if (res.isSuccess) {
+          if (mounted) {
+            setState(() {
+              _statusMessage = equip
+                  ? (_isUrdu
+                      ? 'آئٹم پروفائل پر فعال کر دیا گیا!'
+                      : 'Item equipped!')
+                  : (_isUrdu ? 'آئٹم ہٹا دیا گیا!' : 'Item unequipped!');
+            });
+            await _loadInventory();
+          }
+          return;
+        } else {
+          if (mounted) {
+            setState(() {
+              _statusMessage = res.error?.message ??
+                  (equip ? 'Failed to equip item.' : 'Failed to unequip item.');
+            });
+          }
+          return;
+        }
+      }
+
       DesignFixtures.toggleEquipBagItem(invId);
       if (mounted) {
         setState(() {
@@ -239,7 +498,21 @@ class _StoreScreenState extends State<StoreScreen> {
     }
   }
 
-  void _openItemDetailSheet(Map<String, dynamic> item) {
+  void _openItemDetailSheet(Map<String, dynamic> item) async {
+    Map<String, dynamic> activeItem = Map<String, dynamic>.from(item);
+    if (ApiConfig.useStoreApi && (item['itemId'] != null || item['id'] != null)) {
+      final pid = (item['itemId'] ?? item['id']).toString();
+      final detailRes = await StoreApiService.instance.fetchProductDetail(pid);
+      if (detailRes.isSuccess && detailRes.data != null) {
+        final dData = detailRes.data is Map
+            ? (detailRes.data['product'] ?? detailRes.data['item'] ?? detailRes.data)
+            : null;
+        if (dData is Map) {
+          activeItem.addAll(Map<String, dynamic>.from(dData));
+        }
+      }
+    }
+    if (!mounted) return;
     bool previewActive = false;
     bool autoEquip = true;
     showModalBottomSheet(
@@ -252,23 +525,24 @@ class _StoreScreenState extends State<StoreScreen> {
       builder: (ctx) {
         return StatefulBuilder(
           builder: (ctx, setSheetState) {
-            final name = _isUrdu && '${item['nameUr'] ?? ''}'.isNotEmpty
-                ? '${item['nameUr']}'
-                : '${item['name']}';
-            final desc = _isUrdu && '${item['descriptionUr'] ?? ''}'.isNotEmpty
-                ? '${item['descriptionUr']}'
-                : '${item['description']}';
-            final dur = _isUrdu && '${item['durationLabelUr'] ?? ''}'.isNotEmpty
-                ? '${item['durationLabelUr']}'
-                : '${item['durationLabel']}';
-            final coinPrice = int.tryParse('${item['coinPrice'] ?? 0}') ?? 0;
-            final elig = item['userEligibility'] as Map<String, dynamic>?;
+            final currentItem = activeItem;
+            final name = _isUrdu && '${currentItem['nameUr'] ?? ''}'.isNotEmpty
+                ? '${currentItem['nameUr']}'
+                : '${currentItem['name'] ?? currentItem['title'] ?? ''}';
+            final desc = _isUrdu && '${currentItem['descriptionUr'] ?? ''}'.isNotEmpty
+                ? '${currentItem['descriptionUr']}'
+                : '${currentItem['description'] ?? ''}';
+            final dur = _isUrdu && '${currentItem['durationLabelUr'] ?? ''}'.isNotEmpty
+                ? '${currentItem['durationLabelUr']}'
+                : '${currentItem['durationLabel'] ?? 'Permanent'}';
+            final coinPrice = int.tryParse('${currentItem['coinPrice'] ?? currentItem['priceCoins'] ?? 0}') ?? 0;
+            final elig = currentItem['userEligibility'] as Map<String, dynamic>?;
             final eligible = elig == null || elig['eligible'] == true;
             final thumb =
-                previewActive && '${item['animationAssetUrl'] ?? ''}'.isNotEmpty
-                    ? _absAssetUrl('${item['animationAssetUrl']}')
+                previewActive && '${currentItem['animationAssetUrl'] ?? ''}'.isNotEmpty
+                    ? _absAssetUrl('${currentItem['animationAssetUrl']}')
                     : _absAssetUrl(
-                        '${item['previewImageUrl'] ?? item['thumbnailUrl']}');
+                        '${currentItem['previewImageUrl'] ?? currentItem['previewUrl'] ?? currentItem['thumbnailUrl'] ?? ''}');
 
             return Directionality(
               textDirection: _isUrdu ? TextDirection.rtl : TextDirection.ltr,
@@ -397,7 +671,7 @@ class _StoreScreenState extends State<StoreScreen> {
                     ],
                     const SizedBox(height: 12),
                     ElevatedButton(
-                      onPressed: (!eligible || _walletCoins < coinPrice)
+                      onPressed: (!eligible || _walletCoins < coinPrice || _loading)
                           ? null
                           : () async {
                               Navigator.of(ctx).pop();

@@ -54,11 +54,11 @@ export class StorageService {
   }
 
   public isRealStorageEnabled(): boolean {
-    return process.env.USE_REAL_STORAGE === 'true' || process.env.NODE_ENV === 'production';
+    return process.env.USE_REAL_STORAGE === 'true' && Boolean(process.env.R2_ACCESS_KEY_ID);
   }
 
   public isRealPosterGenEnabled(): boolean {
-    return process.env.USE_REAL_POSTER_GEN === 'true' || process.env.NODE_ENV === 'production';
+    return process.env.USE_REAL_POSTER_GEN === 'true';
   }
 
   /**
@@ -212,6 +212,10 @@ export class StorageService {
   }
 
   public getPublicCdnUrl(fileKey: string): string {
+    if (!this.isRealStorageEnabled()) {
+      const cleanKey = fileKey.replace(/^[^\/]+\//, '');
+      return `/uploads/${cleanKey}`;
+    }
     const base = this.publicCdnUrl.replace(/\/$/, '');
     const cleanKey = fileKey.replace(/^\/+/, '');
     return `${base}/${cleanKey}`;
@@ -302,8 +306,22 @@ export class StorageService {
 
   // --- Local Fallback Helpers ---
 
+  private getLocalStorageDir(): string {
+    const candidates = [
+      path.resolve(process.cwd(), 'apps', 'web', 'public', 'uploads'),
+      path.resolve(process.cwd(), 'public', 'uploads'),
+    ];
+    for (const dir of candidates) {
+      const parent = path.dirname(dir);
+      if (fs.existsSync(parent)) {
+        return dir;
+      }
+    }
+    return candidates[0];
+  }
+
   private saveLocal(fileKey: string, buffer: Buffer): void {
-    const storageDir = path.resolve(process.cwd(), 'apps', 'web', 'public', 'uploads');
+    const storageDir = this.getLocalStorageDir();
     const targetPath = path.join(storageDir, fileKey.replace(/^[^\/]+\//, ''));
     const parentDir = path.dirname(targetPath);
 
@@ -315,7 +333,7 @@ export class StorageService {
 
   private deleteLocal(fileKey: string): boolean {
     try {
-      const storageDir = path.resolve(process.cwd(), 'apps', 'web', 'public', 'uploads');
+      const storageDir = this.getLocalStorageDir();
       const targetPath = path.join(storageDir, fileKey.replace(/^[^\/]+\//, ''));
       if (fs.existsSync(targetPath)) {
         fs.unlinkSync(targetPath);

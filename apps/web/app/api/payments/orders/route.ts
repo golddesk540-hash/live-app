@@ -25,9 +25,10 @@ export async function POST(req: NextRequest) {
       platform = 'web',
       currency = 'USD',
       idempotencyKey,
-      claimedAmount,
-      claimedCoins,
     } = body;
+
+    const claimedAmount = body.claimedAmount !== undefined ? body.claimedAmount : body.amount;
+    const claimedCoins = body.claimedCoins !== undefined ? body.claimedCoins : body.coins;
 
     const result = await webPaymentService.createOrder({
       userId,

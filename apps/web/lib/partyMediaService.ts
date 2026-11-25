@@ -160,13 +160,131 @@ export class WebPartyMediaService {
     this.closedRooms.add(roomId);
   }
 
+  private processedEventIds: Set<string> = new Set();
+  private activeRoomParticipants: Map<string, Set<number | string>> = new Map();
+
+  public getWebhookSecret(): string {
+    return (
+      process.env.AGORA_WEBHOOK_SECRET ||
+      process.env.PARTY_WEBHOOK_SECRET ||
+      'poppo-live-party-webhook-secret-2026'
+    );
+  }
+
+  public isDuplicateEvent(eventId: string): boolean {
+    if (!eventId) return false;
+    return this.processedEventIds.has(eventId);
+  }
+
+  public markEventProcessed(eventId: string): void {
+    if (!eventId) return;
+    this.processedEventIds.add(eventId);
+    // Limit memory footprint if set grows too large
+    if (this.processedEventIds.size > 5000) {
+      const iter = this.processedEventIds.values();
+      for (let i = 0; i < 1000; i++) {
+        const val = iter.next().value;
+        if (val) this.processedEventIds.delete(val);
+      }
+    }
+  }
+
   public verifyWebhookSignature(payloadString: string, signatureHeader?: string | null): boolean {
     if (!signatureHeader) return false;
+    const secret = this.getWebhookSecret();
     const expected = crypto
-      .createHmac('sha256', PARTY_WEBHOOK_SECRET)
+      .createHmac('sha256', secret)
       .update(payloadString)
       .digest('hex');
     return signatureHeader === expected;
+  }
+
+  /**
+   * Processes inbound webhook event from Agora or Party Media SFU
+   */
+  public async handleWebhookEvent(payload: any): Promise<{ handled: boolean; action: string; details?: any }> {
+    const rawType = payload.event || payload.eventType;
+    const eventType = String(rawType).toLowerCase();
+
+    // 1. Channel Destroy / Room Ended
+    if (
+      eventType === 'channel_destroy' ||
+      eventType === 'channel.destroy' ||
+      eventType === 'room_ended' ||
+      eventType === '1'
+    ) {
+      const channelName = payload.channelName || payload.payload?.channelName || payload.roomId || '';
+      const roomNum = channelName.replace(/^party_/, '');
+
+      if (roomNum) {
+        await query(
+          `UPDATE popolive.party_rooms
+           SET status = 'ended', is_live = false, updated_at = CURRENT_TIMESTAMP
+           WHERE room_number = $1 OR id::text = $1`,
+          [roomNum]
+        );
+        this.invalidateRoom(roomNum);
+        this.activeRoomParticipants.delete(channelName);
+      }
+
+      return {
+        handled: true,
+        action: 'ROOM_TERMINATED',
+        details: { channelName, roomNum },
+      };
+    }
+
+    // 2. User Joined / Broadcaster Joined
+    if (
+      eventType === 'user_joined' ||
+      eventType === 'broadcaster_join' ||
+      eventType === 'user.joined' ||
+      eventType === '3'
+    ) {
+      const channelName = payload.channelName || payload.payload?.channelName || '';
+      const uid = payload.uid || payload.payload?.uid;
+
+      if (channelName && uid !== undefined) {
+        if (!this.activeRoomParticipants.has(channelName)) {
+          this.activeRoomParticipants.set(channelName, new Set());
+        }
+        this.activeRoomParticipants.get(channelName)!.add(uid);
+      }
+
+      return {
+        handled: true,
+        action: 'USER_CONNECTED',
+        details: { channelName, uid },
+      };
+    }
+
+    // 3. User Left / Broadcaster Leave
+    if (
+      eventType === 'user_left' ||
+      eventType === 'broadcaster_leave' ||
+      eventType === 'user.left' ||
+      eventType === '2'
+    ) {
+      const channelName = payload.channelName || payload.payload?.channelName || '';
+      const uid = payload.uid || payload.payload?.uid;
+
+      if (channelName && uid !== undefined) {
+        this.activeRoomParticipants.get(channelName)?.delete(uid);
+      }
+
+      // Note: Database seat occupancy in popolive.party_seats is deliberately PRESERVED
+      return {
+        handled: true,
+        action: 'USER_DISCONNECTED',
+        details: { channelName, uid },
+      };
+    }
+
+    return {
+      handled: true,
+      action: 'PROCESSED',
+      details: { event: eventType },
+    };
   }
 
   /**

@@ -811,12 +811,7 @@ export default function AnimationsAndEntrancesScreen({
               >
                 Open Gift Panel
               </Link>
-              <Link
-                href="/admin/gifts"
-                className="px-3 py-1.5 rounded-xl bg-[#270f4f] border border-[#4a2288] text-amber-200 font-bold"
-              >
-                Admin Animations
-              </Link>
+
               <Link
                 href="/wallet?preview=demo"
                 className="px-3 py-1.5 rounded-xl bg-[#270f4f] border border-[#4a2288] text-purple-200 font-bold"

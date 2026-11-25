@@ -78,14 +78,18 @@ export interface VipPlanItem {
 
 export interface ActiveVipMembership {
   isActive: boolean;
+  hasActiveVip: boolean;
   membershipId: string | null;
   userId: string;
   planId: string | null;
+  planName: string | null;
   planTier: string;
   vipLevel: number;
   badgeLabel: string;
   status: string;
+  activationDate: string | null;
   expiresAt: string | null;
+  expiryDate: string | null;
   daysRemaining: number;
   privileges: Array<{
     id: string;
@@ -93,6 +97,7 @@ export interface ActiveVipMembership {
     description: string;
     iconName: string;
   }>;
+  metadata?: any;
 }
 
 /**
@@ -137,80 +142,155 @@ export async function getVipPlans(): Promise<VipPlanItem[]> {
 
 /**
  * Fetches the active VIP membership for a user
- * PART 4: GET /vip/active
+ * PART 4: GET /vip/active & GET /vip/membership
  */
 export async function getActiveVipMembership(userId: string): Promise<ActiveVipMembership> {
-  const rows = await query<any>(
-    `SELECT membership_id, user_id, vip_tier, vip_level, badge_label,
-            status, expires_at, created_at, updated_at
-     FROM popolive.user_vip_memberships
-     WHERE user_id = $1 AND status = 'active' AND (expires_at IS NULL OR expires_at > NOW())
-     ORDER BY updated_at DESC
+  // Sync expired memberships first
+  await query(
+    `UPDATE popolive.vip_membership_records
+     SET status = 'expired', status_reason = 'Membership expired', updated_at = NOW()
+     WHERE user_id = $1 AND status = 'active' AND expiry_date <= NOW()`,
+    [userId]
+  ).catch(() => null);
+
+  await query(
+    `UPDATE popolive.user_vip_memberships
+     SET status = 'expired', updated_at = NOW()
+     WHERE user_id = $1 AND status = 'active' AND expires_at <= NOW()`,
+    [userId]
+  ).catch(() => null);
+
+  // 1. Check authoritative vip_membership_records
+  const activeRecords = await query<any>(
+    `SELECT membership_id, user_id, plan_id, plan_name, plan_tier, vip_level,
+            status, activation_date, expiry_date, badge_label, metadata
+     FROM popolive.vip_membership_records
+     WHERE user_id = $1 AND status = 'active' AND (expiry_date IS NULL OR expiry_date > NOW())
+     ORDER BY vip_level DESC, expiry_date DESC, created_at DESC
      LIMIT 1`,
     [userId]
   );
 
-  if (rows.length === 0) {
+  // 2. If not found in records, check user_vip_memberships
+  let r = activeRecords[0];
+  if (!r) {
+    const activeVm = await query<any>(
+      `SELECT membership_id, user_id, vip_tier as plan_id, vip_tier as plan_name, vip_tier as plan_tier,
+              vip_level, badge_label, status, expires_at as expiry_date, created_at as activation_date
+       FROM popolive.user_vip_memberships
+       WHERE user_id = $1 AND status = 'active' AND (expires_at IS NULL OR expires_at > NOW())
+       ORDER BY updated_at DESC
+       LIMIT 1`,
+      [userId]
+    );
+    r = activeVm[0];
+  }
+
+  // 3. If active record found, return active details
+  if (r) {
+    const expiresAt = r.expiry_date ? new Date(r.expiry_date) : null;
+    const now = new Date();
+    const daysRemaining = expiresAt ? Math.max(0, Math.ceil((expiresAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))) : 0;
+
+    const privileges = [
+      {
+        id: 'p_01',
+        title: 'Custom Entrance Animation',
+        description: 'Golden carriage and celestial fanfare on entering any live room',
+        iconName: 'car_crash_rounded',
+      },
+      {
+        id: 'p_02',
+        title: 'Exclusive Glowing Avatar Ring',
+        description: 'Prismatic animated border surrounding your profile picture',
+        iconName: 'blur_circular_rounded',
+      },
+      {
+        id: 'p_03',
+        title: 'Chat Message Highlight',
+        description: 'Golden bubble and bold typography in audience live chats',
+        iconName: 'mark_chat_read_rounded',
+      },
+      {
+        id: 'p_04',
+        title: 'Stealth Mode Visitor',
+        description: 'Browse rooms without appearing in public visitor counters',
+        iconName: 'visibility_off_rounded',
+      },
+    ];
+
     return {
-      isActive: false,
-      membershipId: null,
-      userId,
-      planId: null,
-      planTier: 'none',
-      vipLevel: 0,
-      badgeLabel: 'None',
-      status: 'none',
-      expiresAt: null,
-      daysRemaining: 0,
-      privileges: [],
+      isActive: true,
+      hasActiveVip: true,
+      membershipId: r.membership_id,
+      userId: r.user_id,
+      planId: r.plan_id || null,
+      planName: r.plan_name || `VIP ${r.badge_label || r.vip_level}`,
+      planTier: r.plan_tier || 'vip_basic',
+      vipLevel: Number(r.vip_level),
+      badgeLabel: r.badge_label || `VIP ${r.vip_level}`,
+      status: 'active',
+      activationDate: r.activation_date ? new Date(r.activation_date).toISOString() : null,
+      expiresAt: expiresAt ? expiresAt.toISOString() : null,
+      expiryDate: expiresAt ? expiresAt.toISOString() : null,
+      daysRemaining,
+      privileges,
+      metadata: r.metadata || {},
     };
   }
 
-  const r = rows[0];
-  const expiresAt = r.expires_at ? new Date(r.expires_at) : null;
-  const now = new Date();
-  const daysRemaining = expiresAt ? Math.max(0, Math.ceil((expiresAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24))) : 0;
+  // 4. Check for past/expired records
+  const pastRecords = await query<any>(
+    `SELECT membership_id, user_id, plan_id, plan_name, plan_tier, vip_level,
+            status, activation_date, expiry_date, badge_label, metadata
+     FROM popolive.vip_membership_records
+     WHERE user_id = $1
+     ORDER BY created_at DESC
+     LIMIT 1`,
+    [userId]
+  );
+  const past = pastRecords[0];
 
-  // Derive privilege list from VIP level
-  const privileges = [
-    {
-      id: 'p_01',
-      title: 'Custom Entrance Animation',
-      description: 'Golden carriage and celestial fanfare on entering any live room',
-      iconName: 'car_crash_rounded',
-    },
-    {
-      id: 'p_02',
-      title: 'Exclusive Glowing Avatar Ring',
-      description: 'Prismatic animated border surrounding your profile picture',
-      iconName: 'blur_circular_rounded',
-    },
-    {
-      id: 'p_03',
-      title: 'Chat Message Highlight',
-      description: 'Golden bubble and bold typography in audience live chats',
-      iconName: 'mark_chat_read_rounded',
-    },
-    {
-      id: 'p_04',
-      title: 'Stealth Mode Visitor',
-      description: 'Browse rooms without appearing in public visitor counters',
-      iconName: 'visibility_off_rounded',
-    },
-  ];
+  if (past) {
+    const expDate = past.expiry_date ? new Date(past.expiry_date).toISOString() : null;
+    return {
+      isActive: false,
+      hasActiveVip: false,
+      membershipId: past.membership_id,
+      userId,
+      planId: past.plan_id,
+      planName: past.plan_name,
+      planTier: past.plan_tier || 'none',
+      vipLevel: Number(past.vip_level || 0),
+      badgeLabel: past.badge_label || 'None',
+      status: past.status || 'expired',
+      activationDate: past.activation_date ? new Date(past.activation_date).toISOString() : null,
+      expiresAt: expDate,
+      expiryDate: expDate,
+      daysRemaining: 0,
+      privileges: [],
+      metadata: past.metadata || {},
+    };
+  }
 
+  // 5. Clean new user with zero records
   return {
-    isActive: true,
-    membershipId: r.membership_id,
-    userId: r.user_id,
-    planId: r.vip_tier || null,
-    planTier: r.plan_tier,
-    vipLevel: Number(r.vip_level),
-    badgeLabel: r.badge_label || `VIP ${r.vip_level}`,
-    status: r.status,
-    expiresAt: expiresAt ? expiresAt.toISOString() : null,
-    daysRemaining,
-    privileges,
+    isActive: false,
+    hasActiveVip: false,
+    membershipId: null,
+    userId,
+    planId: null,
+    planName: null,
+    planTier: 'none',
+    vipLevel: 0,
+    badgeLabel: 'None',
+    status: 'none',
+    activationDate: null,
+    expiresAt: null,
+    expiryDate: null,
+    daysRemaining: 0,
+    privileges: [],
+    metadata: {},
   };
 }
 
@@ -349,8 +429,31 @@ export async function subscribeVipPlan({
       ]
     );
 
-    // D. Upsert active membership in user_vip_memberships
-    const expiryDate = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000);
+    // D. Upsert active membership in user_vip_memberships (extend expiration if already active)
+    const activeExisting = await client.query(
+      `SELECT expires_at FROM popolive.user_vip_memberships
+       WHERE user_id = $1 AND status = 'active' AND expires_at > NOW()
+       LIMIT 1`,
+      [user.id]
+    );
+
+    let baseTime = Date.now();
+    if (activeExisting.rows.length > 0 && activeExisting.rows[0].expires_at) {
+      const currentExpiry = new Date(activeExisting.rows[0].expires_at).getTime();
+      if (currentExpiry > baseTime) {
+        baseTime = currentExpiry;
+      }
+    }
+
+    const expiryDate = new Date(baseTime + durationDays * 24 * 60 * 60 * 1000);
+
+    // Mark previous active records in vip_membership_records as expired/superseded to prevent conflicting duplicates
+    await client.query(
+      `UPDATE popolive.vip_membership_records
+       SET status = 'expired', status_reason = 'Renewed/extended by newer subscription', updated_at = NOW()
+       WHERE user_id = $1 AND status = 'active'`,
+      [user.id]
+    );
 
     await client.query(
       `INSERT INTO popolive.user_vip_memberships (
@@ -410,6 +513,7 @@ export async function subscribeVipPlan({
       remainingCoins: newCoins,
       activationDate: new Date().toISOString(),
       expiresAt: expiryDate.toISOString(),
+      expiryDate: expiryDate.toISOString(),
       transactionId: txId,
     };
   });
@@ -907,6 +1011,13 @@ export interface HonorLevelsData {
     progressPercent: number;
     badgeUrl: string;
   };
+  preferences?: {
+    animationsEnabled?: boolean;
+    hideWealthLeaderboard?: boolean;
+    hideShiningLeaderboard?: boolean;
+    hideHonorLeaderboard?: boolean;
+    hideBadgeOnProfile?: boolean;
+  };
 }
 
 /**
@@ -914,11 +1025,42 @@ export interface HonorLevelsData {
  * PART 4: GET /honor/levels/:userId
  * LOCKED RULE 6: Honor levels computed from existing data — not hand-set.
  * Strictly read-only; no write endpoint exists.
+ * Uses authoritative database values from user_recognition_progress,
+ * user_wallets, honor_recognition_requests, and user_daily_task_progress.
+ * Never fabricates honor points or levels.
  */
-export async function getHonorLevels(userId: string): Promise<HonorLevelsData> {
+export async function getHonorLevels(userId: string): Promise<HonorLevelsData & { preferences?: any }> {
   const safeUuid = toSafeUuid(userId);
 
-  // 1. Fetch user & wallet data
+  // 1. Fetch user recognition preferences (visibility rules)
+  const prefRows = await query<any>(
+    `SELECT animations_enabled, hide_wealth_leaderboard, hide_shining_leaderboard, hide_honor_leaderboard, hide_badge_on_profile
+     FROM popolive.user_recognition_preferences
+     WHERE user_id = $1 OR user_id = $2
+     LIMIT 1`,
+    [userId, safeUuid]
+  );
+  const preferences = prefRows[0] || {
+    animations_enabled: true,
+    hide_wealth_leaderboard: false,
+    hide_shining_leaderboard: false,
+    hide_honor_leaderboard: false,
+    hide_badge_on_profile: false,
+  };
+
+  // 2. Check authoritative user_recognition_progress records (migration 052)
+  const progRows = await query<any>(
+    `SELECT category, current_level_number, current_score, highest_level_number
+     FROM popolive.user_recognition_progress
+     WHERE user_id = $1 OR user_id = $2`,
+    [userId, safeUuid]
+  );
+  const progMap = new Map<string, any>();
+  for (const r of progRows) {
+    progMap.set(String(r.category).toLowerCase(), r);
+  }
+
+  // 3. Fetch user & wallet data
   const walletRows = await query<any>(
     `SELECT total_spent_coins, total_received_points
      FROM popolive.user_wallets
@@ -930,7 +1072,7 @@ export async function getHonorLevels(userId: string): Promise<HonorLevelsData> {
   const spentCoins = walletRows[0] ? Number(walletRows[0].total_spent_coins || 0) : 0;
   const receivedPoints = walletRows[0] ? Number(walletRows[0].total_received_points || 0) : 0;
 
-  // 2. Fetch approved honor requests & completed tasks
+  // 4. Fetch approved honor requests & completed tasks
   const honorReqs = await query<any>(
     `SELECT COALESCE(SUM(points_requested), 0) as honor_points
      FROM popolive.honor_recognition_requests
@@ -946,68 +1088,91 @@ export async function getHonorLevels(userId: string): Promise<HonorLevelsData> {
     [safeUuid]
   );
   const tasksCompleted = Number(tasksRes[0]?.completed_count || 0);
-  const honorScore = honorApproved + tasksCompleted * 50;
+  const calculatedHonorScore = honorApproved + tasksCompleted * 50;
 
-  // 3. Compute levels using thresholds
-  // Wealth: Level 1 (0-300), Level 2 (300-1200), Level 5 (1200-5000), Level 15 (5000+)
+  // 5. Determine Wealth Level
   let wealthLevel = 1;
   let wealthName = 'Wealth Novice';
   let wealthNext = 300;
-  if (spentCoins >= 5000) {
-    wealthLevel = 15;
+  let finalSpentCoins = spentCoins;
+
+  if (progMap.has('wealth')) {
+    const pw = progMap.get('wealth');
+    wealthLevel = Math.max(1, Number(pw.current_level_number || 1));
+    finalSpentCoins = Math.max(spentCoins, Number(pw.current_score || 0));
+  }
+
+  if (finalSpentCoins >= 5000) {
+    wealthLevel = Math.max(wealthLevel, 15);
     wealthName = 'Royal Magnate';
     wealthNext = 25000;
-  } else if (spentCoins >= 1200) {
-    wealthLevel = 5;
+  } else if (finalSpentCoins >= 1200) {
+    wealthLevel = Math.max(wealthLevel, 5);
     wealthName = 'Neon Baron';
     wealthNext = 5000;
-  } else if (spentCoins >= 300) {
-    wealthLevel = 2;
+  } else if (finalSpentCoins >= 300) {
+    wealthLevel = Math.max(wealthLevel, 2);
     wealthName = 'Silver Patron';
     wealthNext = 1200;
   }
-  const wealthPercent = Math.min(100, Math.round((spentCoins / wealthNext) * 100));
+  const wealthPercent = Math.min(100, Math.round((finalSpentCoins / wealthNext) * 100));
 
-  // Shining: Level 1 (0-200), Level 2 (200-1000), Level 5 (1000-5000), Level 10 (5000+)
+  // 6. Determine Shining Level
   let shiningLevel = 1;
   let shiningName = 'Shining Star I';
   let shiningNext = 200;
-  if (receivedPoints >= 5000) {
-    shiningLevel = 10;
+  let finalReceivedPoints = receivedPoints;
+
+  if (progMap.has('shining')) {
+    const ps = progMap.get('shining');
+    shiningLevel = Math.max(1, Number(ps.current_level_number || 1));
+    finalReceivedPoints = Math.max(receivedPoints, Number(ps.current_score || 0));
+  }
+
+  if (finalReceivedPoints >= 5000) {
+    shiningLevel = Math.max(shiningLevel, 10);
     shiningName = 'Grand Broadcaster';
     shiningNext = 20000;
-  } else if (receivedPoints >= 1000) {
-    shiningLevel = 5;
+  } else if (finalReceivedPoints >= 1000) {
+    shiningLevel = Math.max(shiningLevel, 5);
     shiningName = 'Superstar Streamer';
     shiningNext = 5000;
-  } else if (receivedPoints >= 200) {
-    shiningLevel = 2;
+  } else if (finalReceivedPoints >= 200) {
+    shiningLevel = Math.max(shiningLevel, 2);
     shiningName = 'Rising Broadcaster';
     shiningNext = 1000;
   }
-  const shiningPercent = Math.min(100, Math.round((receivedPoints / shiningNext) * 100));
+  const shiningPercent = Math.min(100, Math.round((finalReceivedPoints / shiningNext) * 100));
 
-  // Honor: Level 1 (0-100), Level 2 (100-500), Level 5 (500+)
+  // 7. Determine Honor Level
   let honorLevel = 1;
   let honorName = 'Honor Guardian I';
   let honorNext = 100;
-  if (honorScore >= 500) {
-    honorLevel = 5;
+  let finalHonorScore = calculatedHonorScore;
+
+  if (progMap.has('honor')) {
+    const ph = progMap.get('honor');
+    honorLevel = Math.max(1, Number(ph.current_level_number || 1));
+    finalHonorScore = Math.max(calculatedHonorScore, Number(ph.current_score || 0));
+  }
+
+  if (finalHonorScore >= 500) {
+    honorLevel = Math.max(honorLevel, 5);
     honorName = 'Honor Paragon';
     honorNext = 2000;
-  } else if (honorScore >= 100) {
-    honorLevel = 2;
+  } else if (finalHonorScore >= 100) {
+    honorLevel = Math.max(honorLevel, 2);
     honorName = 'Honor Defender';
     honorNext = 500;
   }
-  const honorPercent = Math.min(100, Math.round((honorScore / honorNext) * 100));
+  const honorPercent = Math.min(100, Math.round((finalHonorScore / honorNext) * 100));
 
   return {
     userId,
     wealth: {
       level: wealthLevel,
       levelName: wealthName,
-      currentScore: spentCoins,
+      currentScore: finalSpentCoins,
       nextThreshold: wealthNext,
       progressPercent: wealthPercent,
       badgeUrl: '/assets/gifts/07_08_wealth_shining_and_honor.png',
@@ -1015,7 +1180,7 @@ export async function getHonorLevels(userId: string): Promise<HonorLevelsData> {
     shining: {
       level: shiningLevel,
       levelName: shiningName,
-      currentScore: receivedPoints,
+      currentScore: finalReceivedPoints,
       nextThreshold: shiningNext,
       progressPercent: shiningPercent,
       badgeUrl: '/assets/gifts/07_08_wealth_shining_and_honor.png',
@@ -1023,38 +1188,146 @@ export async function getHonorLevels(userId: string): Promise<HonorLevelsData> {
     honor: {
       level: honorLevel,
       levelName: honorName,
-      currentScore: honorScore,
+      currentScore: finalHonorScore,
       nextThreshold: honorNext,
       progressPercent: honorPercent,
       badgeUrl: '/assets/gifts/07_08_wealth_shining_and_honor.png',
+    },
+    preferences: {
+      animationsEnabled: Boolean(preferences.animations_enabled),
+      hideWealthLeaderboard: Boolean(preferences.hide_wealth_leaderboard),
+      hideShiningLeaderboard: Boolean(preferences.hide_shining_leaderboard),
+      hideHonorLeaderboard: Boolean(preferences.hide_honor_leaderboard),
+      hideBadgeOnProfile: Boolean(preferences.hide_badge_on_profile),
     },
   };
 }
 
 // -----------------------------------------------------------------------------
-// 5. MEDAL WALL (READ-ONLY EARNED + LOCKED SLOTS)
+// 5. MEDAL WALL (AUTHORITATIVE POSTGRESQL MEDAL CATALOG + USER MEDALS)
+// Master Plan Reference: Migration 062, Section 7 — B10, page 4
 // -----------------------------------------------------------------------------
 
-export interface MedalWallItem {
+export interface MedalCatalogItem {
   id: string;
   name: string;
   category: string;
   rarity: string;
   iconEmoji: string;
   description: string;
+  criteriaType?: string | null;
+  criteriaThreshold?: number;
+  createdAt?: string;
+}
+
+export interface MedalWallItem extends MedalCatalogItem {
   isUnlocked: boolean;
   unlockedDate: string | null;
+  metadata?: Record<string, any>;
 }
 
 /**
- * Read-only Medal Wall displaying earned medals and locked slots
- * PART 4: GET /medals/me
- * LOCKED RULE 7: Medal Wall reads are read-only — no manual medal grant in this prompt.
+ * Retrieves the authoritative medal catalog from PostgreSQL (popolive.medal_catalog)
+ * Does NOT hardcode records.
+ */
+export async function getMedalCatalog(): Promise<MedalCatalogItem[]> {
+  const rows = await query<any>(
+    `SELECT id, name, category, rarity, icon_emoji, description, criteria_type, criteria_threshold, created_at
+     FROM popolive.medal_catalog
+     ORDER BY id ASC`
+  );
+  return rows.map((r) => ({
+    id: r.id,
+    name: r.name,
+    category: r.category,
+    rarity: r.rarity,
+    iconEmoji: r.icon_emoji,
+    description: r.description,
+    criteriaType: r.criteria_type,
+    criteriaThreshold: Number(r.criteria_threshold || 0),
+    createdAt: r.created_at ? new Date(r.created_at).toISOString() : new Date().toISOString(),
+  }));
+}
+
+/**
+ * Awards a medal to a user via authorized backend logic.
+ * Enforces duplicate prevention via database constraints and pre-checks.
+ * Clients cannot award themselves medals.
+ */
+export async function awardMedalToUser(params: {
+  userId: string;
+  medalId: string;
+  metadata?: Record<string, any>;
+}): Promise<{ success: boolean; medalId: string; unlockedAt: string; duplicate?: boolean }> {
+  const safeUuid = toSafeUuid(params.userId);
+
+  // 1. Verify medal exists in catalog
+  const catRes = await query<any>(
+    `SELECT id, name FROM popolive.medal_catalog WHERE id = $1`,
+    [params.medalId]
+  );
+  if (catRes.length === 0) {
+    const error: any = new Error(`MEDAL_NOT_FOUND: Medal with id "${params.medalId}" does not exist in catalog.`);
+    error.code = 'MEDAL_NOT_FOUND';
+    error.status = 404;
+    throw error;
+  }
+
+  // 2. Check if already unlocked (duplicate prevention)
+  const existing = await query<any>(
+    `SELECT id, unlocked_at FROM popolive.user_medals WHERE user_id = $1 AND medal_id = $2`,
+    [safeUuid, params.medalId]
+  );
+  if (existing.length > 0) {
+    return {
+      success: true,
+      medalId: params.medalId,
+      unlockedAt: new Date(existing[0].unlocked_at).toISOString(),
+      duplicate: true,
+    };
+  }
+
+  // 3. Insert into popolive.user_medals
+  const insertRes = await query<any>(
+    `INSERT INTO popolive.user_medals (user_id, medal_id, is_unlocked, unlocked_at, metadata)
+     VALUES ($1, $2, true, NOW(), $3)
+     ON CONFLICT (user_id, medal_id) DO UPDATE SET is_unlocked = true
+     RETURNING id, unlocked_at`,
+    [safeUuid, params.medalId, JSON.stringify(params.metadata || {})]
+  );
+
+  return {
+    success: true,
+    medalId: params.medalId,
+    unlockedAt: new Date(insertRes[0].unlocked_at).toISOString(),
+    duplicate: false,
+  };
+}
+
+/**
+ * Returns earned medals and locked slots for the authenticated caller.
+ * Queries authoritative medal_catalog and user_medals from PostgreSQL.
+ * Synchronizes any newly earned automatic platform achievements.
  */
 export async function getMedalsMe(userId: string): Promise<MedalWallItem[]> {
   const safeUuid = toSafeUuid(userId);
 
-  // Fetch user stats
+  // 1. Fetch authoritative catalog from PostgreSQL
+  const catalog = await getMedalCatalog();
+
+  // 2. Fetch user's existing unlocked medals from PostgreSQL
+  const userMedalRows = await query<any>(
+    `SELECT medal_id, is_unlocked, unlocked_at, metadata
+     FROM popolive.user_medals
+     WHERE user_id = $1`,
+    [safeUuid]
+  );
+  const userMedalMap = new Map<string, any>();
+  for (const row of userMedalRows) {
+    userMedalMap.set(row.medal_id, row);
+  }
+
+  // 3. Fetch user profile and wallet stats for automated criteria checks
   const userRes = await query<any>(
     `SELECT id, is_adult_verified, is_face_verified, country
      FROM popolive.users
@@ -1078,96 +1351,151 @@ export async function getMedalsMe(userId: string): Promise<MedalWallItem[]> {
   // Check VIP membership
   const vipActive = await getActiveVipMembership(userId);
 
-  // Check 8 medals against real criteria
-  const isBroadcasterUnlocked = points >= 1000;
-  const isRegionalUnlocked = !user.country || user.country.toLowerCase() === 'pakistan' || user.country === 'PK';
-  const isGifterUnlocked = spent >= 100;
-  const isFanUnlocked = points >= 500;
-  const isPkUnlocked = false; // Locked slot
-  const isPartyUnlocked = false; // Locked slot
-  const isGuardianUnlocked = vipActive.isActive;
-  const isVerifiedUnlocked = Boolean(user.is_adult_verified || user.is_face_verified);
+  // Check automated achievement criteria
+  const autoUnlocks: Record<string, boolean> = {
+    med_01: points >= 1000,
+    med_02: !user.country || user.country.toLowerCase() === 'pakistan' || user.country === 'PK',
+    med_03: spent >= 100,
+    med_04: points >= 500,
+    med_05: false, // Battle wins criteria
+    med_06: false, // Party hours criteria
+    med_07: vipActive.isActive,
+    med_08: Boolean(user.is_adult_verified || user.is_face_verified),
+  };
 
-  return [
-    {
-      id: 'med_01',
-      name: 'Top Broadcaster 2026',
-      category: 'Honor',
-      rarity: 'Legendary',
-      iconEmoji: '🏆',
-      description: 'Awarded to creators with exceptional streaming diamond points',
-      isUnlocked: isBroadcasterUnlocked,
-      unlockedDate: isBroadcasterUnlocked ? '2026-11-15' : null,
-    },
-    {
-      id: 'med_02',
-      name: 'Karachi Star',
-      category: 'Regional',
-      rarity: 'Epic',
-      iconEmoji: '⭐',
-      description: 'Earned from active broadcast audience across Pakistan',
-      isUnlocked: isRegionalUnlocked,
-      unlockedDate: isRegionalUnlocked ? '2026-11-01' : null,
-    },
-    {
-      id: 'med_03',
-      name: 'Gift Master',
-      category: 'Gifting',
-      rarity: 'Epic',
-      iconEmoji: '🎁',
-      description: 'Sent verified coins in gifts across creator streams',
-      isUnlocked: isGifterUnlocked,
-      unlockedDate: isGifterUnlocked ? '2026-11-10' : null,
-    },
-    {
-      id: 'med_04',
-      name: 'Loyal Fan Lv.10',
-      category: 'Community',
-      rarity: 'Rare',
-      iconEmoji: '💖',
-      description: 'Achieved high intimacy standing with favorite live hosts',
-      isUnlocked: isFanUnlocked,
-      unlockedDate: isFanUnlocked ? '2026-11-12' : null,
-    },
-    {
-      id: 'med_05',
-      name: 'PK Champion',
-      category: 'Battle',
-      rarity: 'Epic',
-      iconEmoji: '⚔️',
-      description: 'Achieved 50+ victories in official 1v1 PK battle competitions',
-      isUnlocked: isPkUnlocked, // Locked slot
-      unlockedDate: null,
-    },
-    {
-      id: 'med_06',
-      name: 'Party Maestro',
-      category: 'Party',
-      rarity: 'Rare',
-      iconEmoji: '🎉',
-      description: 'Hosted more than 100 hours in 9-seat party rooms',
-      isUnlocked: isPartyUnlocked, // Locked slot
-      unlockedDate: null,
-    },
-    {
-      id: 'med_07',
-      name: 'Super Guardian',
-      category: 'Protection',
-      rarity: 'Legendary',
-      iconEmoji: '🛡️',
-      description: 'Holds an active Guardian Shield and VIP royal protection',
-      isUnlocked: isGuardianUnlocked,
-      unlockedDate: isGuardianUnlocked ? '2026-11-16' : null,
-    },
-    {
-      id: 'med_08',
-      name: 'Verified Creator',
-      category: 'Identity',
-      rarity: 'Exclusive',
-      iconEmoji: '✨',
-      description: 'Identity verified and certified by Popo Live Trust & Safety',
-      isUnlocked: isVerifiedUnlocked,
-      unlockedDate: isVerifiedUnlocked ? '2026-11-01' : null,
-    },
-  ];
+  // Sync any newly qualified automated medals into PostgreSQL user_medals
+  for (const [medalId, isQualified] of Object.entries(autoUnlocks)) {
+    if (isQualified && !userMedalMap.has(medalId)) {
+      try {
+        const awarded = await awardMedalToUser({
+          userId,
+          medalId,
+          metadata: { autoGranted: true, criteriaVerifiedAt: new Date().toISOString() },
+        });
+        userMedalMap.set(medalId, {
+          medal_id: medalId,
+          is_unlocked: true,
+          unlocked_at: awarded.unlockedAt,
+          metadata: { autoGranted: true },
+        });
+      } catch (err) {
+        // Log non-fatal error on auto-sync
+        console.warn(`Failed to auto-sync medal ${medalId} for user ${userId}:`, err);
+      }
+    }
+  }
+
+  // 4. Construct response joining catalog with user_medals
+  return catalog.map((item) => {
+    const userMedal = userMedalMap.get(item.id);
+    const isUnlocked = Boolean(userMedal && userMedal.is_unlocked);
+    const unlockedDate = userMedal?.unlocked_at
+      ? new Date(userMedal.unlocked_at).toISOString().split('T')[0]
+      : null;
+
+    return {
+      id: item.id,
+      name: item.name,
+      category: item.category,
+      rarity: item.rarity,
+      iconEmoji: item.iconEmoji,
+      description: item.description,
+      criteriaType: item.criteriaType,
+      criteriaThreshold: item.criteriaThreshold,
+      isUnlocked,
+      unlockedDate,
+      metadata: userMedal?.metadata || {},
+    };
+  });
+}
+
+/**
+ * Returns public or owner-view medals for a specific user profile.
+ * Respects user privacy preferences (hide_badge_on_profile).
+ */
+export async function getUserMedals(
+  targetUserId: string,
+  callerUserId?: string
+): Promise<{
+  userId: string;
+  medals: MedalWallItem[];
+  unlockedCount: number;
+  total: number;
+  isHiddenByPreferences: boolean;
+}> {
+  const safeUuid = toSafeUuid(targetUserId);
+  const isOwner = callerUserId && (callerUserId === targetUserId || toSafeUuid(callerUserId) === safeUuid);
+
+  // Check privacy preferences
+  const prefRows = await query<any>(
+    `SELECT hide_badge_on_profile FROM popolive.user_recognition_preferences
+     WHERE user_id = $1 OR user_id = $2 LIMIT 1`,
+    [targetUserId, safeUuid]
+  );
+  const isHidden = Boolean(prefRows[0]?.hide_badge_on_profile);
+
+  // If caller is owner, return full medal wall with lock states
+  if (isOwner) {
+    const medals = await getMedalsMe(targetUserId);
+    const unlockedCount = medals.filter((m) => m.isUnlocked).length;
+    return {
+      userId: targetUserId,
+      medals,
+      unlockedCount,
+      total: medals.length,
+      isHiddenByPreferences: false,
+    };
+  }
+
+  // If hidden by user preferences for other viewers
+  if (isHidden) {
+    return {
+      userId: targetUserId,
+      medals: [],
+      unlockedCount: 0,
+      total: 0,
+      isHiddenByPreferences: true,
+    };
+  }
+
+  // For public viewer: return unlocked medals from PostgreSQL
+  const catalog = await getMedalCatalog();
+  const catalogMap = new Map<string, MedalCatalogItem>();
+  for (const c of catalog) catalogMap.set(c.id, c);
+
+  const unlockedRows = await query<any>(
+    `SELECT medal_id, is_unlocked, unlocked_at, metadata
+     FROM popolive.user_medals
+     WHERE (user_id = $1 OR user_id = $2) AND is_unlocked = true
+     ORDER BY unlocked_at DESC`,
+    [safeUuid, targetUserId]
+  );
+
+  const publicMedals: MedalWallItem[] = unlockedRows
+    .map((r) => {
+      const cat = catalogMap.get(r.medal_id);
+      if (!cat) return null;
+      return {
+        id: cat.id,
+        name: cat.name,
+        category: cat.category,
+        rarity: cat.rarity,
+        iconEmoji: cat.iconEmoji,
+        description: cat.description,
+        criteriaType: cat.criteriaType,
+        criteriaThreshold: cat.criteriaThreshold,
+        isUnlocked: true,
+        unlockedDate: r.unlocked_at ? new Date(r.unlocked_at).toISOString().split('T')[0] : null,
+        metadata: r.metadata || {},
+      };
+    })
+    .filter(Boolean) as MedalWallItem[];
+
+  return {
+    userId: targetUserId,
+    medals: publicMedals,
+    unlockedCount: publicMedals.length,
+    total: catalog.length,
+    isHiddenByPreferences: false,
+  };
 }

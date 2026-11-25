@@ -8,41 +8,6 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
   try {
-    const isDemo = req.nextUrl.searchParams.get('preview') === 'demo' || req.nextUrl.searchParams.get('demo') === 'true';
-
-    if (isDemo) {
-      // Return realistic reference data matching 04_03_host_studio.png 1:1
-      return NextResponse.json({
-        success: true,
-        isDemo: true,
-        host: {
-          id: 'demo-host-zara',
-          nickname: 'Zara Live',
-          poppoId: '8802194',
-          avatarUrl: '/assets/studio/host_zara_avatar.png',
-          wealthLevel: 12,
-        },
-        room: {
-          id: 'demo-room-403',
-          roomNumber: '880219',
-          title: 'Come and chat with me 💕',
-          category: 'Live Chat',
-          coverUrl: '/assets/pre-live/sample_cover_model.png',
-          status: 'live',
-          isLive: true,
-          viewerCount: 1800,
-          viewerDisplay: '1.8K',
-          startedAt: new Date(Date.now() - 754000).toISOString(), // 12 mins 34 secs ago matching 00:12:34
-          elapsedSeconds: 754,
-        },
-        agora: generateHostRtcToken('channel_880219', 880219),
-        gates: {
-          isEligible: true,
-          missingGates: [],
-        },
-      });
-    }
-
     const user = await getAuthenticatedUser(req).catch(() => null);
 
     if (!user) {
@@ -149,21 +114,21 @@ export async function GET(req: NextRequest) {
       isDemo: false,
       host: {
         id: u.id,
-        nickname: u.nickname,
-        poppoId: u.poppo_id,
-        avatarUrl: u.avatar_url || '/assets/studio/host_zara_avatar.png',
+        nickname: u.nickname || 'Host',
+        poppoId: u.poppo_id || '',
+        avatarUrl: u.avatar_url || '/avatars/default.png',
         wealthLevel,
       },
       room: {
         id: room.id,
         roomNumber: room.room_number,
-        title: room.title || 'Come and chat with me 💕',
-        category: room.category || 'Live Chat',
-        coverUrl: room.cover_url || u.live_cover_url || '/assets/pre-live/sample_cover_model.png',
+        title: room.title || 'Live Broadcast',
+        category: room.category || 'Live',
+        coverUrl: room.cover_url || u.live_cover_url || '/avatars/default.png',
         status: room.status,
         isLive: Boolean(room.is_live),
-        viewerCount: room.is_live ? (room.viewer_count || 1800) : 0,
-        viewerDisplay: room.is_live ? '1.8K' : '0',
+        viewerCount: room.is_live ? Number(room.viewer_count || 0) : 0,
+        viewerDisplay: room.is_live && Number(room.viewer_count || 0) >= 1000 ? `${(Number(room.viewer_count) / 1000).toFixed(1)}K` : String(room.viewer_count || 0),
         startedAt: room.started_at ? new Date(room.started_at).toISOString() : null,
         elapsedSeconds,
       },

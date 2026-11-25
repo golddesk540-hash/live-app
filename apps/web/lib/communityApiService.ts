@@ -2,7 +2,24 @@ import crypto from 'crypto';
 import { query, withTransaction } from '@/lib/db';
 import { AuthUser, calculateAge, checkRateLimit, isStaffMember } from '@/lib/auth';
 import { getOrCreateUserWallet } from '@/lib/economyApiService';
-import { getHonorLevels as getP7P8HonorLevels, getMedalsMe as getP7P8MedalsMe, HonorLevelsData } from '@/lib/vipApiService';
+import {
+  getHonorLevels as getP7P8HonorLevels,
+  getMedalsMe as getP7P8MedalsMe,
+  getMedalCatalog,
+  awardMedalToUser,
+  getUserMedals,
+  HonorLevelsData,
+  MedalCatalogItem,
+  MedalWallItem,
+} from '@/lib/vipApiService';
+
+export {
+  getMedalCatalog,
+  awardMedalToUser,
+  getUserMedals,
+  type MedalCatalogItem,
+  type MedalWallItem,
+};
 
 /**
  * POPO LIVE — PHASE 7 (P7-P10)
@@ -179,6 +196,92 @@ export interface AchievementPosterPayload {
 // -----------------------------------------------------------------------------
 
 /**
+ * Lists all active fan clubs with search and membership status
+ */
+export async function listFanClubs(currentUserId?: string, search?: string): Promise<FanClubDetail[]> {
+  const conditions: string[] = ['1=1'];
+  const values: any[] = [];
+  let idx = 1;
+
+  if (search && search.trim()) {
+    values.push(`%${search.trim().toLowerCase()}%`);
+    conditions.push(`(LOWER(fc.name) LIKE $${idx} OR LOWER(u.nickname) LIKE $${idx} OR LOWER(fc.badge_label) LIKE $${idx})`);
+    idx++;
+  }
+
+  const rows = await query<any>(
+    `SELECT fc.*, u.nickname AS host_nickname, u.avatar_url AS host_avatar_url
+     FROM popolive.fan_clubs fc
+     LEFT JOIN popolive.users u ON fc.host_id = u.id
+     WHERE ${conditions.join(' AND ')}
+     ORDER BY fc.is_featured DESC, fc.member_count DESC, fc.club_level DESC`,
+    values
+  );
+
+  let joinedClubIds = new Set<string>();
+  if (currentUserId) {
+    const safeUserId = toSafeUuid(currentUserId);
+    const mRows = await query<any>(
+      `SELECT club_id FROM popolive.fan_club_members WHERE user_id = $1 OR user_id::text = $2`,
+      [safeUserId, currentUserId]
+    );
+    joinedClubIds = new Set(mRows.map((m: any) => m.club_id));
+  }
+
+  return rows.map((r: any) => ({
+    id: r.id,
+    clubId: r.id,
+    hostId: r.host_id,
+    hostNickname: r.host_nickname || 'Popo Broadcaster',
+    hostAvatarUrl: r.host_avatar_url || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200',
+    name: r.name,
+    description: r.description || '',
+    badgeLabel: r.badge_label,
+    clubLevel: Number(r.club_level || 1),
+    memberCount: Number(r.member_count || 0),
+    coverImageUrl: r.cover_image_url,
+    accentTone: r.accent_tone || 'gold',
+    isFeatured: Boolean(r.is_featured),
+    createdAt: r.created_at ? new Date(r.created_at).toISOString() : new Date().toISOString(),
+    isJoined: joinedClubIds.has(r.id),
+  }));
+}
+
+/**
+ * Returns all fan clubs joined by a user
+ */
+export async function getUserJoinedFanClubs(userId: string): Promise<FanClubDetail[]> {
+  const safeUserId = toSafeUuid(userId);
+  const rows = await query<any>(
+    `SELECT fc.*, u.nickname AS host_nickname, u.avatar_url AS host_avatar_url, fcm.role, fcm.joined_at AS member_joined_at
+     FROM popolive.fan_club_members fcm
+     JOIN popolive.fan_clubs fc ON fcm.club_id = fc.id
+     LEFT JOIN popolive.users u ON fc.host_id = u.id
+     WHERE fcm.user_id = $1 OR fcm.user_id::text = $2
+     ORDER BY fcm.joined_at DESC`,
+    [safeUserId, userId]
+  );
+
+  return rows.map((r: any) => ({
+    id: r.id,
+    clubId: r.id,
+    hostId: r.host_id,
+    hostNickname: r.host_nickname || 'Popo Broadcaster',
+    hostAvatarUrl: r.host_avatar_url || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200',
+    name: r.name,
+    description: r.description || '',
+    badgeLabel: r.badge_label,
+    clubLevel: Number(r.club_level || 1),
+    memberCount: Number(r.member_count || 0),
+    coverImageUrl: r.cover_image_url,
+    accentTone: r.accent_tone || 'gold',
+    isFeatured: Boolean(r.is_featured),
+    createdAt: r.created_at ? new Date(r.created_at).toISOString() : new Date().toISOString(),
+    isJoined: true,
+  }));
+}
+
+/**
  * Returns fan club header and overview by ID or hostId
  */
 export async function getFanClubDetail(clubIdOrHostId: string, currentUserId?: string): Promise<FanClubDetail | null> {
@@ -241,7 +344,7 @@ export async function joinFanClub(user: AuthUser, clubId: string): Promise<{
   const safeUserId = toSafeUuid(user.id);
 
   // 1. Check if club exists
-  const clubRows = await query<any>(`SELECT id, badge_label, member_count FROM popolive.fan_clubs WHERE id = $1 LIMIT 1`, [clubId]);
+  const clubRows = await query<any>(`SELECT id, host_id, badge_label, member_count FROM popolive.fan_clubs WHERE id = $1 LIMIT 1`, [clubId]);
   if (clubRows.length === 0) {
     const error: any = new Error(`FAN_CLUB_NOT_FOUND: Fan club "${clubId}" does not exist.`);
     error.code = 'FAN_CLUB_NOT_FOUND';
@@ -249,6 +352,13 @@ export async function joinFanClub(user: AuthUser, clubId: string): Promise<{
     throw error;
   }
   const club = clubRows[0];
+
+  if (club.host_id === user.id || club.host_id === safeUserId) {
+    const error: any = new Error('HOST_ALREADY_FOUNDER: You are the founder of this fan club.');
+    error.code = 'HOST_ALREADY_FOUNDER';
+    error.status = 400;
+    throw error;
+  }
 
   // 2. Check duplicate join (Rule 2: unique constraint)
   const existing = await query<any>(
@@ -297,9 +407,25 @@ export async function leaveFanClub(user: AuthUser, clubId: string): Promise<{
   const safeUserId = toSafeUuid(user.id);
 
   return withTransaction(async (client) => {
+    // 1. Check if club exists and caller is not founder/host
+    const clubCheck = await client.query(`SELECT id, host_id FROM popolive.fan_clubs WHERE id = $1 LIMIT 1`, [clubId]);
+    if (clubCheck.rows.length === 0) {
+      const error: any = new Error(`FAN_CLUB_NOT_FOUND: Fan club "${clubId}" does not exist.`);
+      error.code = 'FAN_CLUB_NOT_FOUND';
+      error.status = 404;
+      throw error;
+    }
+    const club = clubCheck.rows[0];
+    if (club.host_id === user.id || club.host_id === safeUserId) {
+      const error: any = new Error('HOST_CANNOT_LEAVE: The host/founder cannot leave their own fan club.');
+      error.code = 'HOST_CANNOT_LEAVE';
+      error.status = 400;
+      throw error;
+    }
+
     const delRes = await client.query(
-      `DELETE FROM popolive.fan_club_members WHERE club_id = $1 AND user_id = $2 RETURNING id`,
-      [clubId, safeUserId]
+      `DELETE FROM popolive.fan_club_members WHERE club_id = $1 AND (user_id = $2 OR user_id::text = $3) RETURNING id`,
+      [clubId, safeUserId, user.id]
     );
 
     if (delRes.rows.length === 0) {
@@ -460,6 +586,13 @@ export async function becomeGuardianAtomic({
     throw error;
   }
 
+  if (cleanHostId === user.id || cleanHostId === user.poppo_id) {
+    const error: any = new Error('SELF_GUARDIAN_NOT_ALLOWED: You cannot become a guardian of your own account.');
+    error.code = 'SELF_GUARDIAN_NOT_ALLOWED';
+    error.status = 400;
+    throw error;
+  }
+
   const idempKey = (idempotencyKey || '').trim() || null;
 
   // 1. Idempotency check before transaction
@@ -574,9 +707,25 @@ export async function becomeGuardianAtomic({
     );
 
     // C. Create guardian contract
+    const existingActive = await client.query(
+      `SELECT id, expires_at FROM popolive.guardians
+       WHERE host_id = $1 AND (guardian_user_id = $2 OR guardian_user_id = $3)
+         AND status = 'active' AND expires_at > NOW()
+       ORDER BY expires_at DESC
+       LIMIT 1`,
+      [cleanHostId, user.id, user.poppo_id || user.id]
+    );
+
+    let activatedAt = new Date();
+    let expiresAt = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000);
+
+    if (existingActive.rows.length > 0) {
+      const prevExpiry = new Date(existingActive.rows[0].expires_at);
+      expiresAt = new Date(prevExpiry.getTime() + durationDays * 24 * 60 * 60 * 1000);
+      await client.query(`UPDATE popolive.guardians SET status = 'renewed', updated_at = NOW() WHERE id = $1`, [existingActive.rows[0].id]);
+    }
+
     const guardianId = crypto.randomUUID();
-    const activatedAt = new Date();
-    const expiresAt = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000);
 
     await client.query(
       `INSERT INTO popolive.guardians (
@@ -618,6 +767,269 @@ export async function becomeGuardianAtomic({
       transactionId: txId,
     };
   });
+}
+
+/**
+ * Returns comprehensive guardian relationships for a user:
+ * - protecting: hosts that the user is actively guarding
+ * - guardians: active guardians protecting the user
+ * - pending: pending guardian requests / invitations
+ */
+export async function getUserGuardiansOverview(userId: string): Promise<{
+  protecting: GuardianItem[];
+  guardians: GuardianItem[];
+  pending: any[];
+}> {
+  const safeUserId = toSafeUuid(userId);
+
+  // 1. Hosts the user is actively protecting
+  const protectingRows = await query<any>(
+    `SELECT g.*, u.nickname AS host_nickname, u.avatar_url AS host_avatar
+     FROM popolive.guardians g
+     LEFT JOIN popolive.users u ON g.host_id = u.id::text OR g.host_id = u.poppo_id
+     WHERE (g.guardian_user_id = $1 OR g.guardian_user_id = $2)
+       AND g.status = 'active'
+       AND g.expires_at > NOW()
+     ORDER BY g.expires_at DESC`,
+    [userId, safeUserId]
+  );
+
+  const protecting: GuardianItem[] = protectingRows.map((r: any) => ({
+    id: r.id,
+    hostId: r.host_id,
+    guardianUserId: r.guardian_user_id,
+    guardianNickname: r.host_nickname || `Host ${r.host_id.substring(0, 6)}`,
+    guardianAvatar: r.host_avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+    tier: r.guardian_tier,
+    coinPrice: Number(r.coin_price),
+    status: r.status,
+    activatedAt: r.activated_at ? new Date(r.activated_at).toISOString() : '',
+    expiresAt: r.expires_at ? new Date(r.expires_at).toISOString() : '',
+  }));
+
+  // 2. Guardians protecting the user
+  const guardianRows = await query<any>(
+    `SELECT g.*, u.nickname AS guardian_nickname, u.avatar_url AS guardian_avatar
+     FROM popolive.guardians g
+     LEFT JOIN popolive.users u ON g.guardian_user_id = u.id::text OR g.guardian_user_id = u.poppo_id
+     WHERE (g.host_id = $1 OR g.host_id = $2)
+       AND g.status = 'active'
+       AND g.expires_at > NOW()
+     ORDER BY g.coin_price DESC, g.activated_at DESC`,
+    [userId, safeUserId]
+  );
+
+  const guardians: GuardianItem[] = guardianRows.map((r: any) => ({
+    id: r.id,
+    hostId: r.host_id,
+    guardianUserId: r.guardian_user_id,
+    guardianNickname: r.guardian_nickname || `Guardian ${r.guardian_user_id.substring(0, 6)}`,
+    guardianAvatar: r.guardian_avatar || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
+    tier: r.guardian_tier,
+    coinPrice: Number(r.coin_price),
+    status: r.status,
+    activatedAt: r.activated_at ? new Date(r.activated_at).toISOString() : '',
+    expiresAt: r.expires_at ? new Date(r.expires_at).toISOString() : '',
+  }));
+
+  // 3. Pending invitations / requests
+  const pendingRows = await query<any>(
+    `SELECT g.*,
+            uh.nickname AS host_nickname, uh.avatar_url AS host_avatar,
+            ug.nickname AS guardian_nickname, ug.avatar_url AS guardian_avatar
+     FROM popolive.guardians g
+     LEFT JOIN popolive.users uh ON g.host_id = uh.id::text OR g.host_id = uh.poppo_id
+     LEFT JOIN popolive.users ug ON g.guardian_user_id = ug.id::text OR g.guardian_user_id = ug.poppo_id
+     WHERE (g.host_id = $1 OR g.host_id = $2 OR g.guardian_user_id = $1 OR g.guardian_user_id = $2)
+       AND g.status = 'pending'
+     ORDER BY g.created_at DESC`,
+    [userId, safeUserId]
+  );
+
+  const pending = pendingRows.map((r: any) => ({
+    id: r.id,
+    hostId: r.host_id,
+    hostNickname: r.host_nickname || 'Broadcaster',
+    hostAvatar: r.host_avatar || '',
+    guardianUserId: r.guardian_user_id,
+    guardianNickname: r.guardian_nickname || 'Supporter',
+    guardianAvatar: r.guardian_avatar || '',
+    tier: r.guardian_tier,
+    coinPrice: Number(r.coin_price),
+    status: r.status,
+    createdAt: r.created_at ? new Date(r.created_at).toISOString() : '',
+  }));
+
+  return { protecting, guardians, pending };
+}
+
+/**
+ * Creates a guardian invitation/request with status 'pending'
+ */
+export async function createGuardianInvitation({
+  inviter,
+  hostId,
+  targetUserId,
+  tier = 'guardian_angel',
+}: {
+  inviter: AuthUser;
+  hostId: string;
+  targetUserId: string;
+  tier?: string;
+}): Promise<{
+  success: boolean;
+  guardianId: string;
+  hostId: string;
+  guardianUserId: string;
+  tier: string;
+  status: string;
+}> {
+  assertAdultCommunity(inviter, 'send guardian invitations');
+
+  const cleanHostId = (hostId || '').trim();
+  const cleanTargetId = (targetUserId || '').trim();
+
+  if (!cleanHostId || !cleanTargetId) {
+    const error: any = new Error('INVALID_INPUT: Both hostId and targetUserId are required.');
+    error.code = 'INVALID_INPUT';
+    error.status = 400;
+    throw error;
+  }
+
+  if (cleanHostId === cleanTargetId) {
+    const error: any = new Error('SELF_GUARDIAN_NOT_ALLOWED: Host and guardian user must be different accounts.');
+    error.code = 'SELF_GUARDIAN_NOT_ALLOWED';
+    error.status = 400;
+    throw error;
+  }
+
+  // Authorization: inviter must be either host or prospective guardian
+  if (inviter.id !== cleanHostId && inviter.poppo_id !== cleanHostId &&
+      inviter.id !== cleanTargetId && inviter.poppo_id !== cleanTargetId) {
+    const error: any = new Error('FORBIDDEN: You can only create guardian invitations for yourself as host or guardian.');
+    error.code = 'FORBIDDEN';
+    error.status = 403;
+    throw error;
+  }
+
+  // Check duplicate active or pending relationship
+  const dupCheck = await query<any>(
+    `SELECT id, status FROM popolive.guardians
+     WHERE host_id = $1 AND guardian_user_id = $2
+       AND ( (status = 'active' AND expires_at > NOW()) OR status = 'pending' )
+     LIMIT 1`,
+    [cleanHostId, cleanTargetId]
+  );
+
+  if (dupCheck.length > 0) {
+    const error: any = new Error(
+      dupCheck[0].status === 'active'
+        ? 'DUPLICATE_GUARDIAN_RELATIONSHIP: An active guardian contract already exists between these users.'
+        : 'PENDING_INVITATION_EXISTS: A pending guardian invitation is already awaiting response.'
+    );
+    error.code = 'DUPLICATE_GUARDIAN_RELATIONSHIP';
+    error.status = 409;
+    throw error;
+  }
+
+  const tierConfig = GUARDIAN_TIER_CONFIG[tier.toLowerCase()] || GUARDIAN_TIER_CONFIG.guardian_angel;
+  const guardianId = crypto.randomUUID();
+  const durationDays = tierConfig.durationDays;
+  const activatedAt = new Date();
+  const expiresAt = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000);
+
+  await query(
+    `INSERT INTO popolive.guardians (
+      id, host_id, guardian_user_id, guardian_tier, coin_price,
+      status, activated_at, expires_at, created_at, updated_at
+    ) VALUES (
+      $1, $2, $3, $4, $5,
+      'pending', $6, $7, NOW(), NOW()
+    )`,
+    [guardianId, cleanHostId, cleanTargetId, tierConfig.name, tierConfig.coinPrice, activatedAt, expiresAt]
+  );
+
+  return {
+    success: true,
+    guardianId,
+    hostId: cleanHostId,
+    guardianUserId: cleanTargetId,
+    tier: tierConfig.name,
+    status: 'pending',
+  };
+}
+
+/**
+ * Responds to a pending guardian invitation (accept or reject)
+ */
+export async function respondGuardianInvitation({
+  user,
+  guardianId,
+  action,
+}: {
+  user: AuthUser;
+  guardianId: string;
+  action: 'accept' | 'reject';
+}): Promise<{
+  success: boolean;
+  guardianId: string;
+  status: string;
+  message: string;
+}> {
+  assertAdultCommunity(user, 'respond to guardian invitations');
+
+  const gRows = await query<any>(
+    `SELECT * FROM popolive.guardians WHERE id = $1 LIMIT 1`,
+    [guardianId]
+  );
+
+  if (gRows.length === 0) {
+    const error: any = new Error(`GUARDIAN_RECORD_NOT_FOUND: Guardian invitation "${guardianId}" not found.`);
+    error.code = 'GUARDIAN_RECORD_NOT_FOUND';
+    error.status = 404;
+    throw error;
+  }
+
+  const g = gRows[0];
+
+  if (g.status !== 'pending') {
+    const error: any = new Error(`INVALID_GUARDIAN_STATUS: Guardian invitation is already "${g.status}".`);
+    error.code = 'INVALID_GUARDIAN_STATUS';
+    error.status = 400;
+    throw error;
+  }
+
+  // Authorization: user must be the invited user or host
+  const isAuthorized =
+    user.id === g.guardian_user_id ||
+    user.poppo_id === g.guardian_user_id ||
+    user.id === g.host_id ||
+    user.poppo_id === g.host_id;
+
+  if (!isAuthorized) {
+    const error: any = new Error('FORBIDDEN: You are not authorized to respond to this guardian invitation.');
+    error.code = 'FORBIDDEN';
+    error.status = 403;
+    throw error;
+  }
+
+  const newStatus = action === 'accept' ? 'active' : 'rejected';
+  const activatedAt = action === 'accept' ? new Date() : g.activated_at;
+  const expiresAt = action === 'accept' ? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) : g.expires_at;
+
+  await query(
+    `UPDATE popolive.guardians
+     SET status = $1, activated_at = $2, expires_at = $3, updated_at = NOW()
+     WHERE id = $4`,
+    [newStatus, activatedAt, expiresAt, guardianId]
+  );
+
+  return {
+    success: true,
+    guardianId,
+    status: newStatus,
+    message: action === 'accept' ? 'Guardian relationship accepted and activated!' : 'Guardian invitation rejected.',
+  };
 }
 
 /**
@@ -756,6 +1168,209 @@ export async function getInvitedPeople(userId: string): Promise<InvitedPersonIte
 }
 
 /**
+ * Read-only validation of an invite code.
+ * Zero database mutations.
+ * Returns inviter public profile and validation flags.
+ */
+export async function validateInviteCode(
+  user: AuthUser | null,
+  rawCode: string
+): Promise<{
+  isValid: boolean;
+  code: string;
+  inviter?: {
+    id: string;
+    nickname: string;
+    avatarUrl: string;
+  };
+  bonusCoins?: number;
+  message: string;
+  errorCode?: string;
+}> {
+  const code = (rawCode || '').trim();
+  if (!code) {
+    return {
+      isValid: false,
+      code: '',
+      message: 'Invite code is required.',
+      errorCode: 'EMPTY_CODE',
+    };
+  }
+
+  const rows = await query<any>(
+    `SELECT uic.user_id, uic.invite_code,
+            u.id as user_uuid, u.nickname, u.avatar_url, u.poppo_id
+     FROM popolive.user_invite_codes uic
+     LEFT JOIN popolive.users u ON uic.user_id = u.id::text OR uic.user_id = u.poppo_id
+     WHERE UPPER(uic.invite_code) = UPPER($1)
+     LIMIT 1`,
+    [code]
+  );
+
+  if (rows.length === 0) {
+    return {
+      isValid: false,
+      code,
+      message: 'Invalid invitation code. Please check your spelling.',
+      errorCode: 'INVALID_CODE',
+    };
+  }
+
+  const r = rows[0];
+
+  // If user is authenticated, check self-invite & prior acceptance
+  if (user) {
+    if (r.user_id === user.id || r.user_uuid === user.id || r.poppo_id === user.poppo_id) {
+      return {
+        isValid: false,
+        code,
+        message: 'You cannot use your own referral invite code.',
+        errorCode: 'SELF_INVITE_NOT_ALLOWED',
+      };
+    }
+
+    const prior = await query<any>(
+      `SELECT id FROM popolive.invitations WHERE invitee_id = $1 OR invitee_id = $2 LIMIT 1`,
+      [user.id, user.poppo_id || user.id]
+    );
+
+    if (prior.length > 0) {
+      return {
+        isValid: false,
+        code,
+        message: 'You have already accepted a referral invitation on this account.',
+        errorCode: 'ALREADY_INVITED',
+      };
+    }
+  }
+
+  return {
+    isValid: true,
+    code: r.invite_code,
+    inviter: {
+      id: r.user_id,
+      nickname: r.nickname || 'Popo Broadcaster',
+      avatarUrl: r.avatar_url || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100',
+    },
+    bonusCoins: 100,
+    message: `Valid invitation code from ${r.nickname || 'a friend'}!`,
+  };
+}
+
+/**
+ * Accepts an invitation code, binding authenticated user to inviter.
+ * Never trusts client-supplied user IDs.
+ */
+export async function acceptInvitation({
+  user,
+  rawCode,
+}: {
+  user: AuthUser;
+  rawCode: string;
+}): Promise<{
+  success: boolean;
+  invitationId: string;
+  codeUsed: string;
+  inviterId: string;
+  inviterNickname: string;
+  bonusCoins: number;
+  message: string;
+}> {
+  assertAdultCommunity(user, 'accept referral invitations');
+
+  const validation = await validateInviteCode(user, rawCode);
+  if (!validation.isValid) {
+    const error: any = new Error(validation.message);
+    error.code = validation.errorCode || 'INVALID_CODE';
+    error.status = validation.errorCode === 'ALREADY_INVITED' ? 409 : 400;
+    throw error;
+  }
+
+  const inviterId = validation.inviter!.id;
+  const invId = crypto.randomUUID();
+
+  return withTransaction(async (client) => {
+    // Re-verify inside transaction to prevent race conditions
+    const priorCheck = await client.query(
+      `SELECT id FROM popolive.invitations WHERE invitee_id = $1 LIMIT 1 FOR UPDATE`,
+      [user.id]
+    );
+    if (priorCheck.rows.length > 0) {
+      const error: any = new Error('ALREADY_INVITED: You have already accepted an invitation.');
+      error.code = 'ALREADY_INVITED';
+      error.status = 409;
+      throw error;
+    }
+
+    await client.query(
+      `INSERT INTO popolive.invitations (
+        id, inviter_id, invitee_id, code_used, bonus_coins, bonus_paid, created_at
+      ) VALUES (
+        $1, $2, $3, $4, 100, true, NOW()
+      )`,
+      [invId, inviterId, user.id, validation.code]
+    );
+
+    return {
+      success: true,
+      invitationId: invId,
+      codeUsed: validation.code,
+      inviterId,
+      inviterNickname: validation.inviter!.nickname,
+      bonusCoins: 100,
+      message: `Successfully accepted invitation from ${validation.inviter!.nickname}!`,
+    };
+  });
+}
+
+/**
+ * Returns caller's full invite status:
+ * - invitedBy: inviter who referred the caller (if any)
+ * - invitedPeople: list of users referred by the caller
+ */
+export async function getInviteHistory(userId: string): Promise<{
+  invitedBy: any | null;
+  invitedPeople: InvitedPersonItem[];
+  totalInvitedCount: number;
+  totalCoinsEarned: number;
+}> {
+  const [invitedByRows, invitedPeople] = await Promise.all([
+    query<any>(
+      `SELECT inv.id, inv.code_used, inv.bonus_coins, inv.created_at,
+              u.id as inviter_uuid, u.nickname as inviter_nickname, u.avatar_url as inviter_avatar
+       FROM popolive.invitations inv
+       LEFT JOIN popolive.users u ON inv.inviter_id = u.id::text OR inv.inviter_id = u.poppo_id
+       WHERE inv.invitee_id = $1 OR inv.invitee_id = $2
+       LIMIT 1`,
+      [userId, toSafeUuid(userId)]
+    ),
+    getInvitedPeople(userId),
+  ]);
+
+  let invitedBy = null;
+  if (invitedByRows.length > 0) {
+    const r = invitedByRows[0];
+    invitedBy = {
+      invitationId: r.id,
+      codeUsed: r.code_used,
+      inviterId: r.inviter_uuid,
+      inviterNickname: r.inviter_nickname || 'Popo User',
+      inviterAvatarUrl: r.inviter_avatar || '',
+      acceptedAt: r.created_at ? new Date(r.created_at).toISOString() : '',
+    };
+  }
+
+  const totalCoinsEarned = invitedPeople.reduce((sum, p) => sum + (p.bonusCoins || 0), 0);
+
+  return {
+    invitedBy,
+    invitedPeople,
+    totalInvitedCount: invitedPeople.length,
+    totalCoinsEarned,
+  };
+}
+
+/**
  * Records an invitation registration.
  * LOCKED RULE 6: Invitation records one row per invited user (unique on inviter_id, invitee_id).
  */
@@ -768,6 +1383,31 @@ export async function recordInvitation({
   inviteeId: string;
   codeUsed: string;
 }): Promise<{ success: boolean; invitationId: string }> {
+  if (!inviterId || !inviteeId) {
+    const error: any = new Error('INVALID_INPUT: Both inviterId and inviteeId are required.');
+    error.code = 'INVALID_INPUT';
+    error.status = 400;
+    throw error;
+  }
+
+  if (inviterId === inviteeId) {
+    const error: any = new Error('SELF_INVITE_NOT_ALLOWED: You cannot invite yourself.');
+    error.code = 'SELF_INVITE_NOT_ALLOWED';
+    error.status = 400;
+    throw error;
+  }
+
+  const prior = await query<any>(
+    `SELECT id FROM popolive.invitations WHERE invitee_id = $1 LIMIT 1`,
+    [inviteeId]
+  );
+  if (prior.length > 0) {
+    const error: any = new Error('ALREADY_INVITED: This user has already accepted an invitation.');
+    error.code = 'ALREADY_INVITED';
+    error.status = 409;
+    throw error;
+  }
+
   const invId = crypto.randomUUID();
 
   try {
@@ -928,3 +1568,215 @@ export async function getWatchHistory(
     totalPages: Math.ceil(total / safeLimit) || 1,
   };
 }
+
+export interface RecordWatchHistoryInput {
+  userId: string;
+  roomId: string;
+  durationSeconds?: number;
+  title?: string;
+  coverUrl?: string;
+  hostId?: string;
+  hostNickname?: string;
+  replayUrl?: string;
+  isReplayAvailable?: boolean;
+}
+
+/**
+ * Records or updates a viewing event in popolive.live_room_history.
+ * Enforces actual room/host references from live_rooms when available.
+ */
+export async function recordWatchHistory(input: RecordWatchHistoryInput): Promise<WatchHistoryItem> {
+  const { userId, roomId } = input;
+  const durationSeconds = Math.max(1, Math.min(86400, input.durationSeconds ?? 60));
+
+  if (!userId || !roomId) {
+    const err: any = new Error('User ID and Room ID are required to record watch history.');
+    err.status = 400;
+    err.code = 'INVALID_INPUT';
+    throw err;
+  }
+
+  // Lookup room and host details from live_rooms if exists
+  let hostId = input.hostId;
+  let hostNickname = input.hostNickname;
+  let title = input.title;
+  let coverUrl = input.coverUrl;
+  let replayUrl = input.replayUrl || '';
+  let isReplayAvailable = input.isReplayAvailable ?? Boolean(input.replayUrl);
+
+  const roomRows = await query<any>(
+    `SELECT lr.id, lr.title, lr.cover_url, lr.host_id, u.nickname AS host_nickname
+     FROM popolive.live_rooms lr
+     LEFT JOIN popolive.users u ON lr.host_id = u.id
+     WHERE lr.id::text = $1 OR lr.room_number = $1
+     LIMIT 1`,
+    [roomId]
+  );
+
+  if (roomRows.length > 0) {
+    const r = roomRows[0];
+    hostId = hostId || r.host_id || 'system_host';
+    hostNickname = hostNickname || r.host_nickname || 'Live Host';
+    title = title || r.title || 'Live Stream';
+    coverUrl = coverUrl || r.cover_url || '';
+  } else {
+    hostId = hostId || 'host_default';
+    hostNickname = hostNickname || 'Broadcaster';
+    title = title || 'Live Stream';
+    coverUrl = coverUrl || '';
+  }
+
+  // Check for existing watch history record for this user and room
+  const existing = await query<any>(
+    `SELECT id, duration_seconds FROM popolive.live_room_history
+     WHERE user_id = $1 AND room_id = $2
+     ORDER BY watched_at DESC
+     LIMIT 1`,
+    [userId, roomId]
+  );
+
+  let recordId: string;
+  let finalDuration = durationSeconds;
+
+  if (existing.length > 0) {
+    recordId = existing[0].id;
+    finalDuration = (existing[0].duration_seconds || 0) + durationSeconds;
+    await query(
+      `UPDATE popolive.live_room_history
+       SET watched_at = NOW(),
+           duration_seconds = $2,
+           title = COALESCE(NULLIF($3, ''), title),
+           cover_url = COALESCE(NULLIF($4, ''), cover_url),
+           replay_url = COALESCE(NULLIF($5, ''), replay_url),
+           is_replay_available = COALESCE($6, is_replay_available)
+       WHERE id = $1`,
+      [recordId, finalDuration, title, coverUrl, replayUrl, isReplayAvailable]
+    );
+  } else {
+    const insertRes = await query<any>(
+      `INSERT INTO popolive.live_room_history (
+         id, room_id, user_id, host_id, host_nickname, title, cover_url,
+         watched_at, duration_seconds, replay_url, is_replay_available
+       ) VALUES (
+         gen_random_uuid(), $1, $2, $3, $4, $5, $6, NOW(), $7, $8, $9
+       )
+       RETURNING id`,
+      [roomId, userId, hostId, hostNickname, title, coverUrl, durationSeconds, replayUrl, isReplayAvailable]
+    );
+    recordId = insertRes[0].id;
+  }
+
+  return {
+    id: recordId,
+    roomId,
+    userId,
+    hostId: hostId || 'host_default',
+    hostNickname: hostNickname || 'Broadcaster',
+    title: title || 'Live Stream',
+    coverUrl: coverUrl || 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600',
+    watchedAt: new Date().toISOString(),
+    durationSeconds: finalDuration,
+    replayUrl,
+    isReplayAvailable,
+  };
+}
+
+// -----------------------------------------------------------------------------
+// 7. COMMUNITY DAILY TASKS & RANKINGS
+// -----------------------------------------------------------------------------
+
+import {
+  getHostDailyTasks,
+  claimHostTaskReward,
+  updateHostTaskProgress,
+  HostDailyTaskItem,
+} from '@/lib/hostTasks';
+
+export {
+  getHostDailyTasks,
+  claimHostTaskReward,
+  updateHostTaskProgress,
+  type HostDailyTaskItem,
+};
+
+export async function getCommunityDailyTasks(userId: string) {
+  return await getHostDailyTasks(userId);
+}
+
+export async function claimCommunityTaskReward(userId: string, taskId: string) {
+  return await claimHostTaskReward({ userId, taskId });
+}
+
+export async function updateCommunityTaskProgress(
+  userId: string,
+  taskId: string,
+  params?: { increment?: number; absoluteProgress?: number }
+) {
+  return await updateHostTaskProgress({
+    userId,
+    taskId,
+    increment: params?.increment,
+    absoluteProgress: params?.absoluteProgress,
+  });
+}
+
+// -----------------------------------------------------------------------------
+// 8. STREAMER CENTER & BUILDER CENTER (B10 Prompt 5)
+// -----------------------------------------------------------------------------
+
+import {
+  getHostTaskLevel,
+  getNewHostPack,
+  claimNewHostPack,
+  getHostEarningIdentity,
+  submitHostEarningIdentity,
+} from '@/lib/hostTasks';
+import {
+  getStreamerLevel,
+  getStreamerStarterPack,
+  getStreamerEarnings,
+  getGoLiveEligibility,
+  getBuilderAgency,
+  getAgencyMembers,
+  addAgencyMember,
+  removeAgencyMember,
+  getCoinSeller,
+  assignCoinSeller,
+  requestWithdrawal,
+  getWithdrawalHistory,
+} from '@/lib/finalApiService';
+
+export {
+  getHostTaskLevel,
+  getNewHostPack,
+  claimNewHostPack,
+  getHostEarningIdentity,
+  submitHostEarningIdentity,
+  getStreamerLevel,
+  getStreamerStarterPack,
+  getStreamerEarnings,
+  getGoLiveEligibility,
+  getBuilderAgency,
+  getAgencyMembers,
+  addAgencyMember,
+  removeAgencyMember,
+  getCoinSeller,
+  assignCoinSeller,
+  requestWithdrawal,
+  getWithdrawalHistory,
+};
+
+export {
+  createSupportTicket,
+  getUserTickets,
+  getTicketDetail,
+  sendTicketMessage,
+  getUserSettings,
+  updateUserSettings,
+  getBlockedUsers,
+  blockUser,
+  unblockUser,
+  isBlocked,
+  closeAccount,
+} from '@/lib/finalApiService';
+

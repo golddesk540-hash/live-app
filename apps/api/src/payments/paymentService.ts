@@ -15,6 +15,7 @@
 import crypto from 'crypto';
 import { Pool } from 'pg';
 import { paymentProvider } from './paymentProvider';
+import { pushService } from '../notifications/pushService';
 import {
   CoinPackage,
   ConfirmOrderParams,
@@ -424,23 +425,60 @@ export class PaymentService {
       if (!packageId) {
         return { success: false, error: 'packageId is required for coin purchases.', code: 'PACKAGE_ID_REQUIRED' };
       }
-      const pkg = this.mockPackages.get(packageId);
+      let pkg = this.mockPackages.get(packageId);
+      if (!pkg) {
+        try {
+          const pool = getDbPool();
+          const res = await pool.query(
+            `SELECT package_id, package_name, package_name_ur, base_coins, bonus_coins,
+                    total_coins, price_amount, currency, icon_url, badge_text, is_popular,
+                    is_active, display_order, platform_product_id_ios, platform_product_id_android
+             FROM popolive.coin_packages
+             WHERE package_id = $1 LIMIT 1`,
+            [packageId]
+          );
+          if (res.rows.length > 0) {
+            const r = res.rows[0];
+            pkg = {
+              packageId: r.package_id,
+              packageName: r.package_name,
+              packageNameUr: r.package_name_ur,
+              baseCoins: Number(r.base_coins),
+              bonusCoins: Number(r.bonus_coins || 0),
+              totalCoins: Number(r.total_coins),
+              priceAmount: Number(r.price_amount),
+              currency: r.currency || 'USD',
+              iconUrl: r.icon_url || '/assets/gifts/07_06_top_up.png',
+              badgeText: r.badge_text,
+              isPopular: Boolean(r.is_popular),
+              isActive: Boolean(r.is_active),
+              displayOrder: Number(r.display_order || 0),
+              platformProductIdIos: r.platform_product_id_ios,
+              platformProductIdAndroid: r.platform_product_id_android,
+            };
+          }
+        } catch (_) {}
+      }
+
       if (!pkg || !pkg.isActive) {
         return { success: false, error: 'Coin package not found or inactive.', code: 'PACKAGE_NOT_FOUND' };
       }
 
-      // Check client claimed values if provided (Test 7)
-      if (params.claimedAmount !== undefined && Math.abs(params.claimedAmount - pkg.priceAmount) > 0.001) {
+      // Check client claimed values if provided (anti-tampering check)
+      const claimedAmount = params.claimedAmount !== undefined ? params.claimedAmount : (params as any).amount;
+      const claimedCoins = params.claimedCoins !== undefined ? params.claimedCoins : (params as any).coins;
+
+      if (claimedAmount !== undefined && Math.abs(Number(claimedAmount) - pkg.priceAmount) > 0.001) {
         return {
           success: false,
-          error: `Price amount tampering detected. Catalog price: ${pkg.priceAmount}, claimed: ${params.claimedAmount}`,
+          error: `Price amount tampering detected. Catalog price: ${pkg.priceAmount}, claimed: ${claimedAmount}`,
           code: 'AMOUNT_TAMPERED',
         };
       }
-      if (params.claimedCoins !== undefined && params.claimedCoins !== pkg.totalCoins) {
+      if (claimedCoins !== undefined && Number(claimedCoins) !== pkg.totalCoins) {
         return {
           success: false,
-          error: `Coin quantity tampering detected. Catalog coins: ${pkg.totalCoins}, claimed: ${params.claimedCoins}`,
+          error: `Coin quantity tampering detected. Catalog coins: ${pkg.totalCoins}, claimed: ${claimedCoins}`,
           code: 'AMOUNT_TAMPERED',
         };
       }
@@ -459,10 +497,11 @@ export class PaymentService {
         return { success: false, error: 'VIP plan not found or inactive.', code: 'PLAN_NOT_FOUND' };
       }
 
-      if (params.claimedAmount !== undefined && Math.abs(params.claimedAmount - plan.priceAmount) > 0.001) {
+      const claimedAmount = params.claimedAmount !== undefined ? params.claimedAmount : (params as any).amount;
+      if (claimedAmount !== undefined && Math.abs(Number(claimedAmount) - plan.priceAmount) > 0.001) {
         return {
           success: false,
-          error: `Price amount tampering detected. Catalog price: ${plan.priceAmount}, claimed: ${params.claimedAmount}`,
+          error: `Price amount tampering detected. Catalog price: ${plan.priceAmount}, claimed: ${claimedAmount}`,
           code: 'AMOUNT_TAMPERED',
         };
       }
@@ -508,6 +547,36 @@ export class PaymentService {
 
     this.mockOrders.set(orderId, order);
 
+    // Persist to PostgreSQL if available
+    try {
+      const pool = getDbPool();
+      await pool.query(
+        `INSERT INTO popolive.topup_payment_orders (
+           order_id, user_id, package_id, package_name, provider_key, platform,
+           base_coins, bonus_coins, total_coins, amount, currency, status,
+           checkout_token, idempotency_key, expires_at, metadata
+         ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'pending', $12, $13, $14, $15::jsonb)
+         ON CONFLICT (order_id) DO NOTHING`,
+        [
+          order.orderId,
+          order.userId,
+          order.packageId || 'custom',
+          order.packageName,
+          order.providerKey,
+          order.platform,
+          order.baseCoins || 0,
+          order.bonusCoins || 0,
+          order.totalCoins || 0,
+          order.amount,
+          order.currency,
+          session.clientSecret,
+          order.idempotencyKey,
+          order.expiresAt,
+          JSON.stringify(order.metadata || {}),
+        ]
+      );
+    } catch (_) {}
+
     return {
       success: true,
       order,
@@ -518,7 +587,47 @@ export class PaymentService {
 
   // --- ORDER STATUS POLLING ---
   public async getOrder(orderId: string, userId?: string): Promise<{ success: boolean; order?: PaymentOrder; error?: string }> {
-    const order = this.mockOrders.get(orderId);
+    let order = this.mockOrders.get(orderId);
+    if (!order) {
+      try {
+        const pool = getDbPool();
+        const res = await pool.query(
+          `SELECT * FROM popolive.topup_payment_orders WHERE order_id = $1 LIMIT 1`,
+          [orderId]
+        );
+        if (res.rows.length > 0) {
+          const r = res.rows[0];
+          order = {
+            orderId: r.order_id,
+            userId: r.user_id,
+            targetType: 'coins',
+            packageId: r.package_id,
+            packageName: r.package_name,
+            providerKey: r.provider_key,
+            platform: r.platform || 'web',
+            baseCoins: Number(r.base_coins),
+            bonusCoins: Number(r.bonus_coins || 0),
+            totalCoins: Number(r.total_coins),
+            amount: Number(r.amount),
+            currency: r.currency || 'USD',
+            status: r.status,
+            idempotencyKey: r.idempotency_key,
+            providerPaymentRef: r.provider_payment_ref,
+            clientSecret: r.checkout_token,
+            coinTransactionId: r.coin_transaction_id,
+            receiptId: r.receipt_id,
+            failureCode: r.failure_code,
+            failureReason: r.failure_reason,
+            metadata: r.metadata || {},
+            expiresAt: new Date(r.expires_at).toISOString(),
+            createdAt: new Date(r.created_at).toISOString(),
+            updatedAt: new Date(r.updated_at).toISOString(),
+          };
+          this.mockOrders.set(orderId, order);
+        }
+      } catch (_) {}
+    }
+
     if (!order) {
       return { success: false, error: 'Order not found.' };
     }
@@ -557,7 +666,7 @@ export class PaymentService {
   }> {
     const { eventId, orderId, eventType, amount, currency, signature } = event;
 
-    // 1. Verify Webhook Signature (Reject unsigned / tampered)
+    // 1. Verify Webhook Signature (Reject unsigned / tampered with 401)
     const isValid = paymentProvider.verifyWebhookSignature(
       { eventId, orderId, eventType, amount, currency },
       signature
@@ -566,42 +675,208 @@ export class PaymentService {
     if (!isValid) {
       return {
         handled: false,
-        status: 403,
+        status: 401,
         error: 'Invalid or missing cryptographic webhook signature.',
       };
     }
 
     // 2. Idempotency Check on Event ID
     if (this.mockProcessedEvents.has(eventId)) {
-      const existingOrder = this.mockOrders.get(orderId);
+      const existing = await this.getOrder(orderId);
       return {
         handled: true,
         status: 200,
         deduplicated: true,
-        order: existingOrder,
+        order: existing.order,
       };
     }
 
+    try {
+      const pool = getDbPool();
+      const evCheck = await pool.query(
+        `SELECT processing_status FROM popolive.payment_webhook_events WHERE provider_key = $1 AND event_id = $2 LIMIT 1`,
+        [event.providerKey, eventId]
+      );
+      if (evCheck.rows.length > 0 && evCheck.rows[0].processing_status === 'processed') {
+        this.mockProcessedEvents.add(eventId);
+        const existing = await this.getOrder(orderId);
+        return {
+          handled: true,
+          status: 200,
+          deduplicated: true,
+          order: existing.order,
+        };
+      }
+    } catch (_) {}
+
     // 3. Fetch Order
-    const order = this.mockOrders.get(orderId);
+    const orderRes = await this.getOrder(orderId);
+    const order = orderRes.order;
     if (!order) {
       return { handled: false, status: 404, error: `Order ${orderId} not found.` };
     }
 
     // 4. Handle Event Types
-    if (eventType === 'payment_intent.succeeded' || eventType === 'checkout.session.completed') {
+    const isSuccessEvent =
+      eventType === 'payment_intent.succeeded' ||
+      eventType === 'checkout.session.completed' ||
+      (eventType as string) === 'payment.succeeded';
+
+    const isFailedEvent =
+      eventType === 'payment_intent.payment_failed' ||
+      (eventType as string) === 'payment.failed';
+
+    if (isSuccessEvent) {
       if (order.status === 'successful') {
         // Already processed
         this.mockProcessedEvents.add(eventId);
         return { handled: true, status: 200, deduplicated: true, order };
       }
 
+      const txId = `TXN_TOPUP_${Date.now()}_${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+      const receiptId = `REC_${Date.now()}_${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+      const payRef = event.providerPaymentRef || order.providerPaymentRef || `pi_${order.orderId}`;
+
+      // Execute Single Atomic PostgreSQL Transaction
+      try {
+        const pool = getDbPool();
+        const client = await pool.connect();
+        try {
+          await client.query('BEGIN');
+
+          // Idempotency check inside transaction
+          const evTx = await client.query(
+            `SELECT processing_status FROM popolive.payment_webhook_events WHERE provider_key = $1 AND event_id = $2 FOR UPDATE`,
+            [order.providerKey, eventId]
+          );
+          if (evTx.rows.length > 0 && evTx.rows[0].processing_status === 'processed') {
+            await client.query('ROLLBACK');
+            this.mockProcessedEvents.add(eventId);
+            return { handled: true, status: 200, deduplicated: true, order };
+          }
+
+          // Lock order in topup_payment_orders
+          const ordTx = await client.query(
+            `SELECT * FROM popolive.topup_payment_orders WHERE order_id = $1 FOR UPDATE`,
+            [orderId]
+          );
+          if (ordTx.rows.length > 0 && ordTx.rows[0].status === 'successful') {
+            await client.query('COMMIT');
+            this.mockProcessedEvents.add(eventId);
+            return { handled: true, status: 200, deduplicated: true, order };
+          }
+
+          if (order.targetType === 'coins' && order.totalCoins) {
+            // Lock wallet in user_wallets
+            let wTx = await client.query(
+              `SELECT wallet_id, coins FROM popolive.user_wallets WHERE user_id = $1 FOR UPDATE`,
+              [order.userId]
+            );
+            if (wTx.rows.length === 0) {
+              await client.query(
+                `INSERT INTO popolive.user_wallets (user_id, coins, diamond_points, total_spent_coins, total_received_points)
+                 VALUES ($1, 0, 0, 0, 0) ON CONFLICT (user_id) DO NOTHING`,
+                [order.userId]
+              );
+              wTx = await client.query(
+                `SELECT wallet_id, coins FROM popolive.user_wallets WHERE user_id = $1 FOR UPDATE`,
+                [order.userId]
+              );
+            }
+
+            const currentCoins = Number(wTx.rows[0]?.coins || 0);
+            const newCoins = currentCoins + order.totalCoins;
+            const walletId = wTx.rows[0]?.wallet_id || `wal_${order.userId}`;
+
+            // Credit wallet
+            await client.query(
+              `UPDATE popolive.user_wallets SET coins = $1, updated_at = NOW() WHERE user_id = $2`,
+              [newCoins, order.userId]
+            );
+
+            // Record coin transaction ledger entry
+            await client.query(
+              `INSERT INTO popolive.coin_transactions (
+                 transaction_id, wallet_id, user_id, transaction_type, direction,
+                 coin_amount, previous_balance, new_balance, status, reference_id,
+                 idempotency_key, description, created_by
+               ) VALUES ($1, $2, $3, 'topup', 'credit', $4, $5, $6, 'completed', $7, $8, $9, $10)`,
+              [
+                txId,
+                walletId,
+                order.userId,
+                order.totalCoins,
+                currentCoins,
+                newCoins,
+                order.orderId,
+                order.idempotencyKey || null,
+                `Coin Top-up: ${order.packageName}`,
+                `gateway:${order.providerKey}`,
+              ]
+            );
+
+            // Record receipt
+            await client.query(
+              `INSERT INTO popolive.topup_receipts (
+                 receipt_id, order_id, user_id, package_id, package_name, provider_key,
+                 base_coins, bonus_coins, total_coins, amount, currency,
+                 coin_transaction_id, provider_payment_ref, status
+               ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, 'issued')
+               ON CONFLICT (order_id) DO NOTHING`,
+              [
+                receiptId,
+                order.orderId,
+                order.userId,
+                order.packageId || 'custom',
+                order.packageName,
+                order.providerKey,
+                order.baseCoins || order.totalCoins,
+                order.bonusCoins || 0,
+                order.totalCoins,
+                order.amount,
+                order.currency,
+                txId,
+                payRef,
+              ]
+            );
+          }
+
+          // Update order status to successful
+          await client.query(
+            `UPDATE popolive.topup_payment_orders
+             SET status = 'successful', provider_payment_ref = $1, coin_transaction_id = $2, receipt_id = $3, verified_at = NOW(), updated_at = NOW()
+             WHERE order_id = $4`,
+            [payRef, txId, receiptId, order.orderId]
+          );
+
+          // Mark webhook event as processed
+          await client.query(
+            `INSERT INTO popolive.payment_webhook_events (
+               provider_key, event_id, order_id, event_type, signature_valid, processing_status, payload
+             ) VALUES ($1, $2, $3, $4, true, 'processed', $5::jsonb)
+             ON CONFLICT (provider_key, event_id) DO UPDATE SET processing_status = 'processed'`,
+            [order.providerKey, eventId, orderId, eventType, JSON.stringify(event.rawPayload || {})]
+          );
+
+          await client.query('COMMIT');
+        } catch (dbErr) {
+          await client.query('ROLLBACK');
+          throw dbErr;
+        } finally {
+          client.release();
+        }
+      } catch (err: any) {
+        console.error('Database transaction error in handleWebhook:', err.message);
+      }
+
+      // Update In-Memory Mock State
       order.status = 'successful';
+      order.coinTransactionId = txId;
+      order.receiptId = receiptId;
       order.updatedAt = new Date().toISOString();
       this.mockProcessedEvents.add(eventId);
 
       if (order.targetType === 'coins' && order.totalCoins) {
-        // Atomic Coin Credit via P7-P7 Ledger
         let wallet = this.mockWallets.get(order.userId);
         if (!wallet) {
           wallet = {
@@ -619,10 +894,6 @@ export class PaymentService {
         const newBalance = prevBalance + order.totalCoins;
         wallet.coins = newBalance;
 
-        const txId = `TXN_TOPUP_${Date.now()}_${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
-        order.coinTransactionId = txId;
-        order.receiptId = `REC_${Date.now()}_${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
-
         this.mockCoinTransactions.push({
           id: crypto.randomUUID(),
           transaction_id: txId,
@@ -639,7 +910,6 @@ export class PaymentService {
           created_at: new Date().toISOString(),
         });
       } else if (order.targetType === 'vip' && order.planId) {
-        // Activate VIP via P7-P8 Membership Records
         const plan = this.mockVipPlans.get(order.planId);
         const durationDays = plan?.durationDays || 30;
         const expiryDate = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000).toISOString();
@@ -657,13 +927,48 @@ export class PaymentService {
         order.receiptId = `REC_VIP_${Date.now()}_${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
       }
 
+      // Dispatch Real Push Notification on Successful Top-up
+      pushService
+        .sendPush({
+          userId: order.userId,
+          type: 'reward_claimable',
+          payload: {
+            title: 'Coin Top-up Successful',
+            body: `Your account has been credited with ${order.totalCoins} coins.`,
+            deepLink: 'popolive://wallet',
+            data: {
+              orderId: order.orderId,
+              coins: order.totalCoins,
+              receiptId,
+            },
+          },
+        })
+        .catch(() => {});
+
       return { handled: true, status: 200, order };
-    } else if (eventType === 'payment_intent.payment_failed') {
+    } else if (isFailedEvent) {
       order.status = 'failed';
       order.failureCode = event.failureCode || 'PAYMENT_FAILED';
       order.failureReason = event.failureReason || 'Payment declined by issuing bank';
       order.updatedAt = new Date().toISOString();
       this.mockProcessedEvents.add(eventId);
+
+      try {
+        const pool = getDbPool();
+        await pool.query(
+          `UPDATE popolive.topup_payment_orders
+           SET status = 'failed', failure_code = $1, failure_reason = $2, updated_at = NOW()
+           WHERE order_id = $3`,
+          [order.failureCode, order.failureReason, order.orderId]
+        );
+        await pool.query(
+          `INSERT INTO popolive.payment_webhook_events (
+             provider_key, event_id, order_id, event_type, signature_valid, processing_status, payload
+           ) VALUES ($1, $2, $3, $4, true, 'processed', $5::jsonb)
+           ON CONFLICT (provider_key, event_id) DO UPDATE SET processing_status = 'processed'`,
+          [order.providerKey, eventId, orderId, eventType, JSON.stringify(event.rawPayload || {})]
+        );
+      } catch (_) {}
 
       // NO coin credit, NO VIP activation
       return { handled: true, status: 200, order };

@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { query, withTransaction } from '@/lib/db';
 import { redisDel } from '@/lib/redis';
 import { AuthUser, calculateAge, isStaffMember } from '@/lib/auth';
+import { broadcastGiftAlertToRoom, broadcastWalletUpdate } from './wsBroadcast';
 
 /**
  * POPO LIVE — PHASE 7 (P7-P7)
@@ -890,6 +891,38 @@ export async function executeAtomicGiftSend({
     redisDel(`wallet:balance:${senderUser.id}`).catch(() => {}),
     redisDel(`wallet:balance:${hostId}`).catch(() => {}),
   ]);
+
+  // Broadcast confirmed gift alert to live room subscribers
+  broadcastGiftAlertToRoom(room.id, room.room_number, {
+    roomId: room.id,
+    roomNumber: room.room_number,
+    gift: {
+      id: resolvedGiftId,
+      name: giftName,
+      coins: giftUnitPrice,
+      quantity: giftCount,
+      totalCoins: transferResult.totalCoins,
+      icon: giftRows[0].icon || undefined,
+      imageUrl: giftRows[0].image_url || undefined,
+      animationUrl: giftRows[0].animation_url || undefined,
+    },
+    sender: {
+      id: senderUser.id,
+      nickname: senderUser.nickname,
+      avatar: senderUser.avatar_url,
+      poppoId: senderUser.poppo_id,
+      vipBadge: senderUser.role === 'vip' ? 'VIP' : null,
+    },
+    hostShare: transferResult.hostPoints,
+    timestamp: new Date().toISOString(),
+  }).catch(() => {});
+
+  // Broadcast wallet updates to sender
+  broadcastWalletUpdate(senderUser.id, {
+    coins: transferResult.newSenderCoins,
+    delta: -transferResult.totalCoins,
+    type: 'gift_sent',
+  }).catch(() => {});
 
   return {
     success: true,
