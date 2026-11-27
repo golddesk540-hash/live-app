@@ -68,14 +68,6 @@ class _StoreScreenState extends State<StoreScreen> {
     super.dispose();
   }
 
-  String _qs([Map<String, String>? extra]) {
-    final map = <String, String>{};
-    if (widget.previewDemo) map['preview'] = 'demo';
-    if (extra != null) map.addAll(extra);
-    if (map.isEmpty) return '';
-    return '?${map.entries.map((e) => '${Uri.encodeQueryComponent(e.key)}=${Uri.encodeQueryComponent(e.value)}').join('&')}';
-  }
-
   String _absAssetUrl(String? raw) {
     if (raw == null || raw.isEmpty) return '';
     if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
@@ -171,7 +163,7 @@ class _StoreScreenState extends State<StoreScreen> {
           setState(() {
             _categories = [{'id': 'all', 'categoryId': 'all', 'name': 'All', 'nameUr': 'تمام'}];
             _items = [];
-            _statusMessage = prodsRes.error?.message ?? catsRes.error?.message ?? 'Failed to load store catalog';
+            _statusMessage = prodsRes.error ?? catsRes.error ?? 'Failed to load store catalog';
           });
           return;
         }
@@ -407,8 +399,8 @@ class _StoreScreenState extends State<StoreScreen> {
           return;
         } else {
           final errData = res.data is Map<String, dynamic> ? res.data as Map<String, dynamic> : null;
-          final errCode = errData?['code'] ?? res.error?.code ?? '';
-          final errMsg = errData?['error'] ?? res.error?.message ?? res.message ?? 'Purchase failed.';
+          final errCode = errData?['code'] ?? res.errorCode ?? '';
+          final errMsg = errData?['error'] ?? res.error ?? res.message ?? 'Purchase failed.';
 
           if (mounted) {
             setState(() {
@@ -474,7 +466,7 @@ class _StoreScreenState extends State<StoreScreen> {
         } else {
           if (mounted) {
             setState(() {
-              _statusMessage = res.error?.message ??
+              _statusMessage = res.error ??
                   (equip ? 'Failed to equip item.' : 'Failed to unequip item.');
             });
           }

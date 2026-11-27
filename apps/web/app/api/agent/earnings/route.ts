@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { resolveUserActor, verifyAgentPermissions, getAgentEarningsDashboard } from '@/lib/agentFinancials';
+import { getAgentAndBuilderEarningsBreakdown } from '@/lib/agentCommissionEngine';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,11 +16,23 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ success: false, error: auth.error || 'Access denied.' }, { status: 403 });
     }
 
-    const earnings = await getAgentEarningsDashboard(user.id);
+    const [earnings, breakdown] = await Promise.all([
+      getAgentEarningsDashboard(user.id),
+      getAgentAndBuilderEarningsBreakdown(user.id),
+    ]);
 
     return NextResponse.json({
       success: true,
-      earnings,
+      earnings: {
+        ...earnings,
+        l1CommissionPoints: breakdown.l1AgentCommissionPoints,
+        l2CommissionPoints: breakdown.l2AgentCommissionPoints,
+        totalCommissionPoints: breakdown.totalCommissionPoints,
+        pendingEarningsPoints: breakdown.pendingEarningsPoints,
+        settledEarningsPoints: breakdown.settledEarningsPoints,
+        l2Enabled: breakdown.l2Enabled,
+      },
+      breakdown,
     });
   } catch (error: any) {
     console.error('Error fetching agent earnings:', error);

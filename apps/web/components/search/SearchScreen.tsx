@@ -25,7 +25,7 @@ import LiveRoomCard from '@/components/discovery/LiveRoomCard';
 import PartyRoomCard, { PartyRoomItem } from '@/components/discovery/PartyRoomCard';
 import { SearchUserResult, SearchRoomResult, SearchPartyResult } from '@/app/api/search/route';
 
-const DEFAULT_RECENT_SEARCHES = ['Zara Live', 'Sana', 'PK Room'];
+const DEFAULT_RECENT_SEARCHES = ['Live', 'PK Battle', 'Party Room'];
 
 const POPULAR_SEARCH_ITEMS = [
   { id: 'live-hosts', label: 'Live Hosts', query: 'Live', iconType: 'flame', hasChevron: false },

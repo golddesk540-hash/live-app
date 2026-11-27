@@ -820,21 +820,15 @@ export async function seedInitialConversationsIfEmpty(userId: string): Promise<v
   );
   if (Number(convCount[0]?.cnt) > 0) return;
 
-  // Find Zara, Sana, Alina, Mehak
+  // Find active users to welcome new users
   const hosts = await query(
-    `SELECT id, nickname FROM popolive.users WHERE nickname IN ('Zara Live', 'Sana Khan', 'Alina', 'Mehak') LIMIT 4`
+    `SELECT id, nickname FROM popolive.users WHERE id != $1 AND nickname IS NOT NULL ORDER BY created_at DESC LIMIT 3`,
+    [userId]
   );
-
-  const sampleMessages: Record<string, string> = {
-    'Zara Live': 'Hey! Are you watching my PK battle tonight? ✨',
-    'Sana Khan': 'Thanks for the gift in my party room! ❤️',
-    'Alina': 'Let me know if you want to join our guest seat!',
-    'Mehak': 'Singing session starting in 10 minutes 🎶',
-  };
 
   for (const h of hosts) {
     if (h.id === userId) continue;
-    const text = sampleMessages[h.nickname] || 'Hey there! Welcome to Popo Live!';
+    const text = `Hey there! Welcome to Popo Live! 🌟`;
     await sendDirectMessage({
       senderId: h.id,
       recipientId: userId,

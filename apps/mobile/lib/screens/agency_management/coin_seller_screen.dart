@@ -134,7 +134,7 @@ class _CoinSellerScreenState extends State<CoinSellerScreen> with SingleTickerPr
         {
           'id': 'sale_01',
           'saleReference': 'CS-88910',
-          'customerNickname': 'Sana Ali',
+          'customerNickname': 'VIP Buyer',
           'coinsDelivered': 7000,
           'priceAmount': 10.0,
           'commissionEarnedPoints': 800,

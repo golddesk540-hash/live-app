@@ -43,20 +43,15 @@ class _FanClubScreenState extends State<FanClubScreen> {
             ? ((data['clubs'] ?? data['fanClubs']) as List)
             : [];
         setState(() {
-          _liveClubs = rawClubs.map((r) => FixtureFanClub(
+          _liveClubs = rawClubs.map<FixtureFanClub>((r) => FixtureFanClub(
             id: r['clubId'] ?? r['id'] ?? '',
             name: r['name'] ?? '',
             hostName: r['hostNickname'] ?? 'Host',
-            hostAvatar: r['hostAvatarUrl'] ?? '',
-            memberCount: r['memberCount'] ?? 0,
-            badgeLabel: r['badgeLabel'] ?? '',
-            badgeIcon: '⭐',
-            description: r['description'] ?? '',
-            accentTone: r['accentTone'] ?? 'gold',
-            coverImage: r['coverImageUrl'] ?? '',
-            clubLevel: r['clubLevel'] ?? 1,
+            hostAvatarUrl: r['hostAvatarUrl'] ?? '',
+            fansCount: r['memberCount'] ?? 0,
+            badgeName: r['badgeLabel'] ?? '',
+            level: r['clubLevel'] ?? 1,
             isJoined: r['isJoined'] ?? false,
-            rules: const ['Be respectful', 'Active engagement'],
             members: const [],
           )).toList();
           if (_liveClubs.isNotEmpty) {
@@ -66,7 +61,7 @@ class _FanClubScreenState extends State<FanClubScreen> {
         });
       } else {
         setState(() {
-          _apiError = res.error?.message ?? 'Failed to load fan clubs';
+          _apiError = res.error ?? 'Failed to load fan clubs';
           _isLoading = false;
         });
       }
@@ -100,16 +95,11 @@ class _FanClubScreenState extends State<FanClubScreen> {
               id: club.id,
               name: club.name,
               hostName: club.hostName,
-              hostAvatar: club.hostAvatar,
-              memberCount: club.memberCount + (willBeJoined ? 1 : -1),
-              badgeLabel: club.badgeLabel,
-              badgeIcon: club.badgeIcon,
-              description: club.description,
-              accentTone: club.accentTone,
-              coverImage: club.coverImage,
-              clubLevel: club.clubLevel,
+              hostAvatarUrl: club.hostAvatar,
+              fansCount: club.fansCount + (willBeJoined ? 1 : -1),
+              badgeName: club.badge,
+              level: club.level,
               isJoined: willBeJoined,
-              rules: club.rules,
               members: club.members,
             );
           }
@@ -130,7 +120,7 @@ class _FanClubScreenState extends State<FanClubScreen> {
         if (!mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(res.error?.message ?? 'Failed to update membership'),
+            content: Text(res.error ?? 'Failed to update membership'),
             backgroundColor: Colors.redAccent,
           ),
         );

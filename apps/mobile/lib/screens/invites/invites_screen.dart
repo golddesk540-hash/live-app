@@ -51,24 +51,24 @@ class _InvitesScreenState extends State<InvitesScreen> {
         setState(() {
           _liveInfo = FixtureInvitationInfo(
             inviteCode: cData['inviteCode'] ?? cData['code'] ?? '',
-            shareLink: cData['shareUrl'] ?? '',
+            inviteUrl: cData['shareUrl'] ?? '',
             totalInvited: cData['totalInvitedCount'] ?? 0,
-            totalBonusCoins: cData['totalCoinsEarned'] ?? 0,
-            bonusPerInvite: cData['bonusPerInviteCoins'] ?? 100,
+            totalCoinsEarned: cData['totalCoinsEarned'] ?? 0,
             joinedUsers: peopleList.map((p) => FixtureInvitedUser(
-              id: p['inviteeId'] ?? p['invitationId'] ?? '',
+              userId: p['inviteeId'] ?? p['invitationId'] ?? '',
               nickname: p['nickname'] ?? 'User',
-              avatar: p['avatarUrl'] ?? '',
-              invitedAt: p['registeredAt'] ?? '',
-              status: p['bonusPaid'] == true ? 'Registered & Active' : 'Pending Verification',
-              bonusGranted: p['bonusCoins'] ?? 100,
+              avatarUrl: p['avatarUrl'] ?? '',
+              joinedAgo: p['registeredAt'] ?? '',
+              wealthLevel: 1,
+              hostLevel: 1,
+              bonusEarned: p['bonusCoins'] ?? 100,
             )).toList(),
           );
           _isLoading = false;
         });
       } else {
         setState(() {
-          _apiError = codeRes.error?.message ?? 'Failed to load invitations';
+          _apiError = codeRes.error ?? 'Failed to load invitations';
           _isLoading = false;
         });
       }
@@ -156,10 +156,9 @@ class _InvitesScreenState extends State<InvitesScreen> {
         ? (_liveInfo ??
             const FixtureInvitationInfo(
               inviteCode: '',
-              shareLink: '',
+              inviteUrl: '',
               totalInvited: 0,
-              totalBonusCoins: 0,
-              bonusPerInvite: 100,
+              totalCoinsEarned: 0,
               joinedUsers: [],
             ))
         : DesignFixtures.invitationInfo;

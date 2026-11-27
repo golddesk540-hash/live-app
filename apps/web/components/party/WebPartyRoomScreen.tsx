@@ -42,6 +42,7 @@ import {
 } from '@/lib/party';
 import PartyThemesScreen from './PartyThemesScreen';
 import GoLiveRedirectSheet from '@/components/discovery/GoLiveRedirectSheet';
+import { wsClient, WS_EVENTS } from '@/lib/wsClient';
 
 export interface WebPartyRoomScreenProps {
   roomId: string;
@@ -239,10 +240,70 @@ export default function WebPartyRoomScreen({
     }
   }, [roomId]);
 
-  // 2. Real-time background sync polling every 2.5s
+  // 2. Real-time WebSocket subscriptions & background sync polling
   useEffect(() => {
     fetchRoomData();
+
+    // 1. Subscribe to real-time WebSocket party room
+    wsClient.joinPartyRoom(roomId);
+
+    // 2. Handle real-time seat updates
+    const handleSeatUpdate = (data: any) => {
+      if (!data || !Array.isArray(data.seats)) return;
+      setSeats((prev) =>
+        prev.map((s) => {
+          const updated = data.seats.find(
+            (us: any) => (us.seatNumber ?? us.seat_number) === s.seatNumber
+          );
+          if (updated) {
+            return {
+              ...s,
+              participantId: updated.participantId || updated.participant_id,
+              participantName: updated.participantName || updated.participant_name,
+              participantAvatar: updated.participantAvatar || updated.participant_avatar,
+              isHost: Boolean(updated.isHost ?? updated.is_host),
+              isMuted: Boolean(updated.isMuted ?? updated.is_muted),
+              isCameraOn: Boolean(updated.isCameraOn ?? updated.is_camera_on),
+              isHostMuted: Boolean(updated.isHostMuted ?? updated.is_host_muted),
+              isVideoDisabled: Boolean(updated.isVideoDisabled ?? updated.is_video_disabled),
+              cameraFacing: updated.cameraFacing || updated.camera_facing || 'user',
+              status: updated.status,
+              occupiedAt: updated.occupiedAt || updated.occupied_at,
+              updatedAt: updated.updatedAt || updated.updated_at,
+            };
+          }
+          return s;
+        })
+      );
+    };
+
+    // 3. Handle real-time chat messages
+    const handlePartyChat = (msg: any) => {
+      if (!msg) return;
+      setMessages((prev) => {
+        if (prev.some((m) => m.id === msg.id)) return prev;
+        const newMsg: PartyMessage = {
+          id: msg.id,
+          roomNumber: msg.roomNumber || roomId,
+          senderId: msg.senderId || 'viewer',
+          senderName: msg.senderNickname || msg.senderName || 'Viewer',
+          senderAvatar: msg.senderAvatar || '/avatars/default.png',
+          senderRole: msg.senderRole || 'audience',
+          messageText: msg.messageText || msg.text || '',
+          emoji: msg.emoji,
+          createdAt: msg.createdAt || new Date().toISOString(),
+        };
+        return [...prev, newMsg];
+      });
+    };
+
+    wsClient.on(WS_EVENTS.SEAT_UPDATE, handleSeatUpdate);
+    wsClient.on(WS_EVENTS.CHAT_MESSAGE, handlePartyChat);
+
     const interval = setInterval(async () => {
+      // Suppress polling when real WebSocket is healthy and active
+      if (wsClient.isConnected()) return;
+
       try {
         // Poll Seats Status
         const res = await fetch(`/api/party/${roomId}/seats/status`);
@@ -297,7 +358,12 @@ export default function WebPartyRoomScreen({
       }
     }, 2500);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      wsClient.off(WS_EVENTS.SEAT_UPDATE, handleSeatUpdate);
+      wsClient.off(WS_EVENTS.CHAT_MESSAGE, handlePartyChat);
+      wsClient.leavePartyRoom(roomId);
+    };
   }, [roomId, fetchRoomData]);
 
   // 3. Initialize Camera Video Stream and Agora Media Token for Seated Web Host/Participant

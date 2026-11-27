@@ -971,7 +971,7 @@ export async function getHostEntranceEligibility(
     hostUserId: canonicalId,
     nickname: userRow?.nickname || (cleanId === 'user_wallet_demo_701' ? 'Supporter 701' : 'Live Host'),
     poppoId: userRow?.poppo_id || '8800001',
-    avatarUrl: userRow?.avatar_url || '/assets/studio/host_zara_avatar.png',
+    avatarUrl: userRow?.avatar_url || '/assets/studio/default_host_avatar.png',
     hostLevel,
     vipLevel,
     vipTier,

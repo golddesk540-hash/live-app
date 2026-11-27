@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
+import '../../api/api_config.dart';
+import 'video_call_history_screen.dart';
 
-/// Popo Live — Module 8.9 1-to-1 Video Call (STATUS: DEFAULT OFF)
-/// Strictly disabled by default until formal client approval.
-/// No WebRTC, Agora, or camera/microphone permission calls exist here.
+/// Popo Live — Module 8.9 / Full Parity F2 1-to-1 Video Call
+/// When enabled, renders active VideoCallHistoryScreen.
+/// When disabled, preserves approval-required placeholder.
 class VideoCallDisabledScreen extends StatelessWidget {
   const VideoCallDisabledScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    if (ApiConfig.useVideoCall) {
+      return const VideoCallHistoryScreen();
+    }
+
     return Scaffold(
       backgroundColor: const Color(0xFF0D031B),
       appBar: AppBar(
@@ -27,8 +33,8 @@ class VideoCallDisabledScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(24),
               border: Border.all(color: const Color(0xFFFF1A6C).withOpacity(0.35)),
             ),
-            child: Column(
-              children: const [
+            child: const Column(
+              children: [
                 Icon(Icons.videocam_off_rounded, color: Color(0xFFFF4D8D), size: 48),
                 SizedBox(height: 12),
                 Text(
@@ -56,9 +62,9 @@ class VideoCallDisabledScreen extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.white12),
             ),
-            child: Row(
+            child: const Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: const [
+              children: [
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

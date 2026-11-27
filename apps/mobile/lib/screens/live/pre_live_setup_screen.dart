@@ -43,7 +43,7 @@ class _PreLiveSetupScreenState extends State<PreLiveSetupScreen> {
     super.initState();
     _coverUrl = widget.coverUrl ??
         'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600';
-    _title = widget.title ?? 'Karachi Nights 🎶 Acoustic Live Session';
+    _title = widget.title ?? 'Come and chat with me 💕';
     _category = widget.category ?? 'Singing';
     _tags = widget.tags ?? ['#LiveChat', '#Music', '#Singing'];
   }

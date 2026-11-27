@@ -549,18 +549,18 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
       break;
   }
 
-  // Fallback demo host details matching 04_03_host_studio.png 1:1
+  // Neutral fallback broadcaster details when session data is loading
   const host = sessionData?.host || {
-    nickname: 'Zara Live',
-    poppoId: '8802194',
-    avatarUrl: '/assets/studio/host_zara_avatar.png',
-    wealthLevel: 12,
+    nickname: 'Broadcaster',
+    poppoId: '',
+    avatarUrl: '/assets/studio/default_host_avatar.png',
+    wealthLevel: 1,
   };
 
   const room = sessionData?.room || {
-    title: 'Come and chat with me 💕',
+    title: 'Live Broadcast',
     category: 'Live Chat',
-    viewerDisplay: '1.8K',
+    viewerDisplay: '0',
   };
 
   return (

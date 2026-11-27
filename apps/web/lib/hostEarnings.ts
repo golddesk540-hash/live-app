@@ -571,9 +571,7 @@ export async function getHostEarningsDashboard(
     hostPoppoId: user?.poppo_id || (hostUserId.endsWith('88201') ? '88201' : hostUserId.endsWith('88202') ? '88202' : null),
     hostAvatarUrl:
       user?.avatar_url ||
-      (hostUserId.endsWith('88201')
-        ? '/assets/following/zara_live@2x.png'
-        : hostUserId.endsWith('88202')
+      (hostUserId.endsWith('88202')
         ? '/assets/following/alina@2x.png'
         : '/assets/chat/avatar_sana.png'),
     walletId: wallet.walletId,

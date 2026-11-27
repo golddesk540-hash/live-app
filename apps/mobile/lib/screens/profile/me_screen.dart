@@ -5,6 +5,7 @@ import '../../theme/popo_theme.dart';
 import '../../l10n/strings.dart';
 import '../../design/design_fixtures.dart';
 import '../../api/api_config.dart';
+import '../../api/api_response.dart';
 import '../../api/services/economy_api_service.dart';
 import '../../api/services/vip_api_service.dart';
 import '../../api/services/store_api_service.dart';
@@ -32,6 +33,7 @@ import '../vip/vip_screen.dart';
 import '../recognition/recognition_screen.dart';
 import '../live/go_live_gate_screen.dart';
 import '../new_host_pack/new_host_pack_screen.dart';
+import '../video_call/video_call_history_screen.dart';
 
 /// Complete Me / Profile Screen for Popo Live (Phase 5 - D4 Prompt 2)
 /// Integrates all 17 layout sections, 8 feature icons, 2 policy banners,
@@ -1741,8 +1743,8 @@ class _MeScreenState extends State<MeScreen> {
                                   _showRedeemSuccessSheet(context, code: code, coins: coins, message: msg);
                                   setState(() {});
                                 } else {
-                                  final errCode = res.error?.code ?? res.data?['code'] ?? 'INVALID_CODE';
-                                  final errMsg = res.error?.message ?? res.data?['error'] ?? 'Invalid promotional code. Please check your voucher code and try again.';
+                                  final errCode = res.data?['code']?.toString() ?? 'INVALID_CODE';
+                                  final errMsg = res.error ?? res.data?['error']?.toString() ?? 'Invalid promotional code. Please check your voucher code and try again.';
                                   _showInvalidRedeemSheet(context, errorCode: errCode, message: errMsg);
                                 }
                               } catch (e) {
@@ -3275,6 +3277,23 @@ class _MeScreenState extends State<MeScreen> {
             subtitle: 'Past broadcast rooms and audio party sessions',
             onTap: () => _openWatchHistory(context),
           ),
+          if (ApiConfig.useVideoCall) ...[
+            const Divider(color: PopoTheme.borderSubtle, height: 1),
+            _buildLowerModuleRow(
+              key: const Key('me_lower_video_call_history'),
+              icon: Icons.videocam_rounded,
+              iconColor: const Color(0xFFFF1A6C),
+              title: 'Video Call History',
+              subtitle: '1-to-1 video calls, session durations and billing logs',
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => const VideoCallHistoryScreen(),
+                  ),
+                );
+              },
+            ),
+          ],
           const Divider(color: PopoTheme.borderSubtle, height: 1),
 
           // 13. Level

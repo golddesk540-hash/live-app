@@ -49,11 +49,11 @@ export default function LiveCenterScreen() {
   const [activeFilter, setActiveFilter] = useState<'all' | 'week' | 'month'>('all');
   const [loading, setLoading] = useState<boolean>(true);
   const [host, setHost] = useState<HostProfile>({
-    id: 'demo-host-zara',
-    nickname: 'Zara Live',
-    poppoId: '8802194',
-    avatarUrl: '/assets/studio/host_zara_avatar.png',
-    level: 12,
+    id: '',
+    nickname: 'Host',
+    poppoId: '',
+    avatarUrl: '/assets/studio/default_host_avatar.png',
+    level: 1,
   });
 
   const [kpis, setKpis] = useState<KPIs>({
@@ -150,7 +150,7 @@ export default function LiveCenterScreen() {
                 alt={host.nickname}
                 className="w-full h-full rounded-full object-cover"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = '/assets/studio/host_zara_avatar.png';
+                  (e.target as HTMLImageElement).src = '/assets/studio/default_host_avatar.png';
                 }}
               />
             </div>

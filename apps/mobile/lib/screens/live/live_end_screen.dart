@@ -29,35 +29,32 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
   @override
   void initState() {
     super.initState();
-    final user = DesignFixtures.currentUserProfile;
-
     _summary = widget.summary ??
-        LiveEndSummary(
-          roomId: widget.roomId ?? 'room_karachi_nights',
-          roomNumber: '8800001',
-          title: 'Karachi Nights 🎶 Acoustic Live Session',
-          category: 'Singing',
-          coverUrl:
-              'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600',
-          durationSeconds: 932,
-          durationFormatted: '00:15:32',
-          totalViewers: 1420,
-          totalViewersFormatted: '1,420',
-          peakViewers: 1680,
-          peakViewersFormatted: '1,680',
-          newFollowers: 48,
-          newFollowersFormatted: '+48',
-          pointsReceived: 32400,
-          pointsReceivedFormatted: '32,400',
-          totalGifts: 12,
-          totalLikes: 8500,
+        const LiveEndSummary(
+          roomId: '',
+          roomNumber: '',
+          title: 'Live Session Ended',
+          category: 'Live',
+          coverUrl: '',
+          durationSeconds: 0,
+          durationFormatted: '00:00:00',
+          totalViewers: 0,
+          totalViewersFormatted: '0',
+          peakViewers: 0,
+          peakViewersFormatted: '0',
+          newFollowers: 0,
+          newFollowersFormatted: '+0',
+          pointsReceived: 0,
+          pointsReceivedFormatted: '0',
+          totalGifts: 0,
+          totalLikes: 0,
           host: LiveHostInfo(
-            id: user.userId,
-            poppoId: user.poppoId,
-            nickname: user.nickname,
-            avatarUrl: user.avatarUrl,
-            hostLevel: user.hostLevel,
-            wealthLevel: user.wealthLevel,
+            id: '',
+            poppoId: '',
+            nickname: 'Broadcaster',
+            avatarUrl: '',
+            hostLevel: 1,
+            wealthLevel: 1,
           ),
         );
   }
@@ -151,7 +148,7 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  _summary.title ?? 'Karachi Nights 🎶 Acoustic Live Session',
+                  _summary.title ?? 'Live Session Ended',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(

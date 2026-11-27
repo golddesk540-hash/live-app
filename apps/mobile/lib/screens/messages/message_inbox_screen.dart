@@ -4,6 +4,7 @@ import '../../design/design_fixtures.dart';
 import '../../theme/popo_theme.dart';
 import '../../widgets/popo_empty_state.dart';
 import '../../widgets/popo_error_state.dart';
+import '../video_call/video_call_history_screen.dart';
 import 'chat_thread_screen.dart';
 import 'contact_picker_sheet.dart';
 import 'message_state.dart';
@@ -470,6 +471,30 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
         ),
       ),
       actions: [
+        if (ApiConfig.videoCallFeatureEnabled)
+          IconButton(
+            key: const Key('message_call_history_button'),
+            icon: Container(
+              padding: const EdgeInsets.all(5),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFF1A6C).withOpacity(0.18),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.call_rounded,
+                color: Color(0xFFFF1A6C),
+                size: 20,
+              ),
+            ),
+            tooltip: 'Call History',
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const VideoCallHistoryScreen(),
+                ),
+              );
+            },
+          ),
         IconButton(
           key: const Key('message_plus_button'),
           icon: Container(

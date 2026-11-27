@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:popo_live/api/api_config.dart';
 import 'package:popo_live/design/design_fixtures.dart';
 import 'package:popo_live/screens/live/viewer_room_screen.dart';
 import 'package:popo_live/screens/pk/pk_battle_type_screen.dart';
@@ -130,11 +131,15 @@ void main() {
       expect(find.text('1v1 PK Faceoff'), findsOneWidget);
       expect(find.byKey(const Key('pk_type_continue_button')), findsOneWidget);
 
-      // STRICT REQUIREMENT: 4-host PK must NOT exist
-      expect(find.textContaining('4-Host'), findsNothing);
-      expect(find.textContaining('4 Host'), findsNothing);
-      expect(find.textContaining('Four Host'), findsNothing);
-      expect(find.textContaining('4v4'), findsNothing);
+      // Feature flag check: If 4-host flag is OFF, 4-host must NOT exist. If ON, 4-host card is available.
+      if (!ApiConfig.pk4HostFeatureEnabled) {
+        expect(find.textContaining('4-Host'), findsNothing);
+        expect(find.textContaining('4 Host'), findsNothing);
+        expect(find.textContaining('Four Host'), findsNothing);
+        expect(find.textContaining('4v4'), findsNothing);
+      } else {
+        expect(find.byKey(const Key('pk_type_4host_card')), findsOneWidget);
+      }
     });
 
     testWidgets('2. PK Invite Screen lists opponents, allows single selection only',

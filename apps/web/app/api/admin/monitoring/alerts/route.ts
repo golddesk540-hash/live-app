@@ -1,27 +1,30 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { adminDeskService } from '@/lib/adminDeskService';
-import { authorizeAdminRequest } from '@/lib/adminAuthMiddleware';
+import { requireGiftAdmin } from '@/lib/giftAdminAuth';
+import { evaluateProductionAlerts, MODULE_ALERT_RULES } from '@/lib/monitoringAlerts';
 
 export const dynamic = 'force-dynamic';
 
+/**
+ * GET /api/admin/monitoring/alerts
+ * Staff-only endpoint returning real-time error-rate alerts for Near, Video Call, Lucky Gifts, and 4-Host PK.
+ */
 export async function GET(req: NextRequest) {
   try {
-    const auth = await authorizeAdminRequest(req);
-    if (!auth.authorized || !auth.actor) {
-      return auth.response!;
-    }
+    const auth = await requireGiftAdmin(req);
+    if (!auth.ok) return auth.response;
 
-    const rules = adminDeskService.getAlertRules(auth.actor);
+    const report = await evaluateProductionAlerts();
 
     return NextResponse.json({
       success: true,
-      rules,
+      rules: MODULE_ALERT_RULES,
+      ...report,
     });
   } catch (err: any) {
-    const status = err.message?.includes('FORBIDDEN') ? 403 : 500;
+    console.error('GET /api/admin/monitoring/alerts error:', err);
     return NextResponse.json(
-      { success: false, error: err.message },
-      { status }
+      { success: false, error: 'Failed to evaluate monitoring alerts.' },
+      { status: 500 }
     );
   }
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../api/api_config.dart';
 import '../../api/services/ws_service.dart';
 import '../../theme/popo_theme.dart';
+import '../video_call/video_call_rate_card_sheet.dart';
 import 'message_state.dart';
 
 /// 1:1 Direct Chat Thread Screen
@@ -302,6 +303,20 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
           ],
         ),
         actions: [
+          if (ApiConfig.useVideoCall)
+            IconButton(
+              key: const Key('chat_thread_video_call_button'),
+              icon: const Icon(Icons.videocam_rounded, color: Color(0xFFFF1A6C)),
+              tooltip: 'Start Video Call',
+              onPressed: () {
+                VideoCallRateCardSheet.show(
+                  context,
+                  hostUserId: thread.peerUserId,
+                  hostNickname: thread.peerNickname,
+                  hostAvatarUrl: thread.peerAvatar,
+                );
+              },
+            ),
           IconButton(
             key: const Key('chat_thread_profile_button'),
             icon: const Icon(Icons.info_outline_rounded, color: Colors.white70),

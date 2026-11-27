@@ -64,11 +64,11 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
   });
 
   const [hostData, setHostData] = useState<any>({
-    id: 'demo-host-zara',
-    nickname: 'Zara Live',
-    poppoId: '8802194',
-    avatarUrl: '/assets/studio/host_zara_avatar.png',
-    level: 12,
+    id: '',
+    nickname: 'Host',
+    poppoId: '',
+    avatarUrl: '/assets/studio/default_host_avatar.png',
+    level: 1,
   });
 
   // Watch Mode State
@@ -427,7 +427,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
             {/* Host Profile Info */}
             <div className="flex items-center gap-2.5 bg-black/40 backdrop-blur-md border border-white/10 rounded-full px-2.5 py-1.5">
               <img
-                src={hostData.avatarUrl || '/assets/studio/host_zara_avatar.png'}
+                src={hostData.avatarUrl || '/assets/studio/default_host_avatar.png'}
                 alt={hostData.nickname}
                 className="w-8 h-8 rounded-full object-cover border border-pink-500"
               />
@@ -740,7 +740,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
                 {visibleMessages.map((msg) => (
                   <div key={msg.id} className="flex items-start gap-2.5">
                     <img
-                      src={msg.senderAvatarUrl || '/assets/studio/host_zara_avatar.png'}
+                      src={msg.senderAvatarUrl || '/assets/studio/default_host_avatar.png'}
                       alt={msg.senderNickname}
                       className="w-7 h-7 rounded-full object-cover flex-shrink-0 border border-white/10"
                     />
@@ -825,7 +825,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
                 <span>Viewers Online: <strong className="text-pink-400">7.6K</strong></span>
                 <span>Active Status</span>
               </div>
-              {['Sana Khan 🇵🇰 (Lv.15)', 'Rizwan Ahmad 🇦🇪 (Lv.12)', 'Mehak Noor 🇹🇷 (Lv.9)', 'Khan G 🇵🇰 (Lv.18)', 'Ayesha Malik 🇸🇦 (Lv.7)', 'Bilal Tariq 🇬🇧 (Lv.11)'].map((u, i) => (
+              {['FanSupporter 🇵🇰 (Lv.15)', 'Rizwan Ahmad 🇦🇪 (Lv.12)', 'Mehak Noor 🇹🇷 (Lv.9)', 'Khan G 🇵🇰 (Lv.18)', 'Ayesha Malik 🇸🇦 (Lv.7)', 'Bilal Tariq 🇬🇧 (Lv.11)'].map((u, i) => (
                 <div key={i} className="flex items-center justify-between p-2 rounded-xl bg-[#141635] border border-white/5">
                   <span className="text-xs font-semibold text-white">{u}</span>
                   <button className="px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[10px] font-bold">
@@ -844,7 +844,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
               </div>
               {[
                 { rank: '🥇', name: 'Khan G Official', coins: '45,000' },
-                { rank: '🥈', name: 'Sana Khan', coins: '28,500' },
+                { rank: '🥈', name: 'Top Supporter', coins: '28,500' },
                 { rank: '🥉', name: 'Rizwan Ahmad', coins: '14,200' },
                 { rank: '#4', name: 'Bilal Tariq', coins: '8,900' },
               ].map((f, i) => (

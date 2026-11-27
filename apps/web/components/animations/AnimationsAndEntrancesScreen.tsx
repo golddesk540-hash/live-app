@@ -532,7 +532,7 @@ export default function AnimationsAndEntrancesScreen({
                   src="/assets/viewer/sample_viewer_broadcast.png"
                   alt={hostA.nickname}
                   onError={(e) => {
-                    e.currentTarget.src = '/assets/studio/host_zara_avatar.png';
+                    e.currentTarget.src = '/assets/studio/default_host_avatar.png';
                   }}
                   className="w-full h-full object-cover object-top brightness-90"
                 />

@@ -20,14 +20,14 @@
   "terms_of_service_url": "https://popolive.com/terms",
   "app_store_review_notes": {
     "demo_host_account": {
-      "email": "zara.live@popolive.com",
-      "password": "ZaraLive@Popo2026!",
+      "email": "host.review@popolive.com",
+      "password": "HostReview@Popo2026!",
       "role": "Verified Host (Wealth Level 6)",
       "purpose": "Test Go Live video streaming, 1v1 PK battles, host tasks, and ranking dashboard."
     },
     "demo_viewer_account": {
-      "email": "sana.khan@popolive.com",
-      "password": "SanaKhan@Popo2026!",
+      "email": "viewer.review@popolive.com",
+      "password": "ViewerReview@Popo2026!",
       "role": "VIP Level 2 Viewer",
       "purpose": "Test viewing live streams, voice party seats, gifting, Square feed posts, and coin top-up."
     },

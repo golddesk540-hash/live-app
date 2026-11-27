@@ -162,7 +162,7 @@ class AuthState extends ChangeNotifier {
     }
   }
 
-  /// Authenticates with fictional design fixture user (Amina Noor or Sana Ali) without database
+  /// Authenticates with fictional design fixture user without database
   Future<bool> loginWithFixtureUser({String? userId}) async {
     _status = AuthStatus.authenticating;
     _errorMessage = null;
@@ -485,7 +485,7 @@ class AuthState extends ChangeNotifier {
             'id': 'u_phone_user_test',
             'poppoId': '8839200',
             'phone': phone,
-            'nickname': _pendingNickname ?? 'Amina Noor',
+            'nickname': _pendingNickname ?? 'PopoUser',
             'country': 'Pakistan',
             'countryCode': 'PK',
             'gender': 'unspecified',
@@ -521,7 +521,7 @@ class AuthState extends ChangeNotifier {
             'id': 'u_phone_user_test',
             'poppoId': '8839200',
             'phone': phone,
-            'nickname': _pendingNickname ?? 'Amina Noor',
+            'nickname': _pendingNickname ?? 'PopoUser',
             'country': 'Pakistan',
             'countryCode': 'PK',
             'gender': 'unspecified',

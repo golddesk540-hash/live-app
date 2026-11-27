@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 /// ============================================================================
 /// Popo Live — Phase 3 Prompt 05/08: Wallet & Top-Up Models
 /// Server-Authoritative Virtual Economy & In-App Purchase Architecture
@@ -322,6 +320,68 @@ class WalletTransactionRecord {
       transactionType: json['transactionType']?.toString() ?? 'feature_spend',
       direction: json['direction']?.toString() ?? 'debit',
       coinAmount: (json['coinAmount'] as num?)?.toInt() ?? 0,
+      previousBalance: (json['previousBalance'] as num?)?.toInt() ?? 0,
+      newBalance: (json['newBalance'] as num?)?.toInt() ?? 0,
+      status: json['status']?.toString() ?? 'completed',
+      referenceId: json['referenceId']?.toString(),
+      description: json['description']?.toString(),
+      createdAt: json['createdAt'] != null
+          ? DateTime.tryParse(json['createdAt'].toString()) ?? DateTime.now()
+          : DateTime.now(),
+    );
+  }
+
+  bool get isCredit => direction == 'credit';
+  bool get isDebit => direction == 'debit';
+}
+
+/// 7. Host Points Transaction Record (Returned by GET /api/wallet/points/history)
+class PointsTransactionRecord {
+  final String id;
+  final String transactionId;
+  final String transactionType; // 'gift_earned', 'pk_gift_earned', 'reversal', etc.
+  final String direction; // 'credit' | 'debit'
+  final int pointsAmount;
+  final int sourceGiftCoins;
+  final double sharePercentageApplied; // 70.0
+  final String giftSource;
+  final String? senderName;
+  final int previousBalance;
+  final int newBalance;
+  final String status;
+  final String? referenceId;
+  final String? description;
+  final DateTime createdAt;
+
+  const PointsTransactionRecord({
+    required this.id,
+    required this.transactionId,
+    required this.transactionType,
+    required this.direction,
+    required this.pointsAmount,
+    required this.sourceGiftCoins,
+    required this.sharePercentageApplied,
+    required this.giftSource,
+    this.senderName,
+    required this.previousBalance,
+    required this.newBalance,
+    required this.status,
+    this.referenceId,
+    this.description,
+    required this.createdAt,
+  });
+
+  factory PointsTransactionRecord.fromJson(Map<String, dynamic> json) {
+    return PointsTransactionRecord(
+      id: json['id']?.toString() ?? '',
+      transactionId: json['transactionId']?.toString() ?? '',
+      transactionType: json['transactionType']?.toString() ?? 'gift_earned',
+      direction: json['direction']?.toString() ?? 'credit',
+      pointsAmount: (json['pointsAmount'] as num?)?.toInt() ?? 0,
+      sourceGiftCoins: (json['sourceGiftCoins'] as num?)?.toInt() ?? 0,
+      sharePercentageApplied: (json['sharePercentageApplied'] as num?)?.toDouble() ?? 70.0,
+      giftSource: json['giftSource']?.toString() ?? 'Virtual Gift',
+      senderName: json['senderName']?.toString(),
       previousBalance: (json['previousBalance'] as num?)?.toInt() ?? 0,
       newBalance: (json['newBalance'] as num?)?.toInt() ?? 0,
       status: json['status']?.toString() ?? 'completed',

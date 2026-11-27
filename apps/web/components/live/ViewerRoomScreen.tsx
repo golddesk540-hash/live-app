@@ -103,11 +103,11 @@ const INITIAL_CHATS_BY_ROOM: Record<string, ChatMessageItem[]> = {
   room_001: [
     {
       id: 'lmsg_01',
-      senderNickname: 'Sana Ali',
+      senderNickname: 'Aliya',
       senderAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
       senderLevel: 14,
       isVip: true,
-      content: 'Sing the acoustic version of Karachi Nights again please! ❤️',
+      content: 'Sing the acoustic version of the song again please! ❤️',
       timestamp: '10:02 AM',
     },
     {
@@ -132,14 +132,14 @@ const INITIAL_CHATS_BY_ROOM: Record<string, ChatMessageItem[]> = {
       senderAvatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150',
       senderLevel: 9,
       isVip: false,
-      content: 'Greetings from Lahore! Brilliant voice Amina.',
+      content: 'Greetings from Lahore! Brilliant performance.',
       timestamp: '10:05 AM',
     },
   ],
   room_002: [
     {
       id: 'lmsg_02_1',
-      senderNickname: 'Amina Noor',
+      senderNickname: 'Ayla Khan',
       senderAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
       senderLevel: 32,
       isVip: true,
@@ -350,8 +350,8 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
 
     const newMsg: ChatMessageItem = {
       id: `chat_${Date.now()}`,
-      senderNickname: 'Amina Noor',
-      senderAvatar: DesignFixtures.currentUserProfile.avatarUrl,
+      senderNickname: 'You',
+      senderAvatar: '/assets/studio/default_host_avatar.png',
       senderLevel: 14,
       isVip: true,
       content: inputChat.trim(),
@@ -424,7 +424,7 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
       id: Date.now().toString(),
       giftName: selectedGift.name,
       giftIcon: giftEmoji,
-      sender: 'Amina Noor',
+      sender: 'You',
       recipient: host.nickname,
       count: giftMultiplier,
       coins: totalGiftCost,
@@ -433,8 +433,8 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
     // 5. Append gift announcement to chat stream
     const giftChatMessage: ChatMessageItem = {
       id: `gift_msg_${Date.now()}`,
-      senderNickname: 'Amina Noor',
-      senderAvatar: DesignFixtures.currentUserProfile.avatarUrl,
+      senderNickname: 'You',
+      senderAvatar: '/assets/studio/default_host_avatar.png',
       senderLevel: 14,
       isVip: true,
       content: `Sent ${selectedGift.name} x${giftMultiplier} to ${host.nickname}! 💖`,

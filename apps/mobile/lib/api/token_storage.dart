@@ -12,6 +12,7 @@ class TokenStorage {
   static const String _keyTermsConsent = 'poppo_terms_consent_token';
   static const String _keyUserId = 'poppo_user_id';
   static const String _keyUserNickname = 'poppo_user_nickname';
+  static const String _keyLocationConsent = 'poppo_location_consent';
 
   /// In-memory testing mode for widget tests and headless environments
   static bool useInMemoryOnly = false;
@@ -102,6 +103,34 @@ class TokenStorage {
   static Future<bool> hasValidSession() async {
     final token = await getSessionToken();
     return token != null && token.trim().isNotEmpty;
+  }
+
+  /// Retrieves user location consent preference
+  static Future<bool> getLocationConsent() async {
+    if (useInMemoryOnly) {
+      return _inMemoryMap[_keyLocationConsent] == 'true';
+    }
+    try {
+      final value = await _storage.read(key: _keyLocationConsent);
+      return value == 'true';
+    } catch (e) {
+      debugPrint('[TokenStorage] Error reading location consent: $e');
+      return false;
+    }
+  }
+
+  /// Stores user location consent preference
+  static Future<void> saveLocationConsent(bool consent) async {
+    final valStr = consent ? 'true' : 'false';
+    if (useInMemoryOnly) {
+      _inMemoryMap[_keyLocationConsent] = valStr;
+      return;
+    }
+    try {
+      await _storage.write(key: _keyLocationConsent, value: valStr);
+    } catch (e) {
+      debugPrint('[TokenStorage] Error saving location consent: $e');
+    }
   }
 
   /// Clears all credentials during user logout

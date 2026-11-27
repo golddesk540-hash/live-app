@@ -218,8 +218,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
       matchedRoom = FixtureLiveRoom(
         id: widget.roomId,
         roomNumber: '883901',
-        title: widget.initialTitle ?? 'Karachi Nights 🎶 Acoustic Live Session',
-        hostNickname: widget.initialHostNickname ?? 'Amina Noor',
+        title: widget.initialTitle ?? 'Live Broadcast',
+        hostNickname: widget.initialHostNickname ?? 'Broadcaster',
         hostAvatar:
             'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200',
         coverUrl: widget.initialCoverUrl ??
@@ -283,7 +283,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
 
       setState(() {
         _chatMessages.add(
-          FixtureChatMessage(
+          FixtureLiveChatMessage(
             id: id,
             senderNickname: nickname,
             senderAvatar: avatar,
@@ -301,17 +301,26 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
   void _onWsGiftAlert(dynamic data) {
     if (!mounted || data == null || data is! Map) return;
     final giftMap = data['gift'] is Map ? data['gift'] as Map : {};
-    final senderMap = data['sender'] is Map ? data['sender'] as Map : {};
     final giftName = giftMap['name']?.toString() ?? 'Gift';
-    final senderName = senderMap['nickname']?.toString() ?? 'Supporter';
+    final giftId = giftMap['id']?.toString() ?? 'gift_default';
+    final qty = int.tryParse(giftMap['quantity']?.toString() ?? '') ?? 1;
 
     setState(() {
-      _floatingGiftBanner = '$senderName sent $giftName! 🎁';
+      _activeFloatingGift = FixtureGift(
+        id: giftId,
+        name: giftName,
+        iconUrl: giftMap['iconUrl']?.toString() ?? '/assets/gifts/gift_heart.png',
+        priceCoins: int.tryParse(giftMap['costCoins']?.toString() ?? '') ?? 100,
+        category: 'popular',
+        animationUrl: '',
+        comboMax: 99,
+      );
+      _activeFloatingGiftQty = qty;
     });
     _floatingGiftTimer?.cancel();
     _floatingGiftTimer = Timer(const Duration(seconds: 4), () {
       if (mounted) {
-        setState(() => _floatingGiftBanner = null);
+        setState(() => _activeFloatingGift = null);
       }
     });
   }

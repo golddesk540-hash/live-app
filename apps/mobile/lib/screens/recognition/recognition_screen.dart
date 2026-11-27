@@ -204,14 +204,14 @@ class _RecognitionScreenState extends State<RecognitionScreen> {
         _leaderboard = [
           {
             'rank': 1,
-            'nickname': 'Amina Noor',
+            'nickname': 'Star Broadcaster',
             'score': 185000,
             'avatarUrl':
                 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150'
           },
           {
             'rank': 2,
-            'nickname': 'Sana Ali',
+            'nickname': 'Top Contributor',
             'score': 142000,
             'avatarUrl':
                 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150'

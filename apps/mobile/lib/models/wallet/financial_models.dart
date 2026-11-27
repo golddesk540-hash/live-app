@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 
 /// 1. Unified Financial Transaction Model (from GET /api/finance/history)
 class FinancialTransactionItem {

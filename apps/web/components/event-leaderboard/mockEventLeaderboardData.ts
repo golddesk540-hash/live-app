@@ -94,10 +94,10 @@ const BASE_PARTICIPANTS: ParticipantBase[] = [
     bio: 'Community panel moderator and party room host.',
   },
   {
-    participantId: 'ev_part_zara',
-    username: 'Zara Noor',
-    shortName: 'Zara',
-    handle: '@zara.vibes',
+    participantId: 'ev_part_zobia',
+    username: 'Zobia Khan',
+    shortName: 'Zobia',
+    handle: '@zobia.vibes',
     avatarUrl:
       'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=180&auto=format&fit=crop&q=80',
     verified: false,

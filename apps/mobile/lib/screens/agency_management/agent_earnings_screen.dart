@@ -70,6 +70,9 @@ class _AgentEarningsScreenState extends State<AgentEarningsScreen> {
     final withdrawnPts = (d['withdrawnPoints'] as num?)?.toInt() ?? 0;
     final withdrawnUsd = (d['withdrawnUsd'] as num?)?.toDouble() ?? (withdrawnPts / 1000);
     final confirmedCommPts = (d['confirmedCommissionsPoints'] as num?)?.toInt() ?? 0;
+    final l1CommPts = (d['l1CommissionPoints'] as num?)?.toInt() ?? 0;
+    final l2CommPts = (d['l2CommissionPoints'] as num?)?.toInt() ?? 0;
+    final showL2 = ApiConfig.agentL2FeatureEnabled && (d['l2Enabled'] == true);
     final isEligible = d['isWithdrawalEligible'] == true;
     final ineligibilityReason = d['ineligibilityReason']?.toString();
     final role = d['role']?.toString() ?? 'agent';
@@ -296,9 +299,35 @@ class _AgentEarningsScreenState extends State<AgentEarningsScreen> {
                         const SizedBox(height: 10),
                         Row(
                           children: [
-                            Expanded(child: _buildMetricCard('Pending Review', '\$${pendingUsd.toStringAsFixed(2)}', '$pendingPts pts', PopoTheme.warning, Icons.hourglass_top)),
+                            Expanded(child: _buildMetricCard('Pending Review', '\$${pendingUsd.toStringAsFixed(2)}', '$pendingPts pts (Ineligible)', PopoTheme.warning, Icons.hourglass_top)),
                             const SizedBox(width: 10),
                             Expanded(child: _buildMetricCard('Total Withdrawn', '\$${withdrawnUsd.toStringAsFixed(2)}', '$withdrawnPts pts', PopoTheme.success, Icons.check_circle_outline)),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _buildMetricCard(
+                                'L1 Agent Commission',
+                                '$l1CommPts pts',
+                                'Level-1 Direct & Override',
+                                PopoTheme.cyan,
+                                Icons.workspace_premium,
+                              ),
+                            ),
+                            if (showL2) ...[
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: _buildMetricCard(
+                                  'L2 Sub-Agent Comm.',
+                                  '$l2CommPts pts',
+                                  'Level-2 Sub-Agent Share',
+                                  PopoTheme.primary,
+                                  Icons.account_tree,
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                         if (isCoinSeller) ...[

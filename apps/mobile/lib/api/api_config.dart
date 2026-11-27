@@ -25,13 +25,13 @@ class ApiConfig {
 
   /// Module-level feature flag controlling whether the Live Streaming screens
   /// read from the live backend database (true) or design fixtures (false).
-  /// Preserves full design fixture compatibility when disabled.
-  static bool useLiveApi = const bool.fromEnvironment('USE_LIVE_API', defaultValue: false);
+  /// Under Phase S1 (Final Working Plan), default is true. Can be overridden via --dart-define=USE_LIVE_API=false.
+  static bool useLiveApi = const bool.fromEnvironment('USE_LIVE_API', defaultValue: true);
 
   /// Module-level feature flag controlling whether Party screens
   /// read from the live backend database (true) or design fixtures (false).
-  /// Preserves full design fixture compatibility when disabled.
-  static bool usePartyApi = const bool.fromEnvironment('USE_PARTY_API', defaultValue: false);
+  /// Under Phase S1 (Final Working Plan), default is true. Can be overridden via --dart-define=USE_PARTY_API=false.
+  static bool usePartyApi = const bool.fromEnvironment('USE_PARTY_API', defaultValue: true);
 
   /// Module-level feature flag controlling whether Message screens
   /// read from the live backend database (true) or design fixtures (false).
@@ -47,27 +47,33 @@ class ApiConfig {
   /// read from the live backend database (true) or design fixtures (false).
   /// Preserves full design fixture compatibility when disabled.
   static bool useEconomyApi = const bool.fromEnvironment('USE_ECONOMY_API', defaultValue: true);
+  static bool get economy => useEconomyApi;
 
   /// Module-level feature flag controlling whether VIP, Rewards, Rankings, Honor & Medals screens
   /// read from the live backend database (true) or design fixtures (false).
   /// Preserves full design fixture compatibility when disabled.
   static bool useVipApi = const bool.fromEnvironment('USE_VIP_API', defaultValue: true);
+  static bool get vip => useVipApi;
 
   /// Module-level feature flag controlling whether Store, Bag & Redeem screens
   /// read from the live backend database (true) or design fixtures (false).
   /// Preserves full design fixture compatibility when disabled.
   static bool useStoreApi = const bool.fromEnvironment('USE_STORE_API', defaultValue: true);
+  static bool get store => useStoreApi;
 
   /// Module-level feature flag controlling whether Community screens
   /// (Fan Club, Guardian, Invite, Honor/Level, Poster, Watch History)
   /// read from the live backend database (true) or design fixtures (false).
   /// Preserves full design fixture compatibility when disabled.
   static bool useCommunityApi = const bool.fromEnvironment('USE_COMMUNITY_API', defaultValue: true);
+  static bool get community => useCommunityApi;
 
   /// Module-level feature flag controlling whether Business Centers, Support,
   /// Settings, and Profiles final screens read from the live backend database (true)
   /// or design fixtures (false). Preserves full design fixture compatibility when disabled.
   static bool useFinalApi = const bool.fromEnvironment('USE_FINAL_API', defaultValue: true);
+  static bool get finalFlag => useFinalApi;
+  static bool get finalApi => useFinalApi;
 
   // =========================================================================
   // Phase 8: Production Provider Feature Flags (All Default false)
@@ -84,6 +90,49 @@ class ApiConfig {
   static bool useRealKyc = const bool.fromEnvironment('USE_REAL_KYC', defaultValue: false);
   static bool useRealPayout = const bool.fromEnvironment('USE_REAL_PAYOUT', defaultValue: false);
   static bool useRealAdmin = const bool.fromEnvironment('USE_REAL_ADMIN', defaultValue: false);
+
+  // =========================================================================
+  // Full Parity Phase F1 & S5: Near / GPS Discovery Feature Flags
+  // =========================================================================
+  static bool useNear = const bool.fromEnvironment('USE_NEAR', defaultValue: true);
+  static bool useNearApi = const bool.fromEnvironment('USE_NEAR_API', defaultValue: true);
+  static bool nearFeatureEnabled = true;
+
+  // =========================================================================
+  // Full Parity Phase F2: Paid 1-to-1 Video Call Feature Flags
+  // =========================================================================
+  static bool useVideoCallApi = const bool.fromEnvironment('USE_VIDEO_CALL_API', defaultValue: true);
+  static bool videoCallFeatureEnabled = true;
+  static bool get useVideoCall => videoCallFeatureEnabled && useVideoCallApi;
+  static bool get videoCall => useVideoCall;
+
+  // =========================================================================
+  // Full Parity Phase F3 & S5: Lucky / Random Gifts Feature Flags
+  // =========================================================================
+  static bool useLuckyGiftsApi = const bool.fromEnvironment('USE_LUCKY_GIFTS_API', defaultValue: true);
+  static bool luckyGiftsFeatureEnabled = true;
+  static bool get useLuckyGifts => luckyGiftsFeatureEnabled && useLuckyGiftsApi;
+  static bool get luckyGifts => useLuckyGifts;
+
+  // =========================================================================
+  // Full Parity Phase F4: 4-Host PK Feature Flags (ACTIVATED IN F4 PROMPT 4)
+  // =========================================================================
+  static bool usePk4HostApi = const bool.fromEnvironment('USE_PK_4HOST_API', defaultValue: true);
+  static bool pk4HostFeatureEnabled = true;
+  static bool get usePk4Host => pk4HostFeatureEnabled && usePk4HostApi;
+  static bool get pk4Host => usePk4Host;
+
+  // =========================================================================
+  // Full Parity Phase F5: Second-Level Agent Commission Flags (ACTIVATED F5)
+  // =========================================================================
+  static bool useAgentL2Api = const bool.fromEnvironment('USE_AGENT_L2_API', defaultValue: true);
+  static bool agentL2FeatureEnabled = true;
+
+  // =========================================================================
+  // Full Parity Phase F6: Store Distribution Flags (DEFAULT OFF)
+  // =========================================================================
+  static bool useHuaweiStore = const bool.fromEnvironment('USE_HUAWEI_STORE', defaultValue: false);
+  static bool useDirectApk = const bool.fromEnvironment('USE_DIRECT_APK', defaultValue: false);
 
   /// Application version header for backend analytics
   static const String appVersion = '1.0.0';

@@ -166,6 +166,59 @@ async function validateDatabaseSchema(client, schemaName = 'popolive') {
     );
   }
 
+  // 4b. Migration 065: Near Presence Table
+  recordCheck(
+    existingTables.has('near_presence'),
+    'Migration 065 table "near_presence" exists',
+    existingTables.has('near_presence') ? 'Present' : 'MISSING'
+  );
+
+  // 4c. Migration 066: Video Call Tables
+  const m66Tables = ['video_call_rates', 'video_call_sessions', 'video_call_charges'];
+  for (const table of m66Tables) {
+    recordCheck(
+      existingTables.has(table),
+      `Migration 066 table "${table}" exists`,
+      existingTables.has(table) ? 'Present' : 'MISSING'
+    );
+  }
+
+  // 4d. Migration 068 & 069: Lucky Gift Tables
+  const m68Tables = ['lucky_gift_configs', 'lucky_gift_odds_tiers', 'lucky_gift_prize_pools', 'lucky_gift_odds_history', 'lucky_gift_rolls'];
+  for (const table of m68Tables) {
+    recordCheck(
+      existingTables.has(table),
+      `Lucky Gift table "${table}" exists`,
+      existingTables.has(table) ? 'Present' : 'MISSING'
+    );
+  }
+
+  // 4e. Migration 071: 4-Host PK Participant Slots
+  recordCheck(
+    existingTables.has('pk_battle_participants'),
+    'Migration 071 table "pk_battle_participants" exists',
+    existingTables.has('pk_battle_participants') ? 'Present' : 'MISSING'
+  );
+
+  // 4f. Migration 072: Agent Commission Rule History
+  recordCheck(
+    existingTables.has('agent_commission_rule_history'),
+    'Migration 072 table "agent_commission_rule_history" exists',
+    existingTables.has('agent_commission_rule_history') ? 'Present' : 'MISSING'
+  );
+
+  // 4g. Migration 073: Store Distribution Config & Audit
+  recordCheck(
+    existingTables.has('store_distribution_config'),
+    'Migration 073 table "store_distribution_config" exists',
+    existingTables.has('store_distribution_config') ? 'Present' : 'MISSING'
+  );
+  recordCheck(
+    existingTables.has('store_distribution_audit_logs'),
+    'Migration 073 table "store_distribution_audit_logs" exists',
+    existingTables.has('store_distribution_audit_logs') ? 'Present' : 'MISSING'
+  );
+
   // 5. Views: user_friends mutual-follow view
   const viewsRes = await client.query(
     `SELECT table_name FROM information_schema.views WHERE table_schema = $1 AND table_name = 'user_friends';`,
@@ -190,6 +243,20 @@ async function validateDatabaseSchema(client, schemaName = 'popolive') {
         val === 70,
         'Finance rule "host_gift_share_percent" equals 70%',
         `Value: ${ruleRes.rows[0].rule_value}%`
+      );
+    }
+
+    const lgRuleRes = await client.query(
+      `SELECT rule_key, rule_value FROM ${schemaName}.finance_rules WHERE rule_key = 'lucky_gift_host_share_percent';`
+    );
+    if (lgRuleRes.rows.length === 0) {
+      recordCheck(false, 'Finance rule "lucky_gift_host_share_percent" exists', 'Rule missing from finance_rules');
+    } else {
+      const val = parseFloat(lgRuleRes.rows[0].rule_value);
+      recordCheck(
+        val === 70,
+        'Finance rule "lucky_gift_host_share_percent" equals 70%',
+        `Value: ${lgRuleRes.rows[0].rule_value}%`
       );
     }
   } catch (err) {

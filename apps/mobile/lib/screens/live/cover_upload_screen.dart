@@ -73,7 +73,7 @@ class _CoverUploadScreenState extends State<CoverUploadScreen> {
         _coverPresets.first['url']!;
     _selectedCategory = widget.initialCategory ?? 'Singing';
     _titleController = TextEditingController(
-      text: widget.initialTitle ?? 'Karachi Nights 🎶 Acoustic Live Session',
+      text: widget.initialTitle ?? 'Come and chat with me 💕',
     );
   }
 

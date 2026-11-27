@@ -85,10 +85,11 @@ export default function PKBattleTypeScreen({
 
   // Submit selection to backend
   const handleContinue = async () => {
-    if (selectedType !== '1v1') {
+    const chosenType = battleTypes.find((t) => t.id === selectedType);
+    if (!chosenType || !chosenType.isEnabled || chosenType.isLocked) {
       const msg = isUrdu
-        ? 'براہ کرم فعال جنگ کی قسم (1 بمقابلہ 1) کا انتخاب کریں۔'
-        : 'Please select a supported battle type (1v1).';
+        ? 'براہ کرم فعال جنگ کی قسم کا انتخاب کریں۔'
+        : 'Please select an active battle type.';
       setErrorMessage(msg);
       return;
     }
@@ -120,7 +121,11 @@ export default function PKBattleTypeScreen({
           setTimeout(onClose, 800);
         } else {
           setTimeout(() => {
-            router.push(`/pk/room/${roomNumber}/start`);
+            if (selectedType === '4_host') {
+              router.push(`/pk/4host?room=${roomNumber}`);
+            } else {
+              router.push(`/pk/room/${roomNumber}/start`);
+            }
           }, 800);
         }
       } else {
@@ -151,11 +156,16 @@ export default function PKBattleTypeScreen({
     saving: isUrdu ? 'محفوظ کیا جا رہا ہے...' : 'Configuring...',
     oneVsOneName: isUrdu ? '1 بمقابلہ 1' : '1 vs 1',
     oneVsOneSub: isUrdu ? 'دو میزبان الگ الگ اسکور کے ساتھ آمنے سامنے' : 'Two hosts compete in real-time',
+    fourHostName: isUrdu ? '4 میزبان پی کے' : '4-Host PK',
+    fourHostSub: isUrdu ? 'چار میزبان بیک وقت مقابلہ کریں گے' : 'Four broadcasters compete simultaneously across 4 lanes',
     watermarkTop: '6.1 Battle Types',
-    watermarkBottom: '(1v1)',
+    watermarkBottom: '(1v1 & 4-Host)',
   };
 
   const type1v1 = battleTypes.find((t) => t.id === '1v1') || CANONICAL_PK_BATTLE_TYPES[0];
+  const type4Host = battleTypes.find((t) => t.id === '4_host') || CANONICAL_PK_BATTLE_TYPES[1];
+  const selectedConfig = battleTypes.find((t) => t.id === selectedType);
+  const isContinueDisabled = submitting || !selectedConfig || !selectedConfig.isEnabled || selectedConfig.isLocked;
 
   return (
     <div
@@ -229,26 +239,25 @@ export default function PKBattleTypeScreen({
       {/* 4. Battle Types Cards Container */}
       <div className="flex-1 px-5 flex flex-col justify-start space-y-4 pt-1 z-10">
         {/* ================================================================= */}
-        {/* CARD 1: 1 vs 1 PK Battle (Selected & Highlighted matching PNG)     */}
+        {/* CARD 1: 1 vs 1 PK Battle                                         */}
         {/* ================================================================= */}
         <div
           onClick={() => handleSelectCard('1v1')}
           data-battle-type="1v1"
           data-testid="card-battle-1v1"
-          className="relative w-full rounded-[22px] p-5 cursor-pointer transition-all duration-200 select-none bg-[#1e1338] border-2 border-[#ff2d78] shadow-[0_0_20px_rgba(255,45,120,0.38)]"
+          className={`relative w-full rounded-[22px] p-5 cursor-pointer transition-all duration-200 select-none bg-[#1e1338] ${
+            selectedType === '1v1'
+              ? 'border-2 border-[#ff2d78] shadow-[0_0_20px_rgba(255,45,120,0.38)]'
+              : 'border border-white/10 hover:border-white/20'
+          }`}
         >
           <div className="flex items-center justify-between">
             {/* Left Content: Title and Subtitle */}
             <div className="flex-1 pr-3">
               <div className="flex items-center space-x-2">
                 <span className="text-[20px] font-extrabold text-white tracking-wide">
-                  {isUrdu ? t.oneVsOneName : '1 vs'}
+                  {isUrdu ? t.oneVsOneName : '1 vs 1'}
                 </span>
-                {!isUrdu && (
-                  <span className="text-[20px] font-extrabold text-white tracking-wide">
-                    1
-                  </span>
-                )}
                 {/* Active Tag */}
                 <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">
                   {isUrdu ? 'فعال' : 'Active'}
@@ -259,24 +268,59 @@ export default function PKBattleTypeScreen({
               </p>
             </div>
 
-            {/* Right Graphic: Two Stylized Host Avatars matching PNG */}
+            {/* Right Graphic: Two Stylized Host Avatars */}
             <div className="flex items-center space-x-2 shrink-0">
-              {/* Host A Avatar silhouette */}
               <div className="relative w-10 h-10 rounded-full bg-gradient-to-tr from-[#8b5cf6] to-[#ec4899] p-0.5 shadow-md shadow-purple-500/30 flex items-center justify-center">
                 <div className="w-full h-full rounded-full bg-[#1e1136] flex items-center justify-center">
                   <User className="w-5 h-5 text-pink-300" />
                 </div>
               </div>
-
-              {/* VS separator badge */}
               <span className="text-[11px] font-black text-pink-400 italic">VS</span>
-
-              {/* Host B Avatar silhouette */}
               <div className="relative w-10 h-10 rounded-full bg-gradient-to-tr from-[#ec4899] to-[#a855f7] p-0.5 shadow-md shadow-pink-500/30 flex items-center justify-center">
                 <div className="w-full h-full rounded-full bg-[#1e1136] flex items-center justify-center">
                   <User className="w-5 h-5 text-purple-300" />
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ================================================================= */}
+        {/* CARD 2: 4-Host PK Battle (Reachable Labeled Card)                 */}
+        {/* ================================================================= */}
+        <div
+          onClick={() => handleSelectCard('4_host')}
+          data-battle-type="4_host"
+          data-testid="card-battle-4host"
+          className={`relative w-full rounded-[22px] p-5 cursor-pointer transition-all duration-200 select-none bg-[#1e1338] ${
+            selectedType === '4_host'
+              ? 'border-2 border-[#00E5FF] shadow-[0_0_20px_rgba(0,229,255,0.38)]'
+              : 'border border-white/10 hover:border-white/20'
+          }`}
+        >
+          <div className="flex items-center justify-between">
+            {/* Left Content: Title and Subtitle */}
+            <div className="flex-1 pr-3">
+              <div className="flex items-center space-x-2">
+                <span className="text-[20px] font-extrabold text-white tracking-wide">
+                  {t.fourHostName}
+                </span>
+                {/* Active Tag */}
+                <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                  {type4Host?.isEnabled ? (isUrdu ? 'فعال' : 'Active') : (isUrdu ? 'مقفل' : 'Locked')}
+                </span>
+              </div>
+              <p className="mt-1 text-[11.5px] text-white/60 leading-tight">
+                {t.fourHostSub}
+              </p>
+            </div>
+
+            {/* Right Graphic: 4-Slot Grid Icon */}
+            <div className="grid grid-cols-2 gap-1 shrink-0 p-1 rounded-xl bg-cyan-950/40 border border-cyan-500/30">
+              <div className="w-4 h-4 rounded bg-cyan-400/80 flex items-center justify-center text-[8px] font-bold text-black">1</div>
+              <div className="w-4 h-4 rounded bg-pink-400/80 flex items-center justify-center text-[8px] font-bold text-white">2</div>
+              <div className="w-4 h-4 rounded bg-purple-400/80 flex items-center justify-center text-[8px] font-bold text-white">3</div>
+              <div className="w-4 h-4 rounded bg-amber-400/80 flex items-center justify-center text-[8px] font-bold text-black">4</div>
             </div>
           </div>
         </div>
@@ -286,11 +330,11 @@ export default function PKBattleTypeScreen({
       <div className="w-full px-5 pb-2 z-10">
         <button
           onClick={handleContinue}
-          disabled={selectedType !== '1v1' || submitting}
+          disabled={isContinueDisabled}
           data-action="continue"
           data-testid="btn-continue"
           className={`w-full h-12 rounded-2xl font-bold text-[16px] tracking-wide text-white flex items-center justify-center shadow-lg transition-all active:scale-[0.98] ${
-            selectedType !== '1v1' || submitting
+            isContinueDisabled
               ? 'bg-pink-950/40 text-white/40 cursor-not-allowed border border-pink-500/20'
               : 'bg-gradient-to-r from-[#ff2a75] to-[#f43f5e] hover:brightness-110 shadow-pink-600/40'
           }`}

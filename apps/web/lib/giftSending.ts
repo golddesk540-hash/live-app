@@ -453,7 +453,7 @@ export async function resolveRoomStage(options: {
         {
           hostId,
           nickname: r.host_nickname || 'Live Host',
-          avatarUrl: r.host_avatar_url || r.cover_url || '/assets/studio/host_zara_avatar.png',
+          avatarUrl: r.host_avatar_url || r.cover_url || '/assets/studio/default_host_avatar.png',
           side: 'live_host',
           score: parseInt(String(r.coins_earned ?? '0'), 10),
           roomNumber: r.room_number,

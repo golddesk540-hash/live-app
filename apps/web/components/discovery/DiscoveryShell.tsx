@@ -10,6 +10,7 @@ import {
   getCountryFlag,
   getCountryName,
 } from '@/lib/countries';
+import { NearDiscoveryPanel } from './NearDiscoveryPanel';
 import {
   Radio,
   Users,
@@ -533,24 +534,7 @@ export function DiscoveryShell({
               {/* ========================================================================= */}
               {/* TAB 7: NEAR LOCATION CONTAINER */}
               {/* ========================================================================= */}
-              {activeTab === 'near' && (
-                <div className="p-8 max-w-md mx-auto rounded-3xl bg-white border border-gray-200 shadow-xs space-y-3 text-center animate-in fade-in duration-150">
-                  <Compass className="w-10 h-10 text-gray-300 mx-auto" />
-                  <h3 className="text-sm font-bold text-gray-800">
-                    Near Feature Disabled
-                  </h3>
-                  <p className="text-xs text-gray-500">
-                    Location-based live discovery is currently disabled by default. Please use Explore to discover broadcasters.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('live')}
-                    className="px-4 py-2 rounded-xl bg-[#FF1A6C] text-white text-xs font-bold shadow-xs hover:bg-[#e0125c]"
-                  >
-                    Explore Broadcasters
-                  </button>
-                </div>
-              )}
+              {activeTab === 'near' && <NearDiscoveryPanel />}
             </>
           )}
         </main>

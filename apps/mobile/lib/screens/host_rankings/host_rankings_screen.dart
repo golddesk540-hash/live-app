@@ -118,7 +118,7 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
 
           _myRank = {
             'rank': 1,
-            'hostNickname': 'Amina Noor',
+            'hostNickname': 'My Profile',
             'avatarUrl':
                 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
             'diamondsEarned': 1850000,

@@ -1040,7 +1040,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                 }`}
               >
-                Karachi Nights Event Board
+                Seasonal Event Board
               </button>
             </div>
 
@@ -1123,7 +1123,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               <div className="space-y-4">
                 <div className="p-5 rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-black text-white space-y-2">
                   <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider">Seasonal Tourney</span>
-                  <h3 className="text-lg font-black tracking-tight">Karachi Nights Star Hunt 2026</h3>
+                  <h3 className="text-lg font-black tracking-tight">Popo Live Star Hunt 2026</h3>
                   <p className="text-xs text-purple-200">
                     Broadcasters gather points through live stream gifts and audience fan clubs. Top 3 win exclusive crown frames.
                   </p>
@@ -2571,7 +2571,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               </span>
             </div>
 
-            {/* User ID & Copy Button */}
+            {/* User ID & Copy Button & Settings */}
             <div className="flex items-center justify-center sm:justify-start gap-2 pt-1 text-xs text-gray-500">
               <span>ID: <strong className="text-gray-800 font-mono">{user.poppoId}</strong></span>
               <button
@@ -2583,6 +2583,15 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
+              <Link
+                href="/settings"
+                data-testid="profile-btn-settings"
+                className="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-[11px] font-bold transition-colors flex items-center gap-1"
+                title="Account Settings"
+              >
+                <Settings className="w-3.5 h-3.5" />
+                <span>Settings</span>
+              </Link>
             </div>
           </div>
         </div>

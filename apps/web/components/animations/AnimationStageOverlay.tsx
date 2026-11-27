@@ -200,7 +200,7 @@ export default function AnimationStageOverlay({
           >
             <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-amber-300 flex-shrink-0 bg-[#120624]">
               <img
-                src={activeEntrance.recipientAvatarUrl || '/assets/studio/host_zara_avatar.png'}
+                src={activeEntrance.recipientAvatarUrl || '/assets/studio/default_host_avatar.png'}
                 alt={activeEntrance.recipientNickname}
                 onError={(e) => {
                   e.currentTarget.src = FALLBACK_IMG;

@@ -31,6 +31,7 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
   String _selectedCountryCode = 'ALL';
   List<FixturePartyRoom> _apiRooms = [];
   bool _isLoadingApi = false;
+  String? _apiError;
 
   static const List<Map<String, String>> _countryChips = [
     {'code': 'ALL', 'label': 'All', 'emoji': '🌍'},
@@ -56,7 +57,10 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
   }
 
   Future<void> _fetchLivePartyRooms() async {
-    setState(() => _isLoadingApi = true);
+    setState(() {
+      _isLoadingApi = true;
+      _apiError = null;
+    });
     try {
       final tab = _tabController.index == 0 ? 'following' : 'party';
       final res = await PartyApiService().getPartyRooms(
@@ -66,6 +70,7 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
       if (res.isSuccess && res.data != null) {
         final list = (res.data['rooms'] as List?) ?? [];
         setState(() {
+          _apiError = null;
           _apiRooms = list.map<FixturePartyRoom>((r) {
             final occupied = (r['currentMembers'] as num?)?.toInt() ?? 1;
             final maxS = (r['maxSeats'] as num?)?.toInt() ?? 9;
@@ -105,8 +110,17 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
             );
           }).toList();
         });
+      } else {
+        setState(() {
+          _apiError = res.error ?? res.message ?? 'Failed to connect to party rooms.';
+          _apiRooms = [];
+        });
       }
-    } catch (_) {
+    } catch (e) {
+      setState(() {
+        _apiError = e.toString();
+        _apiRooms = [];
+      });
     } finally {
       if (mounted) setState(() => _isLoadingApi = false);
     }
@@ -179,7 +193,7 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
 
   List<FixturePartyRoom> _getFollowingRooms() {
     final allRooms = _getAllRooms();
-    // Followed hosts in fixture dataset: Amina Noor (party_001), Zainab Khan (party_002), Bilal Ahmed (party_004)
+    // Followed hosts in fixture dataset: party_001, party_002, party_004
     return allRooms
         .where((r) => ['party_001', 'party_002', 'party_004'].contains(r.id))
         .toList();
@@ -401,7 +415,19 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
 
   Widget _buildBody() {
     // 1. Error state check
-    if (DesignFixtures.isError) {
+    if (ApiConfig.usePartyApi && _apiError != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: PopoErrorState(
+            key: const Key('party_error_state'),
+            message: _apiError!,
+            onRetry: _fetchLivePartyRooms,
+          ),
+        ),
+      );
+    }
+    if (!ApiConfig.usePartyApi && DesignFixtures.isError) {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(24),

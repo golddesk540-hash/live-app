@@ -723,7 +723,7 @@ export const INITIAL_PUSH_CAMPAIGNS: CampaignRecord[] = [
   {
     id: 'CMP-711',
     title: 'Creator Academy: Live Video Workshop',
-    message: 'Master lighting and sound in today exclusive streamer webinar with top host Zara Live.',
+    message: 'Master lighting and sound in today exclusive streamer webinar with top creator coaches.',
     image: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=300&auto=format&fit=crop&q=80',
     type: 'General Announcement',
     audienceGroups: ['hosts'],

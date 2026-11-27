@@ -22,6 +22,7 @@ import {
   Check,
   Smartphone,
   Volume2,
+  Loader2,
 } from 'lucide-react';
 import {
   DesignFixtures,
@@ -80,14 +81,18 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
     let isCancelled = false;
     async function fetchLivePartyRooms() {
       try {
+        setApiPartyError(null);
         const queryParams = new URLSearchParams({
           tab: subTab,
           country: selectedCountry,
         });
         const res = await fetch(`/api/party/rooms?${queryParams.toString()}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (!isCancelled && data.success && Array.isArray(data.rooms)) {
+        if (!res.ok) {
+          throw new Error(`Party API error: HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        if (!isCancelled) {
+          if (data.success && Array.isArray(data.rooms)) {
             const mapped: FixturePartyRoom[] = data.rooms.map((r: any) => ({
               id: r.id,
               roomNumber: r.roomNumber,
@@ -120,6 +125,8 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
               })),
             }));
             setApiRooms(mapped);
+          } else {
+            throw new Error(data.error || 'Failed to load live party rooms.');
           }
         }
       } catch (err: any) {
@@ -161,7 +168,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
         selectedCountry === 'ALL' ||
         room.countryCode.toUpperCase() === selectedCountry.toUpperCase();
       const matchesSubTab =
-        subTab === 'party' || room.hostNickname === 'Amina Noor'; // Following demo
+        subTab === 'party' || Boolean(room.isFollowed);
       return matchesCountry && matchesSubTab;
     });
   }, [allPartyRooms, selectedCountry, subTab, apiRooms]);
@@ -710,14 +717,29 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
       </div>
 
       {/* 4. PARTY ROOMS LIST / CARDS */}
-      {partyError ? (
-        <div className="p-10 text-center rounded-3xl bg-white border border-red-200 shadow-xs space-y-3">
+      {USE_PARTY_API && apiRooms === null && !apiPartyError ? (
+        <div className="p-16 text-center rounded-3xl bg-white border border-gray-100 shadow-xs space-y-3" data-testid="party-loading-state">
+          <Loader2 className="w-8 h-8 animate-spin text-[#FF1A6C] mx-auto" />
+          <p className="text-xs font-semibold text-gray-500">Connecting to party rooms...</p>
+        </div>
+      ) : (USE_PARTY_API ? apiPartyError : partyError) ? (
+        <div className="p-10 text-center rounded-3xl bg-white border border-red-200 shadow-xs space-y-3" data-testid="party-error-state">
           <Users className="w-10 h-10 text-red-400 mx-auto" />
           <h3 className="text-sm font-bold text-gray-800">Failed to connect to party rooms</h3>
-          <p className="text-xs text-gray-500 max-w-sm mx-auto">{partyError}</p>
+          <p className="text-xs text-gray-500 max-w-sm mx-auto">{USE_PARTY_API ? apiPartyError : partyError}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setApiRooms(null);
+              setApiPartyError(null);
+            }}
+            className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors"
+          >
+            Retry
+          </button>
         </div>
       ) : filteredPartyRooms.length === 0 ? (
-        <div className="p-10 text-center rounded-3xl bg-white border border-gray-200 shadow-xs space-y-3">
+        <div className="p-10 text-center rounded-3xl bg-white border border-gray-200 shadow-xs space-y-3" data-testid="party-empty-state">
           <Users className="w-10 h-10 text-gray-300 mx-auto" />
           <h3 className="text-sm font-bold text-gray-800">
             {selectedCountry !== 'ALL'

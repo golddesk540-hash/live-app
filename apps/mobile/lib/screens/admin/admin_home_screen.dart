@@ -28,10 +28,10 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
     {
       'id': 'U10298462',
       'username': 'User_98462',
-      'nickname': 'Amina Live',
+      'nickname': 'Star Broadcaster',
       'country': 'Pakistan',
       'status': 'Active',
-      'email': 'amina.98462@example.com',
+      'email': 'star.98462@example.com',
       'wealth': 'Lv.14',
     },
     {

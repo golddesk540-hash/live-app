@@ -106,6 +106,14 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
 
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
               <a
+                href="/popo-live.apk"
+                download="popo-live.apk"
+                className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>{isUr ? 'ٹیسٹنگ APK ڈاؤنلوڈ' : 'Download APK for Testing'}</span>
+              </a>
+              <a
                 href="/download"
                 className="px-3.5 py-1.5 rounded-xl bg-gray-900 hover:bg-black text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
               >

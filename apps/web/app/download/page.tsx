@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { PoppoHeader } from '@/components/poppo/PoppoHeader';
@@ -42,6 +42,23 @@ function DownloadContent() {
   const [selectedPreviewScreen, setSelectedPreviewScreen] = useState<number>(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [showStoreNoticeModal, setShowStoreNoticeModal] = useState<string | null>(null);
+  const [storeVisibility, setStoreVisibility] = useState<{
+    googlePlay?: { visible: boolean; url: string | null; verified: boolean };
+    appleAppStore?: { visible: boolean; url: string | null; verified: boolean };
+    huaweiAppGallery?: { visible: boolean; url: string | null; verified: boolean; decision: string };
+    directApk?: { visible: boolean; decision: string; approvedVersion: string | null; sha256: string | null; downloadPath: string | null };
+  } | null>(null);
+
+  useEffect(() => {
+    fetch('/api/release/stores')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.success && d?.stores) {
+          setStoreVisibility(d.stores);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Section 5: Main App Features (6 items)
   const appFeatures = [
@@ -125,7 +142,7 @@ function DownloadContent() {
                 <span className="text-gray-400">890</span>
               </div>
               <div className="mt-8 text-left">
-                <span className="font-bold text-white block truncate">Karachi Nights</span>
+                <span className="font-bold text-white block truncate">Popo Party Lounge</span>
                 <span className="text-[9px] text-cyan-400">Party Audio</span>
               </div>
             </div>
@@ -406,9 +423,13 @@ function DownloadContent() {
     },
     {
       q: isUr ? 'میں پوپو لائیو کہاں سے ڈاؤنلوڈ کر سکتا ہوں؟' : 'Where can I download Popo Live?',
-      a: isUr
-        ? 'آپ پوپو لائیو کو صرف آفیشل گوگل پلے اسٹور اور ایپل ایپ اسٹور سے ڈاؤنلوڈ کر سکتے ہیں۔ سیکیورٹی تحفظ کے پیشِ نظر براہ راست APK فائلیں فراہم نہیں کی جاتیں۔'
-        : 'Popo Live is distributed exclusively through the official Google Play Store and Apple App Store. Direct APK downloads are intentionally disabled for user safety and store compliance.',
+      a: storeVisibility?.directApk?.visible && storeVisibility.directApk.approvedVersion
+        ? isUr
+          ? `پوپو لائیو باضابطہ ایپ اسٹورز اور تصدیق شدہ دستخطی ڈائریکٹ اے پی کے (v${storeVisibility.directApk.approvedVersion}) کے ذریعے دستیاب ہے۔ ڈاؤنلوڈ کا محفوظ راستہ /api/release/apk ہے۔ انسٹالیشن کے لیے اپنی ڈیوائس سیٹنگز میں Install unknown apps فعال کریں اور SHA-256 چیک سم (${storeVisibility.directApk.sha256}) کی تصدیق کریں۔`
+          : `Popo Live is available on official app stores and via signed Direct APK (v${storeVisibility.directApk.approvedVersion}). Download securely via the official endpoint at /api/release/apk. To install, enable "Install unknown apps" in Android Settings and verify that the file SHA-256 checksum matches ${storeVisibility.directApk.sha256}.`
+        : isUr
+        ? 'اس وقت کوئی ڈائریکٹ اے پی کے ڈاؤنلوڈ دستیاب نہیں ہے۔ پوپو لائیو صرف آفیشل گوگل پلے اسٹور اور ایپل ایپ اسٹور سے ڈاؤنلوڈ کیا جا سکتا ہے۔ سیکیورٹی تحفظ اور اسٹور پالیسی کے پیشِ نظر براہ راست APK ڈاؤنلوڈ غیر فعال ہیں۔'
+        : 'No direct APK download is currently available. Popo Live is distributed exclusively through the official Google Play Store and Apple App Store. Direct APK downloads are intentionally disabled for user safety and store compliance.',
     },
     {
       q: isUr ? 'کیا پوپو لائیو ڈاؤنلوڈ کرنا مفت ہے؟' : 'Is Popo Live free to download?',
@@ -431,6 +452,14 @@ function DownloadContent() {
   ];
 
   const handleDownloadClick = (platform: 'android' | 'ios') => {
+    if (platform === 'android' && storeVisibility?.googlePlay?.visible && storeVisibility.googlePlay.url) {
+      window.open(storeVisibility.googlePlay.url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (platform === 'ios' && storeVisibility?.appleAppStore?.visible && storeVisibility.appleAppStore.url) {
+      window.open(storeVisibility.appleAppStore.url, '_blank', 'noopener,noreferrer');
+      return;
+    }
     setShowStoreNoticeModal(platform);
   };
 
@@ -515,37 +544,97 @@ function DownloadContent() {
 
               {/* Action Buttons */}
               <div className={`flex flex-wrap items-center gap-4 pt-2 ${isUr ? 'justify-end' : 'justify-start'}`}>
-                {/* Android Button */}
-                <button
-                  type="button"
-                  onClick={() => handleDownloadClick('android')}
-                  className="flex items-center gap-3.5 px-6 py-3.5 rounded-2xl bg-[#171722] hover:bg-[#1F1F2E] border border-white/15 hover:border-popo-pink text-white transition-all shadow-xl group cursor-pointer"
-                >
-                  <svg className="w-6 h-6 shrink-0 transition-transform group-hover:scale-110" viewBox="0 0 24 24">
-                    <path fill="#EA4335" d="M3.609 1.814L13.792 12 3.61 22.186c-.367-.344-.61-.83-.61-1.393V3.207c0-.563.243-1.049.61-1.393z" />
-                    <path fill="#FBBC05" d="M17.158 8.634l-3.366 3.366 3.366 3.366 3.793-2.189c1.082-.624 1.082-1.729 0-2.354l-3.793-2.189z" />
-                    <path fill="#4285F4" d="M3.609 1.814l10.183 10.186 3.366-3.366L6.505.31c-.933-.538-2.029-.25-2.896.504z" />
-                    <path fill="#34A853" d="M3.609 22.186l13.549-7.81-3.366-3.366L3.609 22.186z" />
-                  </svg>
-                  <div className="text-left flex flex-col">
-                    <span className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">GET IT ON</span>
-                    <span className="text-sm font-bold text-white">Google Play</span>
-                  </div>
-                </button>
 
-                {/* iOS Button */}
-                <button
-                  type="button"
-                  onClick={() => handleDownloadClick('ios')}
-                  className="flex items-center gap-3.5 px-6 py-3.5 rounded-2xl bg-[#171722] hover:bg-[#1F1F2E] border border-white/15 hover:border-purple-400 text-white transition-all shadow-xl group cursor-pointer"
-                >
-                  <Apple className="w-6 h-6 text-white shrink-0 transition-transform group-hover:scale-110" />
-                  <div className="text-left flex flex-col">
-                    <span className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Download on the</span>
-                    <span className="text-sm font-bold text-white">App Store</span>
-                  </div>
-                </button>
+                {/* Google Play Button — Visible ONLY when official listing verified */}
+                {storeVisibility?.googlePlay?.visible && storeVisibility.googlePlay.url && (
+                  <a
+                    href={storeVisibility.googlePlay.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3.5 px-6 py-3.5 rounded-2xl bg-[#171722] hover:bg-[#1F1F2E] border border-white/15 hover:border-popo-pink text-white transition-all shadow-xl group cursor-pointer"
+                  >
+                    <svg className="w-6 h-6 shrink-0 transition-transform group-hover:scale-110" viewBox="0 0 24 24">
+                      <path fill="#EA4335" d="M3.609 1.814L13.792 12 3.61 22.186c-.367-.344-.61-.83-.61-1.393V3.207c0-.563.243-1.049.61-1.393z" />
+                      <path fill="#FBBC05" d="M17.158 8.634l-3.366 3.366 3.366 3.366 3.793-2.189c1.082-.624 1.082-1.729 0-2.354l-3.793-2.189z" />
+                      <path fill="#4285F4" d="M3.609 1.814l10.183 10.186 3.366-3.366L6.505.31c-.933-.538-2.029-.25-2.896.504z" />
+                      <path fill="#34A853" d="M3.609 22.186l13.549-7.81-3.366-3.366L3.609 22.186z" />
+                    </svg>
+                    <div className="text-left flex flex-col">
+                      <span className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">GET IT ON</span>
+                      <span className="text-sm font-bold text-white">Google Play</span>
+                    </div>
+                  </a>
+                )}
+
+                {/* iOS App Store Button — Visible ONLY when official listing verified */}
+                {storeVisibility?.appleAppStore?.visible && storeVisibility.appleAppStore.url && (
+                  <a
+                    href={storeVisibility.appleAppStore.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3.5 px-6 py-3.5 rounded-2xl bg-[#171722] hover:bg-[#1F1F2E] border border-white/15 hover:border-purple-400 text-white transition-all shadow-xl group cursor-pointer"
+                  >
+                    <Apple className="w-6 h-6 text-white shrink-0 transition-transform group-hover:scale-110" />
+                    <div className="text-left flex flex-col">
+                      <span className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Download on the</span>
+                      <span className="text-sm font-bold text-white">App Store</span>
+                    </div>
+                  </a>
+                )}
+
+                {/* Conditional Huawei AppGallery Button */}
+                {storeVisibility?.huaweiAppGallery?.visible && storeVisibility.huaweiAppGallery.url && (
+                  <a
+                    href={storeVisibility.huaweiAppGallery.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3.5 px-6 py-3.5 rounded-2xl bg-[#171722] hover:bg-[#1F1F2E] border border-white/15 hover:border-red-400 text-white transition-all shadow-xl group"
+                  >
+                    <div className="text-left flex flex-col">
+                      <span className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">EXPLORE IT ON</span>
+                      <span className="text-sm font-bold text-white">AppGallery</span>
+                    </div>
+                  </a>
+                )}
+
+                {/* Conditional Signed Direct APK Button */}
+                {storeVisibility?.directApk?.visible && storeVisibility.directApk.approvedVersion && (
+                  <a
+                    href="/api/release/apk"
+                    className="flex items-center gap-3.5 px-6 py-3.5 rounded-2xl bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-500/40 text-white transition-all shadow-xl group"
+                  >
+                    <Download className="w-5 h-5 text-emerald-400 shrink-0" />
+                    <div className="text-left flex flex-col">
+                      <span className="text-[10px] text-emerald-300 uppercase tracking-wider font-semibold">
+                        SIGNED APK v{storeVisibility.directApk.approvedVersion}
+                      </span>
+                      <span className="text-sm font-bold text-white">Direct Download</span>
+                    </div>
+                  </a>
+                )}
+
+                {/* Status Notice when all stores are undergoing verification */}
+                {storeVisibility !== null &&
+                  !storeVisibility.googlePlay?.visible &&
+                  !storeVisibility.appleAppStore?.visible &&
+                  !storeVisibility.huaweiAppGallery?.visible &&
+                  !storeVisibility.directApk?.visible && (
+                    <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white/5 border border-white/10 text-xs text-gray-300">
+                      <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
+                      <span>
+                        {isUr
+                          ? 'پوپو لائیو کے آفیشل اسٹور لنکس تصدیق مکمل ہونے پر فوری دستیاب ہوں گے۔'
+                          : 'Official mobile store listings are currently completing verification. Official links will activate once verified.'}
+                      </span>
+                    </div>
+                  )}
               </div>
+
+              {storeVisibility?.directApk?.visible && storeVisibility.directApk.sha256 && (
+                <div className="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/25 text-xs text-emerald-200 font-mono break-all">
+                  Verified SHA-256: {storeVisibility.directApk.sha256}
+                </div>
+              )}
 
               {/* Login link for existing web users */}
               <div className={`flex items-center gap-2 text-xs text-gray-400 pt-2 ${isUr ? 'justify-end' : 'justify-start'}`}>
@@ -612,15 +701,21 @@ function DownloadContent() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4 border-t border-white/10">
-                <Button
-                  variant="primary"
-                  size="md"
-                  onClick={() => handleDownloadClick('android')}
-                  className="w-full sm:w-auto font-bold"
-                  leftIcon={<Download className="w-4 h-4" />}
-                >
-                  Coming Soon (Google Play)
-                </Button>
+                {storeVisibility?.googlePlay?.visible && storeVisibility.googlePlay.url ? (
+                  <Button
+                    variant="primary"
+                    size="md"
+                    onClick={() => window.open(storeVisibility.googlePlay!.url!, '_blank', 'noopener,noreferrer')}
+                    className="w-full sm:w-auto font-bold"
+                    leftIcon={<Download className="w-4 h-4" />}
+                  >
+                    Get on Google Play
+                  </Button>
+                ) : (
+                  <div className="text-xs text-gray-400 bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl text-center sm:text-left">
+                    Coming Soon — Official listing verification in progress (Google Play)
+                  </div>
+                )}
 
                 <div className="shrink-0">
                   <QrCodePlaceholder platform="android" label="Scan for Android" size="sm" />
@@ -649,15 +744,21 @@ function DownloadContent() {
               </div>
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4 border-t border-white/10">
-                <Button
-                  variant="secondary"
-                  size="md"
-                  onClick={() => handleDownloadClick('ios')}
-                  className="w-full sm:w-auto font-bold bg-white/10 border-white/15"
-                  leftIcon={<Download className="w-4 h-4" />}
-                >
-                  Coming Soon (App Store)
-                </Button>
+                {storeVisibility?.appleAppStore?.visible && storeVisibility.appleAppStore.url ? (
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    onClick={() => window.open(storeVisibility.appleAppStore!.url!, '_blank', 'noopener,noreferrer')}
+                    className="w-full sm:w-auto font-bold bg-white/10 border-white/15"
+                    leftIcon={<Download className="w-4 h-4" />}
+                  >
+                    Download on App Store
+                  </Button>
+                ) : (
+                  <div className="text-xs text-gray-400 bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl text-center sm:text-left">
+                    Coming Soon — Official listing verification in progress (App Store)
+                  </div>
+                )}
 
                 <div className="shrink-0">
                   <QrCodePlaceholder platform="ios" label="Scan for iOS" size="sm" />

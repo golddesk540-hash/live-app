@@ -12,7 +12,7 @@ import 'live_end_screen.dart';
 /// Implemented for Phase 3 (D2) Prompt 3 according to Popo Live Complete Product Design v1.1.
 /// Features:
 /// - Main live camera/video canvas (with safe demonstration preview)
-/// - Host header (Amina Noor, Lv.10, 🇵🇰, ● LIVE status badge, 1,420 viewers, duration timer)
+/// - Host header (Broadcaster, Lv.10, 🇵🇰, ● LIVE status badge, 1,420 viewers, duration timer)
 /// - Incoming fixture live chat stream & host chat composer
 /// - Floating gift notification banner
 /// - Hardware controls (mic toggle, camera toggle, flip camera)
@@ -50,27 +50,8 @@ class _HostStudioScreenState extends State<HostStudioScreen>
   late final AnimationController _pulseController;
   late final Animation<double> _pulseAnimation;
 
-  // Local chat messages populated from original fictional fixture users
-  final List<Map<String, String>> _messages = [
-    {
-      'user': 'Sana Ali',
-      'avatar': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100',
-      'text': 'So excited for Karachi Nights tonight! 🎶💕',
-      'level': '8',
-    },
-    {
-      'user': 'Bilawal Khan',
-      'avatar': 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100',
-      'text': 'Greetings from Lahore! Voice is stunning today 🌟',
-      'level': '5',
-    },
-    {
-      'user': 'Tariq Jameel',
-      'avatar': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100',
-      'text': 'Audio is crystal clear, Amina! Keep it up! 🎸',
-      'level': '7',
-    },
-  ];
+  // Live chat messages received during active broadcasting session
+  final List<Map<String, String>> _messages = [];
 
   bool _showGiftBanner = true;
 
@@ -213,39 +194,36 @@ class _HostStudioScreenState extends State<HostStudioScreen>
   }
 
   void _finishLiveSession() {
-    final title = widget.setupResult?.title ??
-        'Karachi Nights 🎶 Acoustic Live Session';
-    final category = widget.setupResult?.category ?? 'Singing';
-    final coverUrl = widget.setupResult?.coverUrl ??
-        'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600';
+    final title = widget.setupResult?.title ?? 'Live Broadcast Ended';
+    final category = widget.setupResult?.category ?? 'Live';
+    final coverUrl = widget.setupResult?.coverUrl ?? '';
     final durationFmt = _formatDuration(_elapsedSeconds);
 
     final summary = LiveEndSummary(
-      roomId: widget.setupResult?.roomId ?? 'room_karachi_nights',
-      roomNumber: widget.setupResult?.roomNumber ?? '8800001',
+      roomId: widget.setupResult?.roomId ?? '',
+      roomNumber: widget.setupResult?.roomNumber ?? '',
       title: title,
       category: category,
       coverUrl: coverUrl,
       durationSeconds: _elapsedSeconds,
       durationFormatted: durationFmt,
-      totalViewers: 1420,
-      totalViewersFormatted: '1,420',
-      peakViewers: 1680,
-      peakViewersFormatted: '1,680',
-      newFollowers: 48,
-      newFollowersFormatted: '+48',
-      pointsReceived: 32400,
-      pointsReceivedFormatted: '32,400',
-      totalGifts: 12,
-      totalLikes: 8500,
+      totalViewers: 0,
+      totalViewersFormatted: '0',
+      peakViewers: 0,
+      peakViewersFormatted: '0',
+      newFollowers: 0,
+      newFollowersFormatted: '+0',
+      pointsReceived: 0,
+      pointsReceivedFormatted: '0',
+      totalGifts: 0,
+      totalLikes: 0,
       host: const LiveHostInfo(
-        id: 'amina_host_01',
-        poppoId: 'amina_host_01',
-        nickname: 'Amina Noor',
-        avatarUrl:
-            'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200',
-        hostLevel: 10,
-        wealthLevel: 10,
+        id: '',
+        poppoId: '',
+        nickname: 'Broadcaster',
+        avatarUrl: '',
+        hostLevel: 1,
+        wealthLevel: 1,
       ),
     );
 

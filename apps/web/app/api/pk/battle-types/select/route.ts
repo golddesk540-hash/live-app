@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
 import { getAuthenticatedUser } from '@/lib/auth';
 import { SelectPKBattleTypeDto } from '@/lib/pk';
+import { isPk4HostFeatureEnabled } from '@/lib/featureFlags';
 
 export const dynamic = 'force-dynamic';
 
@@ -71,8 +72,13 @@ export async function POST(req: NextRequest) {
     }
 
     const typeConfig = typeRows[0];
-    const isFlagActive = typeConfig.feature_flag ? Boolean(typeConfig.flag_enabled) : Boolean(typeConfig.is_enabled);
-    const isLocked = Boolean(typeConfig.is_locked) || !isFlagActive;
+    const is4HostOverride = battleType === '4_host' && isPk4HostFeatureEnabled();
+    const isFlagActive = is4HostOverride
+      ? true
+      : typeConfig.feature_flag
+      ? Boolean(typeConfig.flag_enabled)
+      : Boolean(typeConfig.is_enabled);
+    const isLocked = is4HostOverride ? false : Boolean(typeConfig.is_locked) || !isFlagActive;
 
     // 2. Strict Protection: 4-Host or Locked Battle Types Rejection
     if (isLocked || !isFlagActive) {

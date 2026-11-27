@@ -197,8 +197,8 @@ export function createInitialAgencyHosts(): AgencyHostRecord[] {
     },
     {
       hostId: 'PL-88405',
-      username: 'Zara Noor',
-      handle: '@zara.studio',
+      username: 'Zobia Khan',
+      handle: '@zobia.studio',
       avatarUrl:
         'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=180&auto=format&fit=crop&q=80',
       verified: true,
@@ -565,8 +565,8 @@ export const AGENCY_PERFORMANCE_BY_PERIOD: Record<PerformancePeriod, AgencyPerfo
       },
       {
         id: 'act_w2',
-        hostName: 'Zara Noor',
-        handle: '@zara.studio',
+        hostName: 'Zobia Khan',
+        handle: '@zobia.studio',
         actionLabel: 'Joined weekend community studio co-stream',
         timestampLabel: '2 days ago',
         category: 'Community',

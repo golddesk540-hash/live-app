@@ -169,7 +169,7 @@ class _VipMembershipScreenState extends State<VipMembershipScreen> {
             _loading = false;
             if (!plansRes.isSuccess) {
               _bannerIsErr = true;
-              _bannerMsg = plansRes.error?.message ?? 'Failed to load VIP plans from server';
+              _bannerMsg = plansRes.error ?? 'Failed to load VIP plans from server';
             }
           });
           return;
@@ -327,7 +327,7 @@ class _VipMembershipScreenState extends State<VipMembershipScreen> {
         if (!subRes.isSuccess || subRes.data?['success'] != true) {
           setState(() {
             _bannerIsErr = true;
-            _bannerMsg = subRes.error?.message ?? subRes.data?['error'] ?? 'VIP Subscription failed';
+            _bannerMsg = subRes.error ?? subRes.data?['error'] ?? 'VIP Subscription failed';
             _busy = false;
           });
           return;

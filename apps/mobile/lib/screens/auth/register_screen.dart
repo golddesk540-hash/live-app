@@ -86,7 +86,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     });
 
     final success = await AuthState.instance.register(
-      nickname: nickname.isNotEmpty ? nickname : 'Amina Noor',
+      nickname: nickname.isNotEmpty ? nickname : 'PopoUser',
       email: email,
       password: password,
     );
@@ -102,7 +102,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         MaterialPageRoute(
           builder: (_) => PhoneOtpScreen(
             initialPhone: email.contains('@') ? '3001234567' : email,
-            nickname: nickname.isNotEmpty ? nickname : 'Amina Noor',
+            nickname: nickname.isNotEmpty ? nickname : 'PopoUser',
           ),
         ),
       );

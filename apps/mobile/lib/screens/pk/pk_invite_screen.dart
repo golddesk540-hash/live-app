@@ -37,7 +37,7 @@ class _PkInviteScreenState extends State<PkInviteScreen> {
   @override
   void initState() {
     super.initState();
-    // Default pre-select first eligible fixture opponent (e.g. Sana Ali)
+    // Default pre-select first eligible fixture opponent
     final eligible = _getEligibleOpponents();
     if (eligible.isNotEmpty) {
       _selectedOpponent = eligible.first;
@@ -106,7 +106,7 @@ class _PkInviteScreenState extends State<PkInviteScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final currentHost = widget.currentRoom?.hostNickname ?? 'Amina Noor';
+    final currentHost = widget.currentRoom?.hostNickname ?? 'Host';
     final currentFlag = widget.currentRoom?.flagEmoji ?? '🇵🇰';
     final opponents = _getEligibleOpponents();
 

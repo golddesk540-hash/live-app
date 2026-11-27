@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { PoppoHeader } from '@/components/poppo/PoppoHeader';
 import { PoppoFooter } from '@/components/poppo/PoppoFooter';
+import { DownloadAppSection } from '@/components/homepage/DownloadAppSection';
 import { useLanguage } from '@/lib/languageContext';
 import {
   Download,
@@ -682,9 +683,12 @@ export default function MarketingHomePage() {
           </div>
         </section>
 
+        {/* 7. Official Store & Direct Download Section */}
+        <DownloadAppSection lang={lang} />
+
       </main>
 
-      {/* 7. Authentic Poppo Footer */}
+      {/* 8. Authentic Poppo Footer */}
       <PoppoFooter />
     </div>
   );

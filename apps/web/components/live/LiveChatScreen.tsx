@@ -231,7 +231,7 @@ export default function LiveChatScreen() {
       id: tempId,
       roomId,
       senderNickname: 'You',
-      senderAvatarUrl: '/assets/studio/host_zara_avatar.png',
+      senderAvatarUrl: '/assets/studio/default_host_avatar.png',
       senderRole: 'viewer',
       messageText: textToSend,
       createdAt: new Date().toISOString(),
@@ -249,7 +249,7 @@ export default function LiveChatScreen() {
           roomId,
           text: textToSend,
           senderNickname: 'You',
-          senderAvatarUrl: '/assets/studio/host_zara_avatar.png',
+          senderAvatarUrl: '/assets/studio/default_host_avatar.png',
           senderRole: 'viewer',
         }),
       });
@@ -400,11 +400,11 @@ export default function LiveChatScreen() {
                   {/* Sender Avatar */}
                   <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-white/10 bg-slate-800">
                     <img
-                      src={msg.senderAvatarUrl || '/assets/studio/host_zara_avatar.png'}
+                      src={msg.senderAvatarUrl || '/assets/studio/default_host_avatar.png'}
                       alt={msg.senderNickname}
                       className="w-full h-full object-cover"
                       onError={(e) => {
-                        (e.target as HTMLElement).setAttribute('src', '/assets/studio/host_zara_avatar.png');
+                        (e.target as HTMLElement).setAttribute('src', '/assets/studio/default_host_avatar.png');
                       }}
                     />
                   </div>
@@ -600,9 +600,9 @@ export default function LiveChatScreen() {
           <div className="absolute inset-0 z-50 flex flex-col justify-end bg-black/60 backdrop-blur-sm animate-fade-in">
             <SafetyToolsScreen
               roomId={roomId}
-              hostName="Zara Live"
-              hostAvatar="/assets/studio/host_zara_avatar.png"
-              hostId="demo-host-zara"
+              hostName="Host"
+              hostAvatar="/assets/studio/default_host_avatar.png"
+              hostId=""
               userRole="viewer"
               onClose={() => setShowSafetyTools(false)}
               onBlockSuccess={(blockedId) => {

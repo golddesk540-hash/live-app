@@ -38,10 +38,10 @@ export default function SafetyToolsScreen({
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const roomId = propRoomId || searchParams.get('roomId') || '880219';
-  const targetHostName = propHostName || 'Zara Live';
-  const targetHostAvatar = propHostAvatar || '/assets/studio/host_zara_avatar.png';
-  const targetHostId = propHostId || 'demo-host-zara';
+  const roomId = propRoomId || searchParams.get('roomId') || '';
+  const targetHostName = propHostName || 'Host';
+  const targetHostAvatar = propHostAvatar || '/assets/studio/default_host_avatar.png';
+  const targetHostId = propHostId || '';
   const userRole = propUserRole || (searchParams.get('role') === 'host' ? 'host' : 'viewer');
 
   // Sub-dialog states

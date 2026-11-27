@@ -1,11 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/lib/db';
 import { PKBattleType, CANONICAL_PK_BATTLE_TYPES } from '@/lib/pk';
+import { isPk4HostFeatureEnabled } from '@/lib/featureFlags';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
   try {
+    const pk4HostGlobalEnabled = isPk4HostFeatureEnabled();
+
     // 1. Fetch feature flags
     const flagsRows = await query(
       `SELECT flag_key, is_enabled FROM popolive.pk_feature_flags`
@@ -17,7 +20,7 @@ export async function GET(req: NextRequest) {
     });
 
     const pk1v1Enabled = flagsMap['pk_1v1_enabled'] ?? true;
-    const pk4hostEnabled = flagsMap['pk_4host_enabled'] ?? false;
+    const pk4hostEnabled = pk4HostGlobalEnabled;
 
     // 2. Fetch battle types from database
     const typeRows = await query(
@@ -31,23 +34,25 @@ export async function GET(req: NextRequest) {
 
     if (typeRows && typeRows.length > 0) {
       battleTypes = typeRows.map((r) => {
-        const flagKey = r.feature_flag;
-        const flagVal = flagKey ? flagsMap[flagKey] ?? r.is_enabled : r.is_enabled;
-        const isLocked = r.is_locked || !flagVal;
+        const is4Host = r.id === '4_host';
+        const isEnabled = is4Host ? pk4hostEnabled : Boolean(pk1v1Enabled);
+        const isLocked = is4Host ? !pk4hostEnabled : Boolean(r.is_locked);
 
         return {
           id: r.id,
           name: r.name,
           nameUr: r.name_ur,
-          description: r.description,
+          description: is4Host && pk4hostEnabled
+            ? 'Four hosts battle simultaneously across four independent score lanes.'
+            : r.description,
           descriptionUr: r.description_ur,
           maxHosts: Number(r.max_hosts),
-          isEnabled: Boolean(flagVal),
-          isLocked: Boolean(isLocked),
+          isEnabled,
+          isLocked,
           featureFlag: r.feature_flag,
           displayOrder: Number(r.display_order),
-          badgeText: r.badge_text,
-          badgeTextUr: r.badge_text_ur,
+          badgeText: is4Host && pk4hostEnabled ? 'Active' : r.badge_text,
+          badgeTextUr: is4Host && pk4hostEnabled ? 'فعال' : r.badge_text_ur,
         };
       });
     } else {
@@ -57,18 +62,21 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const includeLocked = searchParams.get('includeLocked') === 'true';
 
-    // Official B7 requirement: Public PK type page displays 1v1 only, 4-host PK remains unreachable and has no public label
-    const displayedBattleTypes = includeLocked ? battleTypes : battleTypes.filter((t) => t.id === '1v1');
+    // When pk4hostEnabled is true, return both 1v1 and 4_host; when false, return 1v1 only unless includeLocked
+    const displayedBattleTypes =
+      includeLocked || pk4hostEnabled
+        ? battleTypes
+        : battleTypes.filter((t) => t.id === '1v1');
 
     return NextResponse.json({
       success: true,
       battleTypes: displayedBattleTypes,
       defaultType: '1v1',
       pk1v1Enabled,
-      pk4hostEnabled: false,
+      pk4hostEnabled,
       featureFlags: {
         pk1v1Enabled,
-        pk4hostEnabled: false,
+        pk4hostEnabled,
       },
     });
   } catch (error: any) {

@@ -85,23 +85,22 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
   final Set<String> _hiddenPostIds = {};
 
   late List<SquarePostModel> _posts;
-
   bool _isLoading = false;
   String? _errorMessage;
 
   @override
   void initState() {
     super.initState();
-    if (ApiConfig.useMessageApi) {
-      _posts = [];
-    } else {
+    if (!ApiConfig.useSquareApi) {
       _initSamplePosts();
+    } else {
+      _posts = [];
     }
     _loadBackendPosts();
   }
 
   Future<void> _loadBackendPosts() async {
-    if (!ApiConfig.useMessageApi) return;
+    if (!ApiConfig.useSquareApi) return;
     setState(() {
       _isLoading = true;
       _errorMessage = null;
@@ -117,11 +116,11 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
           _isLoading = false;
         });
       }
-    } catch (err) {
+    } catch (e) {
       if (mounted) {
         setState(() {
-          _errorMessage = err.toString();
           _isLoading = false;
+          _errorMessage = e.toString();
         });
       }
     }
@@ -293,9 +292,6 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
 
   void _openCommentsSheet(SquarePostModel post) {
     final controller = TextEditingController();
-    bool isLoading = ApiConfig.useMessageApi;
-    List<SquareCommentModel> sheetComments = List.from(post.comments);
-
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -306,32 +302,6 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
       builder: (ctx) {
         return StatefulBuilder(
           builder: (ctx, setSheetState) {
-            if (isLoading && ApiConfig.useMessageApi) {
-              SquareService.instance.fetchComments(post.id).then((raw) {
-                final mapped = raw.map((c) => SquareCommentModel(
-                  id: c['id']?.toString() ?? '',
-                  authorName: c['authorName']?.toString() ?? 'Popo User',
-                  text: (c['text'] ?? c['content'] ?? '').toString(),
-                  timestamp: c['timestamp']?.toString() ?? 'Just now',
-                )).toList();
-                if (ctx.mounted) {
-                  setSheetState(() {
-                    isLoading = false;
-                    sheetComments = mapped;
-                    post.comments.clear();
-                    post.comments.addAll(mapped);
-                  });
-                  setState(() {});
-                }
-              }).catchError((_) {
-                if (ctx.mounted) {
-                  setSheetState(() {
-                    isLoading = false;
-                  });
-                }
-              });
-            }
-
             return Padding(
               padding: EdgeInsets.only(
                 left: 16,
@@ -347,7 +317,7 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Comments (${sheetComments.length})',
+                        'Comments (${post.comments.length})',
                         style: const TextStyle(
                             color: Colors.white,
                             fontSize: 16,
@@ -362,77 +332,66 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
                   const Divider(color: Colors.white12),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxHeight: 240),
-                    child: isLoading
-                        ? const Center(
-                            child: Padding(
-                              padding: EdgeInsets.all(24.0),
-                              child: CircularProgressIndicator(color: _neonPink),
+                    child: post.comments.isEmpty
+                        ? const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 28),
+                            child: Center(
+                              child: Text(
+                                  'No comments yet. Start the conversation!',
+                                  style: TextStyle(
+                                      color: Colors.white54, fontSize: 12)),
                             ),
                           )
-                        : sheetComments.isEmpty
-                            ? const Padding(
-                                padding: EdgeInsets.symmetric(vertical: 28),
-                                child: Center(
-                                  child: Text(
-                                      'No comments yet. Start the conversation!',
-                                      style: TextStyle(
-                                          color: Colors.white54, fontSize: 12)),
-                                ),
-                              )
-                            : ListView.separated(
-                                shrinkWrap: true,
-                                itemCount: sheetComments.length,
-                                separatorBuilder: (_, __) =>
-                                    const SizedBox(height: 10),
-                                itemBuilder: (_, idx) {
-                                  final c = sheetComments[idx];
-                                  return Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      CircleAvatar(
-                                        radius: 14,
-                                        backgroundColor: _neonPink,
-                                        child: Text(
-                                            c.authorName.isNotEmpty
-                                                ? c.authorName[0]
-                                                : 'U',
-                                            style: const TextStyle(
-                                                fontSize: 11,
-                                                color: Colors.white)),
-                                      ),
-                                      const SizedBox(width: 10),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                        : ListView.separated(
+                            shrinkWrap: true,
+                            itemCount: post.comments.length,
+                            separatorBuilder: (_, __) =>
+                                const SizedBox(height: 10),
+                            itemBuilder: (_, idx) {
+                              final c = post.comments[idx];
+                              return Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  CircleAvatar(
+                                    radius: 14,
+                                    backgroundColor: _neonPink,
+                                    child: Text(c.authorName[0],
+                                        style: const TextStyle(
+                                            fontSize: 11, color: Colors.white)),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
                                           children: [
-                                            Row(
-                                              children: [
-                                                Text(c.authorName,
-                                                    style: const TextStyle(
-                                                        color: Colors.white,
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.bold)),
-                                                const SizedBox(width: 6),
-                                                Text(c.timestamp,
-                                                    style: const TextStyle(
-                                                        color: Colors.white38,
-                                                        fontSize: 10)),
-                                              ],
-                                            ),
-                                            const SizedBox(height: 2),
-                                            Text(c.text,
+                                            Text(c.authorName,
                                                 style: const TextStyle(
-                                                    color: Colors.white70,
-                                                    fontSize: 12)),
+                                                    color: Colors.white,
+                                                    fontSize: 12,
+                                                    fontWeight:
+                                                        FontWeight.bold)),
+                                            const SizedBox(width: 6),
+                                            Text(c.timestamp,
+                                                style: const TextStyle(
+                                                    color: Colors.white38,
+                                                    fontSize: 10)),
                                           ],
                                         ),
-                                      ),
-                                    ],
-                                  );
-                                },
-                              ),
+                                        const SizedBox(height: 2),
+                                        Text(c.text,
+                                            style: const TextStyle(
+                                                color: Colors.white70,
+                                                fontSize: 12)),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
                   ),
                   const SizedBox(height: 12),
                   Row(
@@ -443,7 +402,7 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
                           style: const TextStyle(
                               color: Colors.white, fontSize: 13),
                           decoration: InputDecoration(
-                            hintText: 'Write a comment...',
+                            hintText: 'Write a demo comment...',
                             hintStyle: const TextStyle(color: Colors.white38),
                             filled: true,
                             fillColor: _surfaceBg,
@@ -463,43 +422,24 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
                           shape: const CircleBorder(),
                           padding: const EdgeInsets.all(12),
                         ),
-                        onPressed: () async {
+                        onPressed: () {
                           final txt = controller.text.trim();
                           if (txt.isEmpty) return;
-                          controller.clear();
-
-                          if (ApiConfig.useMessageApi) {
-                            try {
-                              final res = await SquareService.instance.addComment(post.id, content: txt);
-                              final com = res['comment'] as Map<String, dynamic>?;
-                              final created = SquareCommentModel(
-                                id: com?['id']?.toString() ??
-                                    'c_${DateTime.now().millisecondsSinceEpoch}',
-                                authorName: com?['authorName']?.toString() ?? 'You',
-                                text: (com?['text'] ?? com?['content'] ?? txt).toString(),
+                          setState(() {
+                            post.comments.add(
+                              SquareCommentModel(
+                                id: 'c_${DateTime.now().millisecondsSinceEpoch}',
+                                authorName: 'You',
+                                text: txt,
                                 timestamp: 'Just now',
-                              );
-                              setSheetState(() {
-                                sheetComments.add(created);
-                                post.comments.add(created);
-                              });
-                              setState(() {});
-                            } catch (e) {
-                              _showSnack('Failed to post comment');
-                            }
-                          } else {
-                            final created = SquareCommentModel(
-                              id: 'c_${DateTime.now().millisecondsSinceEpoch}',
-                              authorName: 'You',
-                              text: txt,
-                              timestamp: 'Just now',
+                              ),
                             );
-                            setSheetState(() {
-                              sheetComments.add(created);
-                              post.comments.add(created);
-                            });
-                            setState(() {});
-                          }
+                          });
+                          setSheetState(() {});
+                          controller.clear();
+                          SquareService.instance
+                              .addComment(post.id, content: txt)
+                              .catchError((_) => <String, dynamic>{});
                         },
                         child: const Icon(Icons.send_rounded,
                             size: 18, color: Colors.white),
@@ -513,7 +453,6 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
         );
       },
     );
-  }
   }
 
   void _openCreatePreviewSheet() {
@@ -570,57 +509,37 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
                   shape: const StadiumBorder(),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
-                onPressed: () async {
+                onPressed: () {
                   final txt = controller.text.trim();
                   if (txt.isEmpty) return;
-
-                  if (ApiConfig.useMessageApi) {
-                    try {
-                      await SquareService.instance.createPost(
-                        content: txt,
-                        hashtags: ['#PopoSquare'],
+                  setState(() {
+                    _posts.insert(
+                      0,
+                      SquarePostModel(
+                        id: 'p_local_${DateTime.now().millisecondsSinceEpoch}',
+                        creatorId: 'usr_ayesha',
+                        creatorName: 'Ayesha Khan',
+                        creatorHandle: '@ayesha.live',
+                        isVerified: true,
+                        ringColor: _neonPink,
+                        publishedAgo: 'Just now',
                         visibility: 'Public',
-                      );
-                      if (mounted) {
-                        Navigator.pop(ctx);
-                        _showSnack('Post published to Square!');
-                        await _loadBackendPosts();
-                      }
-                    } catch (err) {
-                      if (mounted) {
-                        _showSnack('Failed to publish post: $err');
-                      }
-                    }
-                  } else {
-                    setState(() {
-                      _posts.insert(
-                        0,
-                        SquarePostModel(
-                          id: 'p_local_${DateTime.now().millisecondsSinceEpoch}',
-                          creatorId: 'usr_ayesha',
-                          creatorName: 'Ayesha Khan',
-                          creatorHandle: '@ayesha.live',
-                          isVerified: true,
-                          ringColor: _neonPink,
-                          publishedAgo: 'Just now',
-                          visibility: 'Public',
-                          text: txt,
-                          hashtags: ['#PopoSquare'],
-                          likesCount: 1,
-                          isLiked: true,
-                          sharesCount: 0,
-                          popularityScore: 600,
-                          comments: [],
-                        ),
-                      );
-                      _activeTab = 'for_you';
-                    });
-                    Navigator.pop(ctx);
-                    _showSnack('Published post to Square locally');
-                  }
+                        text: txt,
+                        hashtags: ['#PopoSquare'],
+                        likesCount: 1,
+                        isLiked: true,
+                        sharesCount: 0,
+                        popularityScore: 600,
+                        comments: [],
+                      ),
+                    );
+                    _activeTab = 'for_you';
+                  });
+                  Navigator.pop(ctx);
+                  _showSnack('Published post to Square locally');
                 },
-                child: Text(ApiConfig.useMessageApi ? 'Publish Post' : 'Publish Demo Post',
-                    style: const TextStyle(
+                child: const Text('Publish Demo Post',
+                    style: TextStyle(
                         color: Colors.white, fontWeight: FontWeight.bold)),
               ),
             ),
@@ -689,7 +608,13 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
                   style: TextStyle(color: Colors.amber)),
               onTap: () {
                 Navigator.pop(ctx);
-                SquareService.instance.submitReport(targetType: 'post', targetId: post.id, reason: 'Inappropriate content').catchError((_) => <String, dynamic>{});
+                SquareService.instance
+                    .submitReport(
+                      targetType: 'post',
+                      targetId: post.id,
+                      reason: 'Inappropriate content',
+                    )
+                    .catchError((_) => <String, dynamic>{});
                 _showSnack('Report submitted to moderation team');
               },
             ),
@@ -785,7 +710,27 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
             ),
           ],
           const SizedBox(height: 16),
-          if (visible.isEmpty)
+          if (_isLoading)
+            const Center(
+              child: Padding(
+                padding: EdgeInsets.all(32),
+                child: CircularProgressIndicator(color: _neonPink),
+              ),
+            )
+          else if (_errorMessage != null)
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Colors.red.withOpacity(0.15),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: Colors.redAccent.withOpacity(0.3)),
+              ),
+              child: Text(
+                _errorMessage!,
+                style: const TextStyle(color: Colors.redAccent, fontSize: 13),
+              ),
+            )
+          else if (visible.isEmpty)
             Container(
               padding: const EdgeInsets.all(28),
               decoration: BoxDecoration(
@@ -837,12 +782,7 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
     final active = _activeTab == id;
     return Expanded(
       child: GestureDetector(
-        onTap: () {
-          setState(() => _activeTab = id);
-          if (ApiConfig.useMessageApi) {
-            _loadBackendPosts();
-          }
-        },
+        onTap: () => setState(() => _activeTab = id),
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 9),
           alignment: Alignment.center,
@@ -1005,7 +945,9 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
                     post.isLiked = !post.isLiked;
                     post.likesCount += post.isLiked ? 1 : -1;
                   });
-                  SquareService.instance.togglePostLike(post.id, unlike: !post.isLiked).catchError((_) => <String, dynamic>{});
+                  SquareService.instance
+                      .togglePostLike(post.id, unlike: !post.isLiked)
+                      .catchError((_) => <String, dynamic>{});
                 },
                 child: Row(
                   children: [

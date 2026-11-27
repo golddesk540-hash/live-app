@@ -457,4 +457,75 @@ class WalletService {
       );
     }
   }
+
+  /// 8. Host Points Transaction History (GET /api/wallet/points/history or /api/economy/points/history)
+  Future<WalletApiResponse<List<PointsTransactionRecord>>> getPointsTransactionHistory({
+    String? hostUserId,
+    String? authToken,
+    int page = 1,
+    int limit = 20,
+    String status = 'all',
+    bool previewDemo = false,
+  }) async {
+    try {
+      if (ApiConfig.useEconomyApi) {
+        final uri = Uri.parse('$baseUrl/api/economy/points/history?page=$page&limit=$limit');
+        final res = await _client.get(
+          uri,
+          headers: _buildHeaders(authToken: authToken, userId: hostUserId),
+        ).timeout(const Duration(seconds: 10));
+
+        final json = jsonDecode(res.body) as Map<String, dynamic>;
+        if (res.statusCode == 200 && json['success'] == true) {
+          final list = (json['transactions'] as List?)
+                  ?.map((item) => PointsTransactionRecord.fromJson(item as Map<String, dynamic>))
+                  .toList() ??
+              [];
+          return WalletApiResponse(
+            isSuccess: true,
+            data: list,
+            statusCode: res.statusCode,
+          );
+        }
+      }
+
+      final queryParams = <String, String>{
+        'page': page.toString(),
+        'limit': limit.toString(),
+        'status': status,
+      };
+      if (hostUserId != null && hostUserId.isNotEmpty) queryParams['userId'] = hostUserId;
+      if (previewDemo) queryParams['preview'] = 'demo';
+
+      final uri = Uri.parse('$baseUrl/api/wallet/points/history').replace(queryParameters: queryParams);
+      final res = await _client.get(
+        uri,
+        headers: _buildHeaders(authToken: authToken, userId: hostUserId),
+      ).timeout(const Duration(seconds: 10));
+
+      final json = jsonDecode(res.body) as Map<String, dynamic>;
+      if (res.statusCode == 200 && json['success'] == true) {
+        final list = (json['transactions'] as List?)
+                ?.map((item) => PointsTransactionRecord.fromJson(item as Map<String, dynamic>))
+                .toList() ??
+            [];
+        return WalletApiResponse(
+          isSuccess: true,
+          data: list,
+          statusCode: res.statusCode,
+        );
+      }
+      return WalletApiResponse(
+        isSuccess: false,
+        errorMessage: json['error']?.toString() ?? 'Failed to load points transactions',
+        statusCode: res.statusCode,
+      );
+    } catch (e) {
+      return WalletApiResponse(
+        isSuccess: false,
+        errorMessage: e.toString(),
+        statusCode: 500,
+      );
+    }
+  }
 }

@@ -330,13 +330,13 @@ class MessageStateManager extends ChangeNotifier {
       LocalOfficialNoticeItem(
         id: 'fol_03',
         category: 'New Followers',
-        title: 'Sana Ali Added You to Favorites ⭐',
-        preview: 'Sana Ali added you to priority live stream notifications.',
+        title: 'New VIP Added You to Favorites ⭐',
+        preview: 'A follower added you to priority live stream notifications.',
         timestamp: 'Nov 12, 09:30 AM',
         isRead: true,
         iconEmoji: '⭐',
         detailText:
-            'Sana Ali will be notified instantaneously whenever your live room opens.',
+            'Priority followers will be notified instantaneously whenever your live room opens.',
       ),
     ];
     }
@@ -385,21 +385,30 @@ class MessageStateManager extends ChangeNotifier {
     String? avatar,
   }) async {
     if (!ApiConfig.useMessageApi) {
-      final fixtureUser = DesignFixtures.peopleNearby.firstWhere(
+      final fixtureUser = DesignFixtures.userProfiles.firstWhere(
         (p) => p.userId == recipientUserId,
         orElse: () => FixtureUserProfile(
           userId: recipientUserId,
+          poppoId: 'pop_$recipientUserId',
           nickname: nickname ?? 'User',
-          age: 22,
+          username: nickname ?? 'User',
           gender: 'female',
           country: 'Pakistan',
-          countryFlag: '🇵🇰',
+          countryCode: 'PK',
+          flagEmoji: '🇵🇰',
           bio: '',
-          avatarUrl: avatar ?? DesignFixtures.defaultAvatars[0],
+          avatarUrl: avatar ?? '/avatars/default.png',
+          wealthLevel: 1,
+          hostLevel: 1,
+          vipLevel: 0,
+          vipStatus: 'none',
+          coinBalance: 0,
+          pointsBalance: 0,
           followersCount: 0,
           followingCount: 0,
-          diamondsReceived: 0,
-          isOnline: true,
+          friendsCount: 0,
+          visitorCount: 0,
+          isHostEligible: false,
         ),
       );
       return getOrCreateThread(fixtureUser);
@@ -688,7 +697,7 @@ class MessageStateManager extends ChangeNotifier {
       notifyListeners();
     }
     if (ApiConfig.useMessageApi) {
-      MessageApiService().markConversationRead(threadId).catchError((_) => null);
+      MessageApiService().markConversationRead(threadId).then((_) {}, onError: (_) {});
     }
   }
 
@@ -704,7 +713,7 @@ class MessageStateManager extends ChangeNotifier {
       }
     }
     if (ApiConfig.useMessageApi) {
-      MessageApiService().markNoticeRead(noticeId).catchError((_) => null);
+      MessageApiService().markNoticeRead(noticeId).then((_) {}, onError: (_) {});
     }
   }
 
@@ -730,7 +739,7 @@ class MessageStateManager extends ChangeNotifier {
       String slug = category.toLowerCase().trim();
       if (slug == 'account security') slug = 'security';
       if (slug == 'new followers') slug = 'followers';
-      MessageApiService().markCategoryNoticesRead(slug).catchError((_) => null);
+      MessageApiService().markCategoryNoticesRead(slug).then((_) {}, onError: (_) {});
     }
   }
 
@@ -775,7 +784,7 @@ class MessageStateManager extends ChangeNotifier {
         const LocalChatMessage(
           id: 'm_01_2',
           senderId: 'u_current_user',
-          senderName: 'Amina Noor',
+          senderName: 'You',
           text:
               'Yes! Tuning my guitar right now 🎸 Let’s bring our best energy!',
           timestamp: '10:38 AM',
@@ -798,7 +807,7 @@ class MessageStateManager extends ChangeNotifier {
           id: 'm_03_1',
           senderId: fc.peerUserId,
           senderName: fc.peerNickname,
-          text: 'Assalam o Alaikum Amina! Hope your stream went wonderfully.',
+          text: 'Assalam o Alaikum! Hope your stream went wonderfully.',
           timestamp: 'Yesterday, 06:15 PM',
           isMine: false,
         ),
@@ -807,9 +816,9 @@ class MessageStateManager extends ChangeNotifier {
         const LocalChatMessage(
           id: 'm_03_2',
           senderId: 'u_current_user',
-          senderName: 'Amina Noor',
+          senderName: 'You',
           text:
-              'Walaikum Assalam Zainab! Yes, the audience loved the Sufi set.',
+              'Walaikum Assalam! Yes, the audience loved the music set.',
           timestamp: 'Yesterday, 07:00 PM',
           isMine: true,
         ),

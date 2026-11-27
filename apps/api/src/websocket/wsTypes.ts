@@ -4,7 +4,7 @@
  * Defines channels, client events, server broadcasts, and payload contracts.
  */
 
-export type WsChannelType = 'live' | 'party' | 'dm' | 'user';
+export type WsChannelType = 'live' | 'party' | 'dm' | 'user' | 'pk';
 
 export interface WsUserSession {
   userId: string;
@@ -82,6 +82,8 @@ export type WsInboundEventType =
   | 'ws:join_party'
   | 'ws:leave_party'
   | 'ws:join_dm'
+  | 'ws:join_pk'
+  | 'ws:leave_pk'
   | 'ws:typing'
   | 'ws:chat_message'
   | 'ws:dm_message'
@@ -103,6 +105,15 @@ export type WsOutboundEventType =
   | 'ws:wallet_update'
   | 'ws:typing_start'
   | 'ws:typing_stop'
+  | 'ws:pk_4host_created'
+  | 'ws:pk_4host_invited'
+  | 'ws:pk_4host_accepted'
+  | 'ws:pk_4host_rejected'
+  | 'ws:pk_4host_ready'
+  | 'ws:pk_4host_started'
+  | 'ws:pk_4host_cancelled'
+  | 'ws:pk_4host_score_updated'
+  | 'ws:pk_4host_completed'
   | 'ws:pong'
   | 'ws:error';
 

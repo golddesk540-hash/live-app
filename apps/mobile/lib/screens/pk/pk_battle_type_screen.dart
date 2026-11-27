@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../../api/api_config.dart';
 import '../../design/design_fixtures.dart';
 import '../../theme/popo_theme.dart';
+import 'pk_4host_lobby_screen.dart';
 import 'pk_invite_screen.dart';
 
 /// Screen 1/4 of PK Battle Flow: PK Type Selection
-/// Implemented for Phase 3 (D2) Prompt 4 according to Popo Live Complete Product Design v1.1.
-/// Features:
-/// - Displays available PK battle type: 1v1 PK Battle only
-/// - STRICT REQUIREMENT: The 4-host PK option is completely unavailable, unlabeled, and unreachable.
-/// - Attractive selection card with Popo Live pink theme (#FF1768)
-/// - Continue button to proceed to host invitation
+/// Supports 1v1 PK Battle and (when USE_PK_4HOST is enabled) 4-Host PK Battle.
 class PkBattleTypeScreen extends StatefulWidget {
   final FixtureLiveRoom? room;
 
@@ -24,15 +21,25 @@ class PkBattleTypeScreen extends StatefulWidget {
 }
 
 class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
-  // Only 1v1 format is supported according to product specifications
-  final String _selectedType = '1v1';
+  String _selectedType = '1v1';
 
   void _onContinue() {
+    if (_selectedType == '4_host' && ApiConfig.pk4HostFeatureEnabled) {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => Pk4HostLobbyScreen(
+            roomNumber: widget.room?.id,
+          ),
+        ),
+      );
+      return;
+    }
+
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (_) => PkInviteScreen(
           currentRoom: widget.room,
-          battleType: _selectedType,
+          battleType: '1v1',
         ),
       ),
     );
@@ -40,8 +47,8 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final hostName = widget.room?.hostNickname ?? 'Amina Noor';
-    final roomTitle = widget.room?.title ?? 'Karachi Nights 🎶 Acoustic Live Session';
+    final hostName = widget.room?.hostNickname ?? 'Broadcaster';
+    final roomTitle = widget.room?.title ?? 'Live Battle Room';
 
     return Scaffold(
       backgroundColor: PopoTheme.background,
@@ -63,7 +70,7 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
         ),
       ),
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -140,7 +147,7 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
               GestureDetector(
                 key: const Key('pk_type_1v1_card'),
                 onTap: () {
-                  // Only 1v1 is supported
+                  setState(() => _selectedType = '1v1');
                 },
                 child: Container(
                   padding: const EdgeInsets.all(18),
@@ -148,16 +155,18 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                     color: const Color(0xFF1E1428),
                     borderRadius: BorderRadius.circular(18),
                     border: Border.all(
-                      color: PopoTheme.primary,
-                      width: 2,
+                      color: _selectedType == '1v1' ? PopoTheme.primary : PopoTheme.borderSubtle,
+                      width: _selectedType == '1v1' ? 2 : 1,
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: PopoTheme.primary.withOpacity(0.25),
-                        blurRadius: 16,
-                        offset: const Offset(0, 4),
-                      ),
-                    ],
+                    boxShadow: _selectedType == '1v1'
+                        ? [
+                            BoxShadow(
+                              color: PopoTheme.primary.withOpacity(0.25),
+                              blurRadius: 16,
+                              offset: const Offset(0, 4),
+                            ),
+                          ]
+                        : null,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -263,7 +272,114 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                 ),
               ),
 
-              const Spacer(),
+              if (ApiConfig.pk4HostFeatureEnabled) ...[
+                const SizedBox(height: 14),
+                GestureDetector(
+                  key: const Key('pk_type_4host_card'),
+                  onTap: () {
+                    setState(() => _selectedType = '4_host');
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF161C2E),
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(
+                        color: _selectedType == '4_host' ? PopoTheme.cyan : PopoTheme.borderSubtle,
+                        width: _selectedType == '4_host' ? 2 : 1,
+                      ),
+                      boxShadow: _selectedType == '4_host'
+                          ? [
+                              BoxShadow(
+                                color: PopoTheme.cyan.withOpacity(0.25),
+                                blurRadius: 16,
+                                offset: const Offset(0, 4),
+                              ),
+                            ]
+                          : null,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: PopoTheme.cyan,
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: const Text(
+                                    '4-Host PK',
+                                    style: TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                  decoration: BoxDecoration(
+                                    color: PopoTheme.primary.withOpacity(0.2),
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child: const Text(
+                                    '4 Score Lanes',
+                                    style: TextStyle(
+                                      color: PopoTheme.primary,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            if (_selectedType == '4_host')
+                              Container(
+                                width: 26,
+                                height: 26,
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: PopoTheme.cyan,
+                                ),
+                                child: const Icon(
+                                  Icons.check_rounded,
+                                  color: Colors.black,
+                                  size: 16,
+                                ),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          '4-Host PK Arena',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          'Four broadcasters compete simultaneously across four independent score lanes with live rankings and winner boost.',
+                          style: TextStyle(
+                            color: PopoTheme.textSecondary,
+                            fontSize: 13,
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+
+              const SizedBox(height: 24),
 
               // Information Notice
               const Center(

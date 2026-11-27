@@ -70,12 +70,12 @@ export default function EndScreen({ initialRoomId, onOpenLiveCenter }: EndScreen
     pointsReceived: 28400,
     pointsReceivedFormatted: '28,400',
     host: {
-      id: 'demo-host-zara',
-      nickname: 'Zara Live',
-      poppoId: '8802194',
-      avatarUrl: '/assets/studio/host_zara_avatar.png',
-      level: 12,
-      wealthLevel: 12,
+      id: '',
+      nickname: 'Broadcaster',
+      poppoId: '',
+      avatarUrl: '/assets/studio/default_host_avatar.png',
+      level: 1,
+      wealthLevel: 1,
     },
   });
 
@@ -165,11 +165,11 @@ export default function EndScreen({ initialRoomId, onOpenLiveCenter }: EndScreen
             {/* Circular Ring & Photo */}
             <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[3px] bg-gradient-to-tr from-[#ff1361] to-[#ff2a85] shadow-[0_0_20px_rgba(255,42,133,0.6)]">
               <img
-                src={summary.host?.avatarUrl || '/assets/studio/host_zara_avatar.png'}
+                src={summary.host?.avatarUrl || '/assets/studio/default_host_avatar.png'}
                 alt={summary.host?.nickname || 'Host'}
                 className="w-full h-full rounded-full object-cover"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = '/assets/studio/host_zara_avatar.png';
+                  (e.target as HTMLImageElement).src = '/assets/studio/default_host_avatar.png';
                 }}
               />
             </div>

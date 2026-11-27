@@ -94,7 +94,7 @@ class PopoStrings {
       'password': 'Password',
       'forgot_password': 'Forgot Password?',
       'login_btn': 'Log In',
-      'login_fixture_user': 'Quick Login with Fixture User (Amina Noor)',
+      'login_fixture_user': 'Quick Login with Fixture User (Demo)',
       'login_fixture_sub': 'Use fictional profile without database or API',
       'fixture_otp_hint': 'Fixture OTP code: 123456',
       'complete_profile_btn': 'Enter Popo Live',

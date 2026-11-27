@@ -61,6 +61,8 @@
 	<string>Popo Live requires photo library access to upload user avatars, post images, and profile banners.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Popo Live requires permission to save photos and live stream snapshots to your photo library.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Popo Live uses your approximate location to show live streams and creators near you when you use the Near feature. Location is only accessed while using the app with your consent.</string>
 
 	<!-- Audio & Push Notification Background Modes -->
 	<key>UIBackgroundModes</key>

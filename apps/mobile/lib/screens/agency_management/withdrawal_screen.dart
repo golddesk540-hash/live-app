@@ -146,7 +146,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> with SingleTickerPr
         {
           'id': 'pm_easypaisa',
           'provider': 'easypaisa',
-          'accountTitle': 'Amina Noor',
+          'accountTitle': 'Account Holder',
           'accountNumber': '0300-8765432',
           'bankName': null,
           'isDefault': true,
@@ -154,7 +154,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> with SingleTickerPr
         {
           'id': 'pm_jazzcash',
           'provider': 'jazzcash',
-          'accountTitle': 'Amina Noor',
+          'accountTitle': 'Account Holder',
           'accountNumber': '0321-9876543',
           'bankName': null,
           'isDefault': false,
@@ -162,7 +162,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> with SingleTickerPr
         {
           'id': 'pm_meezan',
           'provider': 'bank_transfer',
-          'accountTitle': 'Amina Noor',
+          'accountTitle': 'Account Holder',
           'accountNumber': 'PK89MEZN00018839201',
           'bankName': 'Meezan Bank Ltd',
           'isDefault': false,
@@ -179,7 +179,7 @@ class _WithdrawalScreenState extends State<WithdrawalScreen> with SingleTickerPr
                 'targetCurrency': 'PKR',
                 'payoutMethod': {
                   'provider': r.paymentMethod,
-                  'accountTitle': 'Amina Noor'
+                  'accountTitle': 'Account Holder'
                 },
                 'status': r.status.toLowerCase(),
                 'createdAt': r.timestamp,

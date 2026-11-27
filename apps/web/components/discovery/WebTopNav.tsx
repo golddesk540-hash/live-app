@@ -167,6 +167,17 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
           <span className="font-extrabold text-amber-900">{coinBalance.toLocaleString()}</span>
         </Link>
 
+        {/* Action: Download APK for Testing */}
+        <a
+          href="/popo-live.apk"
+          download="popo-live.apk"
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold shadow-sm hover:shadow transition-all"
+          title="Download Android APK for Mobile Testing"
+        >
+          <Download className="w-3.5 h-3.5 shrink-0" />
+          <span>{isUr ? 'ٹیسٹنگ APK' : 'Download APK for Testing'}</span>
+        </a>
+
         {/* Action: Get the App */}
         <button
           type="button"

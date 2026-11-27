@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../../api/api_client.dart';
 import '../../screens/square/square_posts_screen.dart';
@@ -274,8 +273,6 @@ class SquareService {
       ringColor = Color(int.parse('FF$clean', radix: 16));
     } catch (_) {}
 
-    final rawImages = (p['images'] as List<dynamic>?) ?? [];
-    final images = rawImages.map((e) => e.toString()).toList();
 
     return SquarePostModel(
       id: p['id']?.toString() ?? '',

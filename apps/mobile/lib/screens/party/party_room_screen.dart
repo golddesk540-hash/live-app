@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../api/api.dart';
-import '../../api/services/ws_service.dart';
 import '../../design/design_fixtures.dart';
 import '../../theme/theme.dart';
 
@@ -165,6 +164,12 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                   isOccupied: true,
                   isMuted: s['isMuted'] == true,
                   userId: s['participantId']?.toString(),
+                  isHost: seatNum == 1,
+                  isSpeaking: false,
+                  giftPoints: 0,
+                  isLocked: false,
+                  canJoin: false,
+                  joinRequestStatus: 'accepted',
                 );
               } else {
                 _seats[seatNum - 1] = FixturePartySeat.empty(seatNum);

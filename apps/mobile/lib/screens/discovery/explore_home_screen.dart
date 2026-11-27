@@ -16,6 +16,7 @@ import 'rankings_bottom_sheet.dart';
 import '../recognition/recognition_screen.dart';
 import '../live/go_live_gate_screen.dart';
 import '../live/viewer_room_screen.dart';
+import 'near_discovery_screen.dart';
 
 /// Complete Explore Home Screen (Phase 3 - D2 Prompt 1)
 /// Fully wired with Popo Live D0 Fixture Data, 3 Discovery Tabs, Country Chips,
@@ -200,6 +201,12 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
     );
   }
 
+  void _openNearDiscovery() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const NearDiscoveryScreen()),
+    );
+  }
+
   void _onCountrySelected(String code) {
     if (_selectedCountry == code) return;
     setState(() {
@@ -231,7 +238,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
       return const [];
     }
     final allRooms = DesignFixtures.liveRooms;
-    // Followed creators in fixture: Sana Ali (room_002), Bilal Ahmed (room_003), Zainab Khan (room_004)
+    // Followed creators in fixture: room_002, room_003, room_004
     return allRooms.where((r) => ['room_002', 'room_003', 'room_004'].contains(r.id)).toList();
   }
 
@@ -282,6 +289,14 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
                   color: PopoTheme.cyan,
                   tooltip: 'Switch Language (English / اردو)',
                   onPressed: PopoStrings.toggleLanguage,
+                ),
+
+                // Near Broadcasters Icon
+                PopoIconButton(
+                  icon: Icons.near_me_rounded,
+                  color: PopoTheme.primary,
+                  tooltip: 'Near Broadcasters',
+                  onPressed: _openNearDiscovery,
                 ),
 
                 // Search Icon
@@ -1034,8 +1049,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
         ? eventRankings[0]
         : const FixtureEventRanking(
             rank: 1,
-            eventName: 'Karachi Nights Star Hunt 2026',
-            hostNickname: 'Amina Noor',
+            eventName: 'Popo Live Star Hunt 2026',
+            hostNickname: 'Top Star Host',
             avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
             eventPoints: 2450000,
             badgeTitle: 'Grand Champion',
@@ -1044,8 +1059,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
         ? eventRankings[1]
         : const FixtureEventRanking(
             rank: 2,
-            eventName: 'Karachi Nights Star Hunt 2026',
-            hostNickname: 'Sana Ali',
+            eventName: 'Popo Live Star Hunt 2026',
+            hostNickname: 'Rising Creator',
             avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
             eventPoints: 1920000,
             badgeTitle: '1st Runner Up',

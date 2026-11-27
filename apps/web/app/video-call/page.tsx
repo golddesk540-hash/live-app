@@ -1,12 +1,20 @@
 import type { Metadata } from 'next';
+import { isVideoCallFeatureEnabled } from '@/lib/featureFlags';
 import { VideoCallDisabledScreen } from '@/components/video-call/VideoCallDisabledScreen';
+import { WebVideoCallDashboard } from '@/components/video-call/WebVideoCallDashboard';
 
 export const metadata: Metadata = {
-  title: '1-to-1 Video Calls (OFF) | Popo Live',
+  title: '1-to-1 Video Calls | Popo Live',
   description:
-    '1-to-1 video calls are disabled by default on Popo Live until client approval.',
+    'Private 1-to-1 video calls with Agora media, wallet billing and call history on Popo Live.',
 };
 
 export default function VideoCallPage() {
-  return <VideoCallDisabledScreen />;
+  const isEnabled = isVideoCallFeatureEnabled();
+
+  if (!isEnabled) {
+    return <VideoCallDisabledScreen />;
+  }
+
+  return <WebVideoCallDashboard isFeatureEnabled={true} />;
 }
