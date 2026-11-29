@@ -44,6 +44,22 @@ export class PopoWebSocketServer {
   private typingTimers: Map<string, NodeJS.Timeout> = new Map();
   private socketTypingKeys: Map<WebSocket, Set<string>> = new Map();
   private heartbeatInterval: NodeJS.Timeout | null = null;
+  private smsInbox: Array<{
+    messageId: string;
+    recipient: string;
+    sender: string;
+    message: string;
+    otp: string;
+    timestamp: string;
+  }> = [];
+  private emailInbox: Array<{
+    messageId: string;
+    to: string;
+    subject: string;
+    text: string;
+    otp: string;
+    timestamp: string;
+  }> = [];
 
   constructor(options: PopoWsServerOptions = {}) {
     this.roomManager = new WsRoomManager();
@@ -103,6 +119,136 @@ export class PopoWebSocketServer {
     if (req.method === 'GET' && req.url === '/health') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ status: 'ok', time: new Date().toISOString() }));
+      return;
+    }
+
+    // -------------------------------------------------------------------------
+    // SMS Sandbox Provider Endpoints (Local & Staging Delivery)
+    // -------------------------------------------------------------------------
+    if (req.method === 'POST' && req.url === '/api/sandbox/sms') {
+      const authHeader = req.headers['authorization'];
+      const expectedKey = process.env.LOCAL_SMS_API_KEY || 'popo_sms_sandbox_secret_key_2026';
+      if (!authHeader || authHeader !== `Bearer ${expectedKey}`) {
+        res.writeHead(401, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ status: 'error', error: 'Unauthorized: Invalid sandbox API key' }));
+        return;
+      }
+
+      let body = '';
+      req.on('data', chunk => body += chunk);
+      req.on('end', () => {
+        try {
+          const payload = JSON.parse(body);
+          const { recipient, sender, message } = payload;
+          const cleanRecipient = String(recipient || '').replace(/[\s-]/g, '').trim();
+
+          if (!cleanRecipient || !/^\+[1-9]\d{6,14}$/.test(cleanRecipient)) {
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ status: 'error', error: 'Invalid recipient phone number' }));
+            return;
+          }
+
+          const otpMatch = String(message || '').match(/\b\d{6}\b/);
+          const otp = otpMatch ? otpMatch[0] : '';
+          const messageId = `sms_sbx_${crypto.randomUUID()}`;
+
+          this.smsInbox.unshift({
+            messageId,
+            recipient: cleanRecipient,
+            sender: sender || 'PopoLive',
+            message: String(message || ''),
+            otp,
+            timestamp: new Date().toISOString(),
+          });
+
+          if (this.smsInbox.length > 100) this.smsInbox.pop();
+
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({
+            status: 'success',
+            message_id: messageId,
+            recipient: cleanRecipient,
+            provider: 'local_sms_sandbox',
+            delivered_at: new Date().toISOString(),
+          }));
+        } catch (err: any) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ status: 'error', error: err.message }));
+        }
+      });
+      return;
+    }
+
+    if (req.method === 'GET' && req.url?.startsWith('/api/sandbox/sms/inbox')) {
+      const parsedUrl = new URL(req.url, 'http://localhost');
+      const recipient = parsedUrl.searchParams.get('recipient') || parsedUrl.searchParams.get('phone');
+      let items = this.smsInbox;
+      if (recipient) {
+        const raw = recipient.trim();
+        const digitsOnly = raw.replace(/\D/g, '');
+        items = items.filter(i => {
+          const itemDigits = i.recipient.replace(/\D/g, '');
+          return itemDigits === digitsOnly;
+        });
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ status: 'success', messages: items }));
+      return;
+    }
+
+    // -------------------------------------------------------------------------
+    // Transactional Email Sandbox Provider Endpoints
+    // -------------------------------------------------------------------------
+    if (req.method === 'POST' && req.url === '/api/sandbox/email') {
+      let body = '';
+      req.on('data', chunk => body += chunk);
+      req.on('end', () => {
+        try {
+          const payload = JSON.parse(body);
+          const { to, email, subject, text, content } = payload;
+          const target = String(to || email || '').trim();
+          const rawText = text || (Array.isArray(content) ? content[0]?.value : '') || '';
+          const otpMatch = String(rawText || '').match(/\b\d{6}\b/);
+          const otp = otpMatch ? otpMatch[0] : '';
+          const messageId = `email_sbx_${crypto.randomUUID()}`;
+
+          this.emailInbox.unshift({
+            messageId,
+            to: target,
+            subject: String(subject || ''),
+            text: String(rawText || ''),
+            otp,
+            timestamp: new Date().toISOString(),
+          });
+
+          if (this.emailInbox.length > 100) this.emailInbox.pop();
+
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({
+            status: 'success',
+            message_id: messageId,
+            to: target,
+            provider: 'email_sandbox',
+            delivered_at: new Date().toISOString(),
+          }));
+        } catch (err: any) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ status: 'error', error: err.message }));
+        }
+      });
+      return;
+    }
+
+    if (req.method === 'GET' && req.url?.startsWith('/api/sandbox/email/inbox')) {
+      const parsedUrl = new URL(req.url, 'http://localhost');
+      const email = parsedUrl.searchParams.get('email');
+      let items = this.emailInbox;
+      if (email) {
+        const cleanEmail = email.trim().toLowerCase();
+        items = items.filter(i => i.to.toLowerCase() === cleanEmail);
+      }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ status: 'success', messages: items }));
       return;
     }
 

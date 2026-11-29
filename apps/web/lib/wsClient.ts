@@ -57,12 +57,17 @@ export class PopoWsClient {
   private isManuallyClosed = false;
 
   constructor(config: WsClientConfig = {}) {
-    this.url =
-      config.url ||
-      process.env.NEXT_PUBLIC_WS_URL ||
-      (typeof window !== 'undefined'
-        ? `${window.location.protocol === 'https:' ? 'wss:' : 'ws:'}//${window.location.hostname}:4001`
-        : 'ws://localhost:4001');
+    let defaultUrl = 'ws://localhost:4001';
+    if (typeof window !== 'undefined') {
+      if (window.location.protocol === 'https:') {
+        defaultUrl = `wss://${window.location.host}/ws/`;
+      } else if (window.location.port === '3000') {
+        defaultUrl = `ws://${window.location.hostname}:4001`;
+      } else {
+        defaultUrl = `ws://${window.location.host}/ws/`;
+      }
+    }
+    this.url = config.url || process.env.NEXT_PUBLIC_WS_URL || defaultUrl;
     this.token = config.token || null;
     this.reconnectIntervalMs = config.reconnectIntervalMs || 2000;
     this.maxReconnectAttempts = config.maxReconnectAttempts || 10;
@@ -101,7 +106,8 @@ export class PopoWsClient {
 
     this.isConnecting = true;
     const wsConstructor = typeof window !== 'undefined' ? window.WebSocket : (global as any).WebSocket;
-    const fullUrl = this.token ? `${this.url}?token=${encodeURIComponent(this.token)}` : this.url;
+    const separator = this.url.includes('?') ? '&' : '?';
+    const fullUrl = this.token ? `${this.url}${separator}token=${encodeURIComponent(this.token)}` : this.url;
 
     try {
       const socket = new wsConstructor(fullUrl);

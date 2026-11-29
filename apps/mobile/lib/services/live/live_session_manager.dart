@@ -41,6 +41,8 @@ class LiveSessionManager extends ChangeNotifier {
   final Set<String> _mutedUserIds = {};
 
   String? _lastMessageTimestamp;
+  Map<String, dynamic>? _lastGiftAlert;
+  void Function(Map<String, dynamic> gift)? onGiftAlert;
   bool _isChatLoading = false;
   String? _chatError;
   bool _isLoading = false;
@@ -52,6 +54,7 @@ class LiveSessionManager extends ChangeNotifier {
   List<LiveChatMessage> get chatMessages => List.unmodifiable(_chatMessages);
   Set<String> get blockedUserIds => Set.unmodifiable(_blockedUserIds);
   Set<String> get mutedUserIds => Set.unmodifiable(_mutedUserIds);
+  Map<String, dynamic>? get lastGiftAlert => _lastGiftAlert;
   bool get isChatLoading => _isChatLoading;
   String? get chatError => _chatError;
 
@@ -640,14 +643,57 @@ class LiveSessionManager extends ChangeNotifier {
   void _startChatPolling(String roomId) {
     _chatPollingTimer?.cancel();
 
+    // Hook WebSocket channel if real WS is enabled
+    if (WsService.instance.isRealWsEnabled) {
+      WsService.instance.joinLiveRoom(roomId);
+      WsService.instance.on(WsService.eventChatMessage, _onWsChatMessage);
+      WsService.instance.on(WsService.eventGiftAlert, _onWsGiftAlert);
+    }
+
     // Initial immediate fetch
     _fetchNewChatMessages(roomId, isInitial: true);
 
-    // Synchronize every 2.5 seconds
+    // Synchronize every 2.5 seconds (deconflicts when real WS is connected)
     _chatPollingTimer = Timer.periodic(
       const Duration(milliseconds: 2500),
-      (_) => _fetchNewChatMessages(roomId),
+      (_) {
+        if (WsService.instance.isConnected) return;
+        _fetchNewChatMessages(roomId);
+      },
     );
+  }
+
+  void _onWsChatMessage(dynamic data) {
+    if (data == null || data is! Map) return;
+    try {
+      final jsonMap = Map<String, dynamic>.from(data);
+      final msg = LiveChatMessage.fromJson(jsonMap);
+      if (!_seenMessageIds.contains(msg.id)) {
+        _seenMessageIds.add(msg.id);
+        if (!_blockedUserIds.contains(msg.senderId) &&
+            !_mutedUserIds.contains(msg.senderId)) {
+          _chatMessages.add(msg);
+          _chatMessages.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+          _lastMessageTimestamp = msg.createdAt.toIso8601String();
+          _isChatLoading = false;
+          notifyListeners();
+        }
+      }
+    } catch (e) {
+      debugPrint('[LiveSessionManager] WS chat message parse error: $e');
+    }
+  }
+
+  void _onWsGiftAlert(dynamic data) {
+    if (data == null || data is! Map) return;
+    try {
+      final giftData = Map<String, dynamic>.from(data);
+      _lastGiftAlert = giftData;
+      onGiftAlert?.call(giftData);
+      notifyListeners();
+    } catch (e) {
+      debugPrint('[LiveSessionManager] WS gift alert parse error: $e');
+    }
   }
 
   Future<void> _fetchNewChatMessages(
@@ -709,6 +755,11 @@ class LiveSessionManager extends ChangeNotifier {
   void _stopChatPolling() {
     _chatPollingTimer?.cancel();
     _chatPollingTimer = null;
+    if (_currentSession != null && WsService.instance.isRealWsEnabled) {
+      WsService.instance.leaveLiveRoom(_currentSession!.id);
+      WsService.instance.off(WsService.eventChatMessage, _onWsChatMessage);
+      WsService.instance.off(WsService.eventGiftAlert, _onWsGiftAlert);
+    }
   }
 
   void _resetChatState() {
@@ -717,6 +768,7 @@ class LiveSessionManager extends ChangeNotifier {
     _blockedUserIds.clear();
     _mutedUserIds.clear();
     _lastMessageTimestamp = null;
+    _lastGiftAlert = null;
     _isChatLoading = false;
     _chatError = null;
   }

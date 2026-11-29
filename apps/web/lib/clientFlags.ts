@@ -29,3 +29,8 @@ export const USE_LUCKY_GIFTS: boolean = process.env.NEXT_PUBLIC_USE_LUCKY_GIFTS 
 export const LUCKY_GIFTS: boolean = USE_LUCKY_GIFTS || process.env.NEXT_PUBLIC_LUCKY_GIFTS === 'true' || process.env.LUCKY_GIFTS === 'true';
 export const USE_LUCKY_GIFTS_API: boolean = process.env.NEXT_PUBLIC_USE_LUCKY_GIFTS_API === 'true' || process.env.USE_LUCKY_GIFTS_API === 'true';
 export const USE_REAL_WEBSOCKET: boolean = process.env.NEXT_PUBLIC_USE_REAL_WEBSOCKET === 'true';
+export const USE_PK_4HOST: boolean = process.env.NEXT_PUBLIC_USE_PK_4HOST === 'true' || process.env.USE_PK_4HOST === 'true' || process.env.PK_4HOST === 'true';
+export const PK_4HOST: boolean = USE_PK_4HOST;
+export const USE_AGENT_L2: boolean = process.env.NEXT_PUBLIC_USE_AGENT_L2 === 'true' || process.env.USE_AGENT_L2 === 'true' || process.env.AGENT_L2 === 'true';
+export const AGENT_L2: boolean = USE_AGENT_L2;
+

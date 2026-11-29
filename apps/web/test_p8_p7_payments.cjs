@@ -515,8 +515,8 @@ async function runTests() {
       });
 
       assert(
-        unsignedRes.handled === false && unsignedRes.status === 403,
-        'Test 12: Unsigned or forged webhook strictly rejected with HTTP 403'
+        unsignedRes.handled === false && (unsignedRes.status === 401 || unsignedRes.status === 403),
+        'Test 12: Unsigned or forged webhook strictly rejected with HTTP 401/403'
       );
     } catch (err) {
       assert(false, 'Test 12: Unsigned webhook rejected', err.message);

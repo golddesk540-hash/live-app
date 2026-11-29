@@ -319,7 +319,7 @@ export class WebPartyMediaService {
 
     // 2. Load Room & Seats
     const roomRows = await query(
-      `SELECT id, room_number, host_user_id, status FROM popolive.party_rooms WHERE id = $1 OR room_number = $1 LIMIT 1`,
+      `SELECT id, room_number, host_user_id, status FROM popolive.party_rooms WHERE id::text = $1 OR room_number = $1 LIMIT 1`,
       [roomId]
     );
 

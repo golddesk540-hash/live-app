@@ -68,13 +68,26 @@ class WsService {
     _isConnecting = true;
 
     try {
-      final baseWsUrl = ApiConfig.baseUrl
-          .replaceFirst('https://', 'wss://')
-          .replaceFirst('http://', 'ws://');
-      
+      String wsUrl;
+      if (ApiConfig.baseUrl.contains(':3000')) {
+        // Local dev / emulator host mapping
+        wsUrl = ApiConfig.baseUrl
+            .replaceFirst('https://', 'wss://')
+            .replaceFirst('http://', 'ws://')
+            .replaceFirst(':3000', ':4001');
+      } else {
+        // Staging / Production via Nginx WebSocket proxy
+        final prodWs = ApiConfig.baseUrl
+            .replaceFirst('https://', 'wss://')
+            .replaceFirst('http://', 'ws://');
+        wsUrl = '$prodWs/ws/';
+      }
+
       final url = _authToken != null
-          ? '$baseWsUrl:4001?token=${Uri.encodeComponent(_authToken!)}'
-          : '$baseWsUrl:4001';
+          ? (wsUrl.contains('?')
+              ? '$wsUrl&token=${Uri.encodeComponent(_authToken!)}'
+              : '$wsUrl?token=${Uri.encodeComponent(_authToken!)}')
+          : wsUrl;
 
       _socket = await WebSocket.connect(url).timeout(const Duration(seconds: 5));
       _isConnecting = false;

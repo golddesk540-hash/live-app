@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import SafetyToolsScreen from './SafetyToolsScreen';
+import { wsClient, WS_EVENTS } from '@/lib/wsClient';
 
 interface ChatMessage {
   id: string;
@@ -141,7 +142,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
       .catch(() => {});
   }, [roomId]);
 
-  // 2. Fetch Chat Messages & Polling (Module 4.5 Integration)
+  // 2. Fetch Chat Messages, Polling & Real-time WebSocket (Module 4.5 Integration)
   useEffect(() => {
     let isMounted = true;
     const fetchChat = async () => {
@@ -157,10 +158,48 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
     };
 
     fetchChat();
-    const interval = setInterval(fetchChat, 2500);
+
+    // Subscribe to real-time WebSocket room
+    wsClient.joinLiveRoom(roomId);
+
+    const handleWsChat = (msg: any) => {
+      if (!isMounted || !msg) return;
+      setMessages((prev) => {
+        if (prev.some((m) => m.id === msg.id)) return prev;
+        const newMsg: ChatMessage = {
+          id: msg.id,
+          senderNickname: msg.senderNickname || 'Viewer',
+          senderAvatarUrl: msg.senderAvatar || '/avatars/default.png',
+          senderRole: msg.senderRole || 'viewer',
+          messageText: msg.messageText || '',
+          emoji: msg.emoji,
+          createdAt: msg.createdAt || new Date().toISOString(),
+        };
+        return [...prev, newMsg];
+      });
+    };
+
+    const handleWsGift = (alertData: any) => {
+      if (!isMounted || !alertData) return;
+      const giftName = alertData.gift?.name || 'Gift';
+      const senderName = alertData.sender?.nickname || 'Supporter';
+      triggerToast(`🎁 ${senderName} sent ${alertData.gift?.quantity || 1}x ${giftName}!`);
+    };
+
+    wsClient.on(WS_EVENTS.CHAT_MESSAGE, handleWsChat);
+    wsClient.on(WS_EVENTS.GIFT_ALERT, handleWsGift);
+
+    const interval = setInterval(() => {
+      if (wsClient.isConnected()) return;
+      fetchChat();
+    }, 2500);
+
     return () => {
       isMounted = false;
       clearInterval(interval);
+      wsClient.off(WS_EVENTS.CHAT_MESSAGE, handleWsChat);
+      wsClient.off(WS_EVENTS.GIFT_ALERT, handleWsGift);
+      wsClient.leaveLiveRoom(roomId);
     };
   }, [roomId]);
 
