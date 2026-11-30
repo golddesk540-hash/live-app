@@ -210,7 +210,7 @@ export default function MarketingHomePage() {
                           <div className="text-[9px] sm:text-[10px] font-bold leading-none">Bella ✨</div>
                           <div className="text-[7px] sm:text-[8px] text-yellow-300 font-mono">★ Lv.38</div>
                         </div>
-                        <button className="px-1.5 sm:px-2 py-0.5 rounded-full bg-[#5653FE] text-[8px] sm:text-[9px] font-bold hover:bg-[#433ffd]">
+                        <button className="px-1.5 sm:px-2 py-0.5 rounded-full bg-primary text-[8px] sm:text-[9px] font-bold hover:bg-primaryDeep transition-colors">
                           + Follow
                         </button>
                       </div>
@@ -537,7 +537,7 @@ export default function MarketingHomePage() {
                 <div className="pt-2">
                   <Link
                     href="/live"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#5653FE] hover:bg-[#433ffd] text-white font-bold text-xs sm:text-sm shadow-sm transition-all hover:scale-105"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cta-gradient hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-md shadow-purple-500/20 transition-all hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                   >
                     <span>{isUr ? 'ابھی لائیو دیکھیں' : 'Explore Live Streams'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -554,7 +554,7 @@ export default function MarketingHomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
-              <span className="text-[10px] sm:text-[11px] font-bold text-[#5653FE] uppercase tracking-wider bg-purple-50 px-3 py-1 rounded-full border border-purple-100">
+              <span className="text-[10px] sm:text-[11px] font-bold text-primary uppercase tracking-wider bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
                 {isUr ? 'ورچوئل گفٹس کلیکشن' : 'Next-Gen 3D Gifts'}
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-[34px] font-bold text-gray-950 mt-2 tracking-tight">
@@ -576,10 +576,10 @@ export default function MarketingHomePage() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveGiftTab(tab.id as any)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold shrink-0 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       activeGiftTab === tab.id
-                        ? 'bg-[#5653FE] text-white shadow-sm'
-                        : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
+                        ? 'bg-primary text-white shadow-xs'
+                        : 'bg-white text-gray-700 border border-divider hover:bg-gray-50'
                     }`}
                   >
                     {tab.label}
@@ -593,7 +593,7 @@ export default function MarketingHomePage() {
               {giftItems[activeGiftTab].map((gift) => (
                 <div
                   key={gift.name}
-                  className="bg-white rounded-3xl p-5 border border-gray-200/80 hover:border-[#5653FE]/50 hover:shadow-lg transition-all text-center flex flex-col items-center justify-between group hover:-translate-y-1"
+                  className="bg-white rounded-3xl p-5 border border-gray-200/80 hover:border-primary/50 hover:shadow-lg transition-all text-center flex flex-col items-center justify-between group hover:-translate-y-1"
                 >
                   <div
                     className={`w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr ${gift.color} flex items-center justify-center text-3xl sm:text-4xl mb-3 group-hover:scale-110 transition-transform shadow-md`}
@@ -602,11 +602,11 @@ export default function MarketingHomePage() {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-gray-900">{gift.name}</h4>
-                    <p className="text-xs font-semibold text-[#5653FE] mt-0.5">{gift.coins}</p>
+                    <p className="text-xs font-semibold text-primary mt-0.5">{gift.coins}</p>
                   </div>
                   <Link
                     href="/recharge"
-                    className="mt-3.5 w-full py-1.5 rounded-xl bg-gray-50 group-hover:bg-[#5653FE] group-hover:text-white text-gray-700 text-xs font-bold transition-colors"
+                    className="mt-3.5 w-full py-1.5 rounded-xl bg-primary/10 hover:bg-primary text-primary hover:text-white text-xs font-bold transition-all shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-primary text-center block"
                   >
                     {isUr ? 'کوائنز حاصل کریں' : 'Get Coins To Send'}
                   </Link>
@@ -615,7 +615,7 @@ export default function MarketingHomePage() {
             </div>
 
             {/* Coin Top Up CTA Banner */}
-            <div className="mt-8 sm:mt-10 max-w-2xl mx-auto bg-gradient-to-r from-[#5653FE] to-indigo-700 rounded-3xl p-5 sm:p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg shadow-purple-500/15">
+            <div className="mt-8 sm:mt-10 max-w-2xl mx-auto bg-gradient-to-r from-primary via-purple-700 to-primaryDeep rounded-3xl p-5 sm:p-6 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg shadow-purple-500/20 border border-primary/20">
               <div className="text-center sm:text-left">
                 <h3 className="text-base sm:text-xl font-bold">
                   {isUr ? 'سرکاری ویب سائٹ سے کوائنز ریچارج کریں' : 'Top Up Coins With Zero Extra Fees'}
@@ -626,7 +626,7 @@ export default function MarketingHomePage() {
               </div>
               <Link
                 href="/recharge"
-                className="w-full sm:w-auto text-center px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-gray-950 font-bold text-xs shrink-0 shadow-sm transition-transform hover:scale-105"
+                className="w-full sm:w-auto text-center px-5 py-2.5 rounded-full bg-white hover:bg-purple-50 text-primary font-black text-xs shrink-0 shadow-md transition-all hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 {isUr ? 'ابھی ریچارج کریں' : 'Go To Recharge →'}
               </Link>

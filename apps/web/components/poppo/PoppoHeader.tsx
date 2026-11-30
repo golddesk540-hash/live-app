@@ -122,8 +122,8 @@ export const PoppoHeader: React.FC<PoppoHeaderProps> = ({ onOpenLogin }) => {
                     key={p.href}
                     href={p.href}
                     onClick={() => setIsPoliciesOpen(false)}
-                    className={`px-4 py-2 text-xs font-medium hover:bg-gray-50 hover:text-[#5653FE] transition-colors ${
-                      pathname === p.href ? 'text-[#5653FE] bg-indigo-50/50 font-bold' : 'text-gray-700'
+                    className={`px-4 py-2 text-xs font-medium hover:bg-gray-50 hover:text-primary transition-colors ${
+                      pathname === p.href ? 'text-primary bg-primary/10 font-bold' : 'text-gray-700'
                     }`}
                   >
                     {p.label}
@@ -136,8 +136,10 @@ export const PoppoHeader: React.FC<PoppoHeaderProps> = ({ onOpenLogin }) => {
           {/* Get Coins (Recharge Link) */}
           <Link
             href="/recharge"
-            className={`flex items-center gap-1.5 transition-colors hover:text-[#5653FE] ${
-              pathname === '/recharge' ? 'text-[#5653FE] font-bold' : ''
+            className={`flex items-center gap-1.5 px-3 py-1 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+              pathname === '/recharge'
+                ? 'bg-primary text-white font-bold shadow-xs'
+                : 'text-primary bg-primary/10 hover:bg-primary/20 font-bold'
             }`}
           >
             <span>{isUr ? 'کوائنز حاصل کریں' : 'Get Coins'}</span>
@@ -219,14 +221,14 @@ export const PoppoHeader: React.FC<PoppoHeaderProps> = ({ onOpenLogin }) => {
             <button
               type="button"
               onClick={onOpenLogin}
-              className="px-6 py-2 rounded-full bg-[#5653FE] hover:bg-[#4643E0] text-white font-bold text-xs shadow-sm hover:shadow transition-all cursor-pointer"
+              className="px-6 py-2 rounded-full bg-primary hover:bg-primaryDeep text-white font-bold text-xs shadow-xs hover:shadow-md hover:shadow-purple-500/20 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {isUr ? 'لاگ ان' : 'Log in'}
             </button>
           ) : (
             <Link
               href="/login"
-              className="px-6 py-2 rounded-full bg-[#5653FE] hover:bg-[#4643E0] text-white font-bold text-xs shadow-sm hover:shadow transition-all"
+              className="px-6 py-2 rounded-full bg-primary hover:bg-primaryDeep text-white font-bold text-xs shadow-xs hover:shadow-md hover:shadow-purple-500/20 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               {isUr ? 'لاگ ان' : 'Log in'}
             </Link>
@@ -327,10 +329,10 @@ export const PoppoHeader: React.FC<PoppoHeaderProps> = ({ onOpenLogin }) => {
           <Link
             href="/recharge"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="py-2 px-3 rounded-lg text-sm font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 flex items-center justify-between"
+            className="py-2 px-3 rounded-lg text-sm font-semibold text-primary bg-primary/10 hover:bg-primary/20 flex items-center justify-between"
           >
             <span>{isUr ? 'کوائنز حاصل کریں' : 'Get Coins (Top Up)'}</span>
-            <span className="text-[10px] bg-amber-500 text-white font-bold px-1.5 py-0.5 rounded">0% Fee</span>
+            <span className="text-[10px] bg-primary text-white font-bold px-1.5 py-0.5 rounded">0% Fee</span>
           </Link>
           <Link
             href="/download"
