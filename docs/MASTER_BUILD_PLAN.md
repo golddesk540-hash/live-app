@@ -224,3 +224,45 @@ flowchart LR
 - [ ] **Phase 1.6 & 1.7:** Initialize Next.js in `apps/web` for Marketing Website (Home, About, News, Contact, Agency).
 - [ ] **Phase 1.8:** Implement 5 policy pages with English & Urdu language toggle.
 - [ ] **Phase 1.9 & 1.10:** App store download badges, login gateway, and contact form submission handler.
+
+---
+
+## 7. Phase U: Purple UI + UX System (Sample Match · No Feature Change)
+> **Client Pack Reference:** Version 1.0 (30 November 2026) — Confidential  
+> **Rule:** Pure visual pass against the purple sample. Backend, flags, APIs, database, and feature behaviors remain strictly untouched.
+
+```mermaid
+flowchart LR
+    U0["U0: Lock Kit"] --> U1["U1: Theme Foundation"]
+    U1 --> U2["U2: Phone Shell"]
+    U2 --> U3["U3: Explore Home"]
+    U3 --> U4["U4: Party/Msg/Sq/Me"]
+    U4 --> U5["U5: Live Chrome"]
+    U5 --> U6["U6: Web Live"]
+    U6 --> U7["U7: 10-Point Proof"]
+```
+
+### Locked Purple Design Tokens
+- `bgPage`: `#F4F0FA` (lavender wash background)
+- `bgSurface`: `#FFFFFF` (cards, sheets, bottom bar)
+- `primary`: `#7B2BFF` (active tab, links, selected chips)
+- `primaryDeep`: `#5B1FD6` (pressed state)
+- `ctaGradient`: `#9B4DFF → #6A1BFF` (primary action buttons)
+- `bannerGradient`: `#B56CFF → #7B2BFF → #FF5CA8` (hero promo banner only)
+- `textPrimary`: `#1A1228` (titles on light surfaces)
+- `textSecondary`: `#6B6280` (subtitles, host lines)
+- `liveBadge`: `#FF2D55` (red LIVE pill on cards)
+- `dangerBadge`: `#FF3B30` (message count badge)
+- `searchFill`: `#EEEDF5` (rounded search field background)
+- `divider`: `#E6E0F0` (hairlines)
+
+### Phase Sequence (U0 to U7)
+- **U0 Lock the Purple Kit:** Token table signed in `docs/DESIGN_SYSTEM.md`, pink neon marked deprecated, hardcoded pink list compiled.
+- **U1 Theme Foundation (Phone + Web):** Flutter `PopoTheme` + `ThemeData` and web Tailwind/CSS tokens updated to purple values.
+- **U2 Phone Shell (Top Chrome + Bottom Bar):** Light bottom bar with purple active state; Popo Live top mark, search field on `searchFill`.
+- **U3 Explore / Live Home Composition:** Promo banner carousel, Top Hosts horizontal cards, shortcut row (`Event`, `Rank`, `Agency`, `Wallet`), portrait cards with red LIVE pill.
+- **U4 Party, Message, Square, Me:** Light purple cards, light inbox with purple unread accents, light square feed, light Me profile with purple VIP/level pills.
+- **U5 Live Viewer, Studio, PK, Gifts Chrome:** Video stage dark scrim preserved; host row, follow button, gift sheet header, PK entry, and auth screens styled in purple light chrome.
+- **U6 Web Live + Profile Panels:** DiscoveryShell, WebParty, WebMessage, WebProfile, and LiveRoomCard styled in purple accents.
+- **U7 Proof — Nothing Skipped:** 10-check side-by-side audit verifying zero feature drift, zero Kigolive marks, and 100% purple compliance.
+

@@ -1,37 +1,60 @@
-# Popo Live — 1.5 Design System Tokens & Guidelines
-
-> Visual Foundation for Mobile (Flutter), Web & Marketing (Next.js), and Admin Panel.
+# Popo Live — Design System Tokens & Guidelines
+> **Active Visual System:** Purple Light System (Sample Match · Version 1.0 — 30 November 2026)  
+> **Legacy System:** Dark Neon Pink (Deprecated for public screens)  
+> **Target Platforms:** Mobile (Flutter), Web & Marketing (Next.js), and Admin Panel.
 
 ---
 
-## 1. Color Palette
+## 1. Locked Purple Palette (Active Public Theme)
 
-Popo Live utilizes a vibrant dark-mode first palette tailored for live streaming entertainment, high-contrast badges, and sparkling gift animations.
+Under the official **Purple UI + UX Sample Match Plan**, Popo Live uses a soft lavender and violet light-mode system across all public phone and web screens:
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│  Primary: Neon Rose Pink (#FF1768)                     │
-│  Secondary / Accent: Electric Cyan (#00E5FF)           │
-│  Gold / VIP Level: Imperial Gold (#FFB800)             │
-│  Background Dark: Pitch Black / Obsidian (#0D0D12)     │
-│  Surface Card Dark: Deep Charcoal (#161622)            │
-│  Text Primary: Crisp White (#FFFFFF)                   │
-│  Text Secondary: Muted Silver (#9E9EB0)                │
+│  Background Page (Lavender Wash): #F4F0FA              │
+│  Background Surface (Cards & Sheets): #FFFFFF          │
+│  Primary (Active Tab & Links): #7B2BFF                 │
+│  Primary Deep (Pressed State): #5B1FD6                 │
+│  CTA Gradient: #9B4DFF → #6A1BFF                       │
+│  Banner Gradient: #B56CFF → #7B2BFF → #FF5CA8          │
+│  Text Primary: #1A1228                                 │
+│  Text Secondary: #6B6280                               │
+│  Live Badge (Red Pill): #FF2D55                        │
+│  Danger Badge: #FF3B30                                 │
+│  Search Field Fill: #EEEDF5                            │
+│  Divider Hairlines: #E6E0F0                            │
 └────────────────────────────────────────────────────────┘
 ```
 
-| Token | Hex Value | Usage |
+| Token | Hex Value | Usage / Implementation |
 | :--- | :--- | :--- |
-| `primary` | `#FF1768` | Main action buttons, live indicator dots, follow buttons, gift highlights |
-| `primary-hover` | `#E0125A` | Button hover and tap states |
-| `accent-cyan` | `#00E5FF` | PK Battle Blue corner, live viewer count, active party seat ring |
-| `gold-vip` | `#FFB800` | VIP badges, wealth levels, coin balances, top donor ranks |
-| `bg-dark` | `#0D0D12` | App background, video player overlay backdrop |
-| `surface-dark` | `#161622` | Navigation bars, cards, bottom sheets, dialog modals |
-| `surface-card-hover` | `#222232` | Room card hover on web, list item taps on mobile |
-| `border-subtle` | `rgba(255, 255, 255, 0.08)` | Dividers, card strokes, input borders |
-| `success-green` | `#00E676` | Online presence, recharge success, payout approved |
-| `danger-red` | `#FF3B30` | Stream termination, bans, kick actions, report buttons |
+| `bgPage` | `#F4F0FA` | App & web discovery backgrounds (soft lavender wash) |
+| `bgSurface` | `#FFFFFF` | Cards, bottom sheets, dialog modals, bottom bar |
+| `primary` | `#7B2BFF` | Active tab icon/label, text links, selected filter chips |
+| `primaryDeep` | `#5B1FD6` | Button pressed state, focused border rings |
+| `ctaGradient` | `#9B4DFF → #6A1BFF` | Explore CTA buttons, Go Live button, primary pill buttons |
+| `bannerGradient` | `#B56CFF → #7B2BFF → #FF5CA8` | Hero promotional banner carousel only |
+| `textPrimary` | `#1A1228` | High-contrast titles, headers, and usernames on light surfaces |
+| `textSecondary` | `#6B6280` | Subtitles, host status lines, timestamp microcopy |
+| `liveBadge` | `#FF2D55` | `🔴 LIVE` pill badge on cards (retains vivid red for readability) |
+| `dangerBadge` | `#FF3B30` | Unread message count badge, error indicators |
+| `searchFill` | `#EEEDF5` | Rounded search bar background fill |
+| `divider` | `#E6E0F0` | Subtle hairline dividers, card separation strokes |
+
+---
+
+## 1.1 Legacy Dark Neon System (DEPRECATED for Public Screens)
+
+> [!WARNING]
+> The legacy dark pink system (`#FF1768` on `#0D0D12`) is **deprecated** for all public discovery, navigation, profile, and inbox screens.
+> Live video streaming playback scrims may remain dark behind active video feeds, but all interactive controls, buttons, and sheets adopt the purple tokens above.
+
+| Legacy Token | Hex Value | Status |
+| :--- | :--- | :--- |
+| `legacy-primary` | `#FF1768` | **DEPRECATED** — Replaced by `#7B2BFF` & `#9B4DFF → #6A1BFF` |
+| `legacy-bg-dark` | `#0D0D12` | **DEPRECATED** for app screens — Replaced by `#F4F0FA` |
+| `legacy-surface` | `#161622` | **DEPRECATED** — Replaced by `#FFFFFF` |
+| `legacy-text` | `#FFFFFF` | **REPLACED** on light surfaces by `#1A1228` |
 
 ---
 
