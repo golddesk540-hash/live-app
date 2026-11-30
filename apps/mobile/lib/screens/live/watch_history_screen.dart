@@ -69,7 +69,7 @@ class _WatchHistoryScreenState extends State<WatchHistoryScreen> {
     // 1. Error state
     if (DesignFixtures.isError || _errorMessage != null) {
       return Scaffold(
-      key: const Key('me_watch_history_destination'),
+        key: const Key('me_watch_history_destination'),
         backgroundColor: PopoTheme.background,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
@@ -104,7 +104,7 @@ class _WatchHistoryScreenState extends State<WatchHistoryScreen> {
     // 2. Empty state
     if (DesignFixtures.isEmpty || (_rooms.isEmpty && !_isLoading)) {
       return Scaffold(
-      key: const Key('me_watch_history_destination'),
+        key: const Key('me_watch_history_destination'),
         backgroundColor: PopoTheme.background,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
@@ -166,7 +166,8 @@ class _WatchHistoryScreenState extends State<WatchHistoryScreen> {
             onPressed: _loadHistory,
           ),
           IconButton(
-            icon: const Icon(Icons.close_rounded, color: PopoTheme.textSecondary),
+            icon:
+                const Icon(Icons.close_rounded, color: PopoTheme.textSecondary),
             onPressed: () => Navigator.of(context).maybePop(),
           ),
           const SizedBox(width: 8),
@@ -306,7 +307,7 @@ class _WatchHistoryScreenState extends State<WatchHistoryScreen> {
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
                       color: room.isPkActive
-                          ? const Color(0xFFFF1A6C)
+                          ? PopoTheme.liveBadge
                           : const Color(0xCC000000),
                       borderRadius: BorderRadius.circular(6),
                     ),
@@ -426,15 +427,15 @@ class _WatchHistoryScreenState extends State<WatchHistoryScreen> {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        Icon(
+                        const Icon(
                           Icons.access_time_rounded,
                           size: 11,
                           color: PopoTheme.textSecondary,
                         ),
                         const SizedBox(width: 3),
-                        Text(
+                        const Text(
                           'Watched recently',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: PopoTheme.textSecondary,
                             fontSize: 10.5,
                           ),

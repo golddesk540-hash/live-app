@@ -120,7 +120,8 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
 
         setState(() {
           _hosts = hostsList
-              .map((h) => NearHostModel.fromJson(Map<String, dynamic>.from(h as Map)))
+              .map((h) =>
+                  NearHostModel.fromJson(Map<String, dynamic>.from(h as Map)))
               .toList();
           _callerCity = callerLoc['city'] as String?;
           _callerCountry = callerLoc['country_code'] as String?;
@@ -140,7 +141,8 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
           });
         } else {
           setState(() {
-            _errorMessage = response.errorMessage ?? 'Failed to load nearby live hosts';
+            _errorMessage =
+                response.errorMessage ?? 'Failed to load nearby live hosts';
             _isLoading = false;
           });
         }
@@ -176,7 +178,8 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
         elevation: 0,
         centerTitle: false,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white, size: 20),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              color: Colors.white, size: 20),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Row(
@@ -195,7 +198,8 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
               decoration: BoxDecoration(
                 color: PopoTheme.primary.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: PopoTheme.primary.withValues(alpha: 0.3)),
+                border:
+                    Border.all(color: PopoTheme.primary.withValues(alpha: 0.3)),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -233,7 +237,8 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
                   : Icons.grid_view_rounded,
               color: PopoTheme.cyan,
             ),
-            tooltip: _viewMode == NearViewMode.list ? 'Radar Map View' : 'List View',
+            tooltip:
+                _viewMode == NearViewMode.list ? 'Radar Map View' : 'List View',
             onPressed: () {
               setState(() {
                 _viewMode = _viewMode == NearViewMode.list
@@ -298,9 +303,8 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
       onRefresh: () => _loadNearbyHosts(isRefresh: true),
       color: PopoTheme.primary,
       backgroundColor: PopoTheme.surface,
-      child: _viewMode == NearViewMode.list
-          ? _buildListView()
-          : _buildRadarView(),
+      child:
+          _viewMode == NearViewMode.list ? _buildListView() : _buildRadarView(),
     );
   }
 
@@ -308,7 +312,8 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
   Widget _buildListView() {
     return GridView.builder(
       padding: const EdgeInsets.all(12),
-      physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+      physics:
+          const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         childAspectRatio: 0.72,
@@ -342,7 +347,8 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => Container(
                 color: const Color(0xFF1E1E2E),
-                child: const Icon(Icons.live_tv_rounded, color: Colors.white24, size: 48),
+                child: const Icon(Icons.live_tv_rounded,
+                    color: Colors.white24, size: 48),
               ),
             ),
 
@@ -370,53 +376,89 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // LIVE Indicator
+                  // LIVE Indicator (Red liveBadge)
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    key: const Key('near_host_live_badge'),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
-                      color: PopoTheme.primary,
-                      borderRadius: BorderRadius.circular(8),
+                      color: PopoTheme.liveBadge,
+                      borderRadius: BorderRadius.circular(6),
                     ),
-                    child: Row(
+                    child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.circle, color: Colors.white, size: 6),
-                        const SizedBox(width: 4),
+                        Icon(Icons.fiber_manual_record,
+                            color: Colors.white, size: 6),
+                        SizedBox(width: 4),
                         Text(
-                          '${host.viewerCount}',
-                          style: const TextStyle(
+                          'LIVE',
+                          style: TextStyle(
                             color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.5,
                           ),
                         ),
                       ],
                     ),
                   ),
 
-                  // Proximity Badge (Distance in km)
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.6),
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.white24, width: 0.5),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.location_on_rounded, color: PopoTheme.cyan, size: 10),
-                        const SizedBox(width: 2),
-                        Text(
-                          host.proximityLabel,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.w600,
-                          ),
+                  // Viewers & Proximity
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 5, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.55),
+                          borderRadius: BorderRadius.circular(6),
                         ),
-                      ],
-                    ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.remove_red_eye_rounded,
+                                color: Colors.white70, size: 10),
+                            const SizedBox(width: 3),
+                            Text(
+                              '${host.viewerCount}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 9,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 5, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.black.withOpacity(0.55),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: Colors.white24, width: 0.5),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.location_on_rounded,
+                                color: PopoTheme.cyan, size: 10),
+                            const SizedBox(width: 2),
+                            Text(
+                              host.proximityLabel,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 9,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -448,7 +490,8 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
                       const CircleAvatar(
                         radius: 9,
                         backgroundColor: PopoTheme.primary,
-                        backgroundImage: AssetImage('assets/images/default_avatar.png'),
+                        backgroundImage:
+                            AssetImage('assets/images/default_avatar.png'),
                       ),
                       const SizedBox(width: 5),
                       Expanded(
@@ -520,7 +563,9 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
                     height: 100,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: PopoTheme.primary.withValues(alpha: 0.2), width: 1.5),
+                      border: Border.all(
+                          color: PopoTheme.primary.withValues(alpha: 0.2),
+                          width: 1.5),
                     ),
                   ),
 
@@ -539,7 +584,8 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
                         ),
                       ],
                     ),
-                    child: const Icon(Icons.person_pin_circle_rounded, color: Colors.white, size: 22),
+                    child: const Icon(Icons.person_pin_circle_rounded,
+                        color: Colors.white, size: 22),
                   ),
 
                   // Nearby Streamer Avatars positioned around radar
@@ -548,8 +594,11 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
                     final host = entry.value;
 
                     // Compute radial placement based on distance
-                    final angle = (idx * (2 * math.pi / math.min(_hosts.length, 8))) - (math.pi / 2);
-                    final radiusRatio = (host.distanceKm / 50.0).clamp(0.25, 0.95);
+                    final angle =
+                        (idx * (2 * math.pi / math.min(_hosts.length, 8))) -
+                            (math.pi / 2);
+                    final radiusRatio =
+                        (host.distanceKm / 50.0).clamp(0.25, 0.95);
                     final radialDist = radiusRatio * 140;
 
                     final dx = radialDist * math.cos(angle);
@@ -567,17 +616,20 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
                               decoration: BoxDecoration(
                                 color: PopoTheme.primary,
                                 shape: BoxShape.circle,
-                                border: Border.all(color: Colors.white, width: 1.5),
+                                border:
+                                    Border.all(color: Colors.white, width: 1.5),
                               ),
                               child: const CircleAvatar(
                                 radius: 14,
                                 backgroundColor: PopoTheme.surface,
-                                backgroundImage: AssetImage('assets/images/default_avatar.png'),
+                                backgroundImage: AssetImage(
+                                    'assets/images/default_avatar.png'),
                               ),
                             ),
                             const SizedBox(height: 2),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 4, vertical: 1),
                               decoration: BoxDecoration(
                                 color: Colors.black87,
                                 borderRadius: BorderRadius.circular(4),
@@ -654,21 +706,28 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
             const Text(
               'Near discovery requires approximate location permission to find live creators and events near you. Exact GPS coordinates are never broadcast or shared.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Color(0xFF9E9EA7), fontSize: 13, height: 1.4),
+              style: TextStyle(
+                  color: Color(0xFF9E9EA7), fontSize: 13, height: 1.4),
             ),
             const SizedBox(height: 24),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: PopoTheme.primary,
-                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
               ),
               onPressed: _isPermanentlyDenied
-                  ? () => LocationConsentService.instance.requestLocationPermission(context)
+                  ? () => LocationConsentService.instance
+                      .requestLocationPermission(context)
                   : _requestPermission,
               child: Text(
-                _isPermanentlyDenied ? 'Open Device Settings' : 'Allow Location Access',
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                _isPermanentlyDenied
+                    ? 'Open Device Settings'
+                    : 'Allow Location Access',
+                style: const TextStyle(
+                    color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ),
           ],
@@ -712,19 +771,23 @@ class _NearDiscoveryScreenState extends State<NearDiscoveryScreen> {
             const Text(
               'Turn on location consent to discover live streamers and friends in your region. You can revoke consent at any time.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Color(0xFF9E9EA7), fontSize: 13, height: 1.4),
+              style: TextStyle(
+                  color: Color(0xFF9E9EA7), fontSize: 13, height: 1.4),
             ),
             const SizedBox(height: 24),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: PopoTheme.primary,
-                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
               ),
               onPressed: _requestPermission,
               child: const Text(
                 'Turn On Near Discovery',
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                style:
+                    TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ),
           ],

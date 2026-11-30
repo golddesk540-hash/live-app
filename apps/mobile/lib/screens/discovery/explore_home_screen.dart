@@ -757,41 +757,45 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
               ),
             ),
 
-            // Top Badges: Red LIVE badge
-            Positioned(
-              top: 6,
-              left: 6,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(
-                  color: PopoTheme.liveBadge,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.fiber_manual_record,
-                        color: Colors.white, size: 6),
-                    SizedBox(width: 3),
-                    Text(
-                      'LIVE',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 8,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0.5,
+            // Top Badges: Red LIVE badge (rendered only if host is live)
+            if (room.isLive)
+              Positioned(
+                top: 6,
+                left: 6,
+                child: Container(
+                  key: const Key('top_host_live_badge'),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: PopoTheme.liveBadge,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.fiber_manual_record,
+                          color: Colors.white, size: 6),
+                      SizedBox(width: 3),
+                      Text(
+                        'LIVE',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 8,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.5,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
 
             // Top Right: Viewer Count
             Positioned(
               top: 6,
               right: 6,
               child: Container(
+                key: const Key('top_host_viewer_badge'),
                 padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                 decoration: BoxDecoration(
                   color: Colors.black45,
@@ -804,7 +808,9 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
                         color: Colors.white, size: 9),
                     const SizedBox(width: 3),
                     Text(
-                      '${room.viewerCount}',
+                      room.viewerCount >= 1000
+                          ? '${(room.viewerCount / 1000).toStringAsFixed(1)}k'
+                          : '${room.viewerCount}',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 8,
@@ -1535,7 +1541,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFFF1768), Color(0xFF8B5CF6)],
+                      colors: [PopoTheme.liveBadge, PopoTheme.primaryDeep],
                     ),
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [

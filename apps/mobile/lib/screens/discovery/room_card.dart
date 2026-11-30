@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../api/api_config.dart';
 import '../../theme/popo_theme.dart';
 import '../../models/models.dart';
 import '../../design/design_fixtures.dart';
@@ -37,9 +38,14 @@ class RoomCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final effectiveCardKey = Key(
+      'room_card_${room.roomId.isNotEmpty ? room.roomId : (room.id.isNotEmpty ? room.id : 'room')}',
+    );
+
     return AspectRatio(
       aspectRatio: 3 / 4,
       child: GestureDetector(
+        key: effectiveCardKey,
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
@@ -48,7 +54,7 @@ class RoomCard extends StatelessWidget {
             border: Border.all(color: PopoTheme.borderSubtle, width: 1.0),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.35),
+                color: PopoTheme.primary.withOpacity(0.08),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -92,14 +98,13 @@ class RoomCard extends StatelessWidget {
                       children: [
                         if (room.isLive)
                           Container(
+                            key: const Key('room_card_live_badge'),
                             padding: const EdgeInsets.symmetric(
                               horizontal: 7,
                               vertical: 3,
                             ),
                             decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFFFF1768), Color(0xFFFF5252)],
-                              ),
+                              color: PopoTheme.liveBadge,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Row(
@@ -129,14 +134,13 @@ class RoomCard extends StatelessWidget {
                         if (room.isPk) ...[
                           const SizedBox(width: 4),
                           Container(
+                            key: const Key('room_card_pk_badge'),
                             padding: const EdgeInsets.symmetric(
                               horizontal: 6,
                               vertical: 3,
                             ),
                             decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFF8B5CF6), Color(0xFFEC4899)],
-                              ),
+                              gradient: PopoTheme.primaryGradient,
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: const Text(
@@ -154,6 +158,7 @@ class RoomCard extends StatelessWidget {
 
                     // Viewer Count Badge
                     Container(
+                      key: const Key('room_card_viewer_badge'),
                       padding: const EdgeInsets.symmetric(
                         horizontal: 7,
                         vertical: 3,
@@ -196,7 +201,8 @@ class RoomCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     // Category pill
-                    if (room.category.isNotEmpty) ...[
+                    if (room.category.isNotEmpty &&
+                        room.category.toLowerCase() != 'live') ...[
                       Container(
                         margin: const EdgeInsets.only(bottom: 4),
                         padding: const EdgeInsets.symmetric(
@@ -207,7 +213,7 @@ class RoomCard extends StatelessWidget {
                           color: Colors.black.withOpacity(0.6),
                           borderRadius: BorderRadius.circular(4),
                           border: Border.all(
-                            color: PopoTheme.cyan.withOpacity(0.4),
+                            color: PopoTheme.primary.withOpacity(0.4),
                             width: 0.5,
                           ),
                         ),
@@ -225,6 +231,7 @@ class RoomCard extends StatelessWidget {
                     // Title
                     Text(
                       room.title,
+                      key: const Key('room_card_title'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -259,6 +266,7 @@ class RoomCard extends StatelessWidget {
                               Flexible(
                                 child: Text(
                                   room.host.nickname,
+                                  key: const Key('room_card_host_nickname'),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
@@ -304,7 +312,7 @@ class RoomCard extends StatelessWidget {
         (coverUrl.startsWith('http') || coverUrl.startsWith('/'))) {
       final effectiveUrl = coverUrl.startsWith('http')
           ? coverUrl
-          : 'https://kigolive.com$coverUrl';
+          : '${ApiConfig.baseUrl}$coverUrl';
       return Image.network(
         effectiveUrl,
         fit: BoxFit.cover,
@@ -343,11 +351,15 @@ class RoomCard extends StatelessWidget {
         avatarUrl.isNotEmpty &&
         !avatarUrl.contains('default.png') &&
         avatarUrl.startsWith('http')) {
-      return CircleAvatar(radius: 11, backgroundImage: NetworkImage(avatarUrl));
+      return CircleAvatar(
+        radius: 11,
+        backgroundImage: NetworkImage(avatarUrl),
+        backgroundColor: PopoTheme.surface,
+      );
     }
     return CircleAvatar(
       radius: 11,
-      backgroundColor: PopoTheme.primary.withOpacity(0.3),
+      backgroundColor: PopoTheme.primary.withOpacity(0.18),
       child: Text(
         initials,
         style: const TextStyle(
