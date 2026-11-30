@@ -33,7 +33,7 @@ class WalletScreen extends StatefulWidget {
   final String initialTab;
 
   const WalletScreen({
-    Key? key,
+    super.key,
     this.userId = 'user_wallet_demo_701',
     this.apiBaseUrl = 'http://localhost:3000',
     this.authToken,
@@ -41,7 +41,7 @@ class WalletScreen extends StatefulWidget {
     this.onTopupPressed,
     this.onBack,
     this.initialTab = 'coins',
-  }) : super(key: key);
+  });
 
   @override
   State<WalletScreen> createState() => _WalletScreenState();
@@ -191,9 +191,7 @@ class _WalletScreenState extends State<WalletScreen> {
                   headers: _buildHeaders())
               .timeout(const Duration(seconds: 12)),
           http
-              .get(
-                  Uri.parse(
-                      '${widget.apiBaseUrl}/api/economy/coins/packages'),
+              .get(Uri.parse('${widget.apiBaseUrl}/api/economy/coins/packages'),
                   headers: _buildHeaders())
               .timeout(const Duration(seconds: 12)),
         ]);
@@ -206,24 +204,38 @@ class _WalletScreenState extends State<WalletScreen> {
             jsonDecode(responses[2].body) as Map<String, dynamic>;
         final pointsHistData =
             jsonDecode(responses[3].body) as Map<String, dynamic>;
-        final pkgData =
-            jsonDecode(responses[4].body) as Map<String, dynamic>;
+        final pkgData = jsonDecode(responses[4].body) as Map<String, dynamic>;
 
         if (responses[0].statusCode != 200 || coinBalData['success'] != true) {
-          throw Exception(coinBalData['error'] ?? 'Failed to load coin balance');
+          throw Exception(
+              coinBalData['error'] ?? 'Failed to load coin balance');
         }
-        if (responses[1].statusCode != 200 || pointsBalData['success'] != true) {
-          throw Exception(pointsBalData['error'] ?? 'Failed to load points balance');
+        if (responses[1].statusCode != 200 ||
+            pointsBalData['success'] != true) {
+          throw Exception(
+              pointsBalData['error'] ?? 'Failed to load points balance');
         }
 
         final rawPkgs = (pkgData['packages'] as List?) ?? [];
         final parsedPkgs = rawPkgs.map((p) {
           final map = p as Map<String, dynamic>;
-          final totalCoins = (map['totalCoins'] ?? map['total_coins'] ?? map['coins'] ?? map['baseCoins'] ?? 0) as num;
-          final bonusCoins = (map['bonusCoins'] ?? map['bonus_coins'] ?? 0) as num;
-          final priceAmount = (map['priceAmount'] ?? map['price_amount'] ?? map['price'] ?? 0.0) as num;
+          final totalCoins = (map['totalCoins'] ??
+              map['total_coins'] ??
+              map['coins'] ??
+              map['baseCoins'] ??
+              0) as num;
+          final bonusCoins =
+              (map['bonusCoins'] ?? map['bonus_coins'] ?? 0) as num;
+          final priceAmount = (map['priceAmount'] ??
+              map['price_amount'] ??
+              map['price'] ??
+              0.0) as num;
           final priceDouble = priceAmount.toDouble();
-          final badge = (map['badgeText'] ?? map['badge_text'] ?? (map['isPopular'] == true ? 'POPULAR' : ''))?.toString() ?? '';
+          final badge = (map['badgeText'] ??
+                      map['badge_text'] ??
+                      (map['isPopular'] == true ? 'POPULAR' : ''))
+                  ?.toString() ??
+              '';
           return FixtureCoinPackage(
             id: (map['packageId'] ?? map['id'] ?? '').toString(),
             coins: totalCoins.toInt(),
@@ -1178,385 +1190,393 @@ class _WalletScreenState extends State<WalletScreen> {
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: Colors.white.withOpacity(0.08)),
       ),
-      child: Column(
-        children: [
-          ListTile(
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => PurchaseHistoryScreen(
-                    userId: widget.userId,
-                    authToken: widget.authToken,
-                    isSandbox: widget.previewDemo,
+      child: Material(
+        color: Colors.transparent,
+        child: Column(
+          children: [
+            ListTile(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => PurchaseHistoryScreen(
+                      userId: widget.userId,
+                      authToken: widget.authToken,
+                      isSandbox: widget.previewDemo,
+                    ),
                   ),
-                ),
-              );
-            },
-            leading: Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                  color: _neonPink.withOpacity(0.14), shape: BoxShape.circle),
-              child: const Icon(Icons.receipt_long_rounded,
-                  color: _neonPink, size: 19),
+                );
+              },
+              leading: Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                    color: _neonPink.withOpacity(0.14), shape: BoxShape.circle),
+                child: const Icon(Icons.receipt_long_rounded,
+                    color: _neonPink, size: 19),
+              ),
+              title: Text(
+                _isUrdu ? 'خریداری کے آرڈرز' : 'Purchase Orders',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16),
+              ),
+              subtitle: Text(
+                _isUrdu
+                    ? 'گوگل پلے اور ایپل پیکیج آرڈرز'
+                    : 'In-App Purchase & Top-up Orders',
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded,
+                  color: Colors.white54),
             ),
-            title: Text(
-              _isUrdu ? 'خریداری کے آرڈرز' : 'Purchase Orders',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16),
-            ),
-            subtitle: Text(
-              _isUrdu
-                  ? 'گوگل پلے اور ایپل پیکیج آرڈرز'
-                  : 'In-App Purchase & Top-up Orders',
-              style: const TextStyle(color: Colors.white54, fontSize: 11),
-            ),
-            trailing:
-                const Icon(Icons.chevron_right_rounded, color: Colors.white54),
-          ),
-          Divider(
-              color: Colors.white.withOpacity(0.08),
-              height: 1,
-              indent: 16,
-              endIndent: 16),
-          ListTile(
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => TransactionHistoryScreen(
-                    userId: widget.userId,
-                    authToken: widget.authToken,
-                    isSandbox: widget.previewDemo,
+            Divider(
+                color: Colors.white.withOpacity(0.08),
+                height: 1,
+                indent: 16,
+                endIndent: 16),
+            ListTile(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => TransactionHistoryScreen(
+                      userId: widget.userId,
+                      authToken: widget.authToken,
+                      isSandbox: widget.previewDemo,
+                    ),
                   ),
-                ),
-              );
-            },
-            leading: Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                  color: _goldAccent.withOpacity(0.14), shape: BoxShape.circle),
-              child: const Icon(Icons.monetization_on_rounded,
-                  color: _goldAccent, size: 19),
+                );
+              },
+              leading: Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                    color: _goldAccent.withOpacity(0.14),
+                    shape: BoxShape.circle),
+                child: const Icon(Icons.monetization_on_rounded,
+                    color: _goldAccent, size: 19),
+              ),
+              title: Text(
+                _isUrdu ? 'کوائنز کی تفصیلی تاریخ' : 'Coin Transactions',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16),
+              ),
+              subtitle: Text(
+                _isUrdu
+                    ? 'ٹاپ اپ، گفٹ کٹوتی اور ریورس'
+                    : 'Top-ups, gift deductions & reversals',
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded,
+                  color: Colors.white54),
             ),
-            title: Text(
-              _isUrdu ? 'کوائنز کی تفصیلی تاریخ' : 'Coin Transactions',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16),
+            Divider(
+                color: Colors.white.withOpacity(0.08),
+                height: 1,
+                indent: 16,
+                endIndent: 16),
+            ListTile(
+              onTap: _openPointsHistory,
+              leading: Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                    color: _blueAccent.withOpacity(0.14),
+                    shape: BoxShape.circle),
+                child: const Icon(Icons.star_rounded,
+                    color: _blueAccent, size: 20),
+              ),
+              title: Text(
+                _isUrdu ? 'پوائنٹس کی تاریخ' : 'Points History',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16),
+              ),
+              subtitle: Text(
+                _isUrdu
+                    ? 'ہوسٹ کی 70% گفٹ کمائی'
+                    : 'Host 70% gift earnings & reversals',
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded,
+                  color: Colors.white54),
             ),
-            subtitle: Text(
-              _isUrdu
-                  ? 'ٹاپ اپ، گفٹ کٹوتی اور ریورس'
-                  : 'Top-ups, gift deductions & reversals',
-              style: const TextStyle(color: Colors.white54, fontSize: 11),
-            ),
-            trailing:
-                const Icon(Icons.chevron_right_rounded, color: Colors.white54),
-          ),
-          Divider(
-              color: Colors.white.withOpacity(0.08),
-              height: 1,
-              indent: 16,
-              endIndent: 16),
-          ListTile(
-            onTap: _openPointsHistory,
-            leading: Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                  color: _blueAccent.withOpacity(0.14), shape: BoxShape.circle),
-              child:
-                  const Icon(Icons.star_rounded, color: _blueAccent, size: 20),
-            ),
-            title: Text(
-              _isUrdu ? 'پوائنٹس کی تاریخ' : 'Points History',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16),
-            ),
-            subtitle: Text(
-              _isUrdu
-                  ? 'ہوسٹ کی 70% گفٹ کمائی'
-                  : 'Host 70% gift earnings & reversals',
-              style: const TextStyle(color: Colors.white54, fontSize: 11),
-            ),
-            trailing:
-                const Icon(Icons.chevron_right_rounded, color: Colors.white54),
-          ),
-          Divider(
-              color: Colors.white.withOpacity(0.08),
-              height: 1,
-              indent: 16,
-              endIndent: 16),
-          ListTile(
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => HostEarningsScreen(
-                    hostUserId: widget.userId,
-                    apiBaseUrl: widget.apiBaseUrl,
-                    authToken: widget.authToken,
-                    previewDemo: widget.previewDemo,
-                    initialUrdu: _isUrdu,
+            Divider(
+                color: Colors.white.withOpacity(0.08),
+                height: 1,
+                indent: 16,
+                endIndent: 16),
+            ListTile(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => HostEarningsScreen(
+                      hostUserId: widget.userId,
+                      apiBaseUrl: widget.apiBaseUrl,
+                      authToken: widget.authToken,
+                      previewDemo: widget.previewDemo,
+                      initialUrdu: _isUrdu,
+                    ),
                   ),
-                ),
-              );
-            },
-            leading: Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                  color: _neonPink.withOpacity(0.16), shape: BoxShape.circle),
-              child: const Icon(Icons.pie_chart_rounded,
-                  color: _neonPink, size: 20),
+                );
+              },
+              leading: Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                    color: _neonPink.withOpacity(0.16), shape: BoxShape.circle),
+                child: const Icon(Icons.pie_chart_rounded,
+                    color: _neonPink, size: 20),
+              ),
+              title: Text(
+                _isUrdu ? 'ہوسٹ کمائی ڈیش بورڈ' : 'Host Earnings (70% Share)',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16),
+              ),
+              subtitle: Text(
+                _isUrdu
+                    ? 'یومیہ/ہفتہ وار/ماہانہ پوائنٹس اور 30% پلیٹ فارم شیئر'
+                    : 'Daily/weekly/monthly stats & 70/30 split',
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded,
+                  color: Colors.white54),
             ),
-            title: Text(
-              _isUrdu ? 'ہوسٹ کمائی ڈیش بورڈ' : 'Host Earnings (70% Share)',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16),
-            ),
-            subtitle: Text(
-              _isUrdu
-                  ? 'یومیہ/ہفتہ وار/ماہانہ پوائنٹس اور 30% پلیٹ فارم شیئر'
-                  : 'Daily/weekly/monthly stats & 70/30 split',
-              style: const TextStyle(color: Colors.white54, fontSize: 11),
-            ),
-            trailing:
-                const Icon(Icons.chevron_right_rounded, color: Colors.white54),
-          ),
-          Divider(
-              color: Colors.white.withOpacity(0.08),
-              height: 1,
-              indent: 16,
-              endIndent: 16),
-          ListTile(
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => VipMembershipScreen(
-                    apiBaseUrl: widget.apiBaseUrl,
-                    userId: widget.userId,
-                    headers: widget.authToken != null
-                        ? {'Authorization': 'Bearer ${widget.authToken}'}
-                        : null,
-                    previewDemo: widget.previewDemo,
-                    initialUrdu: _isUrdu,
+            Divider(
+                color: Colors.white.withOpacity(0.08),
+                height: 1,
+                indent: 16,
+                endIndent: 16),
+            ListTile(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => VipMembershipScreen(
+                      apiBaseUrl: widget.apiBaseUrl,
+                      userId: widget.userId,
+                      headers: widget.authToken != null
+                          ? {'Authorization': 'Bearer ${widget.authToken}'}
+                          : null,
+                      previewDemo: widget.previewDemo,
+                      initialUrdu: _isUrdu,
+                    ),
                   ),
-                ),
-              );
-            },
-            leading: Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                  color: _goldAccent.withOpacity(0.16), shape: BoxShape.circle),
-              child: const Icon(Icons.workspace_premium_rounded,
-                  color: _goldAccent, size: 20),
+                );
+              },
+              leading: Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                    color: _goldAccent.withOpacity(0.16),
+                    shape: BoxShape.circle),
+                child: const Icon(Icons.workspace_premium_rounded,
+                    color: _goldAccent, size: 20),
+              ),
+              title: Text(
+                _isUrdu ? 'وی آئی پی رکنیت (7.7)' : 'VIP Membership & Benefits',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16),
+              ),
+              subtitle: Text(
+                _isUrdu
+                    ? 'وی آئی پی بیج، فریم اور شاہی آمد'
+                    : 'VIP Crown Badge, Frame & Entrances',
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded,
+                  color: Colors.white54),
             ),
-            title: Text(
-              _isUrdu ? 'وی آئی پی رکنیت (7.7)' : 'VIP Membership & Benefits',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16),
-            ),
-            subtitle: Text(
-              _isUrdu
-                  ? 'وی آئی پی بیج، فریم اور شاہی آمد'
-                  : 'VIP Crown Badge, Frame & Entrances',
-              style: const TextStyle(color: Colors.white54, fontSize: 11),
-            ),
-            trailing:
-                const Icon(Icons.chevron_right_rounded, color: Colors.white54),
-          ),
-          Divider(
-              color: Colors.white.withOpacity(0.08),
-              height: 1,
-              indent: 16,
-              endIndent: 16),
-          ListTile(
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => RecognitionScreen(
-                    apiBaseUrl: widget.apiBaseUrl,
-                    userId: widget.userId,
-                    headers: widget.authToken != null
-                        ? {'Authorization': 'Bearer ${widget.authToken}'}
-                        : null,
-                    previewDemo: widget.previewDemo,
-                    initialUrdu: _isUrdu,
+            Divider(
+                color: Colors.white.withOpacity(0.08),
+                height: 1,
+                indent: 16,
+                endIndent: 16),
+            ListTile(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => RecognitionScreen(
+                      apiBaseUrl: widget.apiBaseUrl,
+                      userId: widget.userId,
+                      headers: widget.authToken != null
+                          ? {'Authorization': 'Bearer ${widget.authToken}'}
+                          : null,
+                      previewDemo: widget.previewDemo,
+                      initialUrdu: _isUrdu,
+                    ),
                   ),
-                ),
-              );
-            },
-            leading: Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                  color: _neonPink.withOpacity(0.16), shape: BoxShape.circle),
-              child: const Icon(Icons.military_tech_rounded,
-                  color: _neonPink, size: 20),
+                );
+              },
+              leading: Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                    color: _neonPink.withOpacity(0.16), shape: BoxShape.circle),
+                child: const Icon(Icons.military_tech_rounded,
+                    color: _neonPink, size: 20),
+              ),
+              title: Text(
+                _isUrdu
+                    ? 'دولت، شائننگ اور اعزاز (7.8)'
+                    : 'Wealth, Shining & Honor',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16),
+              ),
+              subtitle: Text(
+                _isUrdu
+                    ? 'تین الگ درجات، پنکھ اور لیڈر بورڈ'
+                    : 'Separate Levels, Wings & Rankings',
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded,
+                  color: Colors.white54),
             ),
-            title: Text(
-              _isUrdu
-                  ? 'دولت، شائننگ اور اعزاز (7.8)'
-                  : 'Wealth, Shining & Honor',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16),
-            ),
-            subtitle: Text(
-              _isUrdu
-                  ? 'تین الگ درجات، پنکھ اور لیڈر بورڈ'
-                  : 'Separate Levels, Wings & Rankings',
-              style: const TextStyle(color: Colors.white54, fontSize: 11),
-            ),
-            trailing:
-                const Icon(Icons.chevron_right_rounded, color: Colors.white54),
-          ),
-          Divider(
-              color: Colors.white.withOpacity(0.08),
-              height: 1,
-              indent: 16,
-              endIndent: 16),
-          ListTile(
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => StoreScreen(
-                    apiBaseUrl: widget.apiBaseUrl,
-                    userId: widget.userId,
-                    headers: widget.authToken != null
-                        ? {'Authorization': 'Bearer ${widget.authToken}'}
-                        : null,
-                    previewDemo: widget.previewDemo,
-                    initialUrdu: _isUrdu,
+            Divider(
+                color: Colors.white.withOpacity(0.08),
+                height: 1,
+                indent: 16,
+                endIndent: 16),
+            ListTile(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => StoreScreen(
+                      apiBaseUrl: widget.apiBaseUrl,
+                      userId: widget.userId,
+                      headers: widget.authToken != null
+                          ? {'Authorization': 'Bearer ${widget.authToken}'}
+                          : null,
+                      previewDemo: widget.previewDemo,
+                      initialUrdu: _isUrdu,
+                    ),
                   ),
-                ),
-              );
-            },
-            leading: Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                  color: _neonPink.withOpacity(0.16), shape: BoxShape.circle),
-              child: const Icon(Icons.storefront_rounded,
-                  color: _neonPink, size: 20),
+                );
+              },
+              leading: Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                    color: _neonPink.withOpacity(0.16), shape: BoxShape.circle),
+                child: const Icon(Icons.storefront_rounded,
+                    color: _neonPink, size: 20),
+              ),
+              title: Text(
+                _isUrdu
+                    ? 'ورچوئل اسٹور اور انوینٹری (7.9)'
+                    : 'Virtual Store & Inventory',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16),
+              ),
+              subtitle: Text(
+                _isUrdu
+                    ? 'فریمز، چیٹ ببلز، انٹری ایفیکٹس اور تھیمز'
+                    : 'Frames, Chat Bubbles, Entrances & Themes',
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded,
+                  color: Colors.white54),
             ),
-            title: Text(
-              _isUrdu
-                  ? 'ورچوئل اسٹور اور انوینٹری (7.9)'
-                  : 'Virtual Store & Inventory',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16),
-            ),
-            subtitle: Text(
-              _isUrdu
-                  ? 'فریمز، چیٹ ببلز، انٹری ایفیکٹس اور تھیمز'
-                  : 'Frames, Chat Bubbles, Entrances & Themes',
-              style: const TextStyle(color: Colors.white54, fontSize: 11),
-            ),
-            trailing:
-                const Icon(Icons.chevron_right_rounded, color: Colors.white54),
-          ),
-          Divider(
-              color: Colors.white.withOpacity(0.08),
-              height: 1,
-              indent: 16,
-              endIndent: 16),
-          ListTile(
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => ReceiptsFinanceScreen(
-                    apiBaseUrl: widget.apiBaseUrl,
-                    userId: widget.userId,
-                    headers: widget.authToken != null
-                        ? {'Authorization': 'Bearer ${widget.authToken}'}
-                        : null,
-                    previewDemo: widget.previewDemo,
-                    initialUrdu: _isUrdu,
+            Divider(
+                color: Colors.white.withOpacity(0.08),
+                height: 1,
+                indent: 16,
+                endIndent: 16),
+            ListTile(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => ReceiptsFinanceScreen(
+                      apiBaseUrl: widget.apiBaseUrl,
+                      userId: widget.userId,
+                      headers: widget.authToken != null
+                          ? {'Authorization': 'Bearer ${widget.authToken}'}
+                          : null,
+                      previewDemo: widget.previewDemo,
+                      initialUrdu: _isUrdu,
+                    ),
                   ),
-                ),
-              );
-            },
-            leading: Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                  color: const Color(0xFF10B981).withOpacity(0.16),
-                  shape: BoxShape.circle),
-              child: const Icon(Icons.receipt_long_rounded,
-                  color: Color(0xFF34D399), size: 20),
+                );
+              },
+              leading: Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                    color: const Color(0xFF10B981).withOpacity(0.16),
+                    shape: BoxShape.circle),
+                child: const Icon(Icons.receipt_long_rounded,
+                    color: Color(0xFF34D399), size: 20),
+              ),
+              title: Text(
+                _isUrdu ? 'رسیدیں اور مالیات (7.10)' : 'Receipts & Finance',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16),
+              ),
+              subtitle: Text(
+                _isUrdu
+                    ? 'مستند رسیدیں اور ٹرانزیکشن ہسٹری'
+                    : 'Official Receipts & Financial Records',
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded,
+                  color: Colors.white54),
             ),
-            title: Text(
-              _isUrdu ? 'رسیدیں اور مالیات (7.10)' : 'Receipts & Finance',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16),
-            ),
-            subtitle: Text(
-              _isUrdu
-                  ? 'مستند رسیدیں اور ٹرانزیکشن ہسٹری'
-                  : 'Official Receipts & Financial Records',
-              style: const TextStyle(color: Colors.white54, fontSize: 11),
-            ),
-            trailing:
-                const Icon(Icons.chevron_right_rounded, color: Colors.white54),
-          ),
-          Divider(
-              color: Colors.white.withOpacity(0.08),
-              height: 1,
-              indent: 16,
-              endIndent: 16),
-          ListTile(
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => FinancialTransactionsScreen(
-                    apiBaseUrl: widget.apiBaseUrl,
+            Divider(
+                color: Colors.white.withOpacity(0.08),
+                height: 1,
+                indent: 16,
+                endIndent: 16),
+            ListTile(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => FinancialTransactionsScreen(
+                      apiBaseUrl: widget.apiBaseUrl,
+                    ),
                   ),
-                ),
-              );
-            },
-            leading: Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                  color: const Color(0xFF7C4DFF).withOpacity(0.16),
-                  shape: BoxShape.circle),
-              child: const Icon(Icons.account_balance_wallet_rounded,
-                  color: Color(0xFF7C4DFF), size: 20),
+                );
+              },
+              leading: Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                    color: const Color(0xFF7C4DFF).withOpacity(0.16),
+                    shape: BoxShape.circle),
+                child: const Icon(Icons.account_balance_wallet_rounded,
+                    color: Color(0xFF7C4DFF), size: 20),
+              ),
+              title: Text(
+                _isUrdu
+                    ? 'مالیاتی لیجر اور رسیدیں'
+                    : 'Financial Ledger & Audit',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16),
+              ),
+              subtitle: Text(
+                _isUrdu
+                    ? 'تمام ٹاپ اپ، وی آئی پی، گفٹس اور ریفنڈز کی جانچ'
+                    : 'Top-ups, VIP, Gifts, Refunds & Reconciliation',
+                style: const TextStyle(color: Colors.white54, fontSize: 11),
+              ),
+              trailing: const Icon(Icons.chevron_right_rounded,
+                  color: Colors.white54),
             ),
-            title: Text(
-              _isUrdu ? 'مالیاتی لیجر اور رسیدیں' : 'Financial Ledger & Audit',
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16),
-            ),
-            subtitle: Text(
-              _isUrdu
-                  ? 'تمام ٹاپ اپ، وی آئی پی، گفٹس اور ریفنڈز کی جانچ'
-                  : 'Top-ups, VIP, Gifts, Refunds & Reconciliation',
-              style: const TextStyle(color: Colors.white54, fontSize: 11),
-            ),
-            trailing:
-                const Icon(Icons.chevron_right_rounded, color: Colors.white54),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

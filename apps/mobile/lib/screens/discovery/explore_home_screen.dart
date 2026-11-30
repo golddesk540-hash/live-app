@@ -17,6 +17,10 @@ import '../recognition/recognition_screen.dart';
 import '../live/go_live_gate_screen.dart';
 import '../live/viewer_room_screen.dart';
 import 'near_discovery_screen.dart';
+import 'banners_carousel.dart';
+import '../event_leaderboard/event_leaderboard_screen.dart';
+import '../agency_management/agency_management_screen.dart';
+import '../wallet/wallet_screen.dart';
 import '../../widgets/popo_top_header.dart';
 import '../notifications/notifications_screen.dart';
 import '../gifts/gift_catalogue_screen.dart';
@@ -222,6 +226,28 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
   void _openGiftCatalogue() {
     Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => const GiftCatalogueScreen()),
+    );
+  }
+
+  void _openEvent() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const EventLeaderboardScreen()),
+    );
+  }
+
+  void _openRank() {
+    RankingsBottomSheet.show(context);
+  }
+
+  void _openAgency() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const AgencyManagementScreen()),
+    );
+  }
+
+  void _openWallet() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const WalletScreen()),
     );
   }
 
@@ -515,6 +541,319 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
   }
 
   // ==========================================
+  // SHORTCUT ICON ROW (U3 PROMPT 1)
+  // ==========================================
+  Widget _buildShortcutRow() {
+    final shortcuts = [
+      {
+        'key': 'shortcut_event',
+        'icon': Icons.emoji_events_rounded,
+        'label': 'Event',
+        'color': PopoTheme.gold,
+        'onTap': _openEvent,
+      },
+      {
+        'key': 'shortcut_rank',
+        'icon': Icons.leaderboard_rounded,
+        'label': 'Rank',
+        'color': PopoTheme.primary,
+        'onTap': _openRank,
+      },
+      {
+        'key': 'shortcut_agency',
+        'icon': Icons.business_center_rounded,
+        'label': 'Agency',
+        'color': PopoTheme.cyan,
+        'onTap': _openAgency,
+      },
+      {
+        'key': 'shortcut_wallet',
+        'icon': Icons.account_balance_wallet_rounded,
+        'label': 'Wallet',
+        'color': const Color(0xFFFF5252),
+        'onTap': _openWallet,
+      },
+    ];
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+      decoration: BoxDecoration(
+        color: PopoTheme.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: PopoTheme.borderSubtle, width: 1.0),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 10,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: shortcuts.map((item) {
+          final onTap = item['onTap'] as VoidCallback;
+          final color = item['color'] as Color;
+
+          return InkWell(
+            key: Key(item['key'] as String),
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(12),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: color.withOpacity(0.12),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: color.withOpacity(0.25),
+                        width: 1.0,
+                      ),
+                    ),
+                    child: Icon(
+                      item['icon'] as IconData,
+                      color: color,
+                      size: 22,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    item['label'] as String,
+                    style: const TextStyle(
+                      color: PopoTheme.textPrimary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  // ==========================================
+  // TOP HOSTS SECTION (U3 PROMPT 1)
+  // ==========================================
+  Widget _buildTopHostsSection(List<FixtureLiveRoom> rooms) {
+    final effectiveRooms = rooms.isNotEmpty ? rooms : DesignFixtures.liveRooms;
+    if (effectiveRooms.isEmpty) return const SizedBox.shrink();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+          child: Row(
+            children: [
+              Container(
+                width: 4,
+                height: 16,
+                decoration: BoxDecoration(
+                  color: PopoTheme.primary,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                'Top Hosts',
+                key: Key('top_hosts_section_title'),
+                style: TextStyle(
+                  color: PopoTheme.textPrimary,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 0.2,
+                ),
+              ),
+              const Spacer(),
+              Text(
+                '${effectiveRooms.length} Active',
+                style: const TextStyle(
+                  color: PopoTheme.textSecondary,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: 155,
+          child: ListView.separated(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            itemCount: effectiveRooms.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 10),
+            itemBuilder: (context, index) {
+              final room = effectiveRooms[index];
+              return _buildTopHostCard(room, index + 1);
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildTopHostCard(FixtureLiveRoom room, int rank) {
+    return GestureDetector(
+      key: Key('top_host_card_${room.id}'),
+      onTap: () => _openLiveViewer(room),
+      child: Container(
+        width: 110,
+        decoration: BoxDecoration(
+          color: PopoTheme.surface,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: PopoTheme.borderSubtle, width: 1.0),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.06),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            // Cover Image
+            if (room.coverUrl.isNotEmpty)
+              Image.network(
+                room.coverUrl,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Container(
+                  color: PopoTheme.searchFill,
+                  child: const Center(
+                    child: Icon(Icons.person_rounded,
+                        color: PopoTheme.textSecondary, size: 36),
+                  ),
+                ),
+              )
+            else
+              Container(color: PopoTheme.searchFill),
+
+            // Gradient Scrim
+            Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withOpacity(0.35),
+                    Colors.transparent,
+                    Colors.black.withOpacity(0.85),
+                  ],
+                  stops: const [0.0, 0.4, 1.0],
+                ),
+              ),
+            ),
+
+            // Top Badges: Red LIVE badge
+            Positioned(
+              top: 6,
+              left: 6,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: PopoTheme.liveBadge,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.fiber_manual_record,
+                        color: Colors.white, size: 6),
+                    SizedBox(width: 3),
+                    Text(
+                      'LIVE',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 8,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            // Top Right: Viewer Count
+            Positioned(
+              top: 6,
+              right: 6,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                decoration: BoxDecoration(
+                  color: Colors.black45,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.visibility_rounded,
+                        color: Colors.white, size: 9),
+                    const SizedBox(width: 3),
+                    Text(
+                      '${room.viewerCount}',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 8,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            // Bottom Host Info
+            Positioned(
+              bottom: 6,
+              left: 6,
+              right: 6,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    room.hostNickname,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    room.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Colors.white.withOpacity(0.8),
+                      fontSize: 9,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ==========================================
   // TAB 2: EXPLORE (DEFAULT)
   // ==========================================
   Widget _buildExploreTab() {
@@ -545,10 +884,43 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
         physics: const AlwaysScrollableScrollPhysics(
             parent: BouncingScrollPhysics()),
         slivers: [
-          // 1. Two Feature Tiles: Honor Tile & Activity Center Tile
+          // 1. Promotional Hero Banner Carousel (Live Your Moment)
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.only(top: 10, bottom: 4),
+              child: BannersCarousel(),
+            ),
+          ),
+
+          // 2. Shortcut Icon Row (Event, Rank, Agency, Wallet)
+          SliverToBoxAdapter(
+            child: _buildShortcutRow(),
+          ),
+
+          // 3. Top Hosts Horizontal Cards
+          SliverToBoxAdapter(
+            child: _buildTopHostsSection(
+              ApiConfig.useLiveApi
+                  ? _liveExploreRooms.map((r) => r.toFixtureLiveRoom()).toList()
+                  : DesignFixtures.liveRooms,
+            ),
+          ),
+
+          // 4. Country Selection Chips
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: CountryChips(
+                selectedCountryCode: _selectedCountry,
+                onCountrySelected: _onCountrySelected,
+              ),
+            ),
+          ),
+
+          // 5. Two Feature Tiles: Honor Tile & Activity Center Tile
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
               child: Row(
                 children: [
                   // Honor Tile
@@ -561,22 +933,11 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
             ),
           ),
 
-          // 2. PK Ranking Banner
+          // 6. PK Ranking Banner
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
               child: _buildPkRankingBanner(),
-            ),
-          ),
-
-          // 3. Country Selection Chips
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12),
-              child: CountryChips(
-                selectedCountryCode: _selectedCountry,
-                onCountrySelected: _onCountrySelected,
-              ),
             ),
           ),
 
@@ -834,21 +1195,17 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
         height: 74,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.circular(14),
-          gradient: const LinearGradient(
-            colors: [Color(0xFF22163E), Color(0xFF130D26)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
           border: Border.all(
-            color: PopoTheme.gold.withOpacity(0.35),
+            color: PopoTheme.borderSubtle,
             width: 1.0,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withOpacity(0.04),
               blurRadius: 8,
-              offset: const Offset(0, 3),
+              offset: const Offset(0, 2),
             ),
           ],
         ),
@@ -889,7 +1246,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: PopoTheme.textPrimary,
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
@@ -942,21 +1299,17 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
         height: 74,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.circular(14),
-          gradient: const LinearGradient(
-            colors: [Color(0xFF381028), Color(0xFF1B0715)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
           border: Border.all(
-            color: PopoTheme.primary.withOpacity(0.4),
+            color: PopoTheme.borderSubtle,
             width: 1.0,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withOpacity(0.04),
               blurRadius: 8,
-              offset: const Offset(0, 3),
+              offset: const Offset(0, 2),
             ),
           ],
         ),
@@ -967,12 +1320,10 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
               height: 38,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFFF1768), Color(0xFFFF5252)],
-                ),
+                gradient: PopoTheme.primaryGradient,
                 boxShadow: [
                   BoxShadow(
-                    color: PopoTheme.primary.withOpacity(0.4),
+                    color: PopoTheme.primary.withOpacity(0.35),
                     blurRadius: 6,
                   ),
                 ],
@@ -980,7 +1331,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
               child: const Icon(
                 Icons.local_fire_department_rounded,
                 color: Colors.white,
-                size: 24,
+                size: 22,
               ),
             ),
             const SizedBox(width: 10),
@@ -997,7 +1348,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: PopoTheme.textPrimary,
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
                           ),
@@ -1300,14 +1651,10 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
       margin: const EdgeInsets.only(bottom: 8, right: 4),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(30),
-        gradient: const LinearGradient(
-          colors: [Color(0xFFFF1768), Color(0xFFFF5252)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: PopoTheme.ctaGradient,
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFFF1768).withOpacity(0.45),
+            color: PopoTheme.primary.withOpacity(0.40),
             blurRadius: 14,
             offset: const Offset(0, 4),
           ),
