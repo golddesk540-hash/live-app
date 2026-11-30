@@ -59,7 +59,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
 
   void _onDmMessageReceived(dynamic data) {
     if (data is Map<String, dynamic>) {
-      final convId = data['conversationId']?.toString() ?? data['convId']?.toString();
+      final convId =
+          data['conversationId']?.toString() ?? data['convId']?.toString();
       if (convId == widget.threadId) {
         MessageStateManager.instance.fetchLiveMessages(widget.threadId);
         if (mounted) {
@@ -73,7 +74,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
 
   void _onTypingStart(dynamic data) {
     if (data is Map<String, dynamic>) {
-      final convId = data['convId']?.toString() ?? data['conversationId']?.toString();
+      final convId =
+          data['convId']?.toString() ?? data['conversationId']?.toString();
       if (convId == widget.threadId && mounted) {
         setState(() {
           _peerIsTyping = true;
@@ -84,7 +86,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
 
   void _onTypingStop(dynamic data) {
     if (data is Map<String, dynamic>) {
-      final convId = data['convId']?.toString() ?? data['conversationId']?.toString();
+      final convId =
+          data['convId']?.toString() ?? data['conversationId']?.toString();
       if (convId == widget.threadId && mounted) {
         setState(() {
           _peerIsTyping = false;
@@ -116,7 +119,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
     WsService.instance.sendTyping(widget.threadId, isTyping: false);
     try {
       if (ApiConfig.useMessageApi) {
-        await MessageStateManager.instance.sendLiveMessage(widget.threadId, text);
+        await MessageStateManager.instance
+            .sendLiveMessage(widget.threadId, text);
       } else {
         MessageStateManager.instance.sendMessage(widget.threadId, text);
       }
@@ -151,7 +155,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: PopoTheme.borderSubtle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -164,7 +168,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
               Text(
                 thread.peerNickname,
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: PopoTheme.textPrimary,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -220,11 +224,11 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
       backgroundColor: PopoTheme.background,
       appBar: AppBar(
         backgroundColor: PopoTheme.surface,
-        elevation: 1,
+        elevation: 0.5,
         leading: IconButton(
           key: const Key('chat_thread_back_button'),
-          icon:
-              const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              color: PopoTheme.textPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
         titleSpacing: 0,
@@ -234,7 +238,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
               children: [
                 CircleAvatar(
                   radius: 19,
-                  backgroundColor: Colors.white12,
+                  backgroundColor: PopoTheme.searchFill,
                   backgroundImage: NetworkImage(thread.peerAvatar),
                 ),
                 if (thread.isOnline)
@@ -265,7 +269,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                     thread.peerNickname,
                     key: const Key('chat_thread_peer_name'),
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: PopoTheme.textPrimary,
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
                     ),
@@ -281,7 +285,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                         decoration: BoxDecoration(
                           color: thread.isOnline
                               ? const Color(0xFF00E676)
-                              : Colors.white38,
+                              : PopoTheme.borderSubtle,
                           shape: BoxShape.circle,
                         ),
                       ),
@@ -306,7 +310,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
           if (ApiConfig.useVideoCall)
             IconButton(
               key: const Key('chat_thread_video_call_button'),
-              icon: const Icon(Icons.videocam_rounded, color: Color(0xFFFF1A6C)),
+              icon:
+                  const Icon(Icons.videocam_rounded, color: Color(0xFFFF1A6C)),
               tooltip: 'Start Video Call',
               onPressed: () {
                 VideoCallRateCardSheet.show(
@@ -319,7 +324,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
             ),
           IconButton(
             key: const Key('chat_thread_profile_button'),
-            icon: const Icon(Icons.info_outline_rounded, color: Colors.white70),
+            icon: const Icon(Icons.info_outline_rounded,
+                color: PopoTheme.textSecondary),
             onPressed: () => _showProfileSheet(thread),
           ),
           const SizedBox(width: 4),
@@ -332,7 +338,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-              color: PopoTheme.surface.withOpacity(0.5),
+              color: PopoTheme.searchFill,
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -345,7 +351,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                   Text(
                     'Popo Live Shield: End-to-end moderated chat environment',
                     style: TextStyle(
-                      color: Colors.white60,
+                      color: PopoTheme.textSecondary,
                       fontSize: 11,
                     ),
                   ),
@@ -395,7 +401,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
             if (_peerIsTyping)
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 color: PopoTheme.surface,
                 child: Row(
                   children: [
@@ -403,7 +410,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                       width: 6,
                       height: 6,
                       decoration: const BoxDecoration(
-                        color: Color(0xFFB388FF),
+                        color: PopoTheme.primary,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -411,7 +418,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                     Text(
                       '${thread.peerNickname} is typing...',
                       style: const TextStyle(
-                        color: Color(0xFFB388FF),
+                        color: PopoTheme.primary,
                         fontSize: 11,
                         fontStyle: FontStyle.italic,
                       ),
@@ -452,17 +459,11 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: isMine ? null : const Color(0xFF231D38),
-                    gradient: isMine
-                        ? const LinearGradient(
-                            colors: [
-                              PopoTheme.primary,
-                              Color(0xFFFF4D8D),
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          )
-                        : null,
+                    color: isMine ? null : PopoTheme.surface,
+                    border: isMine
+                        ? null
+                        : Border.all(color: PopoTheme.borderSubtle, width: 0.8),
+                    gradient: isMine ? PopoTheme.ctaGradient : null,
                     borderRadius: BorderRadius.only(
                       topLeft: const Radius.circular(16),
                       topRight: const Radius.circular(16),
@@ -475,7 +476,9 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.15),
+                        color: isMine
+                            ? PopoTheme.primary.withOpacity(0.2)
+                            : PopoTheme.primary.withOpacity(0.04),
                         blurRadius: 4,
                         offset: const Offset(0, 2),
                       ),
@@ -488,8 +491,8 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                     children: [
                       Text(
                         msg.text,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: isMine ? Colors.white : PopoTheme.textPrimary,
                           fontSize: 14,
                           height: 1.3,
                         ),
@@ -545,16 +548,18 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
               height: 42,
               padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
-                color: PopoTheme.background,
+                color: PopoTheme.searchFill,
                 borderRadius: BorderRadius.circular(22),
-                border: Border.all(color: PopoTheme.borderSubtle),
+                border: Border.all(color: PopoTheme.borderSubtle, width: 0.8),
               ),
               child: TextField(
                 key: const Key('chat_thread_input'),
                 controller: _inputController,
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                style:
+                    const TextStyle(color: PopoTheme.textPrimary, fontSize: 14),
                 onChanged: (val) {
-                  WsService.instance.sendTyping(widget.threadId, isTyping: val.trim().isNotEmpty);
+                  WsService.instance.sendTyping(widget.threadId,
+                      isTyping: val.trim().isNotEmpty);
                 },
                 decoration: const InputDecoration(
                   hintText: 'Type a message...',
@@ -582,9 +587,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
               height: 42,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  colors: [PopoTheme.primary, Color(0xFFFF4D8D)],
-                ),
+                gradient: PopoTheme.ctaGradient,
               ),
               child: const Icon(
                 Icons.send_rounded,

@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:popo_live/api/api_config.dart';
 import 'package:popo_live/design/design_fixtures.dart';
 import 'package:popo_live/screens/inbox/inbox_screen.dart';
 import 'package:popo_live/screens/messages/message_state.dart';
@@ -162,9 +163,17 @@ void main() {
     HttpOverrides.global = null;
   });
 
+  bool previousUseMessageApi = ApiConfig.useMessageApi;
+
   setUp(() {
+    previousUseMessageApi = ApiConfig.useMessageApi;
+    ApiConfig.useMessageApi = false;
     DesignFixtures.currentState = DesignFixtureState.filled;
     MessageStateManager.instance.resetToFixtures();
+  });
+
+  tearDown(() {
+    ApiConfig.useMessageApi = previousUseMessageApi;
   });
 
   group('POPO LIVE - PHASE 4 (D3) - MESSAGE & CHAT MODULE TEST SUITE', () {

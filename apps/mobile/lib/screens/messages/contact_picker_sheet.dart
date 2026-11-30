@@ -53,7 +53,7 @@ class _ContactPickerSheetState extends State<ContactPickerSheet> {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: PopoTheme.borderSubtle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -69,7 +69,7 @@ class _ContactPickerSheetState extends State<ContactPickerSheet> {
                     child: Text(
                       'New Message',
                       style: TextStyle(
-                        color: Colors.white,
+                        color: PopoTheme.textPrimary,
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
@@ -77,8 +77,8 @@ class _ContactPickerSheetState extends State<ContactPickerSheet> {
                   ),
                   IconButton(
                     key: const Key('contact_picker_close_button'),
-                    icon:
-                        const Icon(Icons.close_rounded, color: Colors.white70),
+                    icon: const Icon(Icons.close_rounded,
+                        color: PopoTheme.textSecondary),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -91,14 +91,15 @@ class _ContactPickerSheetState extends State<ContactPickerSheet> {
               child: Container(
                 height: 42,
                 decoration: BoxDecoration(
-                  color: PopoTheme.background,
+                  color: PopoTheme.searchFill,
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: PopoTheme.borderSubtle),
                 ),
                 child: TextField(
                   key: const Key('contact_search_input'),
                   controller: _searchController,
-                  style: const TextStyle(color: Colors.white, fontSize: 13),
+                  style: const TextStyle(
+                      color: PopoTheme.textPrimary, fontSize: 13),
                   decoration: InputDecoration(
                     hintText: 'Search people by name or ID...',
                     hintStyle: const TextStyle(
@@ -187,7 +188,7 @@ class _ContactPickerSheetState extends State<ContactPickerSheet> {
                                 child: Text(
                                   user.nickname,
                                   style: const TextStyle(
-                                    color: Colors.white,
+                                    color: PopoTheme.textPrimary,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
                                   ),

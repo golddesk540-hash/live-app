@@ -102,7 +102,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: PopoTheme.borderSubtle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -118,7 +118,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                   Text(
                     user.nickname,
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: PopoTheme.textPrimary,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -160,8 +160,8 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                       onPressed: () async {
                         Navigator.of(ctx).pop();
                         try {
-                          final thread = await MessageStateManager.instance
-                              .openLiveThread(
+                          final thread =
+                              await MessageStateManager.instance.openLiveThread(
                             user.userId,
                             nickname: user.nickname,
                             avatar: user.avatarUrl,
@@ -220,7 +220,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
         Text(
           value,
           style: const TextStyle(
-            color: Colors.white,
+            color: PopoTheme.textPrimary,
             fontSize: 14,
             fontWeight: FontWeight.bold,
           ),
@@ -388,7 +388,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                       const Text(
                         'Recent Chats',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: PopoTheme.textPrimary,
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
@@ -411,7 +411,8 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                   const Padding(
                     padding: EdgeInsets.all(40),
                     child: Center(
-                      child: CircularProgressIndicator(color: PopoTheme.primary),
+                      child:
+                          CircularProgressIndicator(color: PopoTheme.primary),
                     ),
                   ),
                 ] else if (filteredThreads.isEmpty) ...[
@@ -464,7 +465,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
         'Message',
         key: Key('message_inbox_title'),
         style: TextStyle(
-          color: Colors.white,
+          color: PopoTheme.textPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w900,
           letterSpacing: 0.3,
@@ -477,12 +478,12 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
             icon: Container(
               padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
-                color: const Color(0xFFFF1A6C).withOpacity(0.18),
+                color: PopoTheme.primary.withOpacity(0.12),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.call_rounded,
-                color: Color(0xFFFF1A6C),
+                color: PopoTheme.primary,
                 size: 20,
               ),
             ),
@@ -500,7 +501,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
           icon: Container(
             padding: const EdgeInsets.all(5),
             decoration: BoxDecoration(
-              color: PopoTheme.primary.withOpacity(0.18),
+              color: PopoTheme.primary.withOpacity(0.12),
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -523,14 +524,14 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
       child: Container(
         height: 42,
         decoration: BoxDecoration(
-          color: PopoTheme.surface,
+          color: PopoTheme.searchFill,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: PopoTheme.borderSubtle, width: 0.8),
         ),
         child: TextField(
           key: const Key('message_search_input'),
           controller: _searchController,
-          style: const TextStyle(color: Colors.white, fontSize: 13),
+          style: const TextStyle(color: PopoTheme.textPrimary, fontSize: 13),
           decoration: InputDecoration(
             hintText: 'Search people, messages or ID...',
             hintStyle: const TextStyle(
@@ -576,7 +577,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
           child: Text(
             'People',
             style: TextStyle(
-              color: Colors.white,
+              color: PopoTheme.textPrimary,
               fontSize: 14,
               fontWeight: FontWeight.bold,
             ),
@@ -613,7 +614,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                               border: Border.all(
                                 color: isOnline
                                     ? PopoTheme.primary
-                                    : Colors.white24,
+                                    : PopoTheme.borderSubtle,
                                 width: 1.8,
                               ),
                             ),
@@ -646,7 +647,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                       Text(
                         user.nickname,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: PopoTheme.textPrimary,
                           fontSize: 11,
                           fontWeight: FontWeight.w500,
                         ),
@@ -718,7 +719,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
           const Text(
             'Official Notifications',
             style: TextStyle(
-              color: Colors.white,
+              color: PopoTheme.textPrimary,
               fontSize: 14,
               fontWeight: FontWeight.bold,
             ),
@@ -729,6 +730,13 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
               color: PopoTheme.surface,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: PopoTheme.borderSubtle, width: 0.8),
+              boxShadow: [
+                BoxShadow(
+                  color: PopoTheme.primary.withOpacity(0.04),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
             child: Column(
               children: List.generate(categories.length, (idx) {
@@ -783,7 +791,7 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                                   Text(
                                     title,
                                     style: const TextStyle(
-                                      color: Colors.white,
+                                      color: PopoTheme.textPrimary,
                                       fontSize: 14,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -791,10 +799,13 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                                   const Spacer(),
                                   Text(
                                     (ApiConfig.useMessageApi &&
-                                            state.getCategoryLatestTime(title) !=
+                                            state.getCategoryLatestTime(
+                                                    title) !=
                                                 null)
                                         ? state.getCategoryLatestTime(title)!
-                                        : (ApiConfig.useMessageApi ? '' : notice.timestamp),
+                                        : (ApiConfig.useMessageApi
+                                            ? ''
+                                            : notice.timestamp),
                                     style: const TextStyle(
                                       color: PopoTheme.textSecondary,
                                       fontSize: 11,
@@ -811,8 +822,8 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                                               state.getCategoryLatestNotice(
                                                       title) !=
                                                   null)
-                                          ? state.getCategoryLatestNotice(
-                                              title)!
+                                          ? state
+                                              .getCategoryLatestNotice(title)!
                                           : (ApiConfig.useMessageApi
                                               ? 'No new notices'
                                               : notice.preview),
@@ -829,16 +840,16 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
                                     Container(
                                       padding: const EdgeInsets.symmetric(
                                         horizontal: 6,
-                                        vertical: 1,
+                                        vertical: 1.5,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: color,
+                                        color: PopoTheme.dangerBadge,
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: Text(
                                         '$unread',
                                         style: const TextStyle(
-                                          color: Colors.black,
+                                          color: Colors.white,
                                           fontSize: 10,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -863,132 +874,147 @@ class _MessageInboxScreenState extends State<MessageInboxScreen> {
   }
 
   Widget _buildChatRow(LocalChatThread thread) {
-    return InkWell(
-      key: Key('chat_row_${thread.threadId}'),
-      onTap: () {
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => ChatThreadScreen(threadId: thread.threadId),
-          ),
-        );
-      },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-        child: Row(
-          children: [
-            // User Avatar with Online status
-            Stack(
-              children: [
-                CircleAvatar(
-                  radius: 24,
-                  backgroundColor: Colors.white12,
-                  backgroundImage: NetworkImage(thread.peerAvatar),
-                ),
-                if (thread.isOnline)
-                  Positioned(
-                    right: 0,
-                    bottom: 0,
-                    child: Container(
-                      width: 11,
-                      height: 11,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF00E676),
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: PopoTheme.background,
-                          width: 1.8,
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: Key('chat_row_${thread.threadId}'),
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute(
+              builder: (_) => ChatThreadScreen(threadId: thread.threadId),
+            ),
+          );
+        },
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: Row(
+            children: [
+              // User Avatar with Online status
+              Stack(
+                children: [
+                  CircleAvatar(
+                    radius: 24,
+                    backgroundColor: PopoTheme.searchFill,
+                    backgroundImage: NetworkImage(thread.peerAvatar),
+                  ),
+                  if (thread.isOnline)
+                    Positioned(
+                      right: 0,
+                      bottom: 0,
+                      child: Container(
+                        width: 11,
+                        height: 11,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF00E676),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: PopoTheme.background,
+                            width: 1.8,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-            const SizedBox(width: 12),
+                ],
+              ),
+              const SizedBox(width: 12),
 
-            // Peer nickname & last message
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          thread.peerNickname,
-                          key: Key('chat_peer_name_${thread.threadId}'),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        thread.lastMessageTime,
-                        key: Key('chat_timestamp_${thread.threadId}'),
-                        style: TextStyle(
-                          color: thread.unreadCount > 0
-                              ? PopoTheme.primary
-                              : PopoTheme.textSecondary,
-                          fontSize: 11,
-                          fontWeight: thread.unreadCount > 0
-                              ? FontWeight.bold
-                              : FontWeight.normal,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 3),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          thread.lastMessage,
-                          key: Key('chat_last_message_${thread.threadId}'),
-                          style: TextStyle(
-                            color: thread.unreadCount > 0
-                                ? Colors.white
-                                : PopoTheme.textSecondary,
-                            fontSize: 12,
-                            fontWeight: thread.unreadCount > 0
-                                ? FontWeight.w600
-                                : FontWeight.normal,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      if (thread.unreadCount > 0) ...[
-                        const SizedBox(width: 6),
-                        Container(
-                          key: Key('chat_unread_badge_${thread.threadId}'),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 1.5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: PopoTheme.primary,
-                            borderRadius: BorderRadius.circular(10),
-                          ),
+              // Peer nickname & last message
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Flexible(
                           child: Text(
-                            '${thread.unreadCount}',
+                            thread.peerNickname,
+                            key: Key('chat_peer_name_${thread.threadId}'),
                             style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
+                              color: PopoTheme.textPrimary,
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (thread.unreadCount > 0) ...[
+                          Container(
+                            key: Key('chat_unread_dot_${thread.threadId}'),
+                            width: 7,
+                            height: 7,
+                            margin: const EdgeInsets.only(left: 6),
+                            decoration: const BoxDecoration(
+                              color: PopoTheme.primary,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(width: 8),
+                        Text(
+                          thread.lastMessageTime,
+                          key: Key('chat_timestamp_${thread.threadId}'),
+                          style: TextStyle(
+                            color: thread.unreadCount > 0
+                                ? PopoTheme.primary
+                                : PopoTheme.textSecondary,
+                            fontSize: 11,
+                            fontWeight: thread.unreadCount > 0
+                                ? FontWeight.bold
+                                : FontWeight.normal,
                           ),
                         ),
                       ],
-                    ],
-                  ),
-                ],
+                    ),
+                    const SizedBox(height: 3),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            thread.lastMessage,
+                            key: Key('chat_last_message_${thread.threadId}'),
+                            style: TextStyle(
+                              color: thread.unreadCount > 0
+                                  ? PopoTheme.textPrimary
+                                  : PopoTheme.textSecondary,
+                              fontSize: 12,
+                              fontWeight: thread.unreadCount > 0
+                                  ? FontWeight.w600
+                                  : FontWeight.normal,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        if (thread.unreadCount > 0) ...[
+                          const SizedBox(width: 6),
+                          Container(
+                            key: Key('chat_unread_badge_${thread.threadId}'),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 1.5,
+                            ),
+                            decoration: BoxDecoration(
+                              color: PopoTheme.dangerBadge,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              '${thread.unreadCount}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

@@ -93,11 +93,11 @@ class _OfficialNoticeScreenState extends State<OfficialNoticeScreen> {
       backgroundColor: PopoTheme.background,
       appBar: AppBar(
         backgroundColor: PopoTheme.surface,
-        elevation: 1,
+        elevation: 0.5,
         leading: IconButton(
           key: const Key('official_notice_back_button'),
-          icon:
-              const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded,
+              color: PopoTheme.textPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Row(
@@ -116,7 +116,7 @@ class _OfficialNoticeScreenState extends State<OfficialNoticeScreen> {
                 widget.category,
                 key: const Key('official_notice_title'),
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: PopoTheme.textPrimary,
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
                 ),
@@ -187,7 +187,8 @@ class _OfficialNoticeScreenState extends State<OfficialNoticeScreen> {
   ) {
     return InkWell(
       onTap: () {
-        MessageStateManager.instance.markNoticeAsRead(notice.id, widget.category);
+        MessageStateManager.instance
+            .markNoticeAsRead(notice.id, widget.category);
       },
       borderRadius: BorderRadius.circular(16),
       child: Container(
@@ -227,7 +228,7 @@ class _OfficialNoticeScreenState extends State<OfficialNoticeScreen> {
                               notice.title,
                               key: Key('notice_item_title_$index'),
                               style: TextStyle(
-                                color: Colors.white,
+                                color: PopoTheme.textPrimary,
                                 fontSize: 14,
                                 fontWeight: notice.isRead
                                     ? FontWeight.w600
@@ -291,7 +292,7 @@ class _OfficialNoticeScreenState extends State<OfficialNoticeScreen> {
               notice.preview,
               key: Key('notice_item_preview_$index'),
               style: const TextStyle(
-                color: Colors.white70,
+                color: PopoTheme.textSecondary,
                 fontSize: 13,
                 height: 1.35,
               ),
@@ -303,14 +304,14 @@ class _OfficialNoticeScreenState extends State<OfficialNoticeScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: PopoTheme.background,
+                  color: PopoTheme.searchFill,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(color: PopoTheme.borderSubtle),
                 ),
                 child: Text(
                   notice.detailText!,
                   style: const TextStyle(
-                    color: Colors.white60,
+                    color: PopoTheme.textSecondary,
                     fontSize: 12,
                     height: 1.3,
                   ),
