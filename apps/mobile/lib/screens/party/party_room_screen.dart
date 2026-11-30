@@ -155,12 +155,14 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
             final seatNum = int.tryParse(s['seatNumber']?.toString() ?? '');
             if (seatNum != null && seatNum >= 1 && seatNum <= 9) {
               final isOcc = s['status']?.toString() == 'occupied' ||
-                  (s['participantId'] != null && s['participantId'].toString().isNotEmpty);
+                  (s['participantId'] != null &&
+                      s['participantId'].toString().isNotEmpty);
               if (isOcc) {
                 _seats[seatNum - 1] = FixturePartySeat(
                   index: seatNum,
                   nickname: s['participantName']?.toString() ?? 'Speaker',
-                  avatarUrl: s['participantAvatar']?.toString() ?? '/avatars/default.png',
+                  avatarUrl: s['participantAvatar']?.toString() ??
+                      '/avatars/default.png',
                   isOccupied: true,
                   isMuted: s['isMuted'] == true,
                   userId: s['participantId']?.toString(),
@@ -209,7 +211,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.white24,
+                color: PopoTheme.borderSubtle,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -225,7 +227,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
             Text(
               seat.nickname ?? 'Audio Speaker',
               style: const TextStyle(
-                color: Colors.white,
+                color: PopoTheme.textPrimary,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -274,8 +276,9 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.06),
+                color: PopoTheme.background,
                 borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: PopoTheme.borderSubtle, width: 0.8),
               ),
               child: const Row(
                 children: [
@@ -319,7 +322,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: PopoTheme.borderSubtle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -330,12 +333,12 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFF9800).withOpacity(0.15),
+                    color: PopoTheme.primary.withOpacity(0.12),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     Icons.airline_seat_recline_normal_rounded,
-                    color: Color(0xFFFF9800),
+                    color: PopoTheme.primary,
                     size: 24,
                   ),
                 ),
@@ -347,7 +350,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                       Text(
                         'Join Audio Stage - Seat #${seat.index}',
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: PopoTheme.textPrimary,
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                         ),
@@ -382,7 +385,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                       child: Text(
                         'You are currently occupying Seat #$_myOccupiedSeatIndex. Moving will vacate your existing seat.',
                         style: const TextStyle(
-                          color: Colors.white70,
+                          color: PopoTheme.textPrimary,
                           fontSize: 12,
                         ),
                       ),
@@ -397,10 +400,15 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
               height: 48,
               child: Container(
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFFF9800), Color(0xFFFF5722)],
-                  ),
+                  gradient: PopoTheme.ctaGradient,
                   borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(
+                      color: PopoTheme.primary.withOpacity(0.35),
+                      blurRadius: 10,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
                 ),
                 child: ElevatedButton(
                   key: const Key('confirm_seat_request_button'),
@@ -556,7 +564,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                           width: 40,
                           height: 4,
                           decoration: BoxDecoration(
-                            color: Colors.white24,
+                            color: PopoTheme.borderSubtle,
                             borderRadius: BorderRadius.circular(2),
                           ),
                         ),
@@ -568,7 +576,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                           const Text(
                             'Host Seat Management',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: PopoTheme.textPrimary,
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                             ),
@@ -605,8 +613,10 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                           width: double.infinity,
                           padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.04),
+                            color: PopoTheme.background,
                             borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                                color: PopoTheme.borderSubtle, width: 0.8),
                           ),
                           child: const Center(
                             child: Text(
@@ -638,75 +648,81 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                                   req['user_avatar'] ??
                                   '/avatars/default.png';
 
-                              return ListTile(
-                                contentPadding: EdgeInsets.zero,
-                                leading: CircleAvatar(
-                                  radius: 18,
-                                  backgroundImage: NetworkImage(avatarUrl),
-                                  backgroundColor: const Color(0xFF33334D),
-                                ),
-                                title: Text(
-                                  userName,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
+                              return Material(
+                                color: Colors.transparent,
+                                child: ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  leading: CircleAvatar(
+                                    radius: 18,
+                                    backgroundImage: NetworkImage(avatarUrl),
+                                    backgroundColor: const Color(0xFF33334D),
                                   ),
-                                ),
-                                subtitle: Text(
-                                  'Requested Seat #$seatNum',
-                                  style: const TextStyle(
-                                    color: PopoTheme.textSecondary,
-                                    fontSize: 11,
+                                  title: Text(
+                                    userName,
+                                    style: const TextStyle(
+                                      color: PopoTheme.textPrimary,
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
-                                ),
-                                trailing: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    IconButton(
-                                      icon: const Icon(Icons.close_rounded,
-                                          color: Colors.redAccent, size: 20),
-                                      tooltip: 'Reject',
-                                      onPressed: () async {
-                                        await PartyApiService()
-                                            .rejectPartyRequest(
-                                          roomId: _room.id,
-                                          requestId: reqId,
-                                        );
-                                        setModalState(() {});
-                                      },
+                                  subtitle: Text(
+                                    'Requested Seat #$seatNum',
+                                    style: const TextStyle(
+                                      color: PopoTheme.textSecondary,
+                                      fontSize: 11,
                                     ),
-                                    IconButton(
-                                      icon: const Icon(
-                                          Icons.check_circle_rounded,
-                                          color: Color(0xFF00C853),
-                                          size: 22),
-                                      tooltip: 'Accept',
-                                       onPressed: () async {
-                                         final messenger = ScaffoldMessenger.of(sheetContext);
-                                         final nav = Navigator.of(sheetContext);
-                                         final acceptRes =
-                                             await PartyApiService()
-                                                 .acceptPartyRequest(
-                                           roomId: _room.id,
-                                           requestId: reqId,
-                                         );
-                                         if (acceptRes.isSuccess) {
-                                           if (sheetContext.mounted) {
-                                             nav.pop();
-                                             messenger.showSnackBar(
-                                               SnackBar(
-                                                 content: Text(
-                                                     '$userName accepted for Seat #$seatNum! 🎙️'),
-                                                 backgroundColor:
-                                                     const Color(0xFF00C853),
-                                               ),
-                                             );
-                                           }
-                                         }
-                                       },
-                                    ),
-                                  ],
+                                  ),
+                                  trailing: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      IconButton(
+                                        icon: const Icon(Icons.close_rounded,
+                                            color: Colors.redAccent, size: 20),
+                                        tooltip: 'Reject',
+                                        onPressed: () async {
+                                          await PartyApiService()
+                                              .rejectPartyRequest(
+                                            roomId: _room.id,
+                                            requestId: reqId,
+                                          );
+                                          setModalState(() {});
+                                        },
+                                      ),
+                                      IconButton(
+                                        icon: const Icon(
+                                            Icons.check_circle_rounded,
+                                            color: Color(0xFF00C853),
+                                            size: 22),
+                                        tooltip: 'Accept',
+                                        onPressed: () async {
+                                          final messenger =
+                                              ScaffoldMessenger.of(
+                                                  sheetContext);
+                                          final nav =
+                                              Navigator.of(sheetContext);
+                                          final acceptRes =
+                                              await PartyApiService()
+                                                  .acceptPartyRequest(
+                                            roomId: _room.id,
+                                            requestId: reqId,
+                                          );
+                                          if (acceptRes.isSuccess) {
+                                            if (sheetContext.mounted) {
+                                              nav.pop();
+                                              messenger.showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                      '$userName accepted for Seat #$seatNum! 🎙️'),
+                                                  backgroundColor:
+                                                      const Color(0xFF00C853),
+                                                ),
+                                              );
+                                            }
+                                          }
+                                        },
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               );
                             },
@@ -774,7 +790,9 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
       );
     });
 
-    if (ApiConfig.usePartyApi && _room.id.isNotEmpty && _myOccupiedSeatIndex != null) {
+    if (ApiConfig.usePartyApi &&
+        _room.id.isNotEmpty &&
+        _myOccupiedSeatIndex != null) {
       PartyApiService().toggleSeatMic(
         roomId: _room.id,
         seatNumber: _myOccupiedSeatIndex!,
@@ -927,7 +945,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: PopoTheme.textPrimary,
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
                   ),
@@ -948,13 +966,13 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 5, vertical: 1),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFF9800).withOpacity(0.2),
+                        color: PopoTheme.primary.withOpacity(0.12),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
                         '#${_room.roomNumber}',
                         style: const TextStyle(
-                          color: Color(0xFFFF9800),
+                          color: PopoTheme.primary,
                           fontSize: 9,
                           fontWeight: FontWeight.bold,
                         ),
@@ -970,22 +988,23 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.08),
+              color: PopoTheme.background,
               borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: PopoTheme.borderSubtle, width: 0.8),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(
                   Icons.remove_red_eye_rounded,
-                  color: Colors.white70,
+                  color: PopoTheme.textSecondary,
                   size: 13,
                 ),
                 const SizedBox(width: 4),
                 Text(
                   '${_room.viewerCount}',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: PopoTheme.textPrimary,
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),
@@ -1012,8 +1031,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
 
           // Host Requests Management Button (when host or in Party API mode)
           if (ApiConfig.usePartyApi ||
-              _room.hostNickname ==
-                  DesignFixtures.currentUserProfile.nickname)
+              _room.hostNickname == DesignFixtures.currentUserProfile.nickname)
             IconButton(
               key: const Key('party_host_requests_button'),
               icon: const Icon(Icons.people_outline_rounded,
@@ -1025,8 +1043,8 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
           // Close button returning to Party Discovery
           IconButton(
             key: const Key('party_room_close_button'),
-            icon:
-                const Icon(Icons.close_rounded, color: Colors.white, size: 22),
+            icon: const Icon(Icons.close_rounded,
+                color: PopoTheme.textPrimary, size: 22),
             onPressed: () => Navigator.of(context).pop(),
           ),
         ],
@@ -1041,7 +1059,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
         gradient: LinearGradient(
           colors: [
             PopoTheme.surface,
-            Color(0xFF1B1828),
+            PopoTheme.background,
           ],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -1115,7 +1133,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                                   : (isMe
                                       ? PopoTheme.primary
                                       : PopoTheme.borderSubtle)))
-                          : PopoTheme.borderSubtle,
+                          : PopoTheme.primary.withOpacity(0.25),
                       width: seat.isSpeaking ? 2.5 : 1.5,
                     ),
                     boxShadow: seat.isSpeaking
@@ -1140,12 +1158,12 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                           key: Key('seat_request_button_${seat.index}'),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(0.04),
+                            color: PopoTheme.primary.withOpacity(0.08),
                           ),
-                          child: Center(
+                          child: const Center(
                             child: Icon(
                               Icons.add_rounded,
-                              color: Colors.white.withOpacity(0.6),
+                              color: PopoTheme.primary,
                               size: 22,
                             ),
                           ),
@@ -1213,7 +1231,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: isOccupied
-                    ? (isMe ? PopoTheme.primary : Colors.white)
+                    ? (isMe ? PopoTheme.primary : PopoTheme.textPrimary)
                     : PopoTheme.textSecondary,
                 fontSize: 10,
                 fontWeight: isOccupied ? FontWeight.bold : FontWeight.w500,
@@ -1226,16 +1244,15 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
               decoration: BoxDecoration(
                 color: isOccupied
-                    ? const Color(0xFFFF9800).withOpacity(0.15)
-                    : Colors.white.withOpacity(0.06),
+                    ? PopoTheme.primary.withOpacity(0.12)
+                    : PopoTheme.searchFill,
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
                 isOccupied ? '${seat.giftPoints} pts' : 'Join',
                 style: TextStyle(
-                  color: isOccupied
-                      ? const Color(0xFFFF9800)
-                      : PopoTheme.textSecondary,
+                  color:
+                      isOccupied ? PopoTheme.primary : PopoTheme.textSecondary,
                   fontSize: 8,
                   fontWeight: FontWeight.w600,
                 ),
@@ -1329,7 +1346,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                         Text(
                           msg.content,
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: PopoTheme.textPrimary,
                             fontSize: 12,
                           ),
                         ),
@@ -1374,7 +1391,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                         : const LinearGradient(
                             colors: [Color(0xFF00C853), Color(0xFF00E676)]))
                     : null,
-                color: isSeated ? null : Colors.white.withOpacity(0.08),
+                color: isSeated ? null : PopoTheme.searchFill,
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
                   color: isSeated
@@ -1416,17 +1433,30 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
               key: const Key('party_chat_input'),
               controller: _chatController,
               onSubmitted: (_) => _sendChatMessage(),
-              style: const TextStyle(color: Colors.white, fontSize: 13),
+              style:
+                  const TextStyle(color: PopoTheme.textPrimary, fontSize: 13),
               decoration: InputDecoration(
                 hintText: 'Say something in party chat...',
-                hintStyle: const TextStyle(color: Colors.white38, fontSize: 12),
+                hintStyle: const TextStyle(
+                    color: PopoTheme.textSecondary, fontSize: 12),
                 filled: true,
-                fillColor: PopoTheme.background,
+                fillColor: PopoTheme.searchFill,
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(20),
-                  borderSide: BorderSide.none,
+                  borderSide: const BorderSide(
+                      color: PopoTheme.borderSubtle, width: 0.8),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide: const BorderSide(
+                      color: PopoTheme.borderSubtle, width: 0.8),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide:
+                      const BorderSide(color: PopoTheme.primary, width: 1.2),
                 ),
               ),
             ),

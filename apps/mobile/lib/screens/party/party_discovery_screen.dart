@@ -112,7 +112,8 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
         });
       } else {
         setState(() {
-          _apiError = res.error ?? res.message ?? 'Failed to connect to party rooms.';
+          _apiError =
+              res.error ?? res.message ?? 'Failed to connect to party rooms.';
           _apiRooms = [];
         });
       }
@@ -238,15 +239,11 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
               Container(
                 padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFFFF9800), Color(0xFFFF5722)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
+                  gradient: PopoTheme.primaryGradient,
                   borderRadius: BorderRadius.circular(10),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFFFF9800).withOpacity(0.35),
+                      color: PopoTheme.primary.withOpacity(0.35),
                       blurRadius: 8,
                       offset: const Offset(0, 2),
                     ),
@@ -265,7 +262,7 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
                   Text(
                     Strings.get(context, 'party_discovery_title'),
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: PopoTheme.textPrimary,
                       fontSize: 20,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 0.3,
@@ -551,9 +548,9 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
           border: Border.all(color: PopoTheme.borderSubtle, width: 1),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
+              color: PopoTheme.primary.withOpacity(0.08),
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
           ],
         ),
@@ -581,7 +578,7 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
                       child: const Center(
                         child: Icon(
                           Icons.celebration_rounded,
-                          color: Color(0xFFFF9800),
+                          color: PopoTheme.primary,
                           size: 38,
                         ),
                       ),
@@ -645,7 +642,7 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
                         color: Colors.black.withOpacity(0.7),
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                          color: const Color(0xFFFF9800).withOpacity(0.8),
+                          color: PopoTheme.primary.withOpacity(0.8),
                           width: 0.8,
                         ),
                       ),
@@ -654,7 +651,7 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
                         children: [
                           const Icon(
                             Icons.airline_seat_recline_normal_rounded,
-                            color: Color(0xFFFF9800),
+                            color: PopoTheme.primary,
                             size: 11,
                           ),
                           const SizedBox(width: 3),
@@ -767,7 +764,7 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: Colors.white,
+                        color: PopoTheme.textPrimary,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         height: 1.2,
@@ -779,15 +776,15 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 5, vertical: 2),
+                              horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFF9800).withOpacity(0.15),
+                            color: PopoTheme.primary.withOpacity(0.12),
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: Text(
                             room.category,
                             style: const TextStyle(
-                              color: Color(0xFFFF9800),
+                              color: PopoTheme.primary,
                               fontSize: 9,
                               fontWeight: FontWeight.bold,
                             ),
@@ -837,15 +834,11 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
   Widget _buildOrangePartyButton() {
     return Container(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFFFF9800), Color(0xFFFF5722)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: PopoTheme.ctaGradient,
         borderRadius: BorderRadius.circular(30),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFFFF9800).withOpacity(0.45),
+            color: PopoTheme.primary.withOpacity(0.35),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),

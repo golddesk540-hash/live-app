@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:popo_live/api/api_config.dart';
 import 'package:popo_live/design/design_fixtures.dart';
 import 'package:popo_live/screens/party/create_party_screen.dart';
 import 'package:popo_live/screens/party/party_discovery_screen.dart';
@@ -168,11 +169,16 @@ void main() {
     HttpOverrides.global = _TestHttpOverrides();
   });
 
+  bool previousUsePartyApi = ApiConfig.usePartyApi;
+
   setUp(() {
+    previousUsePartyApi = ApiConfig.usePartyApi;
+    ApiConfig.usePartyApi = false;
     DesignFixtures.currentState = DesignFixtureState.filled;
   });
 
   tearDown(() {
+    ApiConfig.usePartyApi = previousUsePartyApi;
     DesignFixtures.currentState = DesignFixtureState.filled;
   });
 
@@ -251,14 +257,16 @@ void main() {
       await tester.pumpAndSettle();
 
       // Empty country state must be displayed
-      expect(find.byKey(const Key('party_empty_country_state')), findsOneWidget);
+      expect(
+          find.byKey(const Key('party_empty_country_state')), findsOneWidget);
       expect(find.byKey(const Key('party_room_card_party_001')), findsNothing);
 
       // Tap Turkey (TR) chip - zero rooms in TR in fixture dataset
       await tester.tap(find.byKey(const Key('party_country_chip_TR')));
       await tester.pumpAndSettle();
 
-      expect(find.byKey(const Key('party_empty_country_state')), findsOneWidget);
+      expect(
+          find.byKey(const Key('party_empty_country_state')), findsOneWidget);
       expect(find.byKey(const Key('party_room_card_party_001')), findsNothing);
 
       // Tap ALL to restore all rooms
