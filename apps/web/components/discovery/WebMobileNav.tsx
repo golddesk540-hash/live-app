@@ -97,14 +97,14 @@ export const WebMobileNav: React.FC<WebMobileNavProps> = ({
             href={item.href}
             className={`flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition-colors ${
               isActive
-                ? 'text-[#FF1A6C] font-bold'
+                ? 'text-primary font-bold'
                 : 'text-gray-500 hover:text-gray-800'
             }`}
           >
             <div className="relative">
               <IconComponent className="w-5 h-5" />
               {item.id === 'live' && isActive && (
-                <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[#FF1A6C]" />
+                <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-primary" />
               )}
             </div>
             <span className="text-[10px] tracking-tight mt-0.5">
@@ -118,7 +118,7 @@ export const WebMobileNav: React.FC<WebMobileNavProps> = ({
       <button
         type="button"
         onClick={onOpenAppModal}
-        className="flex flex-col items-center justify-center flex-1 py-1 text-gray-500 hover:text-[#FF1A6C] transition-colors"
+        className="flex flex-col items-center justify-center flex-1 py-1 text-gray-500 hover:text-primary transition-colors"
         aria-label="Get the App"
       >
         <Download className="w-5 h-5" />

@@ -45,7 +45,7 @@ export const PartySeatRedirectSheet: React.FC<PartySeatRedirectSheetProps> = ({
 
         {/* Header Capsule */}
         <div className="flex items-center gap-3 pr-8">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] to-purple-600 flex items-center justify-center text-white shadow-lg shadow-pink-500/20 shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary to-purple-600 flex items-center justify-center text-white shadow-lg shadow-purple-500/20 shrink-0">
             <Mic className="w-6 h-6 text-white" />
           </div>
           <div>
@@ -127,7 +127,7 @@ export const PartySeatRedirectSheet: React.FC<PartySeatRedirectSheetProps> = ({
               onClose();
               window.open('/download', '_blank');
             }}
-            className="flex-1 py-2.5 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white text-xs font-black shadow-lg shadow-pink-500/30 hover:brightness-110 active:scale-95 transition text-center flex items-center justify-center gap-1"
+            className="flex-1 py-2.5 rounded-full bg-cta-gradient text-white text-xs font-black shadow-lg shadow-purple-500/30 hover:brightness-110 active:scale-95 transition text-center flex items-center justify-center gap-1"
           >
             <span>{isUr ? 'ایپ کھولیں' : 'Get Mobile App'}</span>
             <ArrowRight className="w-3.5 h-3.5" />

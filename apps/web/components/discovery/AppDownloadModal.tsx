@@ -40,15 +40,15 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
 
         {/* Modal Header */}
         <div className="flex items-center gap-3.5 pr-8">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] via-purple-600 to-[#00E5FF] p-[2px] shadow-sm shrink-0">
-            <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center font-black text-xl text-transparent bg-clip-text bg-gradient-to-tr from-[#FF1A6C] to-amber-500">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary via-purple-600 to-amber-500 p-[2px] shadow-sm shrink-0">
+            <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center font-black text-xl text-transparent bg-clip-text bg-gradient-to-tr from-primary to-amber-500">
               P
             </div>
           </div>
           <div>
             <h2 className="text-xl font-extrabold text-gray-900 tracking-tight flex items-center gap-2">
               <span>{isUr ? 'پوپو لائیو ایپ ڈاؤن لوڈ کریں' : 'Get Popo Live App'}</span>
-              <span className="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-pink-100 text-[#FF1A6C]">
+              <span className="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-primary/10 text-primary">
                 Official
               </span>
             </h2>
@@ -93,7 +93,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
           {/* Mobile Description & Download Links */}
           <div className="space-y-3 text-center sm:text-left flex-1">
             <div className="space-y-1">
-              <span className="text-[11px] font-bold text-[#FF1A6C] uppercase tracking-wider flex items-center justify-center sm:justify-start gap-1">
+              <span className="text-[11px] font-bold text-primary uppercase tracking-wider flex items-center justify-center sm:justify-start gap-1">
                 <QrCode className="w-3.5 h-3.5" />
                 {isUr ? 'موبائل سے اسکین کریں' : 'Scan with Camera'}
               </span>
@@ -165,7 +165,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-bold text-gray-700 hover:text-[#FF1A6C] transition-colors"
+            className="text-xs font-bold text-gray-700 hover:text-primary transition-colors"
           >
             {isUr ? 'ویب پر جاری رکھیں' : 'Continue on Web'}
           </button>

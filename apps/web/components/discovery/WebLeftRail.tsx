@@ -162,7 +162,7 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
                 aria-current={isActive ? 'page' : undefined}
                 className={`group relative flex items-center md:justify-center lg:justify-between px-3.5 py-3 rounded-2xl text-sm font-bold transition-all duration-150 ${
                   isActive
-                    ? 'bg-gradient-to-r from-pink-50 via-rose-50/70 to-pink-50/40 text-[#FF1A6C] border border-pink-200/70 shadow-xs'
+                    ? 'bg-primary/10 text-primary border border-primary/20 shadow-xs'
                     : 'text-gray-600 hover:text-gray-950 hover:bg-gray-100/70 border border-transparent'
                 }`}
               >
@@ -172,13 +172,13 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
                     <IconComponent
                       className={`w-5 h-5 transition-transform duration-150 group-hover:scale-110 ${
                         isActive
-                          ? 'text-[#FF1A6C]'
+                          ? 'text-primary'
                           : 'text-gray-400 group-hover:text-gray-700'
                       }`}
                     />
                     {/* Live pulse dot for Live tab */}
                     {item.id === 'live' && isActive && (
-                      <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#FF1A6C] animate-ping" />
+                      <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-primary animate-ping" />
                     )}
                   </div>
 
@@ -194,9 +194,9 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
                     data-testid={`rail-badge-${item.id}`}
                     className={`hidden lg:inline-flex text-[10px] font-black px-2 py-0.5 rounded-full ${
                       isActive
-                        ? 'bg-[#FF1A6C] text-white shadow-xs'
+                        ? 'bg-primary text-white shadow-xs'
                         : item.badge === 'HOT'
-                        ? 'bg-rose-100 text-[#FF1A6C]'
+                        ? 'bg-primary/10 text-primary'
                         : item.badge === '9-SEAT'
                         ? 'bg-purple-100 text-purple-700'
                         : 'bg-gray-100 text-gray-600'
@@ -219,8 +219,8 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
       {/* Bottom Promo Card & Secondary Links */}
       <div className="space-y-4 pt-4 border-t border-gray-100">
         {/* Get App Card on Desktop */}
-        <div className="hidden lg:block p-3.5 rounded-2xl bg-gradient-to-br from-pink-50/60 to-purple-50/40 border border-pink-100 text-left">
-          <div className="flex items-center gap-2 text-[#FF1A6C] mb-1">
+        <div className="hidden lg:block p-3.5 rounded-2xl bg-gradient-to-br from-bgPage to-purple-50/40 border border-divider text-left">
+          <div className="flex items-center gap-2 text-primary mb-1">
             <Download className="w-4 h-4" />
             <span className="text-xs font-bold text-gray-900">
               {isUr ? 'موبائل ایپ انسٹال کریں' : 'Install Mobile App'}
@@ -234,7 +234,7 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
           <button
             type="button"
             onClick={onOpenAppModal}
-            className="w-full py-1.5 px-3 rounded-xl bg-[#FF1A6C] hover:bg-[#e0125c] text-white text-xs font-bold transition-colors shadow-xs"
+            className="w-full py-1.5 px-3 rounded-xl bg-primary hover:bg-primaryDeep text-white text-xs font-bold transition-colors shadow-xs"
           >
             {isUr ? 'ایپ حاصل کریں' : 'Get the App'}
           </button>

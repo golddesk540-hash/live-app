@@ -16,7 +16,7 @@ class PopoSecondaryButton extends StatelessWidget {
   final Color? backgroundColor;
 
   const PopoSecondaryButton({
-    Key? key,
+    super.key,
     required this.text,
     required this.onPressed,
     this.isLoading = false,
@@ -27,14 +27,13 @@ class PopoSecondaryButton extends StatelessWidget {
     this.borderColor,
     this.textColor,
     this.backgroundColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     final bool enabled = onPressed != null && !isLoading;
     final Color effectiveBorder = borderColor ?? PopoTheme.borderSubtle;
-    final Color effectiveText =
-        textColor ??
+    final Color effectiveText = textColor ??
         (enabled ? PopoTheme.textPrimary : PopoTheme.textSecondary);
     final Color effectiveBg = backgroundColor ?? PopoTheme.surface;
 

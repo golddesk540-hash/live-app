@@ -80,7 +80,7 @@ export const WebHeader: React.FC<WebHeaderProps> = ({
             {unreadNotifications > 0 && (
               <span
                 data-testid="shared-nav-notifications-badge"
-                className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#FF1A6C] text-white text-[9px] font-black flex items-center justify-center border border-[#120624]"
+                className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-dangerBadge text-white text-[9px] font-black flex items-center justify-center border border-white"
               >
                 {unreadNotifications}
               </span>

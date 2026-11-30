@@ -50,12 +50,12 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
 
         {/* Header Capsule */}
         <div className="flex items-center gap-3 pr-8">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] via-[#FF4D8D] to-[#F59E0B] flex items-center justify-center text-white shadow-lg shadow-pink-500/30 shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary via-purple-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/30 shrink-0">
             <Radio className="w-6 h-6 text-white animate-pulse" />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-500/20 border border-pink-500/40 text-[#FF1A6C] text-[10px] font-black uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF1A6C] animate-ping" />
+            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-primary text-[10px] font-black uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
               <span>{hasSeat ? `Party Seat #${seatIndex}` : 'Broadcasting'}</span>
             </div>
             <h2 className="text-base sm:text-lg font-extrabold text-white tracking-tight mt-1">
@@ -97,13 +97,13 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
           <div className="w-20 h-20 rounded-xl bg-white p-1.5 shrink-0 flex flex-col justify-between shadow-md">
             <div className="w-full h-full bg-gray-900 rounded-md p-1 flex flex-col justify-between">
               <div className="flex justify-between">
-                <div className="w-4 h-4 border border-white rounded-xs bg-[#FF1A6C]" />
+                <div className="w-4 h-4 border border-white rounded-xs bg-primary" />
                 <div className="w-4 h-4 border border-white rounded-xs bg-white" />
               </div>
               <div className="text-[8px] font-black text-center text-white">LIVE</div>
               <div className="flex justify-between">
                 <div className="w-4 h-4 border border-white rounded-xs bg-white" />
-                <div className="w-4 h-4 border border-white rounded-xs bg-[#FF1A6C]" />
+                <div className="w-4 h-4 border border-white rounded-xs bg-primary" />
               </div>
             </div>
           </div>
@@ -138,7 +138,7 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
               onClose();
               window.open('/download', '_blank');
             }}
-            className="flex-1 py-2.5 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white text-xs font-black shadow-lg shadow-pink-500/30 hover:brightness-110 active:scale-95 transition text-center flex items-center justify-center gap-1"
+            className="flex-1 py-2.5 rounded-full bg-cta-gradient text-white text-xs font-black shadow-lg shadow-purple-500/30 hover:brightness-110 active:scale-95 transition text-center flex items-center justify-center gap-1"
           >
             <span>{isUr ? 'ایپ حاصل کریں' : 'Get Mobile App'}</span>
             <ArrowRight className="w-3.5 h-3.5" />

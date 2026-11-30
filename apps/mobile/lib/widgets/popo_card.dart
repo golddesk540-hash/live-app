@@ -16,7 +16,7 @@ class PopoCard extends StatelessWidget {
   final Color? glowColor;
 
   const PopoCard({
-    Key? key,
+    super.key,
     required this.child,
     this.padding,
     this.margin,
@@ -27,7 +27,7 @@ class PopoCard extends StatelessWidget {
     this.gradient,
     this.hasGlow = false,
     this.glowColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +64,7 @@ class PopoCard extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.3),
+            color: PopoTheme.primary.withOpacity(0.06),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),

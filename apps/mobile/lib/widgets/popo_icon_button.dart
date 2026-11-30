@@ -16,7 +16,7 @@ class PopoIconButton extends StatelessWidget {
   final Border? border;
 
   const PopoIconButton({
-    Key? key,
+    super.key,
     required this.icon,
     required this.onPressed,
     this.tooltip,
@@ -27,7 +27,7 @@ class PopoIconButton extends StatelessWidget {
     this.badgeCount = 0,
     this.badgeColor,
     this.border,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -72,12 +72,13 @@ class PopoIconButton extends StatelessWidget {
                     minHeight: 16,
                   ),
                   decoration: BoxDecoration(
-                    color: badgeColor ?? PopoTheme.primary,
+                    color: badgeColor ?? PopoTheme.dangerBadge,
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(color: PopoTheme.surface, width: 1.5),
                     boxShadow: [
                       BoxShadow(
-                        color: (badgeColor ?? PopoTheme.primary).withOpacity(
+                        color:
+                            (badgeColor ?? PopoTheme.dangerBadge).withOpacity(
                           0.4,
                         ),
                         blurRadius: 4,

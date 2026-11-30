@@ -14,7 +14,7 @@ class PopoPrimaryButton extends StatelessWidget {
   final bool? enabled;
 
   const PopoPrimaryButton({
-    Key? key,
+    super.key,
     required this.text,
     required this.onPressed,
     this.isLoading = false,
@@ -23,7 +23,7 @@ class PopoPrimaryButton extends StatelessWidget {
     this.width,
     this.height = 48,
     this.isFullWidth = true,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -16,7 +16,7 @@ class PopoAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool centerTitle;
 
   const PopoAppBar({
-    Key? key,
+    super.key,
     this.title,
     this.titleWidget,
     this.showBrandLogo = false,
@@ -26,7 +26,7 @@ class PopoAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.bottom,
     this.bottomHeight = 0.0,
     this.centerTitle = false,
-  }) : super(key: key);
+  });
 
   @override
   Size get preferredSize => Size.fromHeight(kToolbarHeight + bottomHeight);

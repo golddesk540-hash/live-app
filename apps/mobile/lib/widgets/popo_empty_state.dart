@@ -15,7 +15,7 @@ class PopoEmptyState extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   const PopoEmptyState({
-    Key? key,
+    super.key,
     required this.icon,
     required this.title,
     String? message,
@@ -24,9 +24,8 @@ class PopoEmptyState extends StatelessWidget {
     this.onActionTap,
     this.iconColor,
     this.padding = const EdgeInsets.all(28.0),
-  }) : message = message ?? subtitle ?? '',
-       subtitle = subtitle ?? message,
-       super(key: key);
+  })  : message = message ?? subtitle ?? '',
+        subtitle = subtitle ?? message;
 
   @override
   Widget build(BuildContext context) {

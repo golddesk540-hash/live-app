@@ -45,7 +45,7 @@ class PopoBottomNavigation extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.4),
+            color: Colors.black.withOpacity(0.06),
             blurRadius: 16,
             offset: const Offset(0, -4),
           ),
@@ -185,7 +185,7 @@ class PopoBottomNavigation extends StatelessWidget {
                         minHeight: 14,
                       ),
                       decoration: BoxDecoration(
-                        color: PopoTheme.primary,
+                        color: PopoTheme.dangerBadge,
                         borderRadius: BorderRadius.circular(7),
                         border: Border.all(
                           color: PopoTheme.surface,

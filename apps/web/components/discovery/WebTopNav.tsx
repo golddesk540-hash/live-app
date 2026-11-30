@@ -93,13 +93,13 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
       {/* 1. BRAND LOGO */}
       <div className="flex items-center gap-3 shrink-0">
         <Link href="/live" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] via-purple-600 to-[#00E5FF] p-[2px] shadow-sm group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center font-black text-base text-transparent bg-clip-text bg-gradient-to-tr from-[#FF1A6C] to-amber-500">
+          <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-primary via-purple-600 to-amber-500 p-[2px] shadow-sm group-hover:scale-105 transition-transform">
+            <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center font-black text-base text-transparent bg-clip-text bg-gradient-to-tr from-primary to-amber-500">
               P
             </div>
           </div>
           <span className="font-extrabold text-lg sm:text-xl tracking-tight text-gray-900 flex items-center gap-1">
-            Popo <span className="text-[#FF1A6C]">Live</span>
+            Popo <span className="text-primary">Live</span>
           </span>
         </Link>
       </div>
@@ -182,9 +182,9 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
         <button
           type="button"
           onClick={onOpenAppModal}
-          className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-pink-50 to-rose-50 hover:from-pink-100 hover:to-rose-100 border border-pink-200/80 text-[#FF1A6C] text-xs font-bold shadow-xs transition-all"
+          className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-bgPage to-purple-50 hover:from-purple-100 hover:to-purple-200 border border-divider text-primary text-xs font-bold shadow-xs transition-all"
         >
-          <Download className="w-3.5 h-3.5 text-[#FF1A6C]" />
+          <Download className="w-3.5 h-3.5 text-primary" />
           <span>{isUr ? 'ایپ حاصل کریں' : 'Get the App'}</span>
         </button>
 
@@ -224,7 +224,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
               <img
                 src={user.avatarUrl}
                 alt={user.nickname}
-                className="w-8 h-8 rounded-full object-cover ring-2 ring-[#FF1A6C]/50"
+                className="w-8 h-8 rounded-full object-cover ring-2 ring-primary/40"
               />
               {/* Online Green Indicator */}
               <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
@@ -255,7 +255,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
                   <img
                     src={user.avatarUrl}
                     alt={user.nickname}
-                    className="w-10 h-10 rounded-full object-cover ring-1 ring-[#FF1A6C]"
+                    className="w-10 h-10 rounded-full object-cover ring-1 ring-primary"
                   />
                   <div className="min-w-0 flex-1">
                     <p className="font-extrabold text-gray-900 truncate">{user.nickname}</p>
@@ -280,7 +280,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
                 onClick={() => setShowUserDropdown(false)}
                 className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors font-medium"
               >
-                <User className="w-4 h-4 text-[#FF1A6C]" />
+                <User className="w-4 h-4 text-primary" />
                 <span>{isUr ? 'میری پروفائل' : 'My Profile'}</span>
               </Link>
 

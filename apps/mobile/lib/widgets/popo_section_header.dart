@@ -15,7 +15,7 @@ class PopoSectionHeader extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   const PopoSectionHeader({
-    Key? key,
+    super.key,
     required this.title,
     this.subtitle,
     this.icon,
@@ -25,7 +25,7 @@ class PopoSectionHeader extends StatelessWidget {
     this.actionText,
     this.onActionTap,
     this.padding = const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -130,7 +130,7 @@ class PopoSectionHeader extends StatelessWidget {
                     Text(
                       actionText!,
                       style: const TextStyle(
-                        color: PopoTheme.cyan,
+                        color: PopoTheme.primary,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -138,7 +138,7 @@ class PopoSectionHeader extends StatelessWidget {
                     const SizedBox(width: 2),
                     const Icon(
                       Icons.chevron_right_rounded,
-                      color: PopoTheme.cyan,
+                      color: PopoTheme.primary,
                       size: 16,
                     ),
                   ],

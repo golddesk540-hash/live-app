@@ -13,13 +13,13 @@ class PopoLoadingIndicator extends StatefulWidget {
   final Color? color;
 
   const PopoLoadingIndicator({
-    Key? key,
+    super.key,
     this.size = 40.0,
     this.message,
     this.primaryColor,
     this.secondaryColor,
     this.color,
-  }) : super(key: key);
+  });
 
   @override
   State<PopoLoadingIndicator> createState() => _PopoLoadingIndicatorState();

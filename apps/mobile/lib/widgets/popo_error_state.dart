@@ -14,14 +14,14 @@ class PopoErrorState extends StatelessWidget {
   final EdgeInsetsGeometry padding;
 
   const PopoErrorState({
-    Key? key,
+    super.key,
     this.title,
     this.message,
     this.onRetry,
     this.retryText,
     this.icon = Icons.wifi_off_rounded,
     this.padding = const EdgeInsets.all(28.0),
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
