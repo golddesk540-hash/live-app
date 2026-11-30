@@ -94,7 +94,9 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Back', style: TextStyle(color: PopoTheme.cyan)),
+            child: const Text('Back',
+                style: TextStyle(
+                    color: PopoTheme.primary, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -107,7 +109,7 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
       valueListenable: PopoStrings.currentLanguage,
       builder: (context, lang, _) {
         return Scaffold(
-          backgroundColor: PopoTheme.background,
+          backgroundColor: PopoTheme.bgSurface,
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             elevation: 0,
@@ -115,7 +117,7 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
             actions: const [
               PopoIconButton(
                 icon: Icons.translate_rounded,
-                color: PopoTheme.cyan,
+                color: PopoTheme.primary,
                 tooltip: 'Switch Language (English / اردو)',
                 onPressed: PopoStrings.toggleLanguage,
               ),
@@ -221,7 +223,7 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
                       PopoCard(
                         padding: const EdgeInsets.all(16.0),
                         borderColor: _isAgeConfirmed
-                            ? PopoTheme.primary.withOpacity(0.5)
+                            ? PopoTheme.primary
                             : PopoTheme.borderSubtle,
                         child: InkWell(
                           onTap: () {

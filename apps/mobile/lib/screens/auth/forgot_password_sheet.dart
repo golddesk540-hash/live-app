@@ -97,7 +97,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.white24,
+                color: PopoTheme.borderSubtle,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -145,7 +145,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
               ),
               decoration: InputDecoration(
                 filled: true,
-                fillColor: PopoTheme.background,
+                fillColor: PopoTheme.searchFill,
                 hintText: PopoStrings.get('email_or_phone'),
                 hintStyle: const TextStyle(
                   color: PopoTheme.textSecondary,
@@ -153,7 +153,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                 ),
                 prefixIcon: const Icon(
                   Icons.mail_outline_rounded,
-                  color: PopoTheme.textSecondary,
+                  color: PopoTheme.primary,
                   size: 20,
                 ),
                 border: OutlineInputBorder(
@@ -168,7 +168,7 @@ class _ForgotPasswordSheetState extends State<ForgotPasswordSheet> {
                   borderRadius: BorderRadius.circular(14),
                   borderSide: const BorderSide(
                     color: PopoTheme.primary,
-                    width: 1.5,
+                    width: 1.8,
                   ),
                 ),
               ),

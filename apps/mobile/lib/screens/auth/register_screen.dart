@@ -120,20 +120,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
       valueListenable: PopoStrings.currentLanguage,
       builder: (context, lang, _) {
         return Scaffold(
-          backgroundColor: PopoTheme.background,
+          backgroundColor: PopoTheme.bgSurface,
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             elevation: 0,
             leading: PopoIconButton(
               icon: Icons.arrow_back_ios_new_rounded,
               iconSize: 18,
+              color: PopoTheme.textPrimary,
               tooltip: 'Back',
               onPressed: () => Navigator.of(context).maybePop(),
             ),
             actions: const [
               PopoIconButton(
                 icon: Icons.translate_rounded,
-                color: PopoTheme.cyan,
+                color: PopoTheme.primary,
                 tooltip: 'Switch Language (English / اردو)',
                 onPressed: PopoStrings.toggleLanguage,
               ),
@@ -191,13 +192,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             fontSize: 13,
                           ),
                           hintText: PopoStrings.get('nickname_hint'),
-                          hintStyle: const TextStyle(
-                            color: Colors.white24,
+                          hintStyle: TextStyle(
+                            color: PopoTheme.textSecondary.withOpacity(0.4),
                             fontSize: 12,
                           ),
                           prefixIcon: const Icon(
                             Icons.badge_outlined,
-                            color: PopoTheme.textSecondary,
+                            color: PopoTheme.primary,
                             size: 20,
                           ),
                           border: OutlineInputBorder(
@@ -216,7 +217,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             borderRadius: BorderRadius.circular(14),
                             borderSide: const BorderSide(
                               color: PopoTheme.primary,
-                              width: 1.5,
+                              width: 1.8,
                             ),
                           ),
                         ),
@@ -242,7 +243,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                           prefixIcon: const Icon(
                             Icons.mail_outline_rounded,
-                            color: PopoTheme.textSecondary,
+                            color: PopoTheme.primary,
                             size: 20,
                           ),
                           border: OutlineInputBorder(
@@ -261,7 +262,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             borderRadius: BorderRadius.circular(14),
                             borderSide: const BorderSide(
                               color: PopoTheme.primary,
-                              width: 1.5,
+                              width: 1.8,
                             ),
                           ),
                         ),
@@ -287,7 +288,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                           prefixIcon: const Icon(
                             Icons.lock_outline_rounded,
-                            color: PopoTheme.textSecondary,
+                            color: PopoTheme.primary,
                             size: 20,
                           ),
                           suffixIcon: IconButton(
@@ -320,7 +321,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             borderRadius: BorderRadius.circular(14),
                             borderSide: const BorderSide(
                               color: PopoTheme.primary,
-                              width: 1.5,
+                              width: 1.8,
                             ),
                           ),
                         ),
@@ -347,7 +348,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                           prefixIcon: const Icon(
                             Icons.lock_reset_rounded,
-                            color: PopoTheme.textSecondary,
+                            color: PopoTheme.primary,
                             size: 20,
                           ),
                           suffixIcon: IconButton(
@@ -381,7 +382,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             borderRadius: BorderRadius.circular(14),
                             borderSide: const BorderSide(
                               color: PopoTheme.primary,
-                              width: 1.5,
+                              width: 1.8,
                             ),
                           ),
                         ),
@@ -483,7 +484,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           child: Text(
                             PopoStrings.get('already_have_account'),
                             style: const TextStyle(
-                              color: PopoTheme.textPrimary,
+                              color: PopoTheme.primary,
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                             ),

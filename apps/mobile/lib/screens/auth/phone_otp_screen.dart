@@ -310,13 +310,14 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
       valueListenable: PopoStrings.currentLanguage,
       builder: (context, lang, _) {
         return Scaffold(
-          backgroundColor: PopoTheme.background,
+          backgroundColor: PopoTheme.bgSurface,
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             elevation: 0,
             leading: PopoIconButton(
               icon: Icons.arrow_back_ios_new_rounded,
               iconSize: 18,
+              color: PopoTheme.textPrimary,
               tooltip: 'Back',
               onPressed: () {
                 if (_codeSent) {
@@ -332,7 +333,7 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
             actions: const [
               PopoIconButton(
                 icon: Icons.translate_rounded,
-                color: PopoTheme.cyan,
+                color: PopoTheme.primary,
                 tooltip: 'Switch Language (English / اردو)',
                 onPressed: PopoStrings.toggleLanguage,
               ),
@@ -460,8 +461,9 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
                                   ),
                                   decoration: InputDecoration(
                                     hintText: PopoStrings.get('phone_hint'),
-                                    hintStyle: const TextStyle(
-                                      color: Colors.white24,
+                                    hintStyle: TextStyle(
+                                      color: PopoTheme.textSecondary
+                                          .withOpacity(0.4),
                                       fontSize: 14,
                                     ),
                                     border: InputBorder.none,
@@ -537,8 +539,8 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
                             filled: true,
                             fillColor: PopoTheme.surface,
                             hintText: '••••••',
-                            hintStyle: const TextStyle(
-                              color: Colors.white24,
+                            hintStyle: TextStyle(
+                              color: PopoTheme.textSecondary.withOpacity(0.35),
                               letterSpacing: 8,
                             ),
                             border: OutlineInputBorder(
@@ -580,8 +582,9 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
                               child: Text(
                                 PopoStrings.get('change_number'),
                                 style: const TextStyle(
-                                  color: PopoTheme.cyan,
+                                  color: PopoTheme.primary,
                                   fontSize: 12,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),

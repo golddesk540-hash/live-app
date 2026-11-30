@@ -197,14 +197,14 @@ class _LoginScreenState extends State<LoginScreen> {
       valueListenable: PopoStrings.currentLanguage,
       builder: (context, lang, _) {
         return Scaffold(
-          backgroundColor: PopoTheme.background,
+          backgroundColor: PopoTheme.bgSurface,
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             elevation: 0,
             actions: const [
               PopoIconButton(
                 icon: Icons.translate_rounded,
-                color: PopoTheme.cyan,
+                color: PopoTheme.primary,
                 tooltip: 'Switch Language (English / اردو)',
                 onPressed: PopoStrings.toggleLanguage,
               ),
@@ -229,12 +229,12 @@ class _LoginScreenState extends State<LoginScreen> {
                           width: 64,
                           height: 64,
                           decoration: BoxDecoration(
-                            gradient: PopoTheme.primaryGradient,
+                            gradient: PopoTheme.ctaGradient,
                             borderRadius: BorderRadius.circular(18),
                             boxShadow: [
                               BoxShadow(
                                 color: PopoTheme.primary.withOpacity(0.35),
-                                blurRadius: 16,
+                                blurRadius: 18,
                                 offset: const Offset(0, 4),
                               ),
                             ],
@@ -291,7 +291,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           prefixIcon: const Icon(
                             Icons.person_outline_rounded,
-                            color: PopoTheme.textSecondary,
+                            color: PopoTheme.primary,
                             size: 20,
                           ),
                           border: OutlineInputBorder(
@@ -310,7 +310,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             borderRadius: BorderRadius.circular(14),
                             borderSide: const BorderSide(
                               color: PopoTheme.primary,
-                              width: 1.5,
+                              width: 1.8,
                             ),
                           ),
                         ),
@@ -337,7 +337,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           prefixIcon: const Icon(
                             Icons.lock_outline_rounded,
-                            color: PopoTheme.textSecondary,
+                            color: PopoTheme.primary,
                             size: 20,
                           ),
                           suffixIcon: IconButton(
@@ -370,7 +370,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             borderRadius: BorderRadius.circular(14),
                             borderSide: const BorderSide(
                               color: PopoTheme.primary,
-                              width: 1.5,
+                              width: 1.8,
                             ),
                           ),
                         ),
@@ -384,7 +384,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: Text(
                             PopoStrings.get('forgot_password'),
                             style: const TextStyle(
-                              color: PopoTheme.cyan,
+                              color: PopoTheme.primary,
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
                             ),
@@ -447,8 +447,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         label: Text(
                           PopoStrings.get('login_fixture_user'),
                           style: const TextStyle(
-                            color: PopoTheme.textPrimary,
-                            fontWeight: FontWeight.w600,
+                            color: PopoTheme.primary,
+                            fontWeight: FontWeight.bold,
                             fontSize: 13,
                           ),
                         ),
@@ -458,12 +458,12 @@ class _LoginScreenState extends State<LoginScreen> {
                             horizontal: 16,
                           ),
                           side: BorderSide(
-                            color: PopoTheme.primary.withOpacity(0.55),
+                            color: PopoTheme.primary.withOpacity(0.35),
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
-                          backgroundColor: PopoTheme.primary.withOpacity(0.08),
+                          backgroundColor: PopoTheme.surface,
                         ),
                         onPressed: _isLoading ? null : _handleFixtureLogin,
                       ),
@@ -576,12 +576,12 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: Colors.white, size: 22),
+            Icon(icon, color: PopoTheme.textPrimary, size: 22),
             const SizedBox(width: 8),
             Text(
               label,
               style: const TextStyle(
-                color: Colors.white,
+                color: PopoTheme.textPrimary,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
               ),

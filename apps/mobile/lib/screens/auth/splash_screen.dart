@@ -88,7 +88,7 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: PopoTheme.background,
+      backgroundColor: PopoTheme.bgSurface,
       body: SafeArea(
         child: Center(
           child: Column(
@@ -106,13 +106,13 @@ class _SplashScreenState extends State<SplashScreen>
                         width: 90,
                         height: 90,
                         decoration: BoxDecoration(
-                          gradient: PopoTheme.primaryGradient,
+                          gradient: PopoTheme.ctaGradient,
                           borderRadius: BorderRadius.circular(26),
                           boxShadow: [
                             BoxShadow(
-                              color: PopoTheme.primary.withOpacity(0.45),
+                              color: PopoTheme.primary.withOpacity(0.35),
                               blurRadius: 28,
-                              spreadRadius: 3,
+                              spreadRadius: 2,
                               offset: const Offset(0, 8),
                             ),
                           ],
@@ -143,8 +143,9 @@ class _SplashScreenState extends State<SplashScreen>
                         'Live Streams • Multi-Seat Party • PK Battles',
                         style: TextStyle(
                           color: PopoTheme.textSecondary,
-                          fontSize: 12,
+                          fontSize: 13,
                           letterSpacing: 0.5,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],
