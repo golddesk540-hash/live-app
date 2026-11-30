@@ -34,7 +34,7 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
       onClick={onClose}
     >
       <div
-        className="relative w-full sm:max-w-md bg-[#0f1124] border border-pink-500/30 rounded-t-3xl sm:rounded-3xl shadow-2xl p-6 text-white space-y-5 overflow-hidden animate-in slide-in-from-bottom-4 duration-200"
+        className="relative w-full sm:max-w-md bg-white border border-divider rounded-t-3xl sm:rounded-3xl shadow-2xl p-6 text-textPrimary space-y-5 overflow-hidden animate-in slide-in-from-bottom-4 duration-200"
         onClick={(e) => e.stopPropagation()}
         dir={isUr ? 'rtl' : 'ltr'}
       >
@@ -43,22 +43,22 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white flex items-center justify-center transition-colors"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 hover:text-gray-800 flex items-center justify-center transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
         {/* Header Capsule */}
         <div className="flex items-center gap-3 pr-8">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary via-purple-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/30 shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary via-purple-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-purple-500/20 shrink-0">
             <Radio className="w-6 h-6 text-white animate-pulse" />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-primary text-[10px] font-black uppercase">
+            <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-[10px] font-black uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
               <span>{hasSeat ? `Party Seat #${seatIndex}` : 'Broadcasting'}</span>
             </div>
-            <h2 className="text-base sm:text-lg font-extrabold text-white tracking-tight mt-1">
+            <h2 className="text-base sm:text-lg font-extrabold text-textPrimary tracking-tight mt-1">
               {hasSeat
                 ? isUr
                   ? `سیٹ #${seatIndex} پر شامل ہوں (موبائل ایپ)`
@@ -71,8 +71,8 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
         </div>
 
         {/* Explanatory Banner */}
-        <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
-          <p className="text-zinc-300 leading-relaxed">
+        <div className="p-3.5 rounded-2xl bg-bgPage border border-divider space-y-2 text-xs">
+          <p className="text-textSecondary leading-relaxed">
             {hasSeat
               ? isUr
                 ? `کیمرہ اور مائیکروفون براڈکاسٹنگ آپ کے موبائل فون پر رہتی ہے۔ سیٹ #${seatIndex} پر بولنے اور آڈیو اسٹریمنگ کے لیے پوپو لائیو موبائل ایپ استعمال کریں۔`
@@ -81,8 +81,8 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
               ? 'کیمرہ براڈکاسٹنگ، بیوٹی فلٹرز، اسٹوڈیو اینیمیشنز اور پی کے بیٹلز مکمل طور پر پوپو لائیو موبائل ایپ پر میسر ہیں۔ کیمرہ اور مائیکروفون فون پر رہتے ہیں۔'
               : 'Camera and microphone stay on phone. Live camera streaming, face beautification filters, virtual studio effects, and PK battles are hosted exclusively on the Popo Live mobile app.'}
           </p>
-          <div className="flex items-center gap-2 text-[11px] text-amber-300 font-semibold pt-1">
-            <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+          <div className="flex items-center gap-2 text-[11px] text-amber-800 font-semibold pt-1">
+            <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
             <span>
               {isUr
                 ? 'ڈیسک ٹاپ ویب پر لائیو ویونگ، چیٹ اور گفٹس کا بھرپور لطف اٹھائیں جبکہ لاؤنج کھلا رہتا ہے۔'
@@ -92,9 +92,9 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
         </div>
 
         {/* QR Code & Mobile Prompt */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-pink-950/40 via-purple-950/30 to-black border border-pink-500/30 flex items-center gap-4">
+        <div className="p-4 rounded-2xl bg-gradient-to-r from-bgPage via-purple-50/50 to-amber-50/30 border border-divider flex items-center gap-4">
           {/* Simulated QR Code */}
-          <div className="w-20 h-20 rounded-xl bg-white p-1.5 shrink-0 flex flex-col justify-between shadow-md">
+          <div className="w-20 h-20 rounded-xl bg-white p-1.5 shrink-0 flex flex-col justify-between shadow-sm border border-divider">
             <div className="w-full h-full bg-gray-900 rounded-md p-1 flex flex-col justify-between">
               <div className="flex justify-between">
                 <div className="w-4 h-4 border border-white rounded-xs bg-primary" />
@@ -109,11 +109,11 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
           </div>
 
           <div className="space-y-1.5 flex-1 min-w-0">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-white">
-              <Smartphone className="w-3.5 h-3.5 text-pink-400" />
+            <div className="flex items-center gap-1.5 text-xs font-bold text-textPrimary">
+              <Smartphone className="w-3.5 h-3.5 text-primary" />
               <span>{isUr ? 'اسکین کریں اور لائیو جائیں' : 'Scan to Broadcast'}</span>
             </div>
-            <p className="text-[11px] text-zinc-400 leading-tight">
+            <p className="text-[11px] text-textSecondary leading-tight">
               {isUr
                 ? 'اپنے فون کے کیمرہ سے کیو آر کوڈ اسکین کریں اور فوری لائیو اسٹریمنگ شروع کریں۔'
                 : 'Scan with your mobile camera to launch the broadcaster studio on iOS or Android.'}
@@ -126,7 +126,7 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-zinc-300 text-xs font-bold transition"
+            className="flex-1 py-2.5 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold transition"
           >
             {isUr ? 'ویب براؤز جاری رکھیں' : 'Continue on Web'}
           </button>
@@ -138,7 +138,7 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
               onClose();
               window.open('/download', '_blank');
             }}
-            className="flex-1 py-2.5 rounded-full bg-cta-gradient text-white text-xs font-black shadow-lg shadow-purple-500/30 hover:brightness-110 active:scale-95 transition text-center flex items-center justify-center gap-1"
+            className="flex-1 py-2.5 rounded-full bg-cta-gradient text-white text-xs font-black shadow-lg shadow-purple-500/25 hover:brightness-110 active:scale-95 transition text-center flex items-center justify-center gap-1"
           >
             <span>{isUr ? 'ایپ حاصل کریں' : 'Get Mobile App'}</span>
             <ArrowRight className="w-3.5 h-3.5" />

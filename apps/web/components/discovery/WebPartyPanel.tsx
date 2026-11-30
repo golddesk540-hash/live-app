@@ -312,7 +312,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
             <img
               src={activeRoom.hostAvatar}
               alt={activeRoom.hostNickname}
-              className="w-12 h-12 rounded-full object-cover ring-2 ring-[#FF1A6C] shrink-0"
+              className="w-12 h-12 rounded-full object-cover ring-2 ring-primary shrink-0"
             />
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -328,7 +328,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                   {activeRoom.category}
                 </span>
                 <span>•</span>
-                <span className="flex items-center gap-1 text-[#FF1A6C] font-semibold">
+                <span className="flex items-center gap-1 text-primary font-semibold">
                   <Flame className="w-3.5 h-3.5 fill-current" />
                   <span>{occupiedCount * 280 + 340} heat</span>
                 </span>
@@ -344,7 +344,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
               className={`px-4 py-2 rounded-xl text-xs font-extrabold shadow-xs transition-all flex items-center gap-1.5 ${
                 seatRequestStatus === 'pending'
                   ? 'bg-amber-100 text-amber-900 border border-amber-300'
-                  : 'bg-[#FF1A6C] hover:bg-[#e0125c] text-white'
+                  : 'bg-primary hover:bg-primaryDeep text-white'
               }`}
             >
               {seatRequestStatus === 'pending' ? (
@@ -429,7 +429,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                       className={`relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl transition-all cursor-pointer ${
                         isOccupied
                           ? 'bg-white/10 hover:bg-white/15 border border-white/20'
-                          : 'bg-white/5 hover:bg-white/10 border-2 border-dashed border-white/20 hover:border-pink-400/60'
+                          : 'bg-white/5 hover:bg-white/10 border-2 border-dashed border-white/20 hover:border-primary/60'
                       }`}
                     >
                       {/* Seat Number Tag */}
@@ -445,7 +445,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                               src={seat.avatarUrl || activeRoom.hostAvatar}
                               alt={seat.nickname || `Seat ${seat.index}`}
                               className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover ring-2 ${
-                                isHost ? 'ring-amber-400' : 'ring-pink-500'
+                                isHost ? 'ring-amber-400' : 'ring-primary'
                               } ${seat.isSpeaking ? 'scale-105 ring-emerald-400' : ''}`}
                             />
                             {isHost && (
@@ -460,7 +460,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                             )}
                           </>
                         ) : (
-                          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/40 hover:text-pink-400 hover:scale-105 transition-all">
+                          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/40 hover:text-primary hover:scale-105 transition-all">
                             <Plus className="w-6 h-6" />
                           </div>
                         )}
@@ -487,7 +487,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
               {/* SEAT NOTICE / DISCLAIMER */}
               <div className="mt-6 p-3 rounded-2xl bg-black/40 border border-white/10 text-xs text-white/70 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Smartphone className="w-4 h-4 text-pink-400 shrink-0" />
+                  <Smartphone className="w-4 h-4 text-primary shrink-0" />
                   <span className="text-[11px]">
                     Live camera streaming & full multi-user audio seats are hosted on mobile app. Desktop web operates in interactive lounge mode.
                   </span>
@@ -524,7 +524,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                     onClick={() => {
                       if (onOpenAppModal) onOpenAppModal();
                     }}
-                    className="px-3 py-1 rounded-xl bg-pink-50 text-[#FF1A6C] text-xs font-bold hover:bg-pink-100 transition-colors"
+                    className="px-3 py-1 rounded-xl bg-primary/10 text-primary text-xs font-bold hover:bg-primary/20 transition-colors"
                   >
                     Send Gift
                   </button>
@@ -589,12 +589,12 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                 value={chatInputText}
                 onChange={(e) => setChatInputText(e.target.value)}
                 placeholder="Say something in party..."
-                className="flex-1 bg-gray-100 border border-gray-200 rounded-xl px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-[#FF1A6C]"
+                className="flex-1 bg-gray-100 border border-gray-200 rounded-xl px-3 py-2 text-xs text-gray-800 focus:outline-none focus:border-primary"
               />
               <button
                 type="submit"
                 disabled={!chatInputText.trim()}
-                className="p-2 rounded-xl bg-[#FF1A6C] hover:bg-[#e0125c] disabled:opacity-40 text-white transition-colors"
+                className="p-2 rounded-xl bg-primary hover:bg-primaryDeep disabled:opacity-40 text-white transition-colors"
                 title="Send"
               >
                 <Send className="w-3.5 h-3.5" />
@@ -621,14 +621,14 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
   return (
     <div className="space-y-6 animate-in fade-in duration-150" data-testid="party-discovery-screen">
       {/* 1. TOP HEADER BANNER WITH 'PARTY' / 'CREATE ROOM' BUTTON */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-purple-50 via-pink-50 to-amber-50 border border-purple-100 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+      <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-bgPage via-purple-50/50 to-amber-50/30 border border-divider flex flex-wrap items-center justify-between gap-4 shadow-xs">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-purple-600" />
+            <Users className="w-5 h-5 text-primary" />
             <h2 className="text-lg font-extrabold text-gray-900 tracking-tight">
               {isUr ? '9 سیٹ پارٹی لاؤنجز' : '9-Seat Party Lounges'}
             </h2>
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-700">
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
               {filteredPartyRooms.length} Rooms
             </span>
           </div>
@@ -646,7 +646,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
             setRedirectSeatIndex(1);
             setShowSeatRedirect(true);
           }}
-          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] hover:opacity-95 text-white text-xs font-black tracking-wide shadow-md transition-all flex items-center gap-2 shrink-0 active:scale-95"
+          className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary to-primaryDeep hover:opacity-95 text-white text-xs font-black tracking-wide shadow-md transition-all flex items-center gap-2 shrink-0 active:scale-95"
           data-testid="party-create-btn"
         >
           <Sparkles className="w-4 h-4" />
@@ -662,7 +662,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
             onClick={() => setSubTab('party')}
             className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all ${
               subTab === 'party'
-                ? 'bg-[#FF1A6C] text-white shadow-xs'
+                ? 'bg-primary text-white shadow-xs'
                 : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
             }`}
           >
@@ -673,7 +673,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
             onClick={() => setSubTab('following')}
             className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 ${
               subTab === 'following'
-                ? 'bg-[#FF1A6C] text-white shadow-xs'
+                ? 'bg-primary text-white shadow-xs'
                 : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
             }`}
           >
@@ -694,7 +694,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
               onClick={() => setSelectedCountry(c.code)}
               className={`px-3.5 py-1.5 rounded-full font-bold flex items-center gap-1.5 shrink-0 transition-all ${
                 isSelected
-                  ? 'bg-pink-50 text-[#FF1A6C] border border-pink-300 shadow-2xs'
+                  ? 'bg-primary/10 text-primary border border-primary/30 shadow-2xs'
                   : 'bg-white hover:bg-gray-100 text-gray-700 border border-gray-200/80'
               }`}
             >
@@ -710,7 +710,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
           onClick={() => setShowCountryModal(true)}
           className="px-3.5 py-1.5 rounded-full bg-white hover:bg-gray-100 text-gray-700 border border-gray-200/80 font-bold flex items-center gap-1.5 shrink-0 transition-colors"
         >
-          <Globe className="w-3.5 h-3.5 text-[#FF1A6C]" />
+          <Globe className="w-3.5 h-3.5 text-primary" />
           <span>More Countries</span>
           <ChevronDown className="w-3 h-3 text-gray-400" />
         </button>
@@ -719,7 +719,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
       {/* 4. PARTY ROOMS LIST / CARDS */}
       {USE_PARTY_API && apiRooms === null && !apiPartyError ? (
         <div className="p-16 text-center rounded-3xl bg-white border border-gray-100 shadow-xs space-y-3" data-testid="party-loading-state">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF1A6C] mx-auto" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto" />
           <p className="text-xs font-semibold text-gray-500">Connecting to party rooms...</p>
         </div>
       ) : (USE_PARTY_API ? apiPartyError : partyError) ? (
@@ -752,7 +752,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
           <button
             type="button"
             onClick={() => setSelectedCountry('ALL')}
-            className="px-4 py-2 rounded-xl bg-[#FF1A6C] text-white text-xs font-bold shadow-xs hover:bg-[#e0125c]"
+            className="px-4 py-2 rounded-xl bg-primary hover:bg-primaryDeep text-white text-xs font-bold shadow-xs transition-colors"
           >
             View All Countries (🔥)
           </button>
@@ -767,7 +767,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
               <div
                 key={room.id}
                 onClick={() => handleOpenRoom(room)}
-                className="group p-4 rounded-3xl bg-white border border-gray-200/90 hover:border-pink-300 shadow-xs hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-3.5 select-none"
+                className="group p-4 rounded-3xl bg-white border border-gray-200/90 hover:border-primary/40 shadow-xs hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-3.5 select-none"
                 data-testid={`party-card-${room.id}`}
               >
                 {/* Top Section: Cover & Info */}
@@ -785,7 +785,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
 
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center justify-between gap-1">
-                      <h3 className="text-sm font-bold text-gray-900 truncate group-hover:text-[#FF1A6C] transition-colors">
+                      <h3 className="text-sm font-bold text-gray-900 truncate group-hover:text-primary transition-colors">
                         {room.title}
                       </h3>
                       <span className="text-xs shrink-0">{room.flagEmoji}</span>
@@ -805,7 +805,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                         {occupiedCount} / 9 Seats
                       </span>
                       <span className="text-[10px] text-gray-400 flex items-center gap-0.5">
-                        <Flame className="w-3 h-3 text-[#FF1A6C] fill-current" />
+                        <Flame className="w-3 h-3 text-primary fill-current" />
                         <span>{occupiedCount * 280 + 340}</span>
                       </span>
                     </div>
@@ -838,7 +838,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                       e.stopPropagation();
                       handleOpenRoom(room);
                     }}
-                    className="px-3.5 py-1.5 rounded-xl bg-pink-50 hover:bg-[#FF1A6C] text-[#FF1A6C] hover:text-white text-xs font-bold border border-pink-200/80 transition-all shadow-2xs"
+                    className="px-3.5 py-1.5 rounded-xl bg-primary/10 hover:bg-primary text-primary hover:text-white text-xs font-bold border border-primary/20 transition-all shadow-2xs"
                   >
                     Enter Room
                   </button>
@@ -863,7 +863,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#FF1A6C]" />
+                <Sparkles className="w-5 h-5 text-primary" />
                 <h3 className="text-base font-extrabold text-gray-900">Create Party Lounge</h3>
               </div>
               <button
@@ -886,7 +886,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                   value={newRoomTitle}
                   onChange={(e) => setNewRoomTitle(e.target.value)}
                   placeholder="e.g. Midnight Music & Friendly ChitChat 🎶☕"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-[#FF1A6C]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-primary"
                 />
               </div>
 
@@ -897,7 +897,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                 <select
                   value={newRoomCategory}
                   onChange={(e) => setNewRoomCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-[#FF1A6C] bg-white"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-primary bg-white"
                 >
                   <option value="ChitChat">ChitChat ☕</option>
                   <option value="Singing">Singing 🎤</option>
@@ -916,12 +916,12 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                   value={newRoomNotice}
                   onChange={(e) => setNewRoomNotice(e.target.value)}
                   placeholder="Welcome everyone! Keep it friendly."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-[#FF1A6C]"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-primary"
                 />
               </div>
 
-              <div className="p-3 rounded-2xl bg-pink-50 border border-pink-200 text-gray-600 space-y-1">
-                <p className="font-bold text-[#FF1A6C]">9-Seat Voice Lounge Mode</p>
+              <div className="p-3 rounded-2xl bg-primary/5 border border-primary/20 text-gray-600 space-y-1">
+                <p className="font-bold text-primary">9-Seat Voice Lounge Mode</p>
                 <p className="text-[11px]">
                   You will automatically occupy Seat #1 as host. Other users can request available seats.
                 </p>
@@ -929,7 +929,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
 
               <button
                 type="submit"
-                className="w-full py-3 rounded-xl bg-[#FF1A6C] hover:bg-[#e0125c] text-white text-xs font-extrabold shadow-md transition-colors"
+                className="w-full py-3 rounded-xl bg-primary hover:bg-primaryDeep text-white text-xs font-extrabold shadow-md transition-colors"
               >
                 Launch 9-Seat Party Lounge
               </button>
@@ -966,7 +966,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
               value={countrySearch}
               onChange={(e) => setCountrySearch(e.target.value)}
               placeholder="Search country..."
-              className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-[#FF1A6C]"
+              className="w-full px-3.5 py-2 rounded-xl border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-primary"
             />
 
             <div className="max-h-60 overflow-y-auto space-y-1 text-xs">
@@ -979,7 +979,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                 className="w-full flex items-center justify-between p-2 rounded-xl hover:bg-gray-50 text-left font-bold text-gray-800"
               >
                 <span>🔥 All Countries</span>
-                {selectedCountry === 'ALL' && <Check className="w-4 h-4 text-[#FF1A6C]" />}
+                {selectedCountry === 'ALL' && <Check className="w-4 h-4 text-primary" />}
               </button>
               {modalCountries.map((c) => (
                 <button
@@ -995,7 +995,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
                     <span>{c.flag}</span>
                     <span>{c.name}</span>
                   </span>
-                  {selectedCountry === c.code && <Check className="w-4 h-4 text-[#FF1A6C]" />}
+                  {selectedCountry === c.code && <Check className="w-4 h-4 text-primary" />}
                 </button>
               ))}
             </div>

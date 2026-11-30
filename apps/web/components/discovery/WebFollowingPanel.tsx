@@ -208,14 +208,14 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
   return (
     <div className="space-y-6 max-w-4xl mx-auto animate-in fade-in duration-150" data-testid="following-panel">
       {/* 1. TOP HEADER & STATS */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-pink-50 via-rose-50 to-purple-50 border border-pink-100 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+      <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-bgPage via-purple-50/50 to-amber-50/30 border border-divider flex flex-wrap items-center justify-between gap-4 shadow-xs">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <Heart className="w-5 h-5 text-[#FF1A6C] fill-current" />
+            <Heart className="w-5 h-5 text-primary fill-current" />
             <h2 className="text-lg font-extrabold text-gray-900 tracking-tight">
               {isUr ? 'فالو کردہ براڈکاسٹرز' : 'Followed Broadcasters'}
             </h2>
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-pink-100 text-[#FF1A6C]">
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
               {followersList.length} Following
             </span>
             {liveCount > 0 && (
@@ -240,7 +240,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search followed..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-[#FF1A6C] shadow-2xs"
+            className="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-primary shadow-2xs"
           />
         </div>
       </div>
@@ -253,7 +253,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
             onClick={() => setFilterMode('all')}
             className={`px-3.5 py-1.5 rounded-full font-bold transition-all ${
               filterMode === 'all'
-                ? 'bg-[#FF1A6C] text-white shadow-xs'
+                ? 'bg-primary text-white shadow-xs'
                 : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
             }`}
           >
@@ -310,7 +310,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
           <button
             type="button"
             onClick={() => router.push('/live')}
-            className="px-4 py-2 rounded-xl bg-[#FF1A6C] text-white text-xs font-bold shadow-xs hover:bg-[#e0125c] transition-colors"
+            className="px-4 py-2 rounded-xl bg-primary hover:bg-primaryDeep text-white text-xs font-bold shadow-xs transition-colors"
           >
             Discover Live Broadcasters (🔥)
           </button>
@@ -327,7 +327,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
               <div
                 key={user.userId}
                 onClick={() => setSelectedUser(user)}
-                className="group flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-5 hover:bg-pink-50/30 transition-all cursor-pointer gap-3"
+                className="group flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-5 hover:bg-purple-50/20 transition-all cursor-pointer gap-3"
                 data-testid={`following-row-${user.userId}`}
               >
                 {/* User Info */}
@@ -337,11 +337,11 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
                       src={user.avatarUrl}
                       alt={user.nickname}
                       className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover ring-2 ${
-                        isLive ? 'ring-[#FF1A6C] ring-offset-2 animate-pulse' : 'ring-gray-200'
+                        isLive ? 'ring-primary ring-offset-2 animate-pulse' : 'ring-gray-200'
                       }`}
                     />
                     {isLive ? (
-                      <span className="absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-full bg-[#FF1A6C] text-white text-[9px] font-black uppercase tracking-wider shadow-xs">
+                      <span className="absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-full bg-liveBadge text-white text-[9px] font-black uppercase tracking-wider shadow-xs">
                         LIVE
                       </span>
                     ) : user.isOnline ? (
@@ -351,7 +351,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
 
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-extrabold text-gray-900 group-hover:text-[#FF1A6C] transition-colors truncate">
+                      <h3 className="text-sm font-extrabold text-gray-900 group-hover:text-primary transition-colors truncate">
                         {user.nickname}
                       </h3>
                       <span className="text-xs">🇵🇰</span>
@@ -361,7 +361,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
                     </div>
 
                     {isLive && liveRoom ? (
-                      <p className="text-xs text-[#FF1A6C] font-semibold truncate flex items-center gap-1.5">
+                      <p className="text-xs text-primary font-semibold truncate flex items-center gap-1.5">
                         <Radio className="w-3.5 h-3.5 animate-pulse shrink-0" />
                         <span className="truncate">{liveRoom.title}</span>
                         <span className="text-gray-400 font-normal">
@@ -384,7 +384,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
                     onClick={(e) => handleToggleBell(user.userId, e)}
                     className={`p-2 rounded-xl border transition-colors ${
                       isBellActive
-                        ? 'bg-pink-50 text-[#FF1A6C] border-pink-200'
+                        ? 'bg-primary/10 text-primary border-primary/30'
                         : 'bg-gray-100 text-gray-400 border-gray-200 hover:text-gray-600'
                     }`}
                     title={isBellActive ? 'Live alerts enabled' : 'Live alerts muted'}
@@ -399,7 +399,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
                     className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border flex items-center gap-1.5 ${
                       isFollowed
                         ? 'bg-white hover:bg-gray-100 text-gray-700 border-gray-200'
-                        : 'bg-[#FF1A6C] hover:bg-[#e0125c] text-white border-transparent'
+                        : 'bg-primary hover:bg-primaryDeep text-white border-transparent'
                     }`}
                   >
                     {isFollowed ? (
@@ -420,7 +420,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
                     <Link
                       href={`/live/room/${liveRoom.id}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white text-xs font-black shadow-xs hover:opacity-95 transition-all flex items-center gap-1"
+                      className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-primary to-primaryDeep text-white text-xs font-black shadow-xs hover:opacity-95 transition-all flex items-center gap-1"
                     >
                       <Radio className="w-3 h-3" />
                       <span>Watch</span>
@@ -470,7 +470,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
               <img
                 src={selectedUser.avatarUrl}
                 alt={selectedUser.nickname}
-                className="w-20 h-20 rounded-full object-cover ring-4 ring-pink-100"
+                className="w-20 h-20 rounded-full object-cover ring-4 ring-primary/20"
               />
               <div>
                 <div className="flex items-center justify-center gap-1.5">
@@ -505,7 +505,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
                     router.push('/inbox');
                   }
                 }}
-                className="py-2.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-[#FF1A6C] text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
+                className="py-2.5 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 <span>Message</span>
@@ -514,7 +514,7 @@ export const WebFollowingPanel: React.FC<WebFollowingPanelProps> = ({
               {liveRoomsMap[selectedUser.nickname.toLowerCase()] ? (
                 <Link
                   href={`/live/room/${liveRoomsMap[selectedUser.nickname.toLowerCase()].id}`}
-                  className="py-2.5 rounded-xl bg-[#FF1A6C] hover:bg-[#e0125c] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
+                  className="py-2.5 rounded-xl bg-primary hover:bg-primaryDeep text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
                 >
                   <Radio className="w-3.5 h-3.5" />
                   <span>Watch Stream</span>

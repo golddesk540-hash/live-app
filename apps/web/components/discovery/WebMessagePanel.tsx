@@ -561,7 +561,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
       Achievements: <Trophy className="w-6 h-6 text-amber-500" />,
       System: <Bell className="w-6 h-6 text-indigo-500" />,
       'Account Security': <Shield className="w-6 h-6 text-emerald-500" />,
-      'New Followers': <UserPlus className="w-6 h-6 text-[#FF1A6C]" />,
+      'New Followers': <UserPlus className="w-6 h-6 text-primary" />,
     };
 
     return (
@@ -600,7 +600,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                 Mark Read
               </button>
             )}
-            <span className="text-xs font-bold px-3 py-1 rounded-full bg-pink-50 text-[#FF1A6C] border border-pink-200">
+            <span className="text-xs font-bold px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
               Verified Notice
             </span>
           </div>
@@ -623,7 +623,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                   key={n.id}
                   onClick={() => handleMarkNoticeRead(n.id)}
                   className={`p-5 rounded-3xl bg-white border ${
-                    n.isRead ? 'border-gray-200/90' : 'border-pink-300 ring-1 ring-pink-200'
+                    n.isRead ? 'border-gray-200/90' : 'border-primary/40 ring-1 ring-primary/20'
                   } shadow-xs space-y-2.5 cursor-pointer hover:bg-gray-50/50 transition-colors`}
                 >
                   <div className="flex items-start justify-between gap-3 border-b border-gray-100 pb-3">
@@ -632,7 +632,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                         {n.badgeLabel || n.category}
                       </span>
                       {!n.isRead && (
-                        <span className="w-2 h-2 rounded-full bg-[#FF1A6C]" title="Unread" />
+                        <span className="w-2 h-2 rounded-full bg-primary" title="Unread" />
                       )}
                       <h3 className="text-sm font-bold text-gray-900">
                         {n.title}
@@ -768,7 +768,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                 <div
                   className={`px-4 py-2.5 rounded-2xl text-xs font-medium leading-relaxed shadow-2xs ${
                     msg.isMe
-                      ? 'bg-[#FF1A6C] text-white rounded-br-xs'
+                      ? 'bg-primary text-white rounded-br-xs'
                       : 'bg-white text-gray-800 border border-gray-200/80 rounded-bl-xs'
                   }`}
                 >
@@ -780,7 +780,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                   }`}
                 >
                   <span>{msg.timestamp}</span>
-                  {msg.isMe && <CheckCheck className="w-3 h-3 text-[#FF1A6C]" />}
+                  {msg.isMe && <CheckCheck className="w-3 h-3 text-primary" />}
                 </div>
               </div>
             </div>
@@ -826,12 +826,12 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
               }
             }}
             placeholder="Write a message..."
-            className="flex-1 bg-gray-100 border border-gray-200 rounded-xl px-4 py-2.5 text-xs text-gray-900 focus:outline-none focus:border-[#FF1A6C]"
+            className="flex-1 bg-gray-100 border border-gray-200 rounded-xl px-4 py-2.5 text-xs text-gray-900 focus:outline-none focus:border-primary"
           />
           <button
             type="submit"
             disabled={!composerText.trim()}
-            className="p-2.5 rounded-xl bg-[#FF1A6C] hover:bg-[#e0125c] disabled:opacity-40 text-white transition-colors shadow-xs"
+            className="p-2.5 rounded-xl bg-primary hover:bg-primaryDeep disabled:opacity-40 text-white transition-colors shadow-xs"
             title="Send Message"
           >
             <Send className="w-4 h-4" />
@@ -850,7 +850,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
       <div className="p-5 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-pink-50 border border-pink-200 flex items-center justify-center text-[#FF1A6C]">
+            <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <MessageSquare className="w-5 h-5" />
             </div>
             <div>
@@ -866,7 +866,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
           <button
             type="button"
             onClick={() => setShowNewChatModal(true)}
-            className="p-2.5 rounded-xl bg-[#FF1A6C] hover:bg-[#e0125c] text-white transition-colors shadow-xs flex items-center gap-1.5 text-xs font-bold"
+            className="p-2.5 rounded-xl bg-primary hover:bg-primaryDeep text-white transition-colors shadow-xs flex items-center gap-1.5 text-xs font-bold"
             title="Start New Chat"
           >
             <Plus className="w-4 h-4" />
@@ -882,7 +882,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search conversations, creators or messages..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-[#FF1A6C]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-primary"
           />
         </div>
       </div>
@@ -903,13 +903,13 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                 <img
                   src={person.avatarUrl}
                   alt={person.nickname}
-                  className="w-12 h-12 rounded-full object-cover ring-2 ring-gray-100 group-hover:ring-[#FF1A6C] transition-all"
+                  className="w-12 h-12 rounded-full object-cover ring-2 ring-gray-100 group-hover:ring-primary transition-all"
                 />
                 {person.isOnline && (
                   <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" />
                 )}
               </div>
-              <span className="text-[11px] font-bold text-gray-700 max-w-[64px] truncate text-center group-hover:text-[#FF1A6C]">
+              <span className="text-[11px] font-bold text-gray-700 max-w-[64px] truncate text-center group-hover:text-primary">
                 {person.nickname}
               </span>
             </div>
@@ -961,12 +961,12 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                 </div>
                 {USE_MESSAGE_API ? (
                   (ach?.unreadCount ?? 0) > 0 ? (
-                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FF1A6C] text-white shrink-0">
+                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-primary text-white shrink-0">
                       {ach.unreadCount}
                     </span>
                   ) : null
                 ) : (
-                  <span className="w-2 h-2 rounded-full bg-[#FF1A6C] shrink-0" />
+                  <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
                 )}
               </div>
 
@@ -990,7 +990,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                 </div>
                 {USE_MESSAGE_API ? (
                   (sys?.unreadCount ?? 0) > 0 ? (
-                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FF1A6C] text-white shrink-0">
+                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-primary text-white shrink-0">
                       {sys.unreadCount}
                     </span>
                   ) : (
@@ -1021,7 +1021,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                 </div>
                 {USE_MESSAGE_API ? (
                   (sec?.unreadCount ?? 0) > 0 ? (
-                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FF1A6C] text-white shrink-0">
+                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-primary text-white shrink-0">
                       {sec.unreadCount}
                     </span>
                   ) : (
@@ -1035,15 +1035,15 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
               {/* Official 4: New Followers */}
               <div
                 onClick={() => setActiveNoticeCategory('New Followers')}
-                className="p-3.5 rounded-2xl bg-gradient-to-r from-pink-50 to-rose-50/50 border border-pink-200/80 hover:border-pink-300 transition-all cursor-pointer flex items-center justify-between"
+                className="p-3.5 rounded-2xl bg-gradient-to-r from-purple-50 to-indigo-50/50 border border-purple-200/80 hover:border-purple-300 transition-all cursor-pointer flex items-center justify-between"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#FF1A6C] text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center shrink-0 shadow-xs">
                     <UserPlus className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-xs font-black text-pink-950 truncate">New Followers</h3>
-                    <p className="text-[11px] text-pink-800/80 truncate">
+                    <h3 className="text-xs font-black text-purple-950 truncate">New Followers</h3>
+                    <p className="text-[11px] text-purple-800/80 truncate">
                       {USE_MESSAGE_API
                         ? fol?.lastNoticeTitle || 'No new notices'
                         : '24 New Followers This Morning 💖'}
@@ -1052,14 +1052,14 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                 </div>
                 {USE_MESSAGE_API ? (
                   (fol?.unreadCount ?? 0) > 0 ? (
-                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FF1A6C] text-white shrink-0">
+                    <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-primary text-white shrink-0">
                       {fol.unreadCount}
                     </span>
                   ) : (
                     <ChevronRight className="w-4 h-4 text-gray-400 shrink-0" />
                   )
                 ) : (
-                  <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-[#FF1A6C] text-white shrink-0">
+                  <span className="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-primary text-white shrink-0">
                     24
                   </span>
                 )}
@@ -1122,7 +1122,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
 
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-[#FF1A6C] transition-colors truncate">
+                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-primary transition-colors truncate">
                         {chat.peerNickname}
                       </h3>
                       <span className="text-[10px] text-gray-400 shrink-0 ml-2">
@@ -1135,7 +1135,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                 </div>
 
                 {chat.unreadCount > 0 && (
-                  <span className="px-2 py-0.5 rounded-full bg-[#FF1A6C] text-white text-[10px] font-black shrink-0">
+                  <span className="px-2 py-0.5 rounded-full bg-primary text-white text-[10px] font-black shrink-0">
                     {chat.unreadCount}
                   </span>
                 )}
@@ -1175,13 +1175,13 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                 <div
                   key={p.userId}
                   onClick={() => handleStartChatWithPerson(p)}
-                  className="flex items-center justify-between p-2.5 hover:bg-pink-50/50 rounded-xl cursor-pointer transition-colors"
+                  className="flex items-center justify-between p-2.5 hover:bg-purple-50/50 rounded-xl cursor-pointer transition-colors"
                 >
                   <div className="flex items-center gap-2.5">
                     <img src={p.avatarUrl} alt={p.nickname} className="w-8 h-8 rounded-full object-cover" />
                     <span className="text-xs font-bold text-gray-800">{p.nickname}</span>
                   </div>
-                  <span className="text-[11px] font-bold text-[#FF1A6C]">Chat</span>
+                  <span className="text-[11px] font-bold text-primary">Chat</span>
                 </div>
               ))}
             </div>

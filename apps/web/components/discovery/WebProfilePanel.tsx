@@ -701,13 +701,13 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
 
   // Eight canonical profile entries matching Section 8, R6
   const featureIcons = [
-    { id: 'reward' as ProfileSubView, title: 'Reward', titleUr: 'انعامات', icon: Gift, color: 'text-pink-500 bg-pink-50' },
+    { id: 'reward' as ProfileSubView, title: 'Reward', titleUr: 'انعامات', icon: Gift, color: 'text-primary bg-primary/10' },
     { id: 'rank' as ProfileSubView, title: 'Rank', titleUr: 'رینکنگ', icon: Flame, color: 'text-amber-500 bg-amber-50' },
     { id: 'store' as ProfileSubView, title: 'Store', titleUr: 'اسٹور', icon: CreditCard, color: 'text-purple-500 bg-purple-50' },
     { id: 'invite' as ProfileSubView, title: 'Invite', titleUr: 'دعوت', icon: Users, color: 'text-blue-500 bg-blue-50' },
     { id: 'guardian' as ProfileSubView, title: 'Guardian', titleUr: 'گارڈین', icon: ShieldCheck, color: 'text-emerald-500 bg-emerald-50' },
     { id: 'honor' as ProfileSubView, title: 'Honor', titleUr: 'اعزاز', icon: Crown, color: 'text-yellow-600 bg-yellow-50' },
-    { id: 'fan_club' as ProfileSubView, title: 'Fan Club', titleUr: 'فین کلب', icon: Sparkles, color: 'text-rose-500 bg-rose-50' },
+    { id: 'fan_club' as ProfileSubView, title: 'Fan Club', titleUr: 'فین کلب', icon: Sparkles, color: 'text-primary bg-primary/10' },
     { id: 'medal_wall' as ProfileSubView, title: 'Medal Wall', titleUr: 'تمغہ جات', icon: Award, color: 'text-indigo-500 bg-indigo-50' },
   ];
 
@@ -736,7 +736,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
       <button
         type="button"
         onClick={() => setActiveSubView('main')}
-        className="text-xs font-bold text-[#FF1A6C] hover:underline"
+        className="text-xs font-bold text-primary hover:underline"
       >
         {isUr ? 'واپس پروفائل' : 'Back to Profile'}
       </button>
@@ -747,7 +747,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
   if (USE_FINAL_API && liveLoading) {
     return (
       <div data-testid="profile-loading-state" className="p-10 text-center rounded-3xl bg-white border border-gray-100 shadow-xs space-y-4">
-        <div className="w-10 h-10 border-4 border-[#FF1A6C] border-t-transparent rounded-full animate-spin mx-auto" />
+        <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
         <p className="text-xs text-gray-500 font-medium">{isUr ? 'لوڈ ہو رہا ہے...' : 'Loading profile...'}</p>
       </div>
     );
@@ -772,7 +772,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
             DesignFixtures.reset();
             window.location.reload();
           }}
-          className="px-5 py-2.5 rounded-xl bg-[#FF1A6C] text-white text-xs font-bold shadow-xs hover:bg-[#e0125c] transition-colors"
+          className="px-5 py-2.5 rounded-xl bg-primary text-white text-xs font-bold shadow-xs hover:bg-primaryDeep transition-colors"
         >
           {isUr ? 'دوبارہ کوشش کریں' : 'Retry Connection'}
         </button>
@@ -873,16 +873,16 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
         ) : (
           <div className="space-y-4">
             {/* Summary Progress Card */}
-            <div className="p-5 rounded-3xl bg-gradient-to-r from-pink-50 via-purple-50 to-amber-50 border border-pink-100 flex items-center justify-between">
+            <div className="p-5 rounded-3xl bg-gradient-to-r from-bgPage via-purple-50/50 to-amber-50/30 border border-divider flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-black uppercase text-[#FF1A6C] tracking-wider">Mission Center</span>
+                <span className="text-[10px] font-black uppercase text-primary tracking-wider">Mission Center</span>
                 <h3 className="text-base font-extrabold text-gray-900 mt-0.5">Daily Creator Progression</h3>
                 <p className="text-xs text-gray-500">
                   {claimableCount > 0 ? `${claimableCount} reward(s) ready to claim!` : 'All tasks up to date'}
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-pink-100 text-[#FF1A6C] text-xs font-black">
+                <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-black">
                   {claimableCount} Claimable
                 </span>
               </div>
@@ -925,7 +925,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                         </div>
                         <div className="w-full h-2 rounded-full bg-gray-100 overflow-hidden">
                           <div
-                            className="h-full bg-gradient-to-r from-[#FF1A6C] to-pink-500 rounded-full transition-all duration-300"
+                            className="h-full bg-gradient-to-r from-primary to-primaryDeep rounded-full transition-all duration-300"
                             style={{ width: `${progressPct}%` }}
                           />
                         </div>
@@ -942,7 +942,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                         <button
                           type="button"
                           onClick={() => handleClaimTask(task.id, task.rewardText)}
-                          className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FF1A6C] to-[#E0155A] hover:brightness-110 active:scale-95 text-white font-bold text-xs shadow-md shadow-pink-500/20 transition-all"
+                          className="px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-primaryDeep hover:brightness-110 active:scale-95 text-white font-bold text-xs shadow-md shadow-purple-500/20 transition-all"
                         >
                           Claim Reward
                         </button>
@@ -1025,7 +1025,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                 onClick={() => setRankingsSubTab('hosts')}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
                   rankingsSubTab === 'hosts'
-                    ? 'bg-[#FF1A6C] text-white shadow-xs'
+                    ? 'bg-primary text-white shadow-xs'
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                 }`}
               >
@@ -1036,7 +1036,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                 onClick={() => setRankingsSubTab('events')}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
                   rankingsSubTab === 'events'
-                    ? 'bg-[#FF1A6C] text-white shadow-xs'
+                    ? 'bg-primary text-white shadow-xs'
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
                 }`}
               >
@@ -1095,7 +1095,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                           className="p-3.5 rounded-2xl bg-white border border-gray-200/90 shadow-xs flex items-center justify-between"
                         >
                           <div className="flex items-center gap-3">
-                            <span className={`w-6 text-center font-black text-xs ${host.rank <= 3 ? 'text-[#FF1A6C]' : 'text-gray-400'}`}>
+                            <span className={`w-6 text-center font-black text-xs ${host.rank <= 3 ? 'text-primary' : 'text-gray-400'}`}>
                               #{host.rank}
                             </span>
                             <img src={host.avatarUrl} alt={host.hostNickname} className="w-10 h-10 rounded-full object-cover ring-1 ring-gray-200" />
@@ -1109,7 +1109,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                           </div>
 
                           <div className="text-right">
-                            <span className="text-xs font-black text-[#FF1A6C]">{host.diamondsEarned.toLocaleString()} 💎</span>
+                            <span className="text-xs font-black text-primary">{host.diamondsEarned.toLocaleString()} 💎</span>
                             <span className="block text-[10px] text-gray-400">Diamonds</span>
                           </div>
                         </div>
@@ -1227,7 +1227,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                   onClick={() => setStoreCategory(cat)}
                   className={`px-3.5 py-1.5 rounded-full font-bold transition-all shrink-0 ${
                     storeCategory === cat
-                      ? 'bg-[#FF1A6C] text-white shadow-xs'
+                      ? 'bg-primary text-white shadow-xs'
                       : 'bg-white hover:bg-gray-100 text-gray-700 border border-gray-200/80'
                   }`}
                 >
@@ -1256,7 +1256,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                           {item.category}
                         </span>
                         {item.isHot && (
-                          <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-rose-100 text-[#FF1A6C]">
+                          <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-primary/10 text-primary">
                             HOT
                           </span>
                         )}
@@ -1277,7 +1277,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                     <button
                       type="button"
                       onClick={() => handleBuyItem(item)}
-                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#FF1A6C] to-pink-600 hover:brightness-110 active:scale-95 text-white font-bold text-xs shadow-xs transition-all"
+                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-primary to-primaryDeep hover:brightness-110 active:scale-95 text-white font-bold text-xs shadow-xs transition-all"
                     >
                       Buy Now
                     </button>
@@ -1352,7 +1352,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
             <div className="p-6 rounded-3xl bg-gradient-to-r from-blue-900 via-indigo-900 to-purple-900 text-white space-y-4 shadow-md">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-black uppercase text-pink-400 tracking-wider">Your Exclusive Referral Code</span>
+                  <span className="text-[10px] font-black uppercase text-purple-300 tracking-wider">Your Exclusive Referral Code</span>
                   <h3 className="text-2xl sm:text-3xl font-mono font-black tracking-wider text-amber-300">
                     {inviteInfo.inviteCode}
                   </h3>
@@ -1371,7 +1371,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                   <button
                     type="button"
                     onClick={() => handleShareLink(inviteInfo!.inviteUrl)}
-                    className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#FF1A6C] to-pink-500 text-white font-black text-xs hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5 shadow-md"
+                    className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-primary to-primaryDeep text-white font-black text-xs hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5 shadow-md"
                   >
                     <Share2 className="w-3.5 h-3.5" />
                     <span>Share Link</span>
@@ -1600,10 +1600,10 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
             </div>
 
             {/* BAR 2: SHINING LEVEL */}
-            <div data-testid="progress-bar-shining" className="p-5 sm:p-6 rounded-3xl bg-white border border-pink-200/90 shadow-xs space-y-3">
+            <div data-testid="progress-bar-shining" className="p-5 sm:p-6 rounded-3xl bg-white border border-primary/20 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-2xl bg-pink-50 text-[#FF1A6C] flex items-center justify-center font-black">
+                  <div className="w-10 h-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center font-black">
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
@@ -1611,7 +1611,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                     <p className="text-[11px] text-gray-400">Broadcast duration and audience popularity tier</p>
                   </div>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-pink-100 text-[#FF1A6C] text-xs font-black">
+                <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-black">
                   {shiningTitle}
                 </span>
               </div>
@@ -1619,10 +1619,10 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs font-semibold text-gray-500">
                   <span>Current Tier Score: {shiningScore.toLocaleString()} pts</span>
-                  <span className="text-[#FF1A6C] font-bold">{shiningPercent}% to Lv.{shiningLevel + 1}</span>
+                  <span className="text-primary font-bold">{shiningPercent}% to Lv.{shiningLevel + 1}</span>
                 </div>
-                <div className="w-full h-2.5 rounded-full bg-pink-100/60 overflow-hidden">
-                  <div style={{ width: `${shiningPercent}%` }} className="h-full bg-gradient-to-r from-[#FF1A6C] to-pink-500 rounded-full" />
+                <div className="w-full h-2.5 rounded-full bg-primary/10 overflow-hidden">
+                  <div style={{ width: `${shiningPercent}%` }} className="h-full bg-gradient-to-r from-primary to-primaryDeep rounded-full" />
                 </div>
               </div>
             </div>
@@ -1724,7 +1724,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
         ) : (
           <div className="space-y-5">
             {/* Header Banner */}
-            <div className="p-6 rounded-3xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white space-y-4 shadow-md">
+            <div className="p-6 rounded-3xl bg-gradient-to-r from-amber-500 via-primary to-primaryDeep text-white space-y-4 shadow-md">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -1835,13 +1835,13 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
         ) : (
           <div className="space-y-5">
             {/* Header Status Card */}
-            <div className="p-5 rounded-3xl bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 border border-indigo-100 flex items-center justify-between">
+            <div className="p-5 rounded-3xl bg-gradient-to-r from-purple-50 via-indigo-50 to-purple-100/50 border border-purple-100 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-black uppercase text-indigo-700 tracking-wider">Hall of Fame</span>
+                <span className="text-[10px] font-black uppercase text-primary tracking-wider">Hall of Fame</span>
                 <h3 className="text-base font-extrabold text-gray-900 mt-0.5">Unlocked Medals & Trophies</h3>
                 <p className="text-xs text-gray-500">{unlockedCount} of {medals.length} medals unlocked ({completionPercent}% completion)</p>
               </div>
-              <span className="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-black">
+              <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-black">
                 Master Collector
               </span>
             </div>
@@ -1855,7 +1855,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                   onClick={() => setMedalFilter(cat)}
                   className={`px-3.5 py-1.5 rounded-full font-bold transition-all shrink-0 ${
                     medalFilter === cat
-                      ? 'bg-[#FF1A6C] text-white shadow-xs'
+                      ? 'bg-primary text-white shadow-xs'
                       : 'bg-white hover:bg-gray-100 text-gray-700 border border-gray-200/80'
                   }`}
                 >
@@ -1979,7 +1979,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                       <div className="flex items-center gap-2">
                         <span className="block text-[11px] text-purple-600 font-semibold">{watchedStr} ({durationMin} min)</span>
                         {room.isReplayAvailable && (
-                          <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-pink-100 text-[#FF1A6C]">Replay</span>
+                          <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-primary/10 text-primary">Replay</span>
                         )}
                       </div>
                     </div>
@@ -1992,7 +1992,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                     <button
                       type="button"
                       onClick={() => router.push(`/live/room/${room.roomId || room.id}`)}
-                      className="mt-1 block text-xs font-bold text-[#FF1A6C] hover:underline"
+                      className="mt-1 block text-xs font-bold text-primary hover:underline"
                     >
                       Watch Again →
                     </button>
@@ -2054,14 +2054,14 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
           {/* Branded Poster Card */}
           <div
             data-testid="achievement-poster-card"
-            className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#2D091F] via-[#1A0515] to-[#0A0209] text-white border-2 border-pink-500/40 shadow-2xl text-center space-y-4"
+            className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#2A1045] via-[#170828] to-[#0D0417] text-white border-2 border-primary/40 shadow-2xl text-center space-y-4"
           >
             {/* Avatar with Ring */}
             <div className="relative w-20 h-20 mx-auto">
               <img
                 src={user.avatarUrl}
                 alt={user.nickname}
-                className="w-full h-full rounded-full object-cover ring-4 ring-pink-500 shadow-md"
+                className="w-full h-full rounded-full object-cover ring-4 ring-primary shadow-md"
               />
               <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-amber-400 text-black flex items-center justify-center font-black text-xs">
                 ★
@@ -2070,14 +2070,14 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
 
             <div className="space-y-1">
               <h3 className="text-xl font-black tracking-tight">{user.nickname}</h3>
-              <p className="text-xs text-pink-300 font-mono">Popo ID: {user.poppoId}</p>
+              <p className="text-xs text-purple-300 font-mono">Popo ID: {user.poppoId}</p>
               <p className="text-[11px] text-zinc-400 max-w-xs mx-auto">{user.bio}</p>
             </div>
 
             {/* Metrics Grid */}
             <div className="grid grid-cols-3 gap-2 py-3 border-y border-white/10 text-center">
               <div>
-                <span className="text-[10px] text-pink-300 uppercase font-bold">Followers</span>
+                <span className="text-[10px] text-purple-300 uppercase font-bold">Followers</span>
                 <p className="text-base font-black text-white">{(user.followersCount / 1000).toFixed(1)}k</p>
               </div>
               <div>
@@ -2090,7 +2090,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               </div>
             </div>
 
-            <div className="px-4 py-2 rounded-xl bg-pink-500/20 border border-pink-500/30 text-[11px] font-bold text-pink-200">
+            <div className="px-4 py-2 rounded-xl bg-primary/20 border border-primary/30 text-[11px] font-bold text-purple-200">
               {posterBadge}
             </div>
 
@@ -2133,7 +2133,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
             <button
               type="button"
               onClick={handleSharePoster}
-              className="flex-1 py-3 rounded-2xl bg-gradient-to-r from-[#FF1A6C] to-pink-600 text-white text-xs font-black shadow-md shadow-pink-500/20 hover:brightness-110 active:scale-95 transition flex items-center justify-center gap-1.5"
+              className="flex-1 py-3 rounded-2xl bg-gradient-to-r from-primary to-primaryDeep text-white text-xs font-black shadow-md shadow-primary/20 hover:brightness-110 active:scale-95 transition flex items-center justify-center gap-1.5"
             >
               <Share2 className="w-4 h-4" />
               <span>Share Poster</span>
@@ -2185,7 +2185,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               <button
                 type="button"
                 onClick={() => setActiveSubView('store')}
-                className="text-[#FF1A6C] hover:underline"
+                className="text-primary hover:underline"
               >
                 + Visit Virtual Store
               </button>
@@ -2203,8 +2203,8 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                     className="p-4 sm:p-5 rounded-3xl bg-white border border-gray-200/90 shadow-xs flex items-center justify-between gap-4"
                   >
                     <div className="flex items-center gap-3.5">
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-50 to-purple-50 text-purple-700 flex items-center justify-center font-black">
-                        <Package className="w-6 h-6 text-[#FF1A6C]" />
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-50 to-indigo-50 text-purple-700 flex items-center justify-center font-black">
+                        <Package className="w-6 h-6 text-primary" />
                       </div>
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-2">
@@ -2228,7 +2228,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                           className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                             isEquipped
                               ? 'bg-gray-100 hover:bg-gray-200 text-gray-700'
-                              : 'bg-gradient-to-r from-[#FF1A6C] to-pink-600 text-white hover:brightness-110 shadow-xs'
+                              : 'bg-gradient-to-r from-primary to-primaryDeep text-white hover:brightness-110 shadow-xs'
                           }`}
                         >
                           {isEquipped ? 'Unequip' : 'Equip'}
@@ -2310,7 +2310,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-black text-amber-700 font-mono">{pkg.coins.toLocaleString()} Coins</span>
                         {pkg.bonusCoins > 0 && (
-                          <span className="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-pink-100 text-[#FF1A6C]">
+                          <span className="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-primary/10 text-primary">
                             +{pkg.bonusCoins} Bonus
                           </span>
                         )}
@@ -2530,7 +2530,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 relative z-10">
           {/* Avatar with VIP Golden Crown Ring */}
           <div className="relative shrink-0">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-4 ring-amber-400 shadow-md bg-gradient-to-br from-pink-100 to-purple-100 flex items-center justify-center">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-4 ring-amber-400 shadow-md bg-gradient-to-br from-purple-100 to-indigo-100 flex items-center justify-center">
               {user.avatarUrl ? (
                 <img
                   src={user.avatarUrl}
@@ -2563,7 +2563,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               <span className="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-800 font-extrabold border border-amber-200 text-[10px]">
                 Wealth Lv. {liveWealthLevel !== null ? liveWealthLevel : user.wealthLevel}
               </span>
-              <span className="px-2.5 py-0.5 rounded-md bg-pink-50 text-[#FF1A6C] font-extrabold border border-pink-200 text-[10px]">
+              <span className="px-2.5 py-0.5 rounded-md bg-primary/10 text-primary font-extrabold border border-primary/20 text-[10px]">
                 Shining Lv. {liveShiningLevel !== null ? liveShiningLevel : user.hostLevel}
               </span>
               <span className="text-[11px] text-gray-400">
@@ -2602,40 +2602,40 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
             type="button"
             data-testid="profile-stat-friends"
             onClick={() => setActiveRelationType('friends')}
-            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-pink-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-pink-200"
+            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-purple-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-purple-200"
             title="View Friends List"
           >
-            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-[#FF1A6C] transition-colors">{user.friendsCount}</span>
+            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-primary transition-colors">{user.friendsCount}</span>
             <span className="text-xs font-semibold text-gray-500">Friends</span>
           </button>
           <button
             type="button"
             data-testid="profile-stat-following"
             onClick={() => setActiveRelationType('following')}
-            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-pink-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-pink-200"
+            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-purple-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-purple-200"
             title="View Following List"
           >
-            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-[#FF1A6C] transition-colors">{user.followingCount}</span>
+            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-primary transition-colors">{user.followingCount}</span>
             <span className="text-xs font-semibold text-gray-500">Following</span>
           </button>
           <button
             type="button"
             data-testid="profile-stat-followers"
             onClick={() => setActiveRelationType('followers')}
-            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-pink-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-pink-200"
+            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-purple-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-purple-200"
             title="View Followers List"
           >
-            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-[#FF1A6C] transition-colors">{(user.followersCount / 1000).toFixed(1)}k</span>
+            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-primary transition-colors">{(user.followersCount / 1000).toFixed(1)}k</span>
             <span className="text-xs font-semibold text-gray-500">Followers</span>
           </button>
           <button
             type="button"
             data-testid="profile-stat-visitors"
             onClick={() => setActiveRelationType('visitors')}
-            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-pink-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-pink-200"
+            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-purple-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-purple-200"
             title="View Visitors List"
           >
-            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-[#FF1A6C] transition-colors">{(user.visitorCount / 1000).toFixed(1)}k</span>
+            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-primary transition-colors">{(user.visitorCount / 1000).toFixed(1)}k</span>
             <span className="text-xs font-semibold text-gray-500">Visitors</span>
           </button>
         </div>
@@ -2672,7 +2672,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
         <div className="p-6 rounded-3xl bg-gradient-to-br from-purple-700 via-indigo-700 to-indigo-900 text-white shadow-md flex items-center justify-between">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-pink-300" />
+              <Sparkles className="w-5 h-5 text-purple-300" />
               <span className="text-xs font-bold uppercase tracking-wider text-purple-200">
                 Broadcaster Points
               </span>
@@ -2741,7 +2741,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
             <span className="text-[11px] font-semibold text-white/90">Exclusive Crown Frame</span>
           </div>
           <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-pink-400 shrink-0" />
+            <Sparkles className="w-4 h-4 text-purple-400 shrink-0" />
             <span className="text-[11px] font-semibold text-white/90">Studio Entrance Waves</span>
           </div>
           <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center gap-2">
@@ -2782,7 +2782,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                 <div className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-110 shadow-2xs ${feat.color}`}>
                   <Icon className="w-5 h-5" />
                 </div>
-                <span className="text-[11px] font-bold text-gray-700 group-hover:text-[#FF1A6C] transition-colors">
+                <span className="text-[11px] font-bold text-gray-700 group-hover:text-primary transition-colors">
                   {isUr ? feat.titleUr : feat.title}
                 </span>
               </div>
@@ -2797,7 +2797,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
         <div className="p-6 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b border-gray-100 pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-pink-50 text-[#FF1A6C] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <Radio className="w-5 h-5" />
               </div>
               <div>
@@ -2811,7 +2811,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               onClick={() => {
                 if (onOpenGoLive) onOpenGoLive();
               }}
-              className="px-3 py-1.5 rounded-full bg-[#FF1A6C] hover:bg-[#e0125c] text-white text-xs font-black shadow-xs flex items-center gap-1.5 transition-transform active:scale-95"
+              className="px-3 py-1.5 rounded-full bg-primary hover:bg-primaryDeep text-white text-xs font-black shadow-xs flex items-center gap-1.5 transition-transform active:scale-95"
             >
               <Radio className="w-3.5 h-3.5 animate-pulse" />
               <span>+ Go Live</span>
@@ -2821,7 +2821,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div
               onClick={() => setActiveSubView('reward')}
-              className="p-3 rounded-2xl bg-gray-50 hover:bg-pink-50/50 border border-gray-100 space-y-1 cursor-pointer transition"
+              className="p-3 rounded-2xl bg-gray-50 hover:bg-purple-50/50 border border-gray-100 space-y-1 cursor-pointer transition"
             >
               <span className="text-[10px] text-gray-400 font-bold uppercase">Daily Host Tasks</span>
               <p className="font-extrabold text-gray-900">
@@ -2831,7 +2831,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               </p>
               <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#FF1A6C]"
+                  className="h-full bg-primary"
                   style={{
                     width: liveDailyTasks && liveDailyTasks.length > 0
                       ? `${Math.round((liveDailyTasks.filter((t) => t.isCompleted || t.status === 'Completed' || t.isRewardClaimed).length / liveDailyTasks.length) * 100)}%`
@@ -2920,7 +2920,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               <button
                 type="button"
                 onClick={() => setShowWithdrawModal(true)}
-                className="text-[10px] text-[#FF1A6C] font-bold hover:underline"
+                className="text-[10px] text-primary font-bold hover:underline"
               >
                 Request Withdrawal →
               </button>
@@ -2996,7 +2996,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
           className="p-3.5 rounded-2xl hover:bg-gray-50 flex items-center justify-between cursor-pointer transition border border-gray-100"
         >
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-xl bg-purple-50 text-primary flex items-center justify-center">
               <Award className="w-4 h-4" />
             </div>
             <div>
@@ -3070,7 +3070,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         <div className="p-4 rounded-2xl bg-white border border-gray-200/90 shadow-xs flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-pink-50 text-[#FF1A6C]">
+            <div className="p-2 rounded-xl bg-primary/10 text-primary">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -3103,7 +3103,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
           <div className="w-full max-w-md bg-white rounded-3xl border border-gray-200 shadow-2xl p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <div className="flex items-center gap-2">
-                <Tag className="w-5 h-5 text-[#FF1A6C]" />
+                <Tag className="w-5 h-5 text-primary" />
                 <h3 className="text-sm font-extrabold text-gray-900">Redeem Voucher Code</h3>
               </div>
               <button
@@ -3117,7 +3117,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
 
             <p className="text-xs text-gray-500">
               Enter official promotional code to receive instant coin rewards.
-              (Try test code: <strong className="text-pink-600 font-mono">POPO-WELCOME-2026</strong>)
+              (Try test code: <strong className="text-primary font-mono">POPO-WELCOME-2026</strong>)
             </p>
 
             <form onSubmit={handleRedeemCode} className="space-y-3">
@@ -3126,7 +3126,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                 value={redeemInput}
                 onChange={(e) => setRedeemInput(e.target.value)}
                 placeholder="e.g. POPO-WELCOME-2026"
-                className="w-full py-2.5 px-4 rounded-xl border border-gray-200 text-xs font-mono uppercase tracking-wider focus:outline-none focus:border-[#FF1A6C]"
+                className="w-full py-2.5 px-4 rounded-xl border border-gray-200 text-xs font-mono uppercase tracking-wider focus:outline-none focus:border-primary"
               />
 
               {redeemResult && (
@@ -3149,7 +3149,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               <button
                 type="submit"
                 disabled={!redeemInput.trim()}
-                className="w-full py-2.5 rounded-xl bg-[#FF1A6C] hover:bg-[#e0125c] disabled:opacity-40 text-white text-xs font-bold transition shadow-xs"
+                className="w-full py-2.5 rounded-xl bg-primary hover:bg-primaryDeep disabled:opacity-40 text-white text-xs font-bold transition shadow-xs"
               >
                 Redeem Code
               </button>
@@ -3181,7 +3181,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
             <div className="overflow-y-auto space-y-3 flex-1 pr-1">
               {helpTopics.map((topic) => (
                 <div key={topic.id} className="p-3 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
-                  <span className="text-[10px] font-bold text-[#FF1A6C] uppercase">{topic.category}</span>
+                  <span className="text-[10px] font-bold text-primary uppercase">{topic.category}</span>
                   <h4 className="text-xs font-bold text-gray-900">{topic.question}</h4>
                   <p className="text-[11px] text-gray-600 leading-relaxed">{topic.answer}</p>
                 </div>
@@ -3345,7 +3345,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
             {/* Header */}
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#FF1A6C]" />
+                <Users className="w-5 h-5 text-primary" />
                 <h3 className="text-base font-extrabold text-gray-900 capitalize">
                   {activeRelationType === 'friends' && `Friends (${user.friendsCount})`}
                   {activeRelationType === 'following' && `Following (${user.followingCount})`}
@@ -3366,7 +3366,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
             {/* Content: Error, Empty, or Filled */}
             {relationData.loading ? (
               <div className="py-10 text-center space-y-3">
-                <div className="w-8 h-8 border-2 border-[#FF1A6C] border-t-transparent rounded-full animate-spin mx-auto" />
+                <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
                 <p className="text-xs text-gray-400">Loading {activeRelationType}...</p>
               </div>
             ) : relationData.error ? (
@@ -3386,7 +3386,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               </div>
             ) : relationData.isEmpty ? (
               <div className="py-10 text-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-pink-50 text-[#FF1A6C] flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto">
                   <Users className="w-6 h-6" />
                 </div>
                 <h4 className="text-sm font-bold text-gray-900 capitalize">No {activeRelationType} yet</h4>
@@ -3410,7 +3410,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                           <img
                             src={person.avatarUrl}
                             alt={person.nickname}
-                            className="w-11 h-11 rounded-full object-cover ring-2 ring-pink-100"
+                            className="w-11 h-11 rounded-full object-cover ring-2 ring-primary/20"
                           />
                           {person.isOnline && (
                             <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" />
@@ -3436,7 +3436,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
                           isFollowing
                             ? 'bg-gray-200/90 text-gray-700 hover:bg-gray-300'
-                            : 'bg-gradient-to-r from-[#FF1A6C] to-[#E0155A] text-white hover:brightness-105 shadow-sm'
+                            : 'bg-primary hover:bg-primaryDeep text-white shadow-xs'
                         }`}
                       >
                         {isFollowing ? 'Following' : '+ Follow'}
