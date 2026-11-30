@@ -82,10 +82,11 @@ class _UserRelationListScreenState extends State<UserRelationListScreen> {
           ? res.data as Map<String, dynamic>
           : <String, dynamic>{};
       final rawItems = (data['items'] ??
-          data['following'] ??
-          data['followers'] ??
-          data['friends'] ??
-          data['visitors']) as List<dynamic>? ?? [];
+              data['following'] ??
+              data['followers'] ??
+              data['friends'] ??
+              data['visitors']) as List<dynamic>? ??
+          [];
       final relationTypeStr = widget.type == UserRelationType.friends
           ? 'friend'
           : widget.type == UserRelationType.following
@@ -96,7 +97,8 @@ class _UserRelationListScreenState extends State<UserRelationListScreen> {
 
       final items = rawItems
           .whereType<Map<String, dynamic>>()
-          .map((m) => FixtureUserRelation.fromMap(m, relationType: relationTypeStr))
+          .map((m) =>
+              FixtureUserRelation.fromMap(m, relationType: relationTypeStr))
           .toList();
 
       setState(() {
@@ -173,7 +175,9 @@ class _UserRelationListScreenState extends State<UserRelationListScreen> {
           ScaffoldMessenger.of(context).clearSnackBars();
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(res.error ?? res.message ?? 'Failed to update follow status.'),
+              content: Text(res.error ??
+                  res.message ??
+                  'Failed to update follow status.'),
               backgroundColor: PopoTheme.danger,
               duration: const Duration(seconds: 2),
             ),
@@ -181,7 +185,9 @@ class _UserRelationListScreenState extends State<UserRelationListScreen> {
           return;
         }
 
-        final data = res.data is Map<String, dynamic> ? res.data as Map<String, dynamic> : null;
+        final data = res.data is Map<String, dynamic>
+            ? res.data as Map<String, dynamic>
+            : null;
         final next = data != null && data.containsKey('isFollowing')
             ? data['isFollowing'] == true
             : !wasFollowing;
@@ -245,13 +251,12 @@ class _UserRelationListScreenState extends State<UserRelationListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final displayCount = ApiConfig.useFinalApi
-        ? (_liveCount ?? widget.count)
-        : widget.count;
+    final displayCount =
+        ApiConfig.useFinalApi ? (_liveCount ?? widget.count) : widget.count;
     final formattedCount = _formatNumber(displayCount);
 
     return Scaffold(
-      backgroundColor: PopoTheme.background,
+      backgroundColor: PopoTheme.bgSurface,
       appBar: AppBar(
         backgroundColor: PopoTheme.surface,
         elevation: 0,
@@ -498,7 +503,7 @@ class _UserRelationListScreenState extends State<UserRelationListScreen> {
                       color: PopoTheme.success,
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: PopoTheme.background,
+                        color: PopoTheme.surface,
                         width: 2,
                       ),
                     ),
@@ -545,7 +550,7 @@ class _UserRelationListScreenState extends State<UserRelationListScreen> {
                       Text(
                         '· ${person.mutualCount} mutual',
                         style: const TextStyle(
-                          color: PopoTheme.textTertiary,
+                          color: PopoTheme.textSecondary,
                           fontSize: 11,
                         ),
                       ),
@@ -565,23 +570,18 @@ class _UserRelationListScreenState extends State<UserRelationListScreen> {
               duration: const Duration(milliseconds: 200),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
               decoration: BoxDecoration(
-                color: isFollowed
-                    ? PopoTheme.surfaceLight
-                    : PopoTheme.primary,
+                color: isFollowed ? PopoTheme.searchFill : PopoTheme.primary,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: isFollowed
-                      ? PopoTheme.borderSubtle
-                      : PopoTheme.primary,
+                  color:
+                      isFollowed ? PopoTheme.borderSubtle : PopoTheme.primary,
                   width: 1,
                 ),
               ),
               child: Text(
                 isFollowed ? 'Following' : '+ Follow',
                 style: TextStyle(
-                  color: isFollowed
-                      ? PopoTheme.textSecondary
-                      : Colors.white,
+                  color: isFollowed ? PopoTheme.textSecondary : Colors.white,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),

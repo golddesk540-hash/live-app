@@ -4,12 +4,12 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:popo_live/api/api_config.dart';
 import 'package:popo_live/design/design_fixtures.dart';
 import 'package:popo_live/screens/daily_tasks/daily_host_tasks_screen.dart';
 import 'package:popo_live/screens/host_rankings/host_rankings_screen.dart';
 import 'package:popo_live/screens/invites/invites_screen.dart';
 import 'package:popo_live/screens/store/store_screen.dart';
-import 'package:popo_live/screens/task_level/task_level_screen.dart';
 import 'package:popo_live/screens/recognition/recognition_screen.dart';
 import 'package:popo_live/screens/fan_club/fan_club_screen.dart';
 import 'package:popo_live/screens/live/live_rules_screen.dart';
@@ -173,11 +173,25 @@ void main() {
   });
 
   setUp(() {
+    ApiConfig.useLiveApi = false;
+    ApiConfig.usePartyApi = false;
+    ApiConfig.useMessageApi = false;
+    ApiConfig.useEconomyApi = false;
+    ApiConfig.useVipApi = false;
+    ApiConfig.useStoreApi = false;
+    ApiConfig.useFinalApi = false;
     DesignFixtures.reset();
     DesignFixtures.currentState = DesignFixtureState.filled;
   });
 
   tearDown(() {
+    ApiConfig.useLiveApi = true;
+    ApiConfig.usePartyApi = true;
+    ApiConfig.useMessageApi = true;
+    ApiConfig.useEconomyApi = true;
+    ApiConfig.useVipApi = true;
+    ApiConfig.useStoreApi = true;
+    ApiConfig.useFinalApi = true;
     DesignFixtures.reset();
   });
 
@@ -461,7 +475,8 @@ void main() {
       await tester.pumpAndSettle();
     });
 
-    testWidgets('10. Honor Level feature icon opens RecognitionScreen (Section 5, R3)',
+    testWidgets(
+        '10. Honor Level feature icon opens RecognitionScreen (Section 5, R3)',
         (tester) async {
       _setPhoneViewport(tester);
       addTearDown(() {
@@ -831,18 +846,21 @@ void main() {
 
       // Switch to Me tab (index 4)
       await tester.tap(find.text('Me'));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
 
       expect(find.byType(MeScreen), findsOneWidget);
       expect(find.text('Amina Noor'), findsOneWidget);
 
       // Switch to Party tab (index 1, Section 3 R1)
       await tester.tap(find.text('Party'));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
 
       // Switch back to Me tab (index 4)
       await tester.tap(find.text('Me'));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
 
       expect(find.byType(MeScreen), findsOneWidget);
     });

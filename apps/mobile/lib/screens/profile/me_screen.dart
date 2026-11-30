@@ -84,7 +84,8 @@ class _MeScreenState extends State<MeScreen> {
       if (!mounted) return;
       if (res.isSuccess && res.data != null) {
         final data = res.data;
-        final profileMap = (data is Map<String, dynamic> && data['profile'] is Map<String, dynamic>)
+        final profileMap = (data is Map<String, dynamic> &&
+                data['profile'] is Map<String, dynamic>)
             ? data['profile'] as Map<String, dynamic>
             : (data is Map<String, dynamic> ? data : null);
         if (profileMap != null) {
@@ -113,7 +114,8 @@ class _MeScreenState extends State<MeScreen> {
   Future<void> _loadLiveEquippedLoadout() async {
     try {
       final storeService = StoreApiService.instance;
-      final res = await storeService.fetchEquippedProfile(DesignFixtures.currentUserProfile.userId);
+      final res = await storeService
+          .fetchEquippedProfile(DesignFixtures.currentUserProfile.userId);
       if (res.isSuccess && res.data != null && mounted) {
         setState(() {
           _liveEquippedLoadout = res.data['equipped'] as Map<String, dynamic>?;
@@ -201,10 +203,10 @@ class _MeScreenState extends State<MeScreen> {
         key: const Key('me_scan_sheet'),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
         decoration: const BoxDecoration(
-          color: Color(0xFF1B1829),
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
           border: Border(
-            top: BorderSide(color: Color(0x33FF1768), width: 1.5),
+            top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5),
           ),
         ),
         child: Column(
@@ -214,7 +216,7 @@ class _MeScreenState extends State<MeScreen> {
               width: 44,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.white24,
+                color: PopoTheme.borderSubtle,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -309,6 +311,7 @@ class _MeScreenState extends State<MeScreen> {
       ],
     );
   }
+
   // Interactive destination for Coins
   void _showCoinsPreview(int balance) {
     Navigator.of(context).push(
@@ -317,6 +320,7 @@ class _MeScreenState extends State<MeScreen> {
       ),
     );
   }
+
   // Interactive destination for Points
   void _showPointsPreview(int balance) {
     Navigator.of(context).push(
@@ -325,6 +329,7 @@ class _MeScreenState extends State<MeScreen> {
       ),
     );
   }
+
   // Interactive destination for VIP
   void _showVipPreview(FixtureUserProfile user) {
     Navigator.of(context).push(
@@ -333,7 +338,6 @@ class _MeScreenState extends State<MeScreen> {
       ),
     );
   }
-
 
   // ---------------------------------------------------------------------------
   // PROMPT 2: DESTINATIONS FOR THE 8 ICONS & LOWER SECTIONS
@@ -351,9 +355,10 @@ class _MeScreenState extends State<MeScreen> {
         key: const Key('me_guardian_destination'),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         decoration: const BoxDecoration(
-          color: Color(0xFF1B1829),
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border(top: BorderSide(color: Color(0x44FF9100), width: 1.5)),
+          border: Border(
+              top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -364,7 +369,7 @@ class _MeScreenState extends State<MeScreen> {
                 width: 44,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: PopoTheme.borderSubtle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -406,16 +411,18 @@ class _MeScreenState extends State<MeScreen> {
                     return const Center(
                       child: Padding(
                         padding: EdgeInsets.all(24.0),
-                        child: CircularProgressIndicator(color: Color(0xFFFF9100)),
+                        child:
+                            CircularProgressIndicator(color: Color(0xFFFF9100)),
                       ),
                     );
                   }
                   final data = snapshot.data?.data;
-                  final guardiansList = (data is Map && data['guardians'] is List)
-                      ? data['guardians'] as List
-                      : (data is Map && data['protecting'] is List)
-                          ? data['protecting'] as List
-                          : [];
+                  final guardiansList =
+                      (data is Map && data['guardians'] is List)
+                          ? data['guardians'] as List
+                          : (data is Map && data['protecting'] is List)
+                              ? data['protecting'] as List
+                              : [];
                   if (guardiansList.isEmpty) {
                     return Container(
                       padding: const EdgeInsets.all(20),
@@ -423,7 +430,8 @@ class _MeScreenState extends State<MeScreen> {
                       child: const Text(
                         'No guardians assigned yet. Broadcasters can invite VIP supporters to become guardians.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(color: PopoTheme.textSecondary, fontSize: 13),
+                        style: TextStyle(
+                            color: PopoTheme.textSecondary, fontSize: 13),
                       ),
                     );
                   }
@@ -444,8 +452,12 @@ class _MeScreenState extends State<MeScreen> {
                           children: [
                             CircleAvatar(
                               radius: 20,
-                              backgroundImage: avatar.isNotEmpty ? NetworkImage(avatar) : null,
-                              child: avatar.isEmpty ? const Icon(Icons.person) : null,
+                              backgroundImage: avatar.isNotEmpty
+                                  ? NetworkImage(avatar)
+                                  : null,
+                              child: avatar.isEmpty
+                                  ? const Icon(Icons.person)
+                                  : null,
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -472,7 +484,8 @@ class _MeScreenState extends State<MeScreen> {
                               ),
                             ),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(
                                 color: const Color(0x22FF9100),
                                 borderRadius: BorderRadius.circular(10),
@@ -495,67 +508,67 @@ class _MeScreenState extends State<MeScreen> {
               )
             else
               ...guardians.map((g) => Container(
-                  margin: const EdgeInsets.only(bottom: 10),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: PopoTheme.surface,
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: PopoTheme.borderSubtle),
-                  ),
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 20,
-                        backgroundImage: g.guardianAvatar.isNotEmpty
-                            ? NetworkImage(g.guardianAvatar)
-                            : null,
-                        child: g.guardianAvatar.isEmpty
-                            ? const Icon(Icons.person)
-                            : null,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              g.guardianNickname,
-                              style: const TextStyle(
-                                color: PopoTheme.textPrimary,
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            Text(
-                              g.tier,
-                              style: const TextStyle(
-                                color: Color(0xFFFF9100),
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
+                    margin: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: PopoTheme.surface,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: PopoTheme.borderSubtle),
+                    ),
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 20,
+                          backgroundImage: g.guardianAvatar.isNotEmpty
+                              ? NetworkImage(g.guardianAvatar)
+                              : null,
+                          child: g.guardianAvatar.isEmpty
+                              ? const Icon(Icons.person)
+                              : null,
                         ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: const Color(0x22FF9100),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: const Text(
-                          'Active Shield',
-                          style: TextStyle(
-                            color: Color(0xFFFF9100),
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                g.guardianNickname,
+                                style: const TextStyle(
+                                  color: PopoTheme.textPrimary,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Text(
+                                g.tier,
+                                style: const TextStyle(
+                                  color: Color(0xFFFF9100),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                )),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 4),
+                          decoration: BoxDecoration(
+                            color: const Color(0x22FF9100),
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: const Text(
+                            'Active Shield',
+                            style: TextStyle(
+                              color: Color(0xFFFF9100),
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )),
             const SizedBox(height: 14),
           ],
         ),
@@ -575,9 +588,10 @@ class _MeScreenState extends State<MeScreen> {
         key: const Key('me_medal_wall_destination'),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         decoration: const BoxDecoration(
-          color: Color(0xFF1B1829),
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border(top: BorderSide(color: Color(0x44FFD54F), width: 1.5)),
+          border: Border(
+              top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -588,7 +602,7 @@ class _MeScreenState extends State<MeScreen> {
                 width: 44,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: PopoTheme.borderSubtle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -628,15 +642,19 @@ class _MeScreenState extends State<MeScreen> {
                   ? FutureBuilder<ApiResponse<dynamic>>(
                       future: CommunityApiService.instance.fetchMedalsMe(),
                       builder: (context, snapshot) {
-                        if (snapshot.connectionState == ConnectionState.waiting) {
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
                           return const Center(
                             child: CircularProgressIndicator(
-                              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFFFD54F)),
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                  Color(0xFFFFD54F)),
                             ),
                           );
                         }
                         List<dynamic> liveMedals = [];
-                        if (snapshot.hasData && snapshot.data!.isSuccess && snapshot.data!.data != null) {
+                        if (snapshot.hasData &&
+                            snapshot.data!.isSuccess &&
+                            snapshot.data!.data != null) {
                           final data = snapshot.data!.data;
                           if (data is Map && data['medals'] is List) {
                             liveMedals = data['medals'] as List<dynamic>;
@@ -646,22 +664,26 @@ class _MeScreenState extends State<MeScreen> {
                           return const Center(
                             child: Text(
                               'No medals available.',
-                              style: TextStyle(color: Colors.white54, fontSize: 12),
+                              style: TextStyle(
+                                  color: Colors.white54, fontSize: 12),
                             ),
                           );
                         }
                         return GridView.builder(
                           itemCount: liveMedals.length,
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 4,
                             mainAxisSpacing: 10,
                             crossAxisSpacing: 8,
                             childAspectRatio: 0.85,
                           ),
                           itemBuilder: (context, index) {
-                            final medal = liveMedals[index] as Map<String, dynamic>;
+                            final medal =
+                                liveMedals[index] as Map<String, dynamic>;
                             final name = medal['name']?.toString() ?? 'Medal';
-                            final emoji = medal['iconEmoji']?.toString() ?? '🎖️';
+                            final emoji =
+                                medal['iconEmoji']?.toString() ?? '🎖️';
                             final isUnlocked = medal['isUnlocked'] == true;
 
                             return Container(
@@ -678,7 +700,8 @@ class _MeScreenState extends State<MeScreen> {
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  Text(emoji, style: const TextStyle(fontSize: 24)),
+                                  Text(emoji,
+                                      style: const TextStyle(fontSize: 24)),
                                   const SizedBox(height: 4),
                                   Text(
                                     name,
@@ -711,7 +734,8 @@ class _MeScreenState extends State<MeScreen> {
                     )
                   : GridView.builder(
                       itemCount: DesignFixtures.medals.length,
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 4,
                         mainAxisSpacing: 10,
                         crossAxisSpacing: 8,
@@ -781,9 +805,10 @@ class _MeScreenState extends State<MeScreen> {
         key: const Key('me_policy_fairplay_destination'),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
         decoration: const BoxDecoration(
-          color: Color(0xFF1B1829),
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border(top: BorderSide(color: Color(0x4400E5FF), width: 1.5)),
+          border: Border(
+              top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -794,7 +819,7 @@ class _MeScreenState extends State<MeScreen> {
                 width: 44,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: PopoTheme.borderSubtle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -885,9 +910,10 @@ class _MeScreenState extends State<MeScreen> {
         key: const Key('me_streamer_center_destination'),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         decoration: const BoxDecoration(
-          color: Color(0xFF1B1829),
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border(top: BorderSide(color: Color(0x44FF1768), width: 1.5)),
+          border: Border(
+              top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -898,7 +924,7 @@ class _MeScreenState extends State<MeScreen> {
                 width: 44,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: PopoTheme.borderSubtle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -1077,9 +1103,10 @@ class _MeScreenState extends State<MeScreen> {
         key: const Key('me_help_center_destination'),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         decoration: const BoxDecoration(
-          color: Color(0xFF1B1829),
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border(top: BorderSide(color: Color(0x44FFD700), width: 1.5)),
+          border: Border(
+              top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1090,7 +1117,7 @@ class _MeScreenState extends State<MeScreen> {
                 width: 44,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: PopoTheme.borderSubtle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -1204,9 +1231,10 @@ class _MeScreenState extends State<MeScreen> {
         key: const Key('me_watch_history_destination'),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
         decoration: const BoxDecoration(
-          color: Color(0xFF1B1829),
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border(top: BorderSide(color: Color(0x44BA68C8), width: 1.5)),
+          border: Border(
+              top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1217,7 +1245,7 @@ class _MeScreenState extends State<MeScreen> {
                 width: 44,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: PopoTheme.borderSubtle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -1258,11 +1286,15 @@ class _MeScreenState extends State<MeScreen> {
                   if (snapshot.connectionState == ConnectionState.waiting) {
                     return const Padding(
                       padding: EdgeInsets.symmetric(vertical: 24),
-                      child: Center(child: CircularProgressIndicator(color: Color(0xFFBA68C8))),
+                      child: Center(
+                          child: CircularProgressIndicator(
+                              color: Color(0xFFBA68C8))),
                     );
                   }
                   final response = snapshot.data;
-                  final List<dynamic> items = (response != null && response.data != null && response.data['history'] is List)
+                  final List<dynamic> items = (response != null &&
+                          response.data != null &&
+                          response.data['history'] is List)
                       ? response.data['history'] as List<dynamic>
                       : [];
 
@@ -1272,16 +1304,21 @@ class _MeScreenState extends State<MeScreen> {
                       child: Center(
                         child: Column(
                           children: [
-                            Icon(Icons.history_rounded, color: Colors.white24, size: 36),
+                            Icon(Icons.history_rounded,
+                                color: Colors.white24, size: 36),
                             SizedBox(height: 8),
                             Text(
                               'No Watch History Yet',
-                              style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  color: Colors.white70,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.bold),
                             ),
                             SizedBox(height: 4),
                             Text(
                               'Rooms you visit will appear here in chronological order.',
-                              style: TextStyle(color: Colors.white38, fontSize: 11),
+                              style: TextStyle(
+                                  color: Colors.white38, fontSize: 11),
                             ),
                           ],
                         ),
@@ -1295,7 +1332,8 @@ class _MeScreenState extends State<MeScreen> {
                       final host = r['hostNickname'] ?? 'Host';
                       final cover = (r['coverUrl'] ?? '').toString();
                       final isReplay = r['isReplayAvailable'] == true;
-                      final durationMin = ((r['durationSeconds'] ?? 60) as num).toInt() ~/ 60;
+                      final durationMin =
+                          ((r['durationSeconds'] ?? 60) as num).toInt() ~/ 60;
 
                       return Container(
                         margin: const EdgeInsets.only(bottom: 10),
@@ -1309,8 +1347,10 @@ class _MeScreenState extends State<MeScreen> {
                           children: [
                             CircleAvatar(
                               radius: 18,
-                              backgroundImage: cover.isNotEmpty ? NetworkImage(cover) : null,
-                              child: cover.isEmpty ? const Icon(Icons.tv) : null,
+                              backgroundImage:
+                                  cover.isNotEmpty ? NetworkImage(cover) : null,
+                              child:
+                                  cover.isEmpty ? const Icon(Icons.tv) : null,
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -1338,15 +1378,20 @@ class _MeScreenState extends State<MeScreen> {
                               ),
                             ),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 4),
                               decoration: BoxDecoration(
-                                color: isReplay ? const Color(0x33FF4081) : const Color(0x22BA68C8),
+                                color: isReplay
+                                    ? const Color(0x33FF4081)
+                                    : const Color(0x22BA68C8),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
                                 isReplay ? 'Replay' : 'Watched',
                                 style: TextStyle(
-                                  color: isReplay ? const Color(0xFFFF80AB) : const Color(0xFFBA68C8),
+                                  color: isReplay
+                                      ? const Color(0xFFFF80AB)
+                                      : const Color(0xFFBA68C8),
                                   fontSize: 10,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -1372,8 +1417,11 @@ class _MeScreenState extends State<MeScreen> {
                       children: [
                         CircleAvatar(
                           radius: 18,
-                          backgroundImage: r.coverUrl.isNotEmpty ? NetworkImage(r.coverUrl) : null,
-                          child: r.coverUrl.isEmpty ? const Icon(Icons.tv) : null,
+                          backgroundImage: r.coverUrl.isNotEmpty
+                              ? NetworkImage(r.coverUrl)
+                              : null,
+                          child:
+                              r.coverUrl.isEmpty ? const Icon(Icons.tv) : null,
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -1401,7 +1449,8 @@ class _MeScreenState extends State<MeScreen> {
                           ),
                         ),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
                             color: const Color(0x22BA68C8),
                             borderRadius: BorderRadius.circular(8),
@@ -1435,9 +1484,10 @@ class _MeScreenState extends State<MeScreen> {
         key: const Key('me_achievement_poster_destination'),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
         decoration: const BoxDecoration(
-          color: Color(0xFF1B1829),
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border(top: BorderSide(color: Color(0x44FF4081), width: 1.5)),
+          border: Border(
+              top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1447,7 +1497,7 @@ class _MeScreenState extends State<MeScreen> {
               width: 44,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.white24,
+                color: PopoTheme.borderSubtle,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -1560,20 +1610,27 @@ class _MeScreenState extends State<MeScreen> {
                     onPressed: () async {
                       Navigator.of(ctx).pop();
                       if (ApiConfig.useCommunityApi) {
-                        final genRes = await CommunityApiService.instance.generatePoster();
+                        final genRes =
+                            await CommunityApiService.instance.generatePoster();
+                        if (!context.mounted) return;
                         if (genRes.isSuccess) {
-                          final sizeKb = ((genRes.data['sizeBytes'] ?? 0) as num) / 1024;
+                          final sizeKb =
+                              ((genRes.data['sizeBytes'] ?? 0) as num) / 1024;
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Poster generated (${sizeKb.toStringAsFixed(1)} KB)! 📸')),
+                            SnackBar(
+                                content: Text(
+                                    'Poster generated (${sizeKb.toStringAsFixed(1)} KB)! 📸')),
                           );
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('Poster saved to Photos!')),
+                            const SnackBar(
+                                content: Text('Poster saved to Photos!')),
                           );
                         }
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Poster saved to Photos!')),
+                          const SnackBar(
+                              content: Text('Poster saved to Photos!')),
                         );
                       }
                     },
@@ -1643,10 +1700,10 @@ class _MeScreenState extends State<MeScreen> {
               bottom: MediaQuery.of(ctx).viewInsets.bottom + 24,
             ),
             decoration: const BoxDecoration(
-              color: Color(0xFF1B1829),
+              color: PopoTheme.surface,
               borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-              border:
-                  Border(top: BorderSide(color: Color(0x44FF9800), width: 1.5)),
+              border: Border(
+                  top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1657,7 +1714,7 @@ class _MeScreenState extends State<MeScreen> {
                     width: 44,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: Colors.white24,
+                      color: PopoTheme.borderSubtle,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -1732,25 +1789,39 @@ class _MeScreenState extends State<MeScreen> {
                             if (ApiConfig.useStoreApi) {
                               setSheetState(() => isSubmitting = true);
                               try {
-                                final res = await StoreApiService.instance.redeemCode(code);
-                                if (!mounted) return;
+                                final res = await StoreApiService.instance
+                                    .redeemCode(code);
+                                if (!context.mounted || !ctx.mounted) return;
                                 Navigator.of(ctx).pop();
 
-                                if (res.isSuccess && res.data != null && res.data['success'] == true) {
+                                if (res.isSuccess &&
+                                    res.data != null &&
+                                    res.data['success'] == true) {
                                   final data = res.data;
                                   final coins = data['coinReward'] ?? 0;
-                                  final msg = data['message'] ?? 'Successfully redeemed $coins coins!';
-                                  _showRedeemSuccessSheet(context, code: code, coins: coins, message: msg);
+                                  final msg = data['message'] ??
+                                      'Successfully redeemed $coins coins!';
+                                  _showRedeemSuccessSheet(context,
+                                      code: code, coins: coins, message: msg);
                                   setState(() {});
                                 } else {
-                                  final errCode = res.data?['code']?.toString() ?? 'INVALID_CODE';
-                                  final errMsg = res.error ?? res.data?['error']?.toString() ?? 'Invalid promotional code. Please check your voucher code and try again.';
-                                  _showInvalidRedeemSheet(context, errorCode: errCode, message: errMsg);
+                                  final errCode =
+                                      res.data?['code']?.toString() ??
+                                          'INVALID_CODE';
+                                  final errMsg = res.error ??
+                                      res.data?['error']?.toString() ??
+                                      'Invalid promotional code. Please check your voucher code and try again.';
+                                  _showInvalidRedeemSheet(context,
+                                      errorCode: errCode, message: errMsg);
                                 }
                               } catch (e) {
-                                if (!mounted) return;
+                                if (!context.mounted || !ctx.mounted) return;
                                 Navigator.of(ctx).pop();
-                                _showInvalidRedeemSheet(context, errorCode: 'REDEEM_ERROR', message: e.toString().replaceFirst('Exception: ', ''));
+                                _showInvalidRedeemSheet(context,
+                                    errorCode: 'REDEEM_ERROR',
+                                    message: e
+                                        .toString()
+                                        .replaceFirst('Exception: ', ''));
                               }
                               return;
                             }
@@ -1760,16 +1831,22 @@ class _MeScreenState extends State<MeScreen> {
 
                             if (result.isValid) {
                               setState(() {});
-                              _showRedeemSuccessSheet(context, code: code, coins: result.coinReward, message: result.message);
+                              _showRedeemSuccessSheet(context,
+                                  code: code,
+                                  coins: result.coinReward,
+                                  message: result.message);
                             } else {
-                              _showInvalidRedeemSheet(context, errorCode: 'INVALID_CODE', message: result.message);
+                              _showInvalidRedeemSheet(context,
+                                  errorCode: 'INVALID_CODE',
+                                  message: result.message);
                             }
                           },
                     child: isSubmitting
                         ? const SizedBox(
                             height: 20,
                             width: 20,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black),
+                            child: CircularProgressIndicator(
+                                strokeWidth: 2, color: Colors.black),
                           )
                         : const Text('Redeem Voucher Now',
                             style: TextStyle(fontWeight: FontWeight.bold)),
@@ -1783,7 +1860,8 @@ class _MeScreenState extends State<MeScreen> {
     );
   }
 
-  void _showInvalidRedeemSheet(BuildContext context, {required String errorCode, required String message}) {
+  void _showInvalidRedeemSheet(BuildContext context,
+      {required String errorCode, required String message}) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -1792,9 +1870,10 @@ class _MeScreenState extends State<MeScreen> {
         key: const Key('me_invalid_redeem_sheet'),
         padding: const EdgeInsets.all(24),
         decoration: const BoxDecoration(
-          color: Color(0xFF1B1829),
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border(top: BorderSide(color: Color(0x66F43F5E), width: 1.5)),
+          border: Border(
+              top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1802,7 +1881,9 @@ class _MeScreenState extends State<MeScreen> {
             Container(
               width: 44,
               height: 4,
-              decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(2)),
+              decoration: BoxDecoration(
+                  color: PopoTheme.borderSubtle,
+                  borderRadius: BorderRadius.circular(2)),
             ),
             const SizedBox(height: 20),
             Container(
@@ -1813,7 +1894,8 @@ class _MeScreenState extends State<MeScreen> {
                 shape: BoxShape.circle,
                 border: Border.all(color: const Color(0xFFF43F5E), width: 1.5),
               ),
-              child: const Icon(Icons.close_rounded, color: Color(0xFFF43F5E), size: 36),
+              child: const Icon(Icons.close_rounded,
+                  color: Color(0xFFF43F5E), size: 36),
             ),
             const SizedBox(height: 16),
             Text(
@@ -1824,13 +1906,17 @@ class _MeScreenState extends State<MeScreen> {
                       : errorCode == 'CODE_INACTIVE'
                           ? 'Voucher Inactive'
                           : 'Invalid Voucher Code',
-              style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
               message,
-              style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+              style: const TextStyle(
+                  color: Colors.white70, fontSize: 13, height: 1.4),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -1842,7 +1928,8 @@ class _MeScreenState extends State<MeScreen> {
                       foregroundColor: Colors.white70,
                       side: const BorderSide(color: Colors.white24),
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16)),
                     ),
                     onPressed: () => Navigator.of(ctx).pop(),
                     child: const Text('Close'),
@@ -1855,13 +1942,15 @@ class _MeScreenState extends State<MeScreen> {
                       backgroundColor: const Color(0xFFFF9800),
                       foregroundColor: Colors.black,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16)),
                     ),
                     onPressed: () {
                       Navigator.of(ctx).pop();
                       _openRedeemCodeSheet(context);
                     },
-                    child: const Text('Try Another', style: TextStyle(fontWeight: FontWeight.bold)),
+                    child: const Text('Try Another',
+                        style: TextStyle(fontWeight: FontWeight.bold)),
                   ),
                 ),
               ],
@@ -1872,7 +1961,8 @@ class _MeScreenState extends State<MeScreen> {
     );
   }
 
-  void _showRedeemSuccessSheet(BuildContext context, {required String code, required dynamic coins, required String message}) {
+  void _showRedeemSuccessSheet(BuildContext context,
+      {required String code, required dynamic coins, required String message}) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -1881,9 +1971,10 @@ class _MeScreenState extends State<MeScreen> {
         key: const Key('me_success_redeem_sheet'),
         padding: const EdgeInsets.all(24),
         decoration: const BoxDecoration(
-          color: Color(0xFF1B1829),
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border(top: BorderSide(color: Color(0x6610B981), width: 1.5)),
+          border: Border(
+              top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1891,7 +1982,9 @@ class _MeScreenState extends State<MeScreen> {
             Container(
               width: 44,
               height: 4,
-              decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(2)),
+              decoration: BoxDecoration(
+                  color: PopoTheme.borderSubtle,
+                  borderRadius: BorderRadius.circular(2)),
             ),
             const SizedBox(height: 20),
             Container(
@@ -1902,24 +1995,32 @@ class _MeScreenState extends State<MeScreen> {
                 shape: BoxShape.circle,
                 border: Border.all(color: const Color(0xFF10B981), width: 1.5),
               ),
-              child: const Icon(Icons.check_rounded, color: Color(0xFF10B981), size: 36),
+              child: const Icon(Icons.check_rounded,
+                  color: Color(0xFF10B981), size: 36),
             ),
             const SizedBox(height: 16),
             const Text(
               'Voucher Redeemed!',
-              style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
               '+$coins Coins Added to Wallet',
-              style: const TextStyle(color: Color(0xFF10B981), fontSize: 15, fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                  color: Color(0xFF10B981),
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
               message,
-              style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+              style: const TextStyle(
+                  color: Colors.white70, fontSize: 13, height: 1.4),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 24),
@@ -1930,10 +2031,12 @@ class _MeScreenState extends State<MeScreen> {
                   backgroundColor: const Color(0xFF10B981),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16)),
                 ),
                 onPressed: () => Navigator.of(ctx).pop(),
-                child: const Text('Awesome!', style: TextStyle(fontWeight: FontWeight.bold)),
+                child: const Text('Awesome!',
+                    style: TextStyle(fontWeight: FontWeight.bold)),
               ),
             ),
           ],
@@ -1952,7 +2055,7 @@ class _MeScreenState extends State<MeScreen> {
     if (ApiConfig.useFinalApi) {
       if (_isLoadingProfile && _liveProfile == null) {
         return Scaffold(
-          backgroundColor: PopoTheme.background,
+          backgroundColor: PopoTheme.bgSurface,
           appBar: _buildAppBar(),
           body: const Center(
             child: CircularProgressIndicator(color: PopoTheme.primary),
@@ -1961,7 +2064,7 @@ class _MeScreenState extends State<MeScreen> {
       }
       if (_profileError != null && _liveProfile == null) {
         return Scaffold(
-          backgroundColor: PopoTheme.background,
+          backgroundColor: PopoTheme.bgSurface,
           appBar: _buildAppBar(),
           body: Center(
             child: PopoErrorState(
@@ -1979,7 +2082,7 @@ class _MeScreenState extends State<MeScreen> {
     // 1. Error state handling
     if (!ApiConfig.useFinalApi && DesignFixtures.isError) {
       return Scaffold(
-        backgroundColor: PopoTheme.background,
+        backgroundColor: PopoTheme.bgSurface,
         appBar: _buildAppBar(),
         body: Center(
           child: PopoErrorState(
@@ -1996,7 +2099,7 @@ class _MeScreenState extends State<MeScreen> {
     // 2. Empty state handling
     if (!ApiConfig.useFinalApi && DesignFixtures.isEmpty) {
       return Scaffold(
-        backgroundColor: PopoTheme.background,
+        backgroundColor: PopoTheme.bgSurface,
         appBar: _buildAppBar(),
         body: Center(
           child: PopoEmptyState(
@@ -2013,11 +2116,13 @@ class _MeScreenState extends State<MeScreen> {
     }
 
     // 3. Normal filled state
-    final user = (ApiConfig.useFinalApi && _liveProfile != null) ? _liveProfile! : DesignFixtures.currentUserProfile;
+    final user = (ApiConfig.useFinalApi && _liveProfile != null)
+        ? _liveProfile!
+        : DesignFixtures.currentUserProfile;
     final wallet = DesignFixtures.wallet;
 
     return Scaffold(
-      backgroundColor: PopoTheme.background,
+      backgroundColor: PopoTheme.bgSurface,
       appBar: _buildAppBar(),
       body: RefreshIndicator(
         onRefresh: () async {
@@ -2140,7 +2245,11 @@ class _MeScreenState extends State<MeScreen> {
                 padding: const EdgeInsets.all(2.5),
                 decoration: BoxDecoration(
                   gradient: _liveEquippedLoadout?['profile_frame'] != null
-                      ? const LinearGradient(colors: [Color(0xFFFF2E74), Color(0xFFFF9900), Color(0xFF9D00FF)])
+                      ? const LinearGradient(colors: [
+                          Color(0xFFFF2E74),
+                          Color(0xFFFF9900),
+                          Color(0xFF9D00FF)
+                        ])
                       : PopoTheme.goldGradient,
                   shape: BoxShape.circle,
                 ),
@@ -2190,7 +2299,7 @@ class _MeScreenState extends State<MeScreen> {
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.08),
+                            color: PopoTheme.searchFill,
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
@@ -2217,7 +2326,7 @@ class _MeScreenState extends State<MeScreen> {
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.06),
+                          color: PopoTheme.searchFill,
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Row(
@@ -2235,7 +2344,7 @@ class _MeScreenState extends State<MeScreen> {
                             const SizedBox(width: 5),
                             const Icon(
                               Icons.copy_rounded,
-                              color: PopoTheme.cyan,
+                              color: PopoTheme.primary,
                               size: 13,
                             ),
                           ],
@@ -2254,14 +2363,16 @@ class _MeScreenState extends State<MeScreen> {
                         // Wealth Level badge
                         _buildBadge(
                           key: const Key('me_wealth_badge'),
-                          label: 'Lv.${(ApiConfig.useVipApi && _liveWealthLevel != null) ? _liveWealthLevel : user.wealthLevel}',
+                          label:
+                              'Lv.${(ApiConfig.useVipApi && _liveWealthLevel != null) ? _liveWealthLevel : user.wealthLevel}',
                           color: PopoTheme.gold,
                           icon: Icons.diamond_rounded,
                         ),
                         // Shining Level badge
                         _buildBadge(
                           key: const Key('me_shining_badge'),
-                          label: 'Lv.${(ApiConfig.useVipApi && _liveShiningLevel != null) ? _liveShiningLevel : user.hostLevel}',
+                          label:
+                              'Lv.${(ApiConfig.useVipApi && _liveShiningLevel != null) ? _liveShiningLevel : user.hostLevel}',
                           color: PopoTheme.primary,
                           icon: Icons.star_rounded,
                         ),
@@ -2276,7 +2387,7 @@ class _MeScreenState extends State<MeScreen> {
                 key: const Key('me_edit_profile_button'),
                 icon: const Icon(
                   Icons.edit_outlined,
-                  color: PopoTheme.cyan,
+                  color: PopoTheme.primary,
                   size: 20,
                 ),
                 tooltip: PopoStrings.get('edit_profile'),
@@ -2314,7 +2425,7 @@ class _MeScreenState extends State<MeScreen> {
                       Text(
                         'Public Profile',
                         style: TextStyle(
-                          color: PopoTheme.cyan,
+                          color: PopoTheme.primary,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -2322,7 +2433,7 @@ class _MeScreenState extends State<MeScreen> {
                       SizedBox(width: 4),
                       Icon(
                         Icons.chevron_right_rounded,
-                        color: PopoTheme.cyan,
+                        color: PopoTheme.primary,
                         size: 16,
                       ),
                     ],
@@ -2338,7 +2449,9 @@ class _MeScreenState extends State<MeScreen> {
 
   // VIP Badge Pill
   Widget _buildVipBadge(FixtureUserProfile user) {
-    final displayLabel = (ApiConfig.useVipApi && _liveVipLabel != null && _liveVipLabel!.isNotEmpty)
+    final displayLabel = (ApiConfig.useVipApi &&
+            _liveVipLabel != null &&
+            _liveVipLabel!.isNotEmpty)
         ? _liveVipLabel!
         : ((ApiConfig.useVipApi && _liveVipLevel != null)
             ? 'VIP ${_liveVipLevel!}'
@@ -2349,7 +2462,7 @@ class _MeScreenState extends State<MeScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFFFFD700), Color(0xFFFF8C00)],
+          colors: [Color(0xFF7B2BFF), Color(0xFF5B1FD6)],
         ),
         borderRadius: BorderRadius.circular(10),
       ),
@@ -2361,7 +2474,7 @@ class _MeScreenState extends State<MeScreen> {
           Text(
             displayLabel,
             style: const TextStyle(
-              color: Colors.black,
+              color: Colors.white,
               fontSize: 10,
               fontWeight: FontWeight.w800,
             ),
@@ -2382,9 +2495,9 @@ class _MeScreenState extends State<MeScreen> {
       key: key,
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.18),
+        color: color.withOpacity(0.12),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: color.withOpacity(0.4), width: 1),
+        border: Border.all(color: color.withOpacity(0.35), width: 1),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -2418,7 +2531,8 @@ class _MeScreenState extends State<MeScreen> {
             count: user.friendsCount,
             title: 'Friends',
             icon: Icons.people_alt_rounded,
-            onTap: () => Navigator.of(context).push(
+            onTap: () => Navigator.of(context)
+                .push(
               MaterialPageRoute(
                 builder: (_) => UserRelationListScreen(
                   type: UserRelationType.friends,
@@ -2426,7 +2540,8 @@ class _MeScreenState extends State<MeScreen> {
                   userId: user.userId,
                 ),
               ),
-            ).then((_) {
+            )
+                .then((_) {
               if (mounted && ApiConfig.useFinalApi) _loadLiveProfile();
             }),
           ),
@@ -2437,7 +2552,8 @@ class _MeScreenState extends State<MeScreen> {
             count: user.followingCount,
             title: 'Following',
             icon: Icons.person_add_alt_1_rounded,
-            onTap: () => Navigator.of(context).push(
+            onTap: () => Navigator.of(context)
+                .push(
               MaterialPageRoute(
                 builder: (_) => UserRelationListScreen(
                   type: UserRelationType.following,
@@ -2445,7 +2561,8 @@ class _MeScreenState extends State<MeScreen> {
                   userId: user.userId,
                 ),
               ),
-            ).then((_) {
+            )
+                .then((_) {
               if (mounted && ApiConfig.useFinalApi) _loadLiveProfile();
             }),
           ),
@@ -2456,7 +2573,8 @@ class _MeScreenState extends State<MeScreen> {
             count: user.followersCount,
             title: 'Followers',
             icon: Icons.favorite_rounded,
-            onTap: () => Navigator.of(context).push(
+            onTap: () => Navigator.of(context)
+                .push(
               MaterialPageRoute(
                 builder: (_) => UserRelationListScreen(
                   type: UserRelationType.followers,
@@ -2464,7 +2582,8 @@ class _MeScreenState extends State<MeScreen> {
                   userId: user.userId,
                 ),
               ),
-            ).then((_) {
+            )
+                .then((_) {
               if (mounted && ApiConfig.useFinalApi) _loadLiveProfile();
             }),
           ),
@@ -2475,7 +2594,8 @@ class _MeScreenState extends State<MeScreen> {
             count: user.visitorCount,
             title: 'Visitors',
             icon: Icons.remove_red_eye_rounded,
-            onTap: () => Navigator.of(context).push(
+            onTap: () => Navigator.of(context)
+                .push(
               MaterialPageRoute(
                 builder: (_) => UserRelationListScreen(
                   type: UserRelationType.visitors,
@@ -2483,7 +2603,8 @@ class _MeScreenState extends State<MeScreen> {
                   userId: user.userId,
                 ),
               ),
-            ).then((_) {
+            )
+                .then((_) {
               if (mounted && ApiConfig.useFinalApi) _loadLiveProfile();
             }),
           ),
@@ -2552,12 +2673,18 @@ class _MeScreenState extends State<MeScreen> {
 
   // Coins Card & Points Card side-by-side
   Widget _buildEconomyRow(FixtureWallet wallet) {
-    final int displayCoins = (ApiConfig.useEconomyApi && _liveCoinsBalance != null)
-        ? _liveCoinsBalance!
-        : ((ApiConfig.useFinalApi && _liveProfile != null) ? _liveProfile!.coinBalance : wallet.coinBalance);
-    final int displayPoints = (ApiConfig.useEconomyApi && _livePointsBalance != null)
-        ? _livePointsBalance!
-        : ((ApiConfig.useFinalApi && _liveProfile != null) ? _liveProfile!.pointsBalance : wallet.pointsBalance);
+    final int displayCoins =
+        (ApiConfig.useEconomyApi && _liveCoinsBalance != null)
+            ? _liveCoinsBalance!
+            : ((ApiConfig.useFinalApi && _liveProfile != null)
+                ? _liveProfile!.coinBalance
+                : wallet.coinBalance);
+    final int displayPoints =
+        (ApiConfig.useEconomyApi && _livePointsBalance != null)
+            ? _livePointsBalance!
+            : ((ApiConfig.useFinalApi && _liveProfile != null)
+                ? _liveProfile!.pointsBalance
+                : wallet.pointsBalance);
 
     return Row(
       children: [
@@ -2616,7 +2743,7 @@ class _MeScreenState extends State<MeScreen> {
                     _formatNumber(displayCoins),
                     key: const Key('me_coins_balance'),
                     style: const TextStyle(
-                      color: Color(0xFFFFD700),
+                      color: Color(0xFFD48806),
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
                     ),
@@ -2634,7 +2761,7 @@ class _MeScreenState extends State<MeScreen> {
             key: const Key('me_points_card'),
             padding: const EdgeInsets.all(14),
             hasGlow: true,
-            glowColor: PopoTheme.cyan,
+            glowColor: PopoTheme.primary,
             child: InkWell(
               onTap: () => _showPointsPreview(displayPoints),
               borderRadius: BorderRadius.circular(12),
@@ -2664,13 +2791,13 @@ class _MeScreenState extends State<MeScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF00E5FF),
+                          color: PopoTheme.primary.withOpacity(0.12),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: const Text(
                           'Exchange',
                           style: TextStyle(
-                            color: Colors.black,
+                            color: PopoTheme.primary,
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
                           ),
@@ -2683,7 +2810,7 @@ class _MeScreenState extends State<MeScreen> {
                     _formatNumber(displayPoints),
                     key: const Key('me_points_balance'),
                     style: const TextStyle(
-                      color: Color(0xFF00E5FF),
+                      color: PopoTheme.primary,
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
                     ),
@@ -2705,17 +2832,17 @@ class _MeScreenState extends State<MeScreen> {
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [
-            Color(0xFF332408),
-            Color(0xFF221703),
+            Color(0xFF261042),
+            Color(0xFF190630),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: const Color(0x66FFD700), width: 1.2),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
-            color: Color(0x22FFD700),
+            color: PopoTheme.primary.withOpacity(0.16),
             blurRadius: 16,
             spreadRadius: 1,
           ),
@@ -2984,12 +3111,12 @@ class _MeScreenState extends State<MeScreen> {
           key: const Key('me_policy_banner_conduct'),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF1D133D), Color(0xFF2C1A57)],
+              colors: [Color(0xFFFBF9FE), Color(0xFFF3EDFC)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0x44FF1768), width: 1.2),
+            border: Border.all(color: PopoTheme.borderSubtle, width: 1.2),
           ),
           child: Material(
             color: Colors.transparent,
@@ -3007,7 +3134,7 @@ class _MeScreenState extends State<MeScreen> {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: PopoTheme.primary.withOpacity(0.2),
+                        color: PopoTheme.primary.withOpacity(0.12),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(Icons.verified_user_rounded,
@@ -3031,7 +3158,7 @@ class _MeScreenState extends State<MeScreen> {
                           Text(
                             'Broadcasting guidelines, anti-harassment rules & respectful streaming standards',
                             style: TextStyle(
-                                color: Colors.white60, fontSize: 10.5),
+                                color: PopoTheme.textSecondary, fontSize: 10.5),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -3054,12 +3181,12 @@ class _MeScreenState extends State<MeScreen> {
           key: const Key('me_policy_banner_fairplay'),
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF0D233A), Color(0xFF163756)],
+              colors: [Color(0xFFF7F8FD), Color(0xFFEDF2FB)],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0x4400E5FF), width: 1.2),
+            border: Border.all(color: PopoTheme.borderSubtle, width: 1.2),
           ),
           child: Material(
             color: Colors.transparent,
@@ -3073,11 +3200,11 @@ class _MeScreenState extends State<MeScreen> {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF00E5FF).withOpacity(0.2),
+                        color: PopoTheme.primary.withOpacity(0.12),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(Icons.security_rounded,
-                          color: Color(0xFF00E5FF), size: 20),
+                          color: PopoTheme.primary, size: 20),
                     ),
                     const SizedBox(width: 12),
                     const Expanded(
@@ -3097,7 +3224,7 @@ class _MeScreenState extends State<MeScreen> {
                           Text(
                             'Transparent gift economy, immutable ledger tracking & anti-fraud safeguards',
                             style: TextStyle(
-                                color: Colors.white60, fontSize: 10.5),
+                                color: PopoTheme.textSecondary, fontSize: 10.5),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -3284,7 +3411,8 @@ class _MeScreenState extends State<MeScreen> {
               icon: Icons.videocam_rounded,
               iconColor: const Color(0xFFFF1A6C),
               title: 'Video Call History',
-              subtitle: '1-to-1 video calls, session durations and billing logs',
+              subtitle:
+                  '1-to-1 video calls, session durations and billing logs',
               onTap: () {
                 Navigator.of(context).push(
                   MaterialPageRoute(
