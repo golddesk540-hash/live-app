@@ -73,20 +73,22 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
     );
 
     return Scaffold(
-      backgroundColor: PopoTheme.background,
+      backgroundColor: PopoTheme.bgSurface,
       appBar: AppBar(
         backgroundColor: PopoTheme.surface,
-        elevation: 1,
+        elevation: 0,
         leading: IconButton(
           key: const Key('comments_back_button'),
-          icon:
-              const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            color: PopoTheme.textPrimary,
+          ),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(
           'Comments (${post.comments.length})',
           style: const TextStyle(
-            color: Colors.white,
+            color: PopoTheme.textPrimary,
             fontSize: 17,
             fontWeight: FontWeight.bold,
           ),
@@ -104,7 +106,7 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                 children: [
                   CircleAvatar(
                     radius: 18,
-                    backgroundColor: Colors.white12,
+                    backgroundColor: PopoTheme.searchFill,
                     backgroundImage: NetworkImage(post.author.avatarUrl),
                   ),
                   const SizedBox(width: 10),
@@ -117,7 +119,7 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                             Text(
                               post.author.nickname,
                               style: const TextStyle(
-                                color: Colors.white,
+                                color: PopoTheme.textPrimary,
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -141,7 +143,7 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                         Text(
                           post.content,
                           style: const TextStyle(
-                            color: Colors.white70,
+                            color: PopoTheme.textPrimary,
                             fontSize: 12,
                           ),
                           maxLines: 2,
@@ -172,7 +174,7 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                           const Text(
                             'No comments yet.',
                             style: TextStyle(
-                              color: Colors.white70,
+                              color: PopoTheme.textPrimary,
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
@@ -207,7 +209,7 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                           children: [
                             CircleAvatar(
                               radius: 18,
-                              backgroundColor: Colors.white12,
+                              backgroundColor: PopoTheme.searchFill,
                               backgroundImage:
                                   NetworkImage(comment.authorAvatar),
                             ),
@@ -223,7 +225,7 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                                         key:
                                             Key('comment_author_${comment.id}'),
                                         style: const TextStyle(
-                                          color: Colors.white,
+                                          color: PopoTheme.textPrimary,
                                           fontSize: 13,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -243,7 +245,7 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                                     comment.text,
                                     key: Key('comment_text_${comment.id}'),
                                     style: const TextStyle(
-                                      color: Colors.white,
+                                      color: PopoTheme.textPrimary,
                                       fontSize: 13,
                                       height: 1.3,
                                     ),
@@ -273,7 +275,7 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                       height: 42,
                       padding: const EdgeInsets.symmetric(horizontal: 14),
                       decoration: BoxDecoration(
-                        color: PopoTheme.background,
+                        color: PopoTheme.searchFill,
                         borderRadius: BorderRadius.circular(22),
                         border: Border.all(color: PopoTheme.borderSubtle),
                       ),
@@ -281,7 +283,7 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                         key: const Key('comment_input_field'),
                         controller: _commentController,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: PopoTheme.textPrimary,
                           fontSize: 13,
                         ),
                         decoration: const InputDecoration(
@@ -307,9 +309,7 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                       height: 42,
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          colors: [PopoTheme.primary, Color(0xFFFF4D8D)],
-                        ),
+                        gradient: PopoTheme.ctaGradient,
                       ),
                       child: const Icon(
                         Icons.send_rounded,

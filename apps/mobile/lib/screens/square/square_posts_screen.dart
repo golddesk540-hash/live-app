@@ -74,7 +74,7 @@ class _SquarePostsScreenState extends State<SquarePostsScreen> {
   static const _bgDeep = Color(0xFF0C041C);
   static const _cardBg = Color(0xFF180A33);
   static const _surfaceBg = Color(0xFF211042);
-  static const _neonPink = Color(0xFFFF1A6C);
+  static const _neonPink = Color(0xFF7B2BFF); // PopoTheme.primary purple
   static const _gold = Color(0xFFFBBF24);
 
   String _activeTab = 'for_you'; // for_you | following | popular

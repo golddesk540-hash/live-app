@@ -62,7 +62,9 @@ class SquareStateManager extends ChangeNotifier {
   void resetToFixtures() {
     _posts.clear();
 
-    if (ApiConfig.useMessageApi || DesignFixtures.isError || DesignFixtures.isEmpty) {
+    if (ApiConfig.useMessageApi ||
+        DesignFixtures.isError ||
+        DesignFixtures.isEmpty) {
       notifyListeners();
       return;
     }

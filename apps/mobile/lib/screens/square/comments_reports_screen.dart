@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../services/square/square_service.dart';
+import '../../theme/popo_theme.dart';
 
 class CommentsReportsScreen extends StatefulWidget {
   const CommentsReportsScreen({super.key});
@@ -100,7 +101,7 @@ class _CommentsReportsScreenState extends State<CommentsReportsScreen> {
     String? selectedReason;
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: const Color(0xFF120726),
+      backgroundColor: PopoTheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -114,9 +115,10 @@ class _CommentsReportsScreenState extends State<CommentsReportsScreen> {
               Text(
                 'Report $targetType · $authorName',
                 style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800),
+                  color: PopoTheme.textPrimary,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
               const SizedBox(height: 12),
               ..._reportReasons.map(
@@ -124,10 +126,14 @@ class _CommentsReportsScreenState extends State<CommentsReportsScreen> {
                   dense: true,
                   value: reason,
                   groupValue: selectedReason,
-                  activeColor: const Color(0xFFFF1A6C),
-                  title: Text(reason,
-                      style:
-                          const TextStyle(color: Colors.white, fontSize: 13)),
+                  activeColor: PopoTheme.primary,
+                  title: Text(
+                    reason,
+                    style: const TextStyle(
+                      color: PopoTheme.textPrimary,
+                      fontSize: 13,
+                    ),
+                  ),
                   onChanged: (val) => setModalState(() => selectedReason = val),
                 ),
               ),
@@ -136,12 +142,18 @@ class _CommentsReportsScreenState extends State<CommentsReportsScreen> {
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   TextButton(
-                      onPressed: () => Navigator.pop(ctx),
-                      child: const Text('Cancel')),
+                    onPressed: () => Navigator.pop(ctx),
+                    child: const Text(
+                      'Cancel',
+                      style: TextStyle(color: PopoTheme.textSecondary),
+                    ),
+                  ),
                   const SizedBox(width: 8),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFFF1A6C)),
+                      backgroundColor: PopoTheme.primary,
+                      elevation: 0,
+                    ),
                     onPressed: selectedReason == null
                         ? null
                         : () {
@@ -162,11 +174,16 @@ class _CommentsReportsScreenState extends State<CommentsReportsScreen> {
                                 .catchError((_) => <String, dynamic>{});
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                  content: Text(
-                                      'Report submitted for $targetType ($reason)')),
+                                content: Text(
+                                  'Report submitted for $targetType ($reason)',
+                                ),
+                              ),
                             );
                           },
-                    child: const Text('Submit Report'),
+                    child: const Text(
+                      'Submit Report',
+                      style: TextStyle(color: Colors.white),
+                    ),
                   ),
                 ],
               ),
@@ -180,11 +197,18 @@ class _CommentsReportsScreenState extends State<CommentsReportsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0D041C),
+      backgroundColor: PopoTheme.bgSurface,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF120624),
-        title: const Text('Comments & Reports',
-            style: TextStyle(fontWeight: FontWeight.w800)),
+        backgroundColor: PopoTheme.surface,
+        foregroundColor: PopoTheme.textPrimary,
+        elevation: 0,
+        title: const Text(
+          'Comments & Reports',
+          style: TextStyle(
+            color: PopoTheme.textPrimary,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
       ),
       body: Column(
         children: [
@@ -195,80 +219,121 @@ class _CommentsReportsScreenState extends State<CommentsReportsScreen> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF16092D),
+                    color: PopoTheme.surface,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                        color: Colors.purpleAccent.withOpacity(0.25)),
+                    border: Border.all(color: PopoTheme.borderSubtle),
+                    boxShadow: [
+                      BoxShadow(
+                        color: const Color(0xFF7B2BFF).withOpacity(0.04),
+                        blurRadius: 8,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('POST',
-                          style: TextStyle(
-                              color: Color(0xFFFF1A6C),
-                              fontSize: 11,
-                              fontWeight: FontWeight.w900)),
+                      const Text(
+                        'POST',
+                        style: TextStyle(
+                          color: PopoTheme.primary,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
                       const SizedBox(height: 6),
-                      const Text('A beautiful day with friends!',
-                          style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700)),
+                      const Text(
+                        'A beautiful day with friends!',
+                        style: TextStyle(
+                          color: PopoTheme.textPrimary,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       const SizedBox(height: 4),
-                      Text('Ayesha Khan · ${_comments.length} comments',
-                          style: const TextStyle(
-                              color: Colors.white60, fontSize: 12)),
+                      Text(
+                        'Ayesha Khan · ${_comments.length} comments',
+                        style: const TextStyle(
+                          color: PopoTheme.textSecondary,
+                          fontSize: 12,
+                        ),
+                      ),
                     ],
                   ),
                 ),
                 const SizedBox(height: 16),
-                const Text('Recent comments',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800)),
+                const Text(
+                  'Recent comments',
+                  style: TextStyle(
+                    color: PopoTheme.textPrimary,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
                 const SizedBox(height: 10),
                 if (_comments.isEmpty)
                   const Padding(
                     padding: EdgeInsets.symmetric(vertical: 32),
                     child: Center(
-                        child: Text('No comments yet.',
-                            style: TextStyle(color: Colors.white60))),
+                      child: Text(
+                        'No comments yet.',
+                        style: TextStyle(color: PopoTheme.textSecondary),
+                      ),
+                    ),
                   )
                 else
-                  ..._comments.map((c) => Card(
-                        color: const Color(0xFF16092D),
+                  ..._comments.map((c) => Container(
                         margin: const EdgeInsets.only(bottom: 10),
+                        decoration: BoxDecoration(
+                          color: PopoTheme.surface,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: PopoTheme.borderSubtle),
+                        ),
                         child: ListTile(
-                          title: Text(c.author,
-                              style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13)),
+                          title: Text(
+                            c.author,
+                            style: const TextStyle(
+                              color: PopoTheme.textPrimary,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
+                          ),
                           subtitle: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(c.text,
-                                  style: const TextStyle(
-                                      color: Colors.white70, fontSize: 12)),
+                              Text(
+                                c.text,
+                                style: const TextStyle(
+                                  color: PopoTheme.textPrimary,
+                                  fontSize: 12,
+                                ),
+                              ),
                               Row(
                                 children: [
                                   TextButton(
                                     onPressed: () => setState(() => c.isLiked
                                         ? (c.isLiked = false, c.likes--)
                                         : (c.isLiked = true, c.likes++)),
-                                    child: Text('♥ ${c.likes}',
-                                        style: const TextStyle(
-                                            color: Color(0xFFFF4D8D),
-                                            fontSize: 11)),
+                                    child: Text(
+                                      '♥ ${c.likes}',
+                                      style: TextStyle(
+                                        color: c.isLiked
+                                            ? PopoTheme.primary
+                                            : PopoTheme.textSecondary,
+                                        fontSize: 11,
+                                      ),
+                                    ),
                                   ),
                                   TextButton(
                                     onPressed: () => setState(
                                         () => _replyingToCommentId = c.id),
-                                    child: const Text('Reply',
-                                        style: TextStyle(
-                                            color: Colors.white70,
-                                            fontSize: 11)),
+                                    child: const Text(
+                                      'Reply',
+                                      style: TextStyle(
+                                        color: PopoTheme.textSecondary,
+                                        fontSize: 11,
+                                      ),
+                                    ),
                                   ),
                                 ],
                               ),
@@ -276,10 +341,13 @@ class _CommentsReportsScreenState extends State<CommentsReportsScreen> {
                           ),
                           trailing: IconButton(
                             icon: Icon(
-                                c.isOwn
-                                    ? Icons.delete_outline
-                                    : Icons.flag_outlined,
-                                color: Colors.amberAccent),
+                              c.isOwn
+                                  ? Icons.delete_outline
+                                  : Icons.flag_outlined,
+                              color: c.isOwn
+                                  ? PopoTheme.textSecondary
+                                  : PopoTheme.primary,
+                            ),
                             onPressed: c.isOwn
                                 ? () => setState(() => _comments
                                     .removeWhere((item) => item.id == c.id))
@@ -294,9 +362,13 @@ class _CommentsReportsScreenState extends State<CommentsReportsScreen> {
           if (_validationError != null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-              child: Text(_validationError!,
-                  style:
-                      const TextStyle(color: Colors.amberAccent, fontSize: 12)),
+              child: Text(
+                _validationError!,
+                style: const TextStyle(
+                  color: PopoTheme.dangerBadge,
+                  fontSize: 12,
+                ),
+              ),
             ),
           SafeArea(
             child: Padding(
@@ -306,25 +378,30 @@ class _CommentsReportsScreenState extends State<CommentsReportsScreen> {
                   Expanded(
                     child: TextField(
                       controller: _commentController,
-                      style: const TextStyle(color: Colors.white),
+                      style: const TextStyle(color: PopoTheme.textPrimary),
                       decoration: InputDecoration(
                         hintText: _replyingToCommentId != null
                             ? 'Write a reply...'
                             : 'Write a comment...',
-                        hintStyle: const TextStyle(color: Colors.white38),
+                        hintStyle: const TextStyle(
+                          color: PopoTheme.textSecondary,
+                        ),
                         filled: true,
-                        fillColor: const Color(0xFF16092D),
+                        fillColor: PopoTheme.searchFill,
                         border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(24),
-                            borderSide: BorderSide.none),
+                          borderRadius: BorderRadius.circular(24),
+                          borderSide: BorderSide.none,
+                        ),
                       ),
                     ),
                   ),
                   const SizedBox(width: 8),
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFFF1A6C),
-                        shape: const StadiumBorder()),
+                      backgroundColor: PopoTheme.primary,
+                      elevation: 0,
+                      shape: const StadiumBorder(),
+                    ),
                     onPressed: _submitText,
                     child: const Text('Send'),
                   ),

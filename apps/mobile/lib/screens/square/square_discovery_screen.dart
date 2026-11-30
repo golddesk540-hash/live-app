@@ -63,7 +63,7 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
           style: const TextStyle(color: Colors.white),
         ),
         duration: const Duration(seconds: 1),
-        backgroundColor: PopoTheme.surface,
+        backgroundColor: PopoTheme.primaryDeep,
       ),
     );
   }
@@ -73,7 +73,7 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
     // 1. Error state handling
     if (DesignFixtures.isError) {
       return Scaffold(
-        backgroundColor: PopoTheme.background,
+        backgroundColor: PopoTheme.bgSurface,
         appBar: _buildHeader(),
         body: Center(
           child: PopoErrorState(
@@ -94,7 +94,7 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
     // 2. Empty state handling
     if (DesignFixtures.isEmpty) {
       return Scaffold(
-        backgroundColor: PopoTheme.background,
+        backgroundColor: PopoTheme.bgSurface,
         appBar: _buildHeader(),
         body: Center(
           child: PopoEmptyState(
@@ -114,7 +114,7 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
     final posts = SquareStateManager.instance.posts;
 
     return Scaffold(
-      backgroundColor: PopoTheme.background,
+      backgroundColor: PopoTheme.bgSurface,
       appBar: _buildHeader(),
       floatingActionButton: _buildFab(),
       body: SafeArea(
@@ -224,9 +224,9 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
         border: Border.all(color: PopoTheme.borderSubtle, width: 0.8),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
+            color: const Color(0xFF7B2BFF).withOpacity(0.06),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -240,7 +240,7 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
               children: [
                 CircleAvatar(
                   radius: 20,
-                  backgroundColor: Colors.white12,
+                  backgroundColor: PopoTheme.searchFill,
                   backgroundImage: NetworkImage(post.author.avatarUrl),
                   key: Key('post_author_avatar_${post.id}'),
                 ),
@@ -256,7 +256,7 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
                               post.author.nickname,
                               key: Key('post_author_name_${post.id}'),
                               style: const TextStyle(
-                                color: Colors.white,
+                                color: PopoTheme.textPrimary,
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -303,7 +303,7 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
                 post.content,
                 key: Key('post_content_${post.id}'),
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: PopoTheme.textPrimary,
                   fontSize: 14,
                   height: 1.4,
                 ),
@@ -366,7 +366,7 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
                           style: TextStyle(
                             color: post.isLiked
                                 ? PopoTheme.primary
-                                : Colors.white70,
+                                : PopoTheme.textSecondary,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),
@@ -399,7 +399,7 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
                           '${post.comments.length}',
                           key: Key('post_comment_count_${post.id}'),
                           style: const TextStyle(
-                            color: Colors.white70,
+                            color: PopoTheme.textSecondary,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                           ),

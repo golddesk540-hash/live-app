@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:popo_live/api/api_config.dart';
 import 'package:popo_live/design/design_fixtures.dart';
 import 'package:popo_live/screens/square/square_discovery_screen.dart';
 import 'package:popo_live/screens/square/square_state.dart';
@@ -164,8 +165,17 @@ void main() {
   });
 
   setUp(() {
+    ApiConfig.useLiveApi = false;
+    ApiConfig.usePartyApi = false;
+    ApiConfig.useMessageApi = false;
     DesignFixtures.currentState = DesignFixtureState.filled;
     SquareStateManager.instance.resetToFixtures();
+  });
+
+  tearDown(() {
+    ApiConfig.useLiveApi = true;
+    ApiConfig.usePartyApi = true;
+    ApiConfig.useMessageApi = true;
   });
 
   group('POPO LIVE - PHASE 4 (D3) - SQUARE SOCIAL SYSTEM TEST SUITE', () {
@@ -182,7 +192,8 @@ void main() {
           home: AppShell(initialIndex: 2),
         ),
       );
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
 
       expect(find.byKey(const Key('square_feed_title')), findsOneWidget);
       expect(find.byKey(const Key('create_post_fab')), findsOneWidget);

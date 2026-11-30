@@ -89,7 +89,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Colors.white24,
+                    color: PopoTheme.borderSubtle,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -98,7 +98,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
               const Text(
                 'Select Media Attachment',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: PopoTheme.textPrimary,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
@@ -132,7 +132,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                         Text(
                           preset['label']!,
                           style: const TextStyle(
-                            color: Colors.white70,
+                            color: PopoTheme.textSecondary,
                             fontSize: 11,
                           ),
                         ),
@@ -154,19 +154,19 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     final currentUser = DesignFixtures.currentUserProfile;
 
     return Scaffold(
-      backgroundColor: PopoTheme.background,
+      backgroundColor: PopoTheme.bgSurface,
       appBar: AppBar(
         backgroundColor: PopoTheme.surface,
         elevation: 0,
         leading: IconButton(
           key: const Key('create_post_cancel_button'),
-          icon: const Icon(Icons.close_rounded, color: Colors.white),
+          icon: const Icon(Icons.close_rounded, color: PopoTheme.textPrimary),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: const Text(
           'Create Post',
           style: TextStyle(
-            color: Colors.white,
+            color: PopoTheme.textPrimary,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -189,6 +189,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                     key: const Key('create_post_publish_button'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: PopoTheme.primary,
+                      elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                       ),
@@ -218,7 +219,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 children: [
                   CircleAvatar(
                     radius: 22,
-                    backgroundColor: Colors.white12,
+                    backgroundColor: PopoTheme.searchFill,
                     backgroundImage: NetworkImage(currentUser.avatarUrl),
                   ),
                   const SizedBox(width: 12),
@@ -228,7 +229,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                       Text(
                         currentUser.nickname,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: PopoTheme.textPrimary,
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                         ),
@@ -279,16 +280,17 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: Colors.redAccent.withOpacity(0.15),
+                    color: PopoTheme.dangerBadge.withOpacity(0.12),
                     borderRadius: BorderRadius.circular(10),
-                    border:
-                        Border.all(color: Colors.redAccent.withOpacity(0.5)),
+                    border: Border.all(
+                      color: PopoTheme.dangerBadge.withOpacity(0.4),
+                    ),
                   ),
                   child: Row(
                     children: [
                       const Icon(
                         Icons.error_outline_rounded,
-                        color: Colors.redAccent,
+                        color: PopoTheme.dangerBadge,
                         size: 16,
                       ),
                       const SizedBox(width: 8),
@@ -296,7 +298,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                         child: Text(
                           _validationError!,
                           style: const TextStyle(
-                            color: Colors.redAccent,
+                            color: PopoTheme.dangerBadge,
                             fontSize: 12,
                           ),
                         ),
@@ -312,7 +314,10 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 key: const Key('create_post_text_input'),
                 controller: _textController,
                 maxLines: 6,
-                style: const TextStyle(color: Colors.white, fontSize: 15),
+                style: const TextStyle(
+                  color: PopoTheme.textPrimary,
+                  fontSize: 15,
+                ),
                 decoration: const InputDecoration(
                   hintText: "What's happening in your live studio today? 🎶✨",
                   hintStyle: TextStyle(
@@ -385,9 +390,9 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                     const Text(
                       'Add to your post',
                       style: TextStyle(
-                        color: Colors.white70,
+                        color: PopoTheme.textPrimary,
                         fontSize: 13,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     const Spacer(),
@@ -395,7 +400,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                       key: const Key('create_post_add_image_button'),
                       icon: const Icon(
                         Icons.photo_library_rounded,
-                        color: Color(0xFF00E676),
+                        color: Color(0xFF00C853),
                       ),
                       tooltip: 'Attach Image',
                       onPressed: _showImagePickerModal,
@@ -403,7 +408,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                     IconButton(
                       icon: const Icon(
                         Icons.tag_rounded,
-                        color: PopoTheme.cyan,
+                        color: PopoTheme.primary,
                       ),
                       tooltip: 'Add Hashtag',
                       onPressed: () {
