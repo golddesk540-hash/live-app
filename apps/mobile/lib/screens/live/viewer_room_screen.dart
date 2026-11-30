@@ -83,18 +83,21 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
     _initializeRoomData();
 
     // Connect to real database presence & chat when USE_LIVE_API is active
-    if (ApiConfig.useLiveApi && !Platform.environment.containsKey('FLUTTER_TEST')) {
+    if (ApiConfig.useLiveApi &&
+        !Platform.environment.containsKey('FLUTTER_TEST')) {
       _joinLiveRoom();
       _startLiveChatPolling();
     }
 
     // Connect to real economy wallet balance when USE_ECONOMY_API is active
-    if (ApiConfig.useEconomyApi && !Platform.environment.containsKey('FLUTTER_TEST')) {
+    if (ApiConfig.useEconomyApi &&
+        !Platform.environment.containsKey('FLUTTER_TEST')) {
       _fetchViewerCoinBalance();
     }
 
     // Connect WebSocket real-time channel if real WS is enabled
-    if (ApiConfig.useRealWebsocket && !Platform.environment.containsKey('FLUTTER_TEST')) {
+    if (ApiConfig.useRealWebsocket &&
+        !Platform.environment.containsKey('FLUTTER_TEST')) {
       WsService.instance.joinLiveRoom(widget.roomId);
       WsService.instance.on(WsService.eventChatMessage, _onWsChatMessage);
       WsService.instance.on(WsService.eventGiftAlert, _onWsGiftAlert);
@@ -117,10 +120,12 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
     _floatingGiftTimer?.cancel();
     _liveHeartbeatTimer?.cancel();
     _liveChatPollTimer?.cancel();
-    if (ApiConfig.useLiveApi && !Platform.environment.containsKey('FLUTTER_TEST')) {
+    if (ApiConfig.useLiveApi &&
+        !Platform.environment.containsKey('FLUTTER_TEST')) {
       _leaveLiveRoom();
     }
-    if (ApiConfig.useRealWebsocket && !Platform.environment.containsKey('FLUTTER_TEST')) {
+    if (ApiConfig.useRealWebsocket &&
+        !Platform.environment.containsKey('FLUTTER_TEST')) {
       WsService.instance.off(WsService.eventChatMessage, _onWsChatMessage);
       WsService.instance.off(WsService.eventGiftAlert, _onWsGiftAlert);
       WsService.instance.off(WsService.eventViewerCount, _onWsViewerCount);
@@ -152,11 +157,13 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
         final data = res.data is Map ? res.data as Map : {};
         if (mounted) {
           setState(() {
-            _liveViewerCount = int.tryParse(data['viewerCount']?.toString() ?? '');
+            _liveViewerCount =
+                int.tryParse(data['viewerCount']?.toString() ?? '');
             _liveViewerDisplay = data['viewerDisplay']?.toString();
           });
         }
-      } else if (res.statusCode == 400 && (res.errorMessage?.toLowerCase().contains('ended') ?? false)) {
+      } else if (res.statusCode == 400 &&
+          (res.errorMessage?.toLowerCase().contains('ended') ?? false)) {
         if (mounted) {
           setState(() => _isError = true);
           ScaffoldMessenger.of(context).showSnackBar(
@@ -169,7 +176,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
 
     // Periodic heartbeat to keep presence alive and synchronize real viewer count
     _liveHeartbeatTimer?.cancel();
-    _liveHeartbeatTimer = Timer.periodic(const Duration(seconds: 15), (_) async {
+    _liveHeartbeatTimer =
+        Timer.periodic(const Duration(seconds: 15), (_) async {
       if (!mounted) return;
       try {
         final beatRes = await _liveApiService.heartbeat(roomId: widget.roomId);
@@ -177,11 +185,14 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
           final data = beatRes.data is Map ? beatRes.data as Map : {};
           if (mounted) {
             setState(() {
-              _liveViewerCount = int.tryParse(data['viewerCount']?.toString() ?? '') ?? _liveViewerCount;
+              _liveViewerCount =
+                  int.tryParse(data['viewerCount']?.toString() ?? '') ??
+                      _liveViewerCount;
               _liveViewerDisplay = data['viewerDisplay']?.toString();
             });
           }
-        } else if (beatRes.statusCode == 400 && (beatRes.errorMessage?.toLowerCase().contains('ended') ?? false)) {
+        } else if (beatRes.statusCode == 400 &&
+            (beatRes.errorMessage?.toLowerCase().contains('ended') ?? false)) {
           if (mounted) {
             setState(() => _isError = true);
           }
@@ -261,9 +272,12 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
     _fetchLiveChatMessages(isInitial: true);
 
     // Poll for new live room chat messages every 2.5 seconds (only when real WS is not connected)
-    _liveChatPollTimer = Timer.periodic(const Duration(milliseconds: 2500), (_) {
+    _liveChatPollTimer =
+        Timer.periodic(const Duration(milliseconds: 2500), (_) {
       if (!mounted) return;
-      if (WsService.instance.isConnected) return; // deconflict polling when real WS is connected
+      if (WsService.instance.isConnected) {
+        return; // deconflict polling when real WS is connected
+      }
       _fetchLiveChatMessages();
     });
   }
@@ -273,9 +287,12 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
     final id = data['id']?.toString() ?? '';
     if (id.isNotEmpty && !_seenChatMessageIds.contains(id)) {
       _seenChatMessageIds.add(id);
-      final content = data['content']?.toString() ?? data['messageText']?.toString() ?? '';
+      final content =
+          data['content']?.toString() ?? data['messageText']?.toString() ?? '';
       final nickname = data['senderNickname']?.toString() ?? 'Viewer';
-      final avatar = data['senderAvatar']?.toString() ?? data['senderAvatarUrl']?.toString() ?? '/avatars/default.png';
+      final avatar = data['senderAvatar']?.toString() ??
+          data['senderAvatarUrl']?.toString() ??
+          '/avatars/default.png';
       final role = data['senderRole']?.toString();
       final isVip = role == 'vip';
       final isHost = role == 'host';
@@ -309,7 +326,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
       _activeFloatingGift = FixtureGift(
         id: giftId,
         name: giftName,
-        iconUrl: giftMap['iconUrl']?.toString() ?? '/assets/gifts/gift_heart.png',
+        iconUrl:
+            giftMap['iconUrl']?.toString() ?? '/assets/gifts/gift_heart.png',
         priceCoins: int.tryParse(giftMap['costCoins']?.toString() ?? '') ?? 100,
         category: 'popular',
         animationUrl: '',
@@ -353,11 +371,15 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
             final id = item['id']?.toString() ?? '';
             if (id.isNotEmpty && !_seenChatMessageIds.contains(id)) {
               _seenChatMessageIds.add(id);
-              final content = item['content']?.toString() ?? item['messageText']?.toString() ?? '';
+              final content = item['content']?.toString() ??
+                  item['messageText']?.toString() ??
+                  '';
               final nickname = item['senderNickname']?.toString() ?? 'Viewer';
-              final avatar = item['senderAvatarUrl']?.toString() ?? '/avatars/default.png';
+              final avatar =
+                  item['senderAvatarUrl']?.toString() ?? '/avatars/default.png';
               final role = item['senderRole']?.toString() ?? 'viewer';
-              final level = int.tryParse(item['wealthLevel']?.toString() ?? '1') ?? 1;
+              final level =
+                  int.tryParse(item['wealthLevel']?.toString() ?? '1') ?? 1;
               final createdAt = item['createdAt']?.toString();
 
               final msg = FixtureLiveChatMessage(
@@ -479,13 +501,16 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
       if (res.isSuccess && res.data != null && mounted) {
         final data = res.data is Map ? res.data as Map : {};
         final m = data['message'] is Map ? data['message'] as Map : data;
-        final id = m['id']?.toString() ?? 'msg_${DateTime.now().millisecondsSinceEpoch}';
+        final id = m['id']?.toString() ??
+            'msg_${DateTime.now().millisecondsSinceEpoch}';
 
         if (!_seenChatMessageIds.contains(id)) {
           _seenChatMessageIds.add(id);
-          final content = m['content']?.toString() ?? m['messageText']?.toString() ?? text;
+          final content =
+              m['content']?.toString() ?? m['messageText']?.toString() ?? text;
           final nickname = m['senderNickname']?.toString() ?? 'You';
-          final avatar = m['senderAvatarUrl']?.toString() ?? '/avatars/default.png';
+          final avatar =
+              m['senderAvatarUrl']?.toString() ?? '/avatars/default.png';
           final role = m['senderRole']?.toString() ?? 'viewer';
           final level = int.tryParse(m['wealthLevel']?.toString() ?? '1') ?? 1;
           final createdAt = m['createdAt']?.toString();
@@ -509,13 +534,15 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
       } else if (mounted) {
         // Show visible error and DO NOT display unsaved message
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(res.errorMessage ?? 'Failed to send message.')),
+          SnackBar(
+              content: Text(res.errorMessage ?? 'Failed to send message.')),
         );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Network error. Failed to send message.')),
+          const SnackBar(
+              content: Text('Network error. Failed to send message.')),
         );
       }
     } finally {
@@ -819,24 +846,34 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
               mainAxisSize: MainAxisSize.min,
               children: [
                 // Host Avatar
-                CircleAvatar(
-                  radius: 16,
-                  backgroundColor: PopoTheme.primary,
-                  backgroundImage: _room.hostAvatar.isNotEmpty
-                      ? NetworkImage(_room.hostAvatar)
-                      : null,
-                  child: _room.hostAvatar.isEmpty
-                      ? Text(
-                          _room.hostNickname.isNotEmpty
-                              ? _room.hostNickname[0].toUpperCase()
-                              : 'H',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                          ),
-                        )
-                      : null,
+                Container(
+                  padding: const EdgeInsets.all(1.5),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(
+                      color: PopoTheme.primary,
+                      width: 1.5,
+                    ),
+                  ),
+                  child: CircleAvatar(
+                    radius: 15,
+                    backgroundColor: PopoTheme.primary,
+                    backgroundImage: _room.hostAvatar.isNotEmpty
+                        ? NetworkImage(_room.hostAvatar)
+                        : null,
+                    child: _room.hostAvatar.isEmpty
+                        ? Text(
+                            _room.hostNickname.isNotEmpty
+                                ? _room.hostNickname[0].toUpperCase()
+                                : 'H',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
+                          )
+                        : null,
+                  ),
                 ),
                 const SizedBox(width: 5),
 
@@ -895,7 +932,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                color: PopoTheme.textSecondary,
+                                color: Colors.white70,
                                 fontSize: 9,
                               ),
                             ),
@@ -918,7 +955,9 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: _isFollowing ? Colors.white24 : PopoTheme.primary,
+                      gradient: _isFollowing ? null : PopoTheme.ctaGradient,
+                      color:
+                          _isFollowing ? Colors.white.withOpacity(0.2) : null,
                       borderRadius: BorderRadius.circular(14),
                       boxShadow: _isFollowing
                           ? null
@@ -973,7 +1012,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  _liveViewerDisplay ?? _formatNumber(_liveViewerCount ?? _room.viewerCount),
+                  _liveViewerDisplay ??
+                      _formatNumber(_liveViewerCount ?? _room.viewerCount),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 10.5,
@@ -1096,7 +1136,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF2B0A42), Color(0xFFFF1768)],
+            colors: [Color(0xFF5B1FD6), Color(0xFF7B2BFF)],
             begin: Alignment.centerLeft,
             end: Alignment.centerRight,
           ),
@@ -1338,9 +1378,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                   width: 42,
                   height: 42,
                   decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFFFF1768), Color(0xFF00E5FF)],
-                    ),
+                    gradient: PopoTheme.ctaGradient,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
@@ -1507,12 +1545,13 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
             ? _liveCoinBalance!
             : DesignFixtures.currentCoinBalance;
         final selectedGift = gifts.isNotEmpty ? gifts[selectedGiftIndex] : null;
-        final totalCost =
-            selectedGift != null ? selectedGift.priceCoins * selectedQuantity : 0;
+        final totalCost = selectedGift != null
+            ? selectedGift.priceCoins * selectedQuantity
+            : 0;
 
         return Container(
           decoration: const BoxDecoration(
-            color: Color(0xFF161622),
+            color: PopoTheme.surface,
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
@@ -1524,7 +1563,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                 width: 36,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: PopoTheme.borderSubtle,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -1537,7 +1576,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                   const Text(
                     'Send Gifts',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: PopoTheme.textPrimary,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -1551,10 +1590,10 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF201D30),
+                      color: PopoTheme.searchFill,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: const Color(0xFFFFB800).withOpacity(0.4),
+                        color: PopoTheme.borderSubtle,
                       ),
                     ),
                     child: Row(
@@ -1565,7 +1604,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                         Text(
                           _formatNumber(currentBal),
                           style: const TextStyle(
-                            color: Color(0xFFFFB800),
+                            color: Color(0xFFD48806),
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
                           ),
@@ -1579,7 +1618,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                     onTap: () => Navigator.pop(sheetCtx),
                     child: const Icon(
                       Icons.close_rounded,
-                      color: Colors.white54,
+                      color: PopoTheme.textSecondary,
                       size: 20,
                     ),
                   ),
@@ -1613,19 +1652,19 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? const Color(0xFF381028)
-                              : const Color(0xFF1F1E2E),
+                              ? PopoTheme.searchFill
+                              : PopoTheme.surface,
                           borderRadius: BorderRadius.circular(14),
                           border: Border.all(
                             color: isSelected
                                 ? PopoTheme.primary
-                                : Colors.white.withOpacity(0.08),
+                                : PopoTheme.borderSubtle,
                             width: isSelected ? 1.8 : 1,
                           ),
                           boxShadow: isSelected
                               ? [
                                   BoxShadow(
-                                    color: PopoTheme.primary.withOpacity(0.35),
+                                    color: PopoTheme.primary.withOpacity(0.25),
                                     blurRadius: 8,
                                   ),
                                 ]
@@ -1639,7 +1678,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                 gift.iconUrl,
                                 fit: BoxFit.contain,
                                 errorBuilder: (_, __, ___) => const Center(
-                                  child: Text('🎁', style: TextStyle(fontSize: 26)),
+                                  child: Text('🎁',
+                                      style: TextStyle(fontSize: 26)),
                                 ),
                               ),
                             ),
@@ -1649,7 +1689,9 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
-                                color: isSelected ? Colors.white : Colors.white70,
+                                color: isSelected
+                                    ? PopoTheme.textPrimary
+                                    : PopoTheme.textSecondary,
                                 fontSize: 10,
                                 fontWeight: isSelected
                                     ? FontWeight.bold
@@ -1665,7 +1707,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                 Text(
                                   _formatNumber(gift.priceCoins),
                                   style: const TextStyle(
-                                    color: Color(0xFFFFB800),
+                                    color: Color(0xFFD48806),
                                     fontSize: 10,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -1688,7 +1730,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                   const Text(
                     'Quantity:',
                     style: TextStyle(
-                      color: Colors.white70,
+                      color: PopoTheme.textPrimary,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -1709,9 +1751,10 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                               vertical: 4,
                             ),
                             decoration: BoxDecoration(
-                              color: isQtySelected
-                                  ? PopoTheme.primary
-                                  : const Color(0xFF252438),
+                              gradient:
+                                  isQtySelected ? PopoTheme.ctaGradient : null,
+                              color:
+                                  isQtySelected ? null : PopoTheme.searchFill,
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
@@ -1719,7 +1762,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                               style: TextStyle(
                                 color: isQtySelected
                                     ? Colors.white
-                                    : Colors.white70,
+                                    : PopoTheme.textSecondary,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -1744,7 +1787,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                         const Text(
                           'Total Cost',
                           style: TextStyle(
-                            color: Colors.white54,
+                            color: PopoTheme.textSecondary,
                             fontSize: 11,
                           ),
                         ),
@@ -1755,7 +1798,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                             Text(
                               _formatNumber(totalCost),
                               style: const TextStyle(
-                                color: Color(0xFFFFB800),
+                                color: Color(0xFFD48806),
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -1774,9 +1817,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                       key: const Key('send_gift_button'),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(24),
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFFFF1768), Color(0xFFFF5252)],
-                        ),
+                        gradient: PopoTheme.ctaGradient,
                         boxShadow: [
                           BoxShadow(
                             color: PopoTheme.primary.withOpacity(0.4),
@@ -1808,8 +1849,12 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                 );
 
                                 if (res.isSuccess && res.data is Map) {
-                                  final resJson = res.data as Map<String, dynamic>;
-                                  final remaining = (resJson['remainingCoins'] as num?)?.toInt() ?? 0;
+                                  final resJson =
+                                      res.data as Map<String, dynamic>;
+                                  final remaining =
+                                      (resJson['remainingCoins'] as num?)
+                                              ?.toInt() ??
+                                          0;
                                   if (mounted) {
                                     setState(() {
                                       _liveCoinBalance = remaining;
@@ -1820,7 +1865,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                         const Duration(milliseconds: 2800),
                                         () {
                                           if (mounted) {
-                                            setState(() => _activeFloatingGift = null);
+                                            setState(() =>
+                                                _activeFloatingGift = null);
                                           }
                                         },
                                       );
@@ -1828,11 +1874,15 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                       _chatMessages.add(
                                         FixtureLiveChatMessage(
                                           id: 'lmsg_gift_${DateTime.now().millisecondsSinceEpoch}',
-                                          senderNickname: DesignFixtures.currentUserProfile.nickname,
-                                          senderAvatar: DesignFixtures.currentUserProfile.avatarUrl,
-                                          senderLevel: DesignFixtures.currentUserProfile.wealthLevel,
+                                          senderNickname: DesignFixtures
+                                              .currentUserProfile.nickname,
+                                          senderAvatar: DesignFixtures
+                                              .currentUserProfile.avatarUrl,
+                                          senderLevel: DesignFixtures
+                                              .currentUserProfile.wealthLevel,
                                           isVip: true,
-                                          content: 'Sent ${selectedGift.name} x$selectedQuantity 🎁✨',
+                                          content:
+                                              'Sent ${selectedGift.name} x$selectedQuantity 🎁✨',
                                           timestamp: 'Just now',
                                         ),
                                       );
@@ -1846,7 +1896,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                         content: Text(
                                           'Sent ${selectedGift.name} x$selectedQuantity to ${_room.hostNickname}! 🎁',
                                         ),
-                                        backgroundColor: const Color(0xFF161622),
+                                        backgroundColor:
+                                            const Color(0xFF161622),
                                         duration: const Duration(seconds: 2),
                                       ),
                                     );
@@ -1855,7 +1906,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                     }
                                   }
                                 } else {
-                                  final errMsg = res.errorMessage ?? 'Gift sending failed.';
+                                  final errMsg = res.errorMessage ??
+                                      'Gift sending failed.';
                                   if (mounted) {
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       SnackBar(
@@ -1864,7 +1916,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                               ? 'Insufficient coins: $errMsg'
                                               : errMsg,
                                         ),
-                                        backgroundColor: const Color(0xFFFF1768),
+                                        backgroundColor:
+                                            const Color(0xFFFF1768),
                                         duration: const Duration(seconds: 3),
                                       ),
                                     );
@@ -1904,7 +1957,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                             }
 
                             // 2. Sufficient coins: deduct from fixture
-                            final success = DesignFixtures.deductCoins(totalCost);
+                            final success =
+                                DesignFixtures.deductCoins(totalCost);
                             if (success) {
                               setSheetState(() {});
 
@@ -1918,7 +1972,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                   const Duration(milliseconds: 2800),
                                   () {
                                     if (mounted) {
-                                      setState(() => _activeFloatingGift = null);
+                                      setState(
+                                          () => _activeFloatingGift = null);
                                     }
                                   },
                                 );
@@ -1927,12 +1982,12 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                 _chatMessages.add(
                                   FixtureLiveChatMessage(
                                     id: 'lmsg_gift_${DateTime.now().millisecondsSinceEpoch}',
-                                    senderNickname:
-                                        DesignFixtures.currentUserProfile.nickname,
-                                    senderAvatar:
-                                        DesignFixtures.currentUserProfile.avatarUrl,
-                                    senderLevel:
-                                        DesignFixtures.currentUserProfile.wealthLevel,
+                                    senderNickname: DesignFixtures
+                                        .currentUserProfile.nickname,
+                                    senderAvatar: DesignFixtures
+                                        .currentUserProfile.avatarUrl,
+                                    senderLevel: DesignFixtures
+                                        .currentUserProfile.wealthLevel,
                                     isVip: true,
                                     content:
                                         'Sent ${selectedGift.name} x$selectedQuantity 🎁✨',
@@ -1989,7 +2044,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
   Widget _buildViewersSheet(BuildContext ctx) {
     return Container(
       decoration: const BoxDecoration(
-        color: Color(0xFF161622),
+        color: PopoTheme.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
@@ -2001,7 +2056,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
             width: 36,
             height: 4,
             decoration: BoxDecoration(
-              color: Colors.white24,
+              color: PopoTheme.borderSubtle,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -2018,7 +2073,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                     'Audience & Contributors',
                     key: Key('viewers_sheet_title'),
                     style: TextStyle(
-                      color: Colors.white,
+                      color: PopoTheme.textPrimary,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -2036,7 +2091,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                 onTap: () => Navigator.pop(ctx),
                 child: const Icon(
                   Icons.close_rounded,
-                  color: Colors.white54,
+                  color: PopoTheme.textSecondary,
                   size: 20,
                 ),
               ),
@@ -2050,7 +2105,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
               padding: EdgeInsets.all(24),
               child: Text(
                 'No contributors yet. Send a gift to take the #1 spot!',
-                style: TextStyle(color: Colors.white60, fontSize: 12),
+                style: TextStyle(color: PopoTheme.textSecondary, fontSize: 12),
               ),
             )
           else
@@ -2059,16 +2114,16 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
               physics: const NeverScrollableScrollPhysics(),
               itemCount: _topContributors.length,
               separatorBuilder: (_, __) => const Divider(
-                color: Colors.white10,
+                color: PopoTheme.borderSubtle,
                 height: 12,
               ),
               itemBuilder: (context, idx) {
                 final user = _topContributors[idx];
                 final rank = idx + 1;
                 final rankColor = rank == 1
-                    ? PopoTheme.gold
+                    ? const Color(0xFFD48806)
                     : rank == 2
-                        ? const Color(0xFFC0C0C0)
+                        ? const Color(0xFF6B6280)
                         : const Color(0xFFCD7F32);
 
                 final simulatedCoins = rank == 1
@@ -2084,7 +2139,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                       width: 24,
                       height: 24,
                       decoration: BoxDecoration(
-                        color: rankColor.withOpacity(0.2),
+                        color: rankColor.withOpacity(0.15),
                         shape: BoxShape.circle,
                         border: Border.all(color: rankColor, width: 1),
                       ),
@@ -2104,14 +2159,15 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                     // Avatar
                     CircleAvatar(
                       radius: 18,
-                      backgroundColor: PopoTheme.surface,
+                      backgroundColor: PopoTheme.searchFill,
                       backgroundImage: user.avatarUrl.isNotEmpty
                           ? NetworkImage(user.avatarUrl)
                           : null,
                       child: user.avatarUrl.isEmpty
                           ? Text(
                               user.nickname.isNotEmpty ? user.nickname[0] : 'U',
-                              style: const TextStyle(color: Colors.white),
+                              style:
+                                  const TextStyle(color: PopoTheme.textPrimary),
                             )
                           : null,
                     ),
@@ -2130,7 +2186,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
-                                    color: Colors.white,
+                                    color: PopoTheme.textPrimary,
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -2156,7 +2212,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                             child: Text(
                               'Lv.${user.wealthLevel}',
                               style: const TextStyle(
-                                color: PopoTheme.gold,
+                                color: Color(0xFFD48806),
                                 fontSize: 9,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -2174,7 +2230,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                         Text(
                           _formatNumber(simulatedCoins),
                           style: const TextStyle(
-                            color: Color(0xFFFFB800),
+                            color: Color(0xFFD48806),
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
                           ),

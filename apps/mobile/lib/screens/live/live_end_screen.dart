@@ -83,7 +83,7 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
         if (!didPop) _returnToExplore();
       },
       child: Scaffold(
-        backgroundColor: PopoTheme.background,
+        backgroundColor: PopoTheme.bgSurface,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
@@ -91,7 +91,8 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
           actions: [
             IconButton(
               key: const Key('end_screen_close_button'),
-              icon: const Icon(Icons.close_rounded, color: Colors.white70),
+              icon:
+                  const Icon(Icons.close_rounded, color: PopoTheme.textPrimary),
               onPressed: _returnToExplore,
             ),
             const SizedBox(width: 8),
@@ -110,19 +111,19 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
                     shape: BoxShape.circle,
                     gradient: LinearGradient(
                       colors: [
-                        PopoTheme.gold.withOpacity(0.25),
-                        PopoTheme.primary.withOpacity(0.15),
+                        PopoTheme.primary.withOpacity(0.18),
+                        PopoTheme.primaryDeep.withOpacity(0.1),
                       ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
                     border: Border.all(
-                      color: PopoTheme.gold.withOpacity(0.5),
+                      color: PopoTheme.primary,
                       width: 2,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: PopoTheme.gold.withOpacity(0.2),
+                        color: PopoTheme.primary.withOpacity(0.2),
                         blurRadius: 24,
                         spreadRadius: 4,
                       ),
@@ -130,7 +131,7 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
                   ),
                   child: const Icon(
                     Icons.emoji_events_rounded,
-                    color: PopoTheme.gold,
+                    color: PopoTheme.primary,
                     size: 44,
                   ),
                 ),
@@ -140,7 +141,7 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
                 const Text(
                   'Live Broadcast Ended',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: PopoTheme.textPrimary,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 0.5,
@@ -216,7 +217,7 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: PopoTheme.textPrimary,
                           fontWeight: FontWeight.bold,
                           fontSize: 15,
                         ),
@@ -288,25 +289,25 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
           title: 'Duration',
           value: summary.durationFormatted,
           icon: Icons.timer_outlined,
-          accentColor: PopoTheme.cyan,
+          accentColor: PopoTheme.primary,
         ),
         _buildMetricCard(
           title: 'Total Viewers',
           value: summary.totalViewersFormatted,
           icon: Icons.visibility_rounded,
-          accentColor: const Color(0xFF00E676),
+          accentColor: const Color(0xFF00C853),
         ),
         _buildMetricCard(
           title: 'New Followers',
           value: summary.newFollowersFormatted,
           icon: Icons.person_add_alt_1_rounded,
-          accentColor: const Color(0xFFFF6090),
+          accentColor: PopoTheme.primaryDeep,
         ),
         _buildMetricCard(
           title: 'Gifts Received',
           value: '${summary.totalGifts > 0 ? summary.totalGifts : 12}',
           icon: Icons.card_giftcard_rounded,
-          accentColor: PopoTheme.gold,
+          accentColor: const Color(0xFFD48806),
         ),
         _buildMetricCard(
           title: 'Demo Diamonds',
@@ -318,7 +319,7 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
           title: 'Total Likes',
           value: '${summary.totalLikes > 0 ? summary.totalLikes : 8500}',
           icon: Icons.favorite_rounded,
-          accentColor: const Color(0xFFE040FB),
+          accentColor: const Color(0xFFFF2B78),
         ),
       ],
     );
@@ -369,7 +370,7 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
           Text(
             value,
             style: const TextStyle(
-              color: Colors.white,
+              color: PopoTheme.textPrimary,
               fontSize: 18,
               fontWeight: FontWeight.bold,
               letterSpacing: 0.3,
@@ -388,11 +389,11 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: PopoTheme.borderSubtle),
       ),
-      child: Row(
+      child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: const [
+        children: [
           Icon(Icons.verified_user_outlined,
-              color: PopoTheme.cyan, size: 18),
+              color: PopoTheme.primary, size: 18),
           SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -426,14 +427,14 @@ class _LiveEndScreenState extends State<LiveEndScreen> {
         onPressed: _returnToExplore,
         child: Ink(
           decoration: BoxDecoration(
-            gradient: PopoTheme.primaryGradient,
+            gradient: PopoTheme.ctaGradient,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Container(
             alignment: Alignment.center,
-            child: Row(
+            child: const Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: const [
+              children: [
                 Icon(
                   Icons.explore_rounded,
                   color: Colors.white,

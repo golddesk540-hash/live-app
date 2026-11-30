@@ -136,17 +136,17 @@ class _HostStudioScreenState extends State<HostStudioScreen>
       context: context,
       barrierDismissible: false,
       builder: (dialogCtx) => AlertDialog(
-        backgroundColor: const Color(0xFF1E1E2E),
+        backgroundColor: PopoTheme.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        title: Row(
-          children: const [
+        title: const Row(
+          children: [
             Icon(Icons.power_settings_new_rounded,
                 color: PopoTheme.primary, size: 24),
             SizedBox(width: 8),
             Text(
               'End Live Broadcast?',
               style: TextStyle(
-                color: Colors.white,
+                color: PopoTheme.textPrimary,
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
               ),
@@ -155,7 +155,8 @@ class _HostStudioScreenState extends State<HostStudioScreen>
         ),
         content: const Text(
           'Are you sure you want to end this live broadcast session? Viewers will be disconnected and your broadcast summary will be generated.',
-          style: TextStyle(color: Colors.white70, fontSize: 14, height: 1.4),
+          style: TextStyle(
+              color: PopoTheme.textSecondary, fontSize: 14, height: 1.4),
         ),
         actions: [
           TextButton(
@@ -164,7 +165,7 @@ class _HostStudioScreenState extends State<HostStudioScreen>
             child: const Text(
               'Cancel',
               style: TextStyle(
-                color: Colors.white60,
+                color: PopoTheme.textSecondary,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
@@ -296,12 +297,11 @@ class _HostStudioScreenState extends State<HostStudioScreen>
     if (!_isCameraOn) {
       return Container(
         color: const Color(0xFF0D0D14),
-        child: Center(
+        child: const Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            children: const [
-              Icon(Icons.videocam_off_rounded,
-                  color: Colors.white38, size: 64),
+            children: [
+              Icon(Icons.videocam_off_rounded, color: Colors.white38, size: 64),
               SizedBox(height: 12),
               Text(
                 'Camera Paused',
@@ -416,10 +416,10 @@ class _HostStudioScreenState extends State<HostStudioScreen>
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: PopoTheme.primary.withOpacity(0.4)),
       ),
-      child: Row(
+      child: const Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
-        children: const [
+        children: [
           Icon(Icons.info_outline_rounded, color: PopoTheme.primary, size: 14),
           SizedBox(width: 6),
           Flexible(
@@ -447,7 +447,7 @@ class _HostStudioScreenState extends State<HostStudioScreen>
           decoration: BoxDecoration(
             color: Colors.black.withOpacity(0.55),
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: Colors.white12),
+            border: Border.all(color: PopoTheme.primary.withOpacity(0.35)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -510,7 +510,7 @@ class _HostStudioScreenState extends State<HostStudioScreen>
             decoration: BoxDecoration(
               color: Colors.black.withOpacity(0.55),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white12),
+              border: Border.all(color: PopoTheme.primary.withOpacity(0.35)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -519,7 +519,7 @@ class _HostStudioScreenState extends State<HostStudioScreen>
                   padding:
                       const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
                   decoration: BoxDecoration(
-                    color: PopoTheme.primary,
+                    gradient: PopoTheme.ctaGradient,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Text(
@@ -582,9 +582,9 @@ class _HostStudioScreenState extends State<HostStudioScreen>
                 ),
               ],
             ),
-            child: Row(
+            child: const Row(
               mainAxisSize: MainAxisSize.min,
-              children: const [
+              children: [
                 Icon(Icons.power_settings_new_rounded,
                     color: Colors.white, size: 16),
                 SizedBox(width: 4),
@@ -611,24 +611,24 @@ class _HostStudioScreenState extends State<HostStudioScreen>
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
+          gradient: const LinearGradient(
             colors: [
-              const Color(0xFFFFB800).withOpacity(0.85),
-              const Color(0xFFFF4081).withOpacity(0.85),
+              Color(0xFF5B1FD6),
+              Color(0xFF7B2BFF),
             ],
           ),
           borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: PopoTheme.primary.withOpacity(0.35),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
           ],
         ),
-        child: Row(
+        child: const Row(
           mainAxisSize: MainAxisSize.min,
-          children: const [
+          children: [
             Text('🎁', style: TextStyle(fontSize: 16)),
             SizedBox(width: 6),
             Text(
@@ -698,8 +698,7 @@ class _HostStudioScreenState extends State<HostStudioScreen>
                   Flexible(
                     child: Text(
                       msg['text']!,
-                      style:
-                          const TextStyle(color: Colors.white, fontSize: 12),
+                      style: const TextStyle(color: Colors.white, fontSize: 12),
                     ),
                   ),
                 ],
@@ -745,8 +744,8 @@ class _HostStudioScreenState extends State<HostStudioScreen>
                         hintStyle: TextStyle(
                             color: PopoTheme.textSecondary, fontSize: 12),
                         border: InputBorder.none,
-                        contentPadding: EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 10),
+                        contentPadding:
+                            EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                       ),
                       onSubmitted: (_) => _sendMessage(),
                     ),
@@ -793,8 +792,7 @@ class _HostStudioScreenState extends State<HostStudioScreen>
                   icon: Icons.cameraswitch_rounded,
                   label: _isFrontCamera ? 'Front' : 'Rear',
                   isActive: true,
-                  onTap: () =>
-                      setState(() => _isFrontCamera = !_isFrontCamera),
+                  onTap: () => setState(() => _isFrontCamera = !_isFrontCamera),
                 ),
 
                 // End Session button
@@ -822,12 +820,11 @@ class _HostStudioScreenState extends State<HostStudioScreen>
     Color? customColor,
     required VoidCallback onTap,
   }) {
-    final color =
-        customColor ?? (isActive ? Colors.white : Colors.white38);
+    final color = customColor ?? (isActive ? Colors.white : Colors.white38);
     final bgColor = customColor != null
         ? customColor.withOpacity(0.2)
         : (isActive
-            ? Colors.white.withOpacity(0.12)
+            ? PopoTheme.primary.withOpacity(0.25)
             : Colors.redAccent.withOpacity(0.15));
 
     return InkWell(
@@ -848,7 +845,7 @@ class _HostStudioScreenState extends State<HostStudioScreen>
                 border: Border.all(
                   color: customColor ??
                       (isActive
-                          ? Colors.white24
+                          ? PopoTheme.primary.withOpacity(0.6)
                           : Colors.redAccent.withOpacity(0.4)),
                 ),
               ),

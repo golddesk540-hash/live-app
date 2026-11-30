@@ -4,11 +4,15 @@ import 'package:popo_live/services/live/agora_rtc_service.dart';
 import 'package:popo_live/services/live/live_session_manager.dart';
 
 void main() {
-  group('M3 End Live Session, Host Summary & Complete Resource Cleanup (Phase 2 Prompt 07/10)', () {
+  group(
+      'M3 End Live Session, Host Summary & Complete Resource Cleanup (Phase 2 Prompt 07/10)',
+      () {
     // -------------------------------------------------------------
     // Test 1: LiveEndSummary Parsing from POST /api/live/studio/end
     // -------------------------------------------------------------
-    test('1. LiveEndSummary correctly parses summary from POST /api/live/studio/end payload', () {
+    test(
+        '1. LiveEndSummary correctly parses summary from POST /api/live/studio/end payload',
+        () {
       final json = {
         'success': true,
         'message': 'Broadcast ended successfully',
@@ -41,7 +45,9 @@ void main() {
     // -------------------------------------------------------------
     // Test 2: LiveEndSummary Parsing from GET /api/live/end-screen/summary
     // -------------------------------------------------------------
-    test('2. LiveEndSummary correctly parses complete summary from GET /api/live/end-screen/summary', () {
+    test(
+        '2. LiveEndSummary correctly parses complete summary from GET /api/live/end-screen/summary',
+        () {
       final json = {
         'success': true,
         'summary': {
@@ -142,7 +148,9 @@ void main() {
     // -------------------------------------------------------------
     // Test 4: LiveHistoryKpis Model Parsing
     // -------------------------------------------------------------
-    test('4. LiveHistoryKpis correctly parses lifetime and periodic KPI aggregates', () {
+    test(
+        '4. LiveHistoryKpis correctly parses lifetime and periodic KPI aggregates',
+        () {
       final json = {
         'totalSessions': 24,
         'totalDurationSeconds': 173700,
@@ -307,7 +315,9 @@ void main() {
     // -------------------------------------------------------------
     // Test 8: Agora Hardware Teardown (releaseHardwareResources)
     // -------------------------------------------------------------
-    test('8. AgoraRtcService.releaseHardwareResources cleanly mutes and resets hardware state', () async {
+    test(
+        '8. AgoraRtcService.releaseHardwareResources cleanly mutes and resets hardware state',
+        () async {
       final rtc = AgoraRtcService.instance;
 
       // Simulate active state
@@ -317,8 +327,10 @@ void main() {
           channelName: 'test_channel_001',
           token: 'test_token',
           uid: 123456,
+          expireTimeInSeconds: 3600,
           isConfigured: false,
           mode: 'device_direct',
+          message: '',
         ),
         role: LiveStreamRole.host,
       );
@@ -340,7 +352,9 @@ void main() {
     // -------------------------------------------------------------
     // Test 9: Accidental & Duplicate Termination Prevention
     // -------------------------------------------------------------
-    test('9. LiveSessionManager rejects duplicate endBroadcast calls when already ending', () async {
+    test(
+        '9. LiveSessionManager rejects duplicate endBroadcast calls when already ending',
+        () async {
       final manager = LiveSessionManager.instance;
       manager.resetSessionState();
 
