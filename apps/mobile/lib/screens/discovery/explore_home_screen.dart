@@ -17,6 +17,9 @@ import '../recognition/recognition_screen.dart';
 import '../live/go_live_gate_screen.dart';
 import '../live/viewer_room_screen.dart';
 import 'near_discovery_screen.dart';
+import '../../widgets/popo_top_header.dart';
+import '../notifications/notifications_screen.dart';
+import '../gifts/gift_catalogue_screen.dart';
 
 /// Complete Explore Home Screen (Phase 3 - D2 Prompt 1)
 /// Fully wired with Popo Live D0 Fixture Data, 3 Discovery Tabs, Country Chips,
@@ -76,7 +79,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
     try {
       final rooms = await DiscoveryRepository.instance.fetchExplore(
         refresh: refresh,
-        countryCode: country ?? (_selectedCountry == 'ALL' ? null : _selectedCountry),
+        countryCode:
+            country ?? (_selectedCountry == 'ALL' ? null : _selectedCountry),
       );
       if (mounted) {
         setState(() {
@@ -103,7 +107,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
     });
 
     try {
-      final rooms = await DiscoveryRepository.instance.fetchFollowing(refresh: refresh);
+      final rooms =
+          await DiscoveryRepository.instance.fetchFollowing(refresh: refresh);
       if (mounted) {
         setState(() {
           _liveFollowingRooms = rooms;
@@ -129,7 +134,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
     });
 
     try {
-      final rooms = await DiscoveryRepository.instance.fetchForYou(refresh: refresh);
+      final rooms =
+          await DiscoveryRepository.instance.fetchForYou(refresh: refresh);
       if (mounted) {
         setState(() {
           _liveForYouRooms = rooms;
@@ -207,6 +213,18 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
     );
   }
 
+  void _openNotifications() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+    );
+  }
+
+  void _openGiftCatalogue() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const GiftCatalogueScreen()),
+    );
+  }
+
   void _onCountrySelected(String code) {
     if (_selectedCountry == code) return;
     setState(() {
@@ -229,7 +247,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
       return allRooms;
     }
     return allRooms
-        .where((r) => r.countryCode.toUpperCase() == _selectedCountry.toUpperCase())
+        .where((r) =>
+            r.countryCode.toUpperCase() == _selectedCountry.toUpperCase())
         .toList();
   }
 
@@ -239,7 +258,9 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
     }
     final allRooms = DesignFixtures.liveRooms;
     // Followed creators in fixture: room_002, room_003, room_004
-    return allRooms.where((r) => ['room_002', 'room_003', 'room_004'].contains(r.id)).toList();
+    return allRooms
+        .where((r) => ['room_002', 'room_003', 'room_004'].contains(r.id))
+        .toList();
   }
 
   List<FixtureLiveRoom> _getForYouRooms() {
@@ -265,56 +286,19 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
           textDirection: isUrdu ? TextDirection.rtl : TextDirection.ltr,
           child: Scaffold(
             backgroundColor: PopoTheme.background,
-            appBar: AppBar(
-              backgroundColor: PopoTheme.surface,
-              elevation: 0,
-              titleSpacing: 16,
-              title: Row(
-                children: [
-                  Text(
-                    PopoStrings.get('app_name'),
-                    style: const TextStyle(
-                      color: PopoTheme.primary,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-                ],
-              ),
-              actions: [
-                // Language Switcher
-                const PopoIconButton(
-                  icon: Icons.translate_rounded,
-                  color: PopoTheme.cyan,
-                  tooltip: 'Switch Language (English / اردو)',
-                  onPressed: PopoStrings.toggleLanguage,
-                ),
-
-                // Near Broadcasters Icon
+            appBar: PopoTopHeader(
+              onSearchTap: _openSearchScreen,
+              onGiftTap: _openGiftCatalogue,
+              onNotificationTap: _openNotifications,
+              extraActions: [
                 PopoIconButton(
                   icon: Icons.near_me_rounded,
+                  iconSize: 20.0,
+                  size: 38.0,
                   color: PopoTheme.primary,
                   tooltip: 'Near Broadcasters',
                   onPressed: _openNearDiscovery,
                 ),
-
-                // Search Icon
-                PopoIconButton(
-                  icon: Icons.search_rounded,
-                  color: PopoTheme.cyan,
-                  tooltip: PopoStrings.get('search_title'),
-                  onPressed: _openSearchScreen,
-                ),
-
-                // Trophy / Rankings Icon
-                PopoIconButton(
-                  icon: Icons.emoji_events_rounded,
-                  color: PopoTheme.gold,
-                  tooltip: PopoStrings.get('rankings_title'),
-                  onPressed: _openActivityCenter,
-                ),
-                const SizedBox(width: 8),
               ],
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(44),
@@ -408,14 +392,16 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
         onRefresh: () => _loadLiveFollowing(refresh: true),
         color: PopoTheme.primary,
         child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+          physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics()),
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
                 child: Row(
                   children: [
-                    const Icon(Icons.favorite_rounded, color: PopoTheme.primary, size: 16),
+                    const Icon(Icons.favorite_rounded,
+                        color: PopoTheme.primary, size: 16),
                     const SizedBox(width: 6),
                     Text(
                       'Followed Creators (${_liveFollowingRooms.length} Live)',
@@ -478,14 +464,16 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
       onRefresh: () async => setState(() {}),
       color: PopoTheme.primary,
       child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        physics: const AlwaysScrollableScrollPhysics(
+            parent: BouncingScrollPhysics()),
         slivers: [
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
               child: Row(
                 children: [
-                  const Icon(Icons.favorite_rounded, color: PopoTheme.primary, size: 16),
+                  const Icon(Icons.favorite_rounded,
+                      color: PopoTheme.primary, size: 16),
                   const SizedBox(width: 6),
                   Text(
                     'Followed Creators (${followingRooms.length} Live)',
@@ -539,7 +527,9 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
       }
     }
 
-    final filteredRooms = !ApiConfig.useLiveApi ? _getFilteredExploreRooms() : const <FixtureLiveRoom>[];
+    final filteredRooms = !ApiConfig.useLiveApi
+        ? _getFilteredExploreRooms()
+        : const <FixtureLiveRoom>[];
 
     return RefreshIndicator(
       onRefresh: () async {
@@ -552,7 +542,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
       color: PopoTheme.primary,
       child: CustomScrollView(
         controller: _scrollController,
-        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        physics: const AlwaysScrollableScrollPhysics(
+            parent: BouncingScrollPhysics()),
         slivers: [
           // 1. Two Feature Tiles: Honor Tile & Activity Center Tile
           SliverToBoxAdapter(
@@ -613,7 +604,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
                 hasScrollBody: false,
                 child: PopoEmptyState(
                   title: 'No Live Streams Found',
-                  subtitle: 'No broadcasters live right now in this selected country.',
+                  subtitle:
+                      'No broadcasters live right now in this selected country.',
                   icon: Icons.public_off_rounded,
                   actionText: 'Show All Rooms',
                   onActionTap: () => _onCountrySelected('ALL'),
@@ -621,7 +613,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
               )
             else
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 sliver: SliverGrid(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
@@ -647,7 +640,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
                 hasScrollBody: false,
                 child: PopoEmptyState(
                   title: 'No Live Streams Found',
-                  subtitle: 'No broadcasters live right now in this selected country.',
+                  subtitle:
+                      'No broadcasters live right now in this selected country.',
                   icon: Icons.public_off_rounded,
                   actionText: 'Show All Rooms',
                   onActionTap: () => _onCountrySelected('ALL'),
@@ -655,7 +649,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
               )
             else
               SliverPadding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 sliver: SliverGrid(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
@@ -704,7 +699,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
       if (_liveForYouRooms.isEmpty) {
         return PopoEmptyState(
           title: 'No Recommendations Available',
-          subtitle: 'Check back soon for personalized live stream recommendations.',
+          subtitle:
+              'Check back soon for personalized live stream recommendations.',
           icon: Icons.auto_awesome_rounded,
           actionText: 'Explore Live Streams',
           onActionTap: () => _tabController.animateTo(1),
@@ -715,14 +711,16 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
         onRefresh: () => _loadLiveForYou(refresh: true),
         color: PopoTheme.primary,
         child: CustomScrollView(
-          physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+          physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics()),
           slivers: [
             const SliverToBoxAdapter(
               child: Padding(
                 padding: EdgeInsets.fromLTRB(16, 14, 16, 8),
                 child: Row(
                   children: [
-                    Icon(Icons.auto_awesome_rounded, color: PopoTheme.gold, size: 16),
+                    Icon(Icons.auto_awesome_rounded,
+                        color: PopoTheme.gold, size: 16),
                     SizedBox(width: 6),
                     Text(
                       'Recommended For You',
@@ -776,14 +774,16 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
       onRefresh: () async => setState(() {}),
       color: PopoTheme.primary,
       child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        physics: const AlwaysScrollableScrollPhysics(
+            parent: BouncingScrollPhysics()),
         slivers: [
           const SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.fromLTRB(16, 14, 16, 8),
               child: Row(
                 children: [
-                  Icon(Icons.auto_awesome_rounded, color: PopoTheme.gold, size: 16),
+                  Icon(Icons.auto_awesome_rounded,
+                      color: PopoTheme.gold, size: 16),
                   SizedBox(width: 6),
                   Text(
                     'Recommended For You',
@@ -897,7 +897,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
                       ),
                       const SizedBox(width: 4),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 1),
                         decoration: BoxDecoration(
                           color: PopoTheme.gold.withOpacity(0.2),
                           borderRadius: BorderRadius.circular(4),
@@ -1004,11 +1005,13 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
                       ),
                       const SizedBox(width: 4),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 4, vertical: 1),
                         decoration: BoxDecoration(
                           color: PopoTheme.primary.withOpacity(0.2),
                           borderRadius: BorderRadius.circular(4),
-                          border: Border.all(color: PopoTheme.primary, width: 0.5),
+                          border:
+                              Border.all(color: PopoTheme.primary, width: 0.5),
                         ),
                         child: const Text(
                           'HOT',
@@ -1051,7 +1054,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
             rank: 1,
             eventName: 'Popo Live Star Hunt 2026',
             hostNickname: 'Top Star Host',
-            avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
+            avatarUrl:
+                'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
             eventPoints: 2450000,
             badgeTitle: 'Grand Champion',
           );
@@ -1061,7 +1065,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
             rank: 2,
             eventName: 'Popo Live Star Hunt 2026',
             hostNickname: 'Rising Creator',
-            avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+            avatarUrl:
+                'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
             eventPoints: 1920000,
             badgeTitle: '1st Runner Up',
           );
@@ -1116,7 +1121,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
                       const SizedBox(width: 6),
                       Flexible(
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 2),
                           decoration: BoxDecoration(
                             color: Colors.black38,
                             borderRadius: BorderRadius.circular(8),
@@ -1174,7 +1180,8 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
 
                 // Center VS Badge
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       colors: [Color(0xFFFF1768), Color(0xFF8B5CF6)],
