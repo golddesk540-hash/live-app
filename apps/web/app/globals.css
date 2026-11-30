@@ -8,13 +8,41 @@
   --background: #FFFFFF;
   --foreground: #0F172A;
 
-  /* Official Poppo Live Brand Colors */
-  --poppo-blue: #5653FE;
-  --poppo-blue-hover: #433FFD;
-  --poppo-blue-subtle: #EEF0FF;
-  --poppo-pink: #FF1A6C;
+  /* ========================================================
+     POPO LIVE APPROVED PURPLE DESIGN TOKENS (PHASE U0/U1)
+     Single Source of Truth: docs/DESIGN_SYSTEM.md
+     ======================================================== */
+  --bg-page: #F4F0FA;
+  --bg-surface: #FFFFFF;
+  --primary: #7B2BFF;
+  --primary-deep: #5B1FD6;
+  --cta-gradient: linear-gradient(135deg, #9B4DFF 0%, #6A1BFF 100%);
+  --banner-gradient: linear-gradient(90deg, #B56CFF 0%, #7B2BFF 50%, #FF5CA8 100%);
+  --text-primary: #1A1228;
+  --text-secondary: #6B6280;
+  --live-badge: #FF2D55;
+  --danger-badge: #FF3B30;
+  --search-fill: #EEEDF5;
+  --divider: #E6E0F0;
+
+  /* Reusable Theme Variable Aliases for Web Discovery & Panels */
+  --theme-bg: var(--bg-page);
+  --theme-surface: var(--bg-surface);
+  --theme-primary: var(--primary);
+  --theme-primary-hover: var(--primary-deep);
+  --theme-text: var(--text-primary);
+  --theme-text-muted: var(--text-secondary);
+  --theme-divider: var(--divider);
+  --theme-search: var(--search-fill);
+
+  /* Legacy Compatibility Mapping (Retargeted to Purple System) */
+  --poppo-blue: #7B2BFF;
+  --poppo-blue-hover: #5B1FD6;
+  --poppo-blue-subtle: #F4F0FA;
+  --poppo-pink: #7B2BFF;
+  --poppo-pink-hover: #5B1FD6;
   --poppo-gold: #FFB800;
-  --poppo-live-red: #FF2B44;
+  --poppo-live-red: #FF2D55;
 
   /* Typography Font Families */
   --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;

@@ -11,17 +11,49 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // 12 Official Approved Purple Tokens (Phase U0/U1)
+        bgPage: '#F4F0FA',
+        bgSurface: '#FFFFFF',
+        primary: {
+          DEFAULT: '#7B2BFF',
+          deep: '#5B1FD6',
+          hover: '#5B1FD6',
+          light: '#9B4DFF',
+        },
+        primaryDeep: '#5B1FD6',
+        textPrimary: '#1A1228',
+        textSecondary: '#6B6280',
+        liveBadge: '#FF2D55',
+        dangerBadge: '#FF3B30',
+        searchFill: '#EEEDF5',
+        divider: '#E6E0F0',
+
+        // Central Popo Brand Palette
         popo: {
-          pink: {
-            DEFAULT: '#FF1A6C',
-            hover: '#E0125C',
-            light: '#FF4D8D',
-            glow: 'rgba(255, 26, 108, 0.45)',
-          },
+          bgPage: '#F4F0FA',
+          bgSurface: '#FFFFFF',
+          primary: '#7B2BFF',
+          primaryDeep: '#5B1FD6',
+          textPrimary: '#1A1228',
+          textSecondary: '#6B6280',
+          searchFill: '#EEEDF5',
+          divider: '#E6E0F0',
+          live: '#FF2D55',
+          danger: '#FF3B30',
           purple: {
-            DEFAULT: '#7928CA',
-            dark: '#4C1D95',
-            light: '#9333EA',
+            DEFAULT: '#7B2BFF',
+            deep: '#5B1FD6',
+            dark: '#5B1FD6',
+            light: '#9B4DFF',
+            lavender: '#F4F0FA',
+            glow: 'rgba(123, 43, 255, 0.45)',
+          },
+          // Retargeted Pink to Purple for backward compatibility
+          pink: {
+            DEFAULT: '#7B2BFF',
+            hover: '#5B1FD6',
+            light: '#9B4DFF',
+            glow: 'rgba(123, 43, 255, 0.45)',
           },
           cyan: {
             DEFAULT: '#00E5FF',
@@ -33,29 +65,32 @@ const config: Config = {
             dark: '#D97706',
             shimmer: '#FFE885',
           },
-          live: '#FF2B44',
           dark: {
-            950: '#0B0B10', // main background
-            900: '#111118', // elevated surface
-            850: '#171722', // cards / containers
-            800: '#1F1F2E', // elevated cards / hover
-            700: '#2C2C3E', // borders / dividers
-            600: '#3D3D52', // subtle icons
+            950: '#0B0B10',
+            900: '#111118',
+            850: '#171722',
+            800: '#1F1F2E',
+            700: '#2C2C3E',
+            600: '#3D3D52',
           },
           text: {
-            primary: '#FFFFFF',
-            secondary: '#A1A1B2',
-            muted: '#68687A',
-            highlight: '#FF1A6C',
+            primary: '#1A1228',
+            secondary: '#6B6280',
+            muted: '#9E98AB',
+            highlight: '#7B2BFF',
             gold: '#FFD700',
           },
           state: {
             success: '#10B981',
             warning: '#F59E0B',
-            error: '#EF4444',
+            error: '#FF3B30',
             info: '#3B82F6',
           },
         },
+      },
+      backgroundImage: {
+        'cta-gradient': 'linear-gradient(135deg, #9B4DFF 0%, #6A1BFF 100%)',
+        'banner-gradient': 'linear-gradient(90deg, #B56CFF 0%, #7B2BFF 50%, #FF5CA8 100%)',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', '-apple-system', 'sans-serif'],
@@ -63,11 +98,13 @@ const config: Config = {
         urdu: ['var(--font-urdu)', 'Noto Nastaliq Urdu', 'system-ui', 'serif'],
       },
       boxShadow: {
-        'glow-pink': '0 0 24px -2px rgba(255, 26, 108, 0.45)',
+        'glow-purple': '0 0 24px -2px rgba(123, 43, 255, 0.45)',
+        'glow-pink': '0 0 24px -2px rgba(123, 43, 255, 0.45)', // retargeted
         'glow-cyan': '0 0 20px -2px rgba(0, 229, 255, 0.35)',
         'glow-gold': '0 0 20px -2px rgba(255, 184, 0, 0.4)',
+        'card-light': '0 4px 20px -2px rgba(123, 43, 255, 0.08), 0 0 0 1px #E6E0F0',
         'card-dark': '0 10px 30px -5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06)',
-        'card-hover': '0 15px 35px -5px rgba(255, 26, 108, 0.15), 0 0 0 1px rgba(255, 26, 108, 0.3)',
+        'card-hover': '0 15px 35px -5px rgba(123, 43, 255, 0.15), 0 0 0 1px rgba(123, 43, 255, 0.3)',
       },
       keyframes: {
         'live-pulse': {
