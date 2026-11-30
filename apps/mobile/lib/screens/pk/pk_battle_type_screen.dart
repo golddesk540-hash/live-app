@@ -51,19 +51,20 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
     final roomTitle = widget.room?.title ?? 'Live Battle Room';
 
     return Scaffold(
-      backgroundColor: PopoTheme.background,
+      backgroundColor: PopoTheme.bgSurface,
       appBar: AppBar(
         backgroundColor: PopoTheme.surface,
         elevation: 0,
         leading: IconButton(
           key: const Key('pk_type_back_button'),
-          icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+          icon: const Icon(Icons.arrow_back_rounded,
+              color: PopoTheme.textPrimary),
           onPressed: () => Navigator.pop(context),
         ),
         title: const Text(
           'Select PK Type',
           style: TextStyle(
-            color: Colors.white,
+            color: PopoTheme.textPrimary,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -90,9 +91,7 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                       height: 40,
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          colors: [Color(0xFFFF1768), Color(0xFF00E5FF)],
-                        ),
+                        gradient: PopoTheme.ctaGradient,
                       ),
                       child: const Center(
                         child: Text(
@@ -109,7 +108,7 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                           Text(
                             hostName,
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: PopoTheme.textPrimary,
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
                             ),
@@ -152,10 +151,12 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                 child: Container(
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1E1428),
+                    color: PopoTheme.surface,
                     borderRadius: BorderRadius.circular(18),
                     border: Border.all(
-                      color: _selectedType == '1v1' ? PopoTheme.primary : PopoTheme.borderSubtle,
+                      color: _selectedType == '1v1'
+                          ? PopoTheme.primary
+                          : PopoTheme.borderSubtle,
                       width: _selectedType == '1v1' ? 2 : 1,
                     ),
                     boxShadow: _selectedType == '1v1'
@@ -197,15 +198,15 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: PopoTheme.cyan.withOpacity(0.2),
+                                  color: PopoTheme.searchFill,
                                   borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(
-                                      color: PopoTheme.cyan.withOpacity(0.5)),
+                                  border:
+                                      Border.all(color: PopoTheme.borderSubtle),
                                 ),
                                 child: const Text(
                                   '3 Minutes',
                                   style: TextStyle(
-                                    color: PopoTheme.cyan,
+                                    color: PopoTheme.primary,
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -214,19 +215,20 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                             ],
                           ),
                           // Selected Checkmark
-                          Container(
-                            width: 26,
-                            height: 26,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: PopoTheme.primary,
+                          if (_selectedType == '1v1')
+                            Container(
+                              width: 26,
+                              height: 26,
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: PopoTheme.primary,
+                              ),
+                              child: const Icon(
+                                Icons.check_rounded,
+                                color: Colors.white,
+                                size: 16,
+                              ),
                             ),
-                            child: const Icon(
-                              Icons.check_rounded,
-                              color: Colors.white,
-                              size: 16,
-                            ),
-                          ),
                         ],
                       ),
                       const SizedBox(height: 14),
@@ -234,7 +236,7 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                       const Text(
                         '1v1 PK Faceoff',
                         style: TextStyle(
-                          color: Colors.white,
+                          color: PopoTheme.textPrimary,
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
                         ),
@@ -251,8 +253,8 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                       const SizedBox(height: 14),
 
                       // Features summary
-                      Row(
-                        children: const [
+                      const Row(
+                        children: [
                           Icon(Icons.flash_on_rounded,
                               color: PopoTheme.gold, size: 16),
                           SizedBox(width: 6),
@@ -260,7 +262,7 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                             child: Text(
                               'Live dynamic score bar & interactive cheering',
                               style: TextStyle(
-                                color: Colors.white70,
+                                color: PopoTheme.textSecondary,
                                 fontSize: 12,
                               ),
                             ),
@@ -282,16 +284,18 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(18),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF161C2E),
+                      color: PopoTheme.surface,
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(
-                        color: _selectedType == '4_host' ? PopoTheme.cyan : PopoTheme.borderSubtle,
+                        color: _selectedType == '4_host'
+                            ? PopoTheme.primary
+                            : PopoTheme.borderSubtle,
                         width: _selectedType == '4_host' ? 2 : 1,
                       ),
                       boxShadow: _selectedType == '4_host'
                           ? [
                               BoxShadow(
-                                color: PopoTheme.cyan.withOpacity(0.25),
+                                color: PopoTheme.primary.withOpacity(0.25),
                                 blurRadius: 16,
                                 offset: const Offset(0, 4),
                               ),
@@ -304,62 +308,74 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Row(
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                  decoration: BoxDecoration(
-                                    color: PopoTheme.cyan,
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: const Text(
-                                    '4-Host PK',
-                                    style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.bold,
+                            Expanded(
+                              child: Row(
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 8, vertical: 3),
+                                    decoration: BoxDecoration(
+                                      color: PopoTheme.primaryDeep,
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: const Text(
+                                      '4-Host PK',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                   ),
-                                ),
-                                const SizedBox(width: 8),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                                  decoration: BoxDecoration(
-                                    color: PopoTheme.primary.withOpacity(0.2),
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  child: const Text(
-                                    '4 Score Lanes',
-                                    style: TextStyle(
-                                      color: PopoTheme.primary,
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w600,
+                                  const SizedBox(width: 8),
+                                  Flexible(
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 8, vertical: 3),
+                                      decoration: BoxDecoration(
+                                        color: PopoTheme.searchFill,
+                                        borderRadius: BorderRadius.circular(8),
+                                        border: Border.all(
+                                            color: PopoTheme.borderSubtle),
+                                      ),
+                                      child: const Text(
+                                        '4 Score Lanes',
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          color: PopoTheme.textSecondary,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                            if (_selectedType == '4_host')
+                            if (_selectedType == '4_host') ...[
+                              const SizedBox(width: 6),
                               Container(
                                 width: 26,
                                 height: 26,
                                 decoration: const BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: PopoTheme.cyan,
+                                  color: PopoTheme.primary,
                                 ),
                                 child: const Icon(
                                   Icons.check_rounded,
-                                  color: Colors.black,
+                                  color: Colors.white,
                                   size: 16,
                                 ),
                               ),
+                            ],
                           ],
                         ),
                         const SizedBox(height: 12),
                         const Text(
                           '4-Host PK Arena',
                           style: TextStyle(
-                            color: Colors.white,
+                            color: PopoTheme.textPrimary,
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -397,7 +413,7 @@ class _PkBattleTypeScreenState extends State<PkBattleTypeScreen> {
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
-                  gradient: PopoTheme.primaryGradient,
+                  gradient: PopoTheme.ctaGradient,
                   boxShadow: [
                     BoxShadow(
                       color: PopoTheme.primary.withOpacity(0.4),

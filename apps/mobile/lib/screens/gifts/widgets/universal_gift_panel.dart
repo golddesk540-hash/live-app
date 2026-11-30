@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../models/gifts/gift_models.dart';
 import '../../../services/gifts/gift_session_manager.dart';
+import '../../../theme/popo_theme.dart';
 import '../../wallet/coin_packages_screen.dart';
 
 /// Universal Gift Sending Bottom Sheet Panel
@@ -23,7 +24,7 @@ class UniversalGiftPanel extends StatefulWidget {
   final String? senderNickname;
 
   const UniversalGiftPanel({
-    Key? key,
+    super.key,
     required this.recipientHostId,
     required this.recipientNickname,
     this.recipientAvatarUrl,
@@ -31,7 +32,7 @@ class UniversalGiftPanel extends StatefulWidget {
     this.pkBattleId,
     this.senderUserId,
     this.senderNickname,
-  }) : super(key: key);
+  });
 
   static Future<GiftTransactionResult?> show({
     required BuildContext context,
@@ -135,7 +136,8 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            _manager.errorMessage ?? (_isUrdu ? 'تحفہ بھیجنے میں ناکامی' : 'Failed to send gift.'),
+            _manager.errorMessage ??
+                (_isUrdu ? 'تحفہ بھیجنے میں ناکامی' : 'Failed to send gift.'),
           ),
           backgroundColor: const Color(0xFFFF1768),
         ),
@@ -149,15 +151,19 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF161622),
+        backgroundColor: PopoTheme.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Row(
           children: [
-            const Icon(Icons.account_balance_wallet_rounded, color: Color(0xFFFFB800), size: 24),
+            const Icon(Icons.account_balance_wallet_rounded,
+                color: Color(0xFFD48806), size: 24),
             const SizedBox(width: 10),
             Text(
               _isUrdu ? 'سکے ناکافی ہیں' : 'Insufficient Coins',
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+              style: const TextStyle(
+                  color: PopoTheme.textPrimary,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16),
             ),
           ],
         ),
@@ -169,23 +175,30 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
               _isUrdu
                   ? 'آپ کے پاس اس تحفے کو بھیجنے کے لیے کافی سکے نہیں ہیں۔'
                   : 'You do not have enough coins to complete this gift transaction.',
-              style: const TextStyle(color: Colors.white70, fontSize: 13),
+              style:
+                  const TextStyle(color: PopoTheme.textSecondary, fontSize: 13),
             ),
             const SizedBox(height: 12),
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: const Color(0xFF22163A),
+                color: PopoTheme.searchFill,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFFFB800).withOpacity(0.3)),
+                border:
+                    Border.all(color: const Color(0xFFD48806).withOpacity(0.3)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(_isUrdu ? 'مطلوبہ کمی:' : 'Shortfall:', style: const TextStyle(color: Colors.white60, fontSize: 12)),
+                  Text(_isUrdu ? 'مطلوبہ کمی:' : 'Shortfall:',
+                      style: const TextStyle(
+                          color: PopoTheme.textSecondary, fontSize: 12)),
                   Text(
                     '$shortfall Coins',
-                    style: const TextStyle(color: Color(0xFFFFB800), fontWeight: FontWeight.w900, fontSize: 13),
+                    style: const TextStyle(
+                        color: Color(0xFFD48806),
+                        fontWeight: FontWeight.w900,
+                        fontSize: 13),
                   ),
                 ],
               ),
@@ -195,13 +208,15 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text(_isUrdu ? 'منسوخ' : 'Cancel', style: const TextStyle(color: Colors.white60)),
+            child: Text(_isUrdu ? 'منسوخ' : 'Cancel',
+                style: const TextStyle(color: PopoTheme.textSecondary)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFFB800),
-              foregroundColor: Colors.black,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              backgroundColor: PopoTheme.primary,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
             ),
             onPressed: () async {
               Navigator.pop(ctx);
@@ -242,9 +257,10 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
           child: Container(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
             decoration: const BoxDecoration(
-              color: Color(0xFF14141F),
+              color: PopoTheme.surface,
               borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-              border: Border(top: BorderSide(color: Color(0xFF2A2A3E), width: 1.5)),
+              border: Border(
+                  top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -263,14 +279,18 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                                   widget.recipientAvatarUrl!.isNotEmpty
                               ? NetworkImage(widget.recipientAvatarUrl!)
                               : null,
-                          backgroundColor: const Color(0xFFFF1768).withOpacity(0.2),
+                          backgroundColor: PopoTheme.primary.withOpacity(0.12),
                           child: widget.recipientAvatarUrl == null ||
                                   widget.recipientAvatarUrl!.isEmpty
                               ? Text(
                                   widget.recipientNickname.isNotEmpty
-                                      ? widget.recipientNickname[0].toUpperCase()
+                                      ? widget.recipientNickname[0]
+                                          .toUpperCase()
                                       : 'H',
-                                  style: const TextStyle(fontSize: 10, color: Color(0xFFFF1768)),
+                                  style: const TextStyle(
+                                      fontSize: 10,
+                                      color: PopoTheme.primary,
+                                      fontWeight: FontWeight.bold),
                                 )
                               : null,
                         ),
@@ -280,12 +300,13 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                           children: [
                             Text(
                               _isUrdu ? 'تحفہ وصول کنندہ:' : 'Sending to:',
-                              style: const TextStyle(color: Colors.white54, fontSize: 10),
+                              style: const TextStyle(
+                                  color: PopoTheme.textSecondary, fontSize: 10),
                             ),
                             Text(
                               widget.recipientNickname,
                               style: const TextStyle(
-                                color: Colors.white,
+                                color: PopoTheme.textPrimary,
                                 fontWeight: FontWeight.bold,
                                 fontSize: 13,
                               ),
@@ -301,16 +322,17 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                         GestureDetector(
                           onTap: () => setState(() => _isUrdu = !_isUrdu),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
-                              color: Colors.white10,
+                              color: PopoTheme.searchFill,
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: Colors.white24),
+                              border: Border.all(color: PopoTheme.borderSubtle),
                             ),
                             child: Text(
                               _isUrdu ? 'EN' : 'اردو',
                               style: const TextStyle(
-                                color: Colors.white,
+                                color: PopoTheme.textSecondary,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -332,26 +354,31 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                             await _manager.loadCatalog(previewDemo: true);
                           },
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 5),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF251F38),
+                              color: PopoTheme.searchFill,
                               borderRadius: BorderRadius.circular(16),
-                              border: Border.all(color: const Color(0xFFFFB800).withOpacity(0.4)),
+                              border: Border.all(
+                                  color:
+                                      const Color(0xFFD48806).withOpacity(0.4)),
                             ),
                             child: Row(
                               children: [
-                                const Text('🪙', style: TextStyle(fontSize: 13)),
+                                const Text('🪙',
+                                    style: TextStyle(fontSize: 13)),
                                 const SizedBox(width: 4),
                                 Text(
                                   '${_manager.availableCoins}',
                                   style: const TextStyle(
-                                    color: Color(0xFFFFB800),
+                                    color: Color(0xFFD48806),
                                     fontWeight: FontWeight.bold,
                                     fontSize: 13,
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                const Icon(Icons.add_circle_rounded, color: Color(0xFFFFB800), size: 14),
+                                const Icon(Icons.add_circle_rounded,
+                                    color: Color(0xFFD48806), size: 14),
                               ],
                             ),
                           ),
@@ -372,27 +399,35 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                     separatorBuilder: (_, __) => const SizedBox(width: 8),
                     itemBuilder: (context, index) {
                       final cat = _manager.categories[index];
-                      final isSelected = _manager.selectedCategorySlug == cat.slug;
+                      final isSelected =
+                          _manager.selectedCategorySlug == cat.slug;
 
                       return GestureDetector(
                         onTap: () => _manager.selectCategory(cat.slug),
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 6),
                           decoration: BoxDecoration(
                             color: isSelected
-                                ? const Color(0xFFFF1768)
-                                : const Color(0xFF1F1F2E),
+                                ? PopoTheme.primary
+                                : PopoTheme.searchFill,
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: isSelected ? const Color(0xFFFF1768) : Colors.white12,
+                              color: isSelected
+                                  ? PopoTheme.primary
+                                  : PopoTheme.borderSubtle,
                             ),
                           ),
                           child: Text(
                             _isUrdu ? cat.shortNameUr : cat.shortName,
                             style: TextStyle(
-                              color: isSelected ? Colors.white : Colors.white70,
+                              color: isSelected
+                                  ? Colors.white
+                                  : PopoTheme.textSecondary,
                               fontSize: 11,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                              fontWeight: isSelected
+                                  ? FontWeight.bold
+                                  : FontWeight.w500,
                             ),
                           ),
                         ),
@@ -408,27 +443,35 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                   height: 140,
                   child: _manager.isLoading
                       ? const Center(
-                          child: CircularProgressIndicator(color: Color(0xFFFF1768)),
+                          child: CircularProgressIndicator(
+                              color: PopoTheme.primary),
                         )
                       : gifts.isEmpty
                           ? Center(
                               child: Text(
-                                _isUrdu ? 'اس زمرے میں کوئی تحفہ دستیاب نہیں' : 'No gifts available in this category',
-                                style: const TextStyle(color: Colors.white54, fontSize: 12),
+                                _isUrdu
+                                    ? 'اس زمرے میں کوئی تحفہ دستیاب نہیں'
+                                    : 'No gifts available in this category',
+                                style: const TextStyle(
+                                    color: PopoTheme.textSecondary,
+                                    fontSize: 12),
                               ),
                             )
                           : ListView.separated(
                               scrollDirection: Axis.horizontal,
                               itemCount: gifts.length,
-                              separatorBuilder: (_, __) => const SizedBox(width: 10),
+                              separatorBuilder: (_, __) =>
+                                  const SizedBox(width: 10),
                               itemBuilder: (ctx, index) {
                                 final gift = gifts[index];
-                                final isSelected = selectedGift?.giftId == gift.giftId;
+                                final isSelected =
+                                    selectedGift?.giftId == gift.giftId;
 
                                 return GestureDetector(
                                   onTap: () {
                                     _manager.selectGift(gift);
-                                    if (!gift.allowedQuantities.contains(_quantity)) {
+                                    if (!gift.allowedQuantities
+                                        .contains(_quantity)) {
                                       setState(() => _quantity = 1);
                                     }
                                   },
@@ -437,40 +480,47 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
                                       color: isSelected
-                                          ? const Color(0xFF2B223F)
-                                          : const Color(0xFF1E1E2C),
+                                          ? PopoTheme.searchFill
+                                          : PopoTheme.surface,
                                       borderRadius: BorderRadius.circular(14),
                                       border: Border.all(
                                         color: isSelected
-                                            ? const Color(0xFFFFB800)
-                                            : Colors.white12,
+                                            ? PopoTheme.primary
+                                            : PopoTheme.borderSubtle,
                                         width: isSelected ? 1.8 : 1,
                                       ),
                                       boxShadow: isSelected
                                           ? [
                                               BoxShadow(
-                                                color: const Color(0xFFFFB800).withOpacity(0.3),
-                                                blurRadius: 10,
+                                                color: PopoTheme.primary
+                                                    .withOpacity(0.2),
+                                                blurRadius: 8,
+                                                offset: const Offset(0, 2),
                                               ),
                                             ]
                                           : null,
                                     ),
                                     child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
                                         // Animation Tag
                                         if (gift.hasAnimation)
                                           Container(
-                                            margin: const EdgeInsets.only(bottom: 2),
-                                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                                            margin: const EdgeInsets.only(
+                                                bottom: 2),
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 4, vertical: 1),
                                             decoration: BoxDecoration(
-                                              color: const Color(0xFF00E5FF).withOpacity(0.2),
-                                              borderRadius: BorderRadius.circular(4),
+                                              color: PopoTheme.primary
+                                                  .withOpacity(0.12),
+                                              borderRadius:
+                                                  BorderRadius.circular(4),
                                             ),
                                             child: const Text(
                                               'ANIMATED',
                                               style: TextStyle(
-                                                color: Color(0xFF00E5FF),
+                                                color: PopoTheme.primary,
                                                 fontSize: 7.5,
                                                 fontWeight: FontWeight.bold,
                                               ),
@@ -485,7 +535,9 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                                         Text(
                                           _isUrdu ? gift.nameUr : gift.name,
                                           style: TextStyle(
-                                            color: isSelected ? Colors.white : Colors.white70,
+                                            color: isSelected
+                                                ? PopoTheme.textPrimary
+                                                : PopoTheme.textSecondary,
                                             fontSize: 11,
                                             fontWeight: FontWeight.bold,
                                           ),
@@ -497,14 +549,16 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
 
                                         // Price
                                         Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
                                           children: [
-                                            const Text('🪙', style: TextStyle(fontSize: 10)),
+                                            const Text('🪙',
+                                                style: TextStyle(fontSize: 10)),
                                             const SizedBox(width: 2),
                                             Text(
                                               '${gift.coinPrice}',
                                               style: const TextStyle(
-                                                color: Color(0xFFFFB800),
+                                                color: Color(0xFFD48806),
                                                 fontSize: 11,
                                                 fontWeight: FontWeight.w900,
                                               ),
@@ -522,43 +576,53 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                 const SizedBox(height: 14),
 
                 // 4. Quantity Multipliers (Allowed: 1x, 5x, 10x, 66x, 99x)
-                Row(
-                  children: [
-                    Text(
-                      _isUrdu ? 'تعداد:' : 'Quantity:',
-                      style: const TextStyle(color: Colors.white70, fontSize: 12),
-                    ),
-                    const SizedBox(width: 10),
-                    ...((selectedGift?.allowedQuantities ?? [1, 5, 10, 66, 99])).map((q) {
-                      final isSel = _quantity == q;
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 6),
-                        child: GestureDetector(
-                          onTap: () => setState(() => _quantity = q),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                            decoration: BoxDecoration(
-                              color: isSel
-                                  ? const Color(0xFFFFB800)
-                                  : const Color(0xFF1E1E2C),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: isSel ? const Color(0xFFFFB800) : Colors.white12,
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      Text(
+                        _isUrdu ? 'تعداد:' : 'Quantity:',
+                        style: const TextStyle(
+                            color: PopoTheme.textSecondary, fontSize: 12),
+                      ),
+                      const SizedBox(width: 10),
+                      ...((selectedGift?.allowedQuantities ?? [1, 5, 10, 66, 99]))
+                          .map((q) {
+                        final isSel = _quantity == q;
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: GestureDetector(
+                            onTap: () => setState(() => _quantity = q),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 5),
+                              decoration: BoxDecoration(
+                                color: isSel
+                                    ? PopoTheme.primary
+                                    : PopoTheme.searchFill,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: isSel
+                                      ? PopoTheme.primary
+                                      : PopoTheme.borderSubtle,
+                                ),
                               ),
-                            ),
-                            child: Text(
-                              '${q}x',
-                              style: TextStyle(
-                                color: isSel ? Colors.black : Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 11,
+                              child: Text(
+                                '${q}x',
+                                style: TextStyle(
+                                  color: isSel
+                                      ? Colors.white
+                                      : PopoTheme.textSecondary,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 11,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      );
-                    }).toList(),
-                  ],
+                        );
+                      }),
+                    ],
+                  ),
                 ),
 
                 const SizedBox(height: 18),
@@ -568,12 +632,15 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                   height: 48,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFF1768),
+                      backgroundColor: PopoTheme.primary,
                       foregroundColor: Colors.white,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-                      elevation: 6,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(24)),
+                      elevation: 4,
                     ),
-                    onPressed: _isSending || selectedGift == null ? null : _handleSendGift,
+                    onPressed: _isSending || selectedGift == null
+                        ? null
+                        : _handleSendGift,
                     child: _isSending
                         ? const SizedBox(
                             width: 20,
@@ -583,18 +650,24 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                               color: Colors.white,
                             ),
                           )
-                        : Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const Icon(Icons.volunteer_activism_rounded, size: 18, color: Colors.white),
-                              const SizedBox(width: 8),
-                              Text(
-                                _isUrdu
-                                    ? 'تحفہ بھیجیں ($totalCoins سکے · ہوسٹ کو +$hostEarn پوائنٹس 70%)'
-                                    : 'Send Gift ($totalCoins Coins · Host gets +$hostEarn Pts 70%)',
-                                style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13.5),
-                              ),
-                            ],
+                        : FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const Icon(Icons.volunteer_activism_rounded,
+                                    size: 18, color: Colors.white),
+                                const SizedBox(width: 8),
+                                Text(
+                                  _isUrdu
+                                      ? 'تحفہ بھیجیں ($totalCoins سکے · ہوسٹ کو +$hostEarn پوائنٹس 70%)'
+                                      : 'Send Gift ($totalCoins Coins · Host gets +$hostEarn Pts 70%)',
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w900,
+                                      fontSize: 13.5),
+                                ),
+                              ],
+                            ),
                           ),
                   ),
                 ),
@@ -609,13 +682,16 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
   Widget _buildGiftIcon(String giftName) {
     final lower = giftName.toLowerCase();
     if (lower.contains('crown')) {
-      return const Icon(Icons.workspace_premium, color: Color(0xFFFFB800), size: 34);
+      return const Icon(Icons.workspace_premium,
+          color: Color(0xFFFFB800), size: 34);
     } else if (lower.contains('rocket') || lower.contains('car')) {
-      return const Icon(Icons.rocket_launch, color: Color(0xFF00E5FF), size: 34);
+      return const Icon(Icons.rocket_launch,
+          color: Color(0xFF00E5FF), size: 34);
     } else if (lower.contains('rose') || lower.contains('heart')) {
       return const Icon(Icons.favorite, color: Color(0xFFFF1768), size: 34);
     } else if (lower.contains('teddy') || lower.contains('ring')) {
-      return const Icon(Icons.diamond_rounded, color: Color(0xFF90CAF9), size: 34);
+      return const Icon(Icons.diamond_rounded,
+          color: Color(0xFF90CAF9), size: 34);
     }
     return const Icon(Icons.card_giftcard, color: Color(0xFFFFB800), size: 34);
   }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../models/pk/pk_models.dart';
 import '../../../services/pk/pk_session_manager.dart';
+import '../../../theme/popo_theme.dart';
 
 /// PK Gift Bottom Sheet Modal
 /// Allows live viewers and hosts to send real-time gifts supporting Host A or Host B
@@ -16,11 +17,11 @@ class PkGiftSheetDialog extends StatefulWidget {
   final String senderName;
 
   const PkGiftSheetDialog({
-    Key? key,
+    super.key,
     required this.battle,
     required this.senderId,
     required this.senderName,
-  }) : super(key: key);
+  });
 
   static Future<bool?> show({
     required BuildContext context,
@@ -200,7 +201,9 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              _isUrdu ? 'تحفہ بھیجنے میں ناکامی' : 'Failed to send gift. Battle may have ended.',
+              _isUrdu
+                  ? 'تحفہ بھیجنے میں ناکامی'
+                  : 'Failed to send gift. Battle may have ended.',
             ),
             backgroundColor: const Color(0xFFFF1768),
           ),
@@ -227,9 +230,10 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         decoration: const BoxDecoration(
-          color: Color(0xFF14141F),
+          color: PopoTheme.surface,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-          border: Border(top: BorderSide(color: Color(0xFF2A2A3E), width: 1.5)),
+          border: Border(
+              top: BorderSide(color: PopoTheme.borderSubtle, width: 1.5)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -240,23 +244,29 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 // Recipient Toggle
-                Row(
-                  children: [
-                    _buildRecipientButton(
-                      side: 'host_a',
-                      label: hostA.nickname,
-                      accentColor: const Color(0xFFFF1768),
-                      avatarUrl: hostA.avatar,
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        _buildRecipientButton(
+                          side: 'host_a',
+                          label: hostA.nickname,
+                          accentColor: const Color(0xFFFF1768),
+                          avatarUrl: hostA.avatar,
+                        ),
+                        const SizedBox(width: 8),
+                        _buildRecipientButton(
+                          side: 'host_b',
+                          label: hostB.nickname,
+                          accentColor: const Color(0xFF00B0FF),
+                          avatarUrl: hostB.avatar,
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    _buildRecipientButton(
-                      side: 'host_b',
-                      label: hostB.nickname,
-                      accentColor: const Color(0xFF00E5FF),
-                      avatarUrl: hostB.avatar,
-                    ),
-                  ],
+                  ),
                 ),
+                const SizedBox(width: 8),
 
                 // Language Toggle & Wallet Balance
                 Row(
@@ -264,16 +274,17 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
                     GestureDetector(
                       onTap: () => setState(() => _isUrdu = !_isUrdu),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
-                          color: Colors.white10,
+                          color: PopoTheme.searchFill,
                           borderRadius: BorderRadius.circular(12),
-                          border: Border.all(color: Colors.white24),
+                          border: Border.all(color: PopoTheme.borderSubtle),
                         ),
                         child: Text(
                           _isUrdu ? 'EN' : 'اردو',
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: PopoTheme.textSecondary,
                             fontSize: 11,
                             fontWeight: FontWeight.bold,
                           ),
@@ -282,11 +293,13 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
                     ),
                     const SizedBox(width: 10),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
-                        color: const Color(0xFF251F38),
+                        color: PopoTheme.searchFill,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFFFFB800).withOpacity(0.4)),
+                        border: Border.all(
+                            color: const Color(0xFFD48806).withOpacity(0.3)),
                       ),
                       child: Row(
                         children: [
@@ -295,7 +308,7 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
                           Text(
                             '$coins',
                             style: const TextStyle(
-                              color: Color(0xFFFFB800),
+                              color: Color(0xFFD48806),
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
                             ),
@@ -328,20 +341,21 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? const Color(0xFF2B223F)
-                            : const Color(0xFF1E1E2C),
+                            ? PopoTheme.searchFill
+                            : PopoTheme.surface,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
                           color: isSelected
-                              ? const Color(0xFFFFB800)
-                              : Colors.white12,
-                          width: isSelected ? 1.5 : 1,
+                              ? PopoTheme.primary
+                              : PopoTheme.borderSubtle,
+                          width: isSelected ? 1.8 : 1,
                         ),
                         boxShadow: isSelected
                             ? [
                                 BoxShadow(
-                                  color: const Color(0xFFFFB800).withOpacity(0.3),
-                                  blurRadius: 10,
+                                  color: PopoTheme.primary.withOpacity(0.2),
+                                  blurRadius: 8,
+                                  offset: const Offset(0, 2),
                                 ),
                               ]
                             : null,
@@ -357,7 +371,9 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
                           Text(
                             _isUrdu ? gift.nameUr : gift.name,
                             style: TextStyle(
-                              color: isSelected ? Colors.white : Colors.white70,
+                              color: isSelected
+                                  ? PopoTheme.textPrimary
+                                  : PopoTheme.textSecondary,
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
                             ),
@@ -376,7 +392,7 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
                               Text(
                                 '${gift.coinPrice}',
                                 style: const TextStyle(
-                                  color: Color(0xFFFFB800),
+                                  color: Color(0xFFD48806),
                                   fontSize: 11,
                                   fontWeight: FontWeight.w900,
                                 ),
@@ -394,40 +410,52 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
             const SizedBox(height: 16),
 
             // 3. Quantity Multipliers (1x, 5x, 10x, 99x)
-            Row(
-              children: [
-                Text(
-                  _isUrdu ? 'تعداد:' : 'Quantity:',
-                  style: const TextStyle(color: Colors.white70, fontSize: 13),
-                ),
-                const SizedBox(width: 12),
-                ...[1, 5, 10, 99].map((q) {
-                  final isSel = _selectedQuantity == q;
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: GestureDetector(
-                      onTap: () => setState(() => _selectedQuantity = q),
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          color: isSel
-                              ? const Color(0xFFFFB800)
-                              : const Color(0xFF1E1E2C),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          '${q}x',
-                          style: TextStyle(
-                            color: isSel ? Colors.black : Colors.white,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 12,
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  Text(
+                    _isUrdu ? 'تعداد:' : 'Quantity:',
+                    style: const TextStyle(
+                        color: PopoTheme.textSecondary,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(width: 12),
+                  ...[1, 5, 10, 99].map((q) {
+                    final isSel = _selectedQuantity == q;
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: GestureDetector(
+                        onTap: () => setState(() => _selectedQuantity = q),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(
+                            color:
+                                isSel ? PopoTheme.primary : PopoTheme.searchFill,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: isSel
+                                  ? PopoTheme.primary
+                                  : PopoTheme.borderSubtle,
+                            ),
+                          ),
+                          child: Text(
+                            '${q}x',
+                            style: TextStyle(
+                              color:
+                                  isSel ? Colors.white : PopoTheme.textSecondary,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 12,
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  );
-                }).toList(),
-              ],
+                    );
+                  }),
+                ],
+              ),
             ),
 
             const SizedBox(height: 20),
@@ -439,10 +467,11 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _selectedSide == 'host_a'
                       ? const Color(0xFFFF1768)
-                      : const Color(0xFF00E5FF),
-                  foregroundColor: _selectedSide == 'host_a' ? Colors.white : Colors.black,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-                  elevation: 6,
+                      : const Color(0xFF0091EA),
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(24)),
+                  elevation: 4,
                 ),
                 onPressed: _isSending ? null : _sendGift,
                 child: _isSending
@@ -454,25 +483,28 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
                           color: Colors.white,
                         ),
                       )
-                    : Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.volunteer_activism_rounded,
-                            size: 18,
-                            color: _selectedSide == 'host_a' ? Colors.white : Colors.black,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            _isUrdu
-                                ? 'تحفہ بھیجیں ($selectedTotalCoins سکے / +$selectedTotalCoins پوائنٹس)'
-                                : 'Send Gift ($selectedTotalCoins Coins / +$selectedTotalCoins Pts)',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w900,
-                              fontSize: 14,
+                    : FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(
+                              Icons.volunteer_activism_rounded,
+                              size: 18,
+                              color: Colors.white,
                             ),
-                          ),
-                        ],
+                            const SizedBox(width: 8),
+                            Text(
+                              _isUrdu
+                                  ? 'تحفہ بھیجیں ($selectedTotalCoins سکے / +$selectedTotalCoins پوائنٹس)'
+                                  : 'Send Gift ($selectedTotalCoins Coins / +$selectedTotalCoins Pts)',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w900,
+                                fontSize: 14,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
               ),
             ),
@@ -495,10 +527,11 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(
-          color: isSelected ? accentColor.withOpacity(0.2) : Colors.transparent,
+          color:
+              isSelected ? accentColor.withOpacity(0.12) : PopoTheme.searchFill,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? accentColor : Colors.white24,
+            color: isSelected ? accentColor : PopoTheme.borderSubtle,
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -507,7 +540,8 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
           children: [
             CircleAvatar(
               radius: 10,
-              backgroundImage: avatarUrl.isNotEmpty ? NetworkImage(avatarUrl) : null,
+              backgroundImage:
+                  avatarUrl.isNotEmpty ? NetworkImage(avatarUrl) : null,
               child: avatarUrl.isEmpty
                   ? Text(label.isNotEmpty ? label[0].toUpperCase() : 'H',
                       style: TextStyle(fontSize: 8, color: accentColor))
@@ -517,7 +551,7 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
             Text(
               label,
               style: TextStyle(
-                color: isSelected ? accentColor : Colors.white70,
+                color: isSelected ? accentColor : PopoTheme.textSecondary,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
@@ -530,13 +564,16 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
 
   Widget _buildGiftIcon(String giftName) {
     if (giftName.contains('Crown')) {
-      return const Icon(Icons.workspace_premium, color: Color(0xFFFFB800), size: 36);
+      return const Icon(Icons.workspace_premium,
+          color: Color(0xFFFFB800), size: 36);
     } else if (giftName.contains('Rocket')) {
-      return const Icon(Icons.rocket_launch, color: Color(0xFF00E5FF), size: 36);
+      return const Icon(Icons.rocket_launch,
+          color: Color(0xFF00E5FF), size: 36);
     } else if (giftName.contains('Rose')) {
       return const Icon(Icons.favorite, color: Color(0xFFFF1768), size: 36);
     } else if (giftName.contains('Ring')) {
-      return const Icon(Icons.diamond_rounded, color: Color(0xFF90CAF9), size: 36);
+      return const Icon(Icons.diamond_rounded,
+          color: Color(0xFF90CAF9), size: 36);
     } else if (giftName.contains('Dragon')) {
       return const Icon(Icons.auto_awesome, color: Color(0xFFFF9100), size: 36);
     }

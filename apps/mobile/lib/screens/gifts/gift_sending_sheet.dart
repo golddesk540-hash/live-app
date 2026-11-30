@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../../theme/popo_theme.dart';
 
 /// ============================================================================
 /// Popo Live — Phase 7 Module 7.3: Real-Time Virtual Gift Sending Bottom Sheet
@@ -23,7 +24,7 @@ class GiftSendingSheet extends StatefulWidget {
   final ValueChanged<Map<String, dynamic>>? onGiftSent;
 
   const GiftSendingSheet({
-    Key? key,
+    super.key,
     this.userId = 'user_wallet_demo_701',
     this.apiBaseUrl = 'https://kigolive.com',
     this.authToken,
@@ -35,17 +36,17 @@ class GiftSendingSheet extends StatefulWidget {
     this.lowEndMode = false,
     this.onOpenWallet,
     this.onGiftSent,
-  }) : super(key: key);
+  });
 
   @override
   State<GiftSendingSheet> createState() => _GiftSendingSheetState();
 }
 
 class _GiftSendingSheetState extends State<GiftSendingSheet> {
-  static const Color _bgPanel = Color(0xFF14072A);
-  static const Color _cardDark = Color(0xFF1E0D3D);
-  static const Color _neonPink = Color(0xFFFF2E83);
-  static const Color _goldCoin = Color(0xFFFFC83B);
+  static const Color _bgPanel = PopoTheme.surface;
+  static const Color _cardDark = PopoTheme.searchFill;
+  static const Color _neonPink = PopoTheme.primary;
+  static const Color _goldCoin = Color(0xFFD48806);
 
   bool _loading = true;
   bool _sending = false;
@@ -105,7 +106,8 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
 
   String _generateIdempotencyKey() {
     final rand = Random();
-    final suffix = List.generate(8, (_) => rand.nextInt(16).toRadixString(16)).join();
+    final suffix =
+        List.generate(8, (_) => rand.nextInt(16).toRadixString(16)).join();
     return 'mob_gft_${DateTime.now().millisecondsSinceEpoch}_$suffix';
   }
 
@@ -130,9 +132,12 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
       final body = jsonDecode(res.body) as Map<String, dynamic>;
 
       if (res.statusCode == 200 && body['success'] == true) {
-        final hostsList = ((body['hosts'] as List?) ?? []).cast<Map<String, dynamic>>();
-        final catsList = ((body['categories'] as List?) ?? []).cast<Map<String, dynamic>>();
-        final giftsList = ((body['gifts'] as List?) ?? []).cast<Map<String, dynamic>>();
+        final hostsList =
+            ((body['hosts'] as List?) ?? []).cast<Map<String, dynamic>>();
+        final catsList =
+            ((body['categories'] as List?) ?? []).cast<Map<String, dynamic>>();
+        final giftsList =
+            ((body['gifts'] as List?) ?? []).cast<Map<String, dynamic>>();
         final walletMap = (body['senderWallet'] as Map<String, dynamic>?) ?? {};
         final rulesMap = (body['quantityRules'] as Map<String, dynamic>?) ?? {};
 
@@ -155,7 +160,8 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
         });
       } else {
         setState(() {
-          _errorMsg = body['error']?.toString() ?? 'Failed to load gift context';
+          _errorMsg =
+              body['error']?.toString() ?? 'Failed to load gift context';
           _loading = false;
         });
       }
@@ -185,7 +191,8 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
     if (_activeCategoryId == 'all') return _gifts;
     return _gifts.where((g) {
       if (_activeCategoryId == 'popular') {
-        return g['isPopular'] == true || ((g['usageCount'] as num?)?.toInt() ?? 0) >= 5000;
+        return g['isPopular'] == true ||
+            ((g['usageCount'] as num?)?.toInt() ?? 0) >= 5000;
       }
       return g['categoryId'] == _activeCategoryId;
     }).toList();
@@ -233,14 +240,17 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
         builder: (ctx) => Directionality(
           textDirection: _isUrdu ? TextDirection.rtl : TextDirection.ltr,
           child: AlertDialog(
-            backgroundColor: const Color(0xFF1B0936),
+            backgroundColor: PopoTheme.surface,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
-              side: BorderSide(color: _neonPink.withOpacity(0.55)),
+              side: const BorderSide(color: PopoTheme.borderSubtle),
             ),
             title: Text(
               _isUrdu ? 'تحفے کی تصدیق کریں' : 'Confirm Virtual Gift',
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16),
+              style: const TextStyle(
+                  color: PopoTheme.textPrimary,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 16),
             ),
             content: Column(
               mainAxisSize: MainAxisSize.min,
@@ -248,37 +258,51 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
               children: [
                 Text(
                   '${_isUrdu ? (quote['giftNameUr'] ?? quote['giftName']) : quote['giftName']} x${quote['quantity']}',
-                  style: const TextStyle(color: _neonPink, fontWeight: FontWeight.w800, fontSize: 15),
+                  style: const TextStyle(
+                      color: _neonPink,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 15),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   '${_isUrdu ? 'وصول کنندہ:' : 'Recipient:'} ${quote['recipientNickname']}',
-                  style: const TextStyle(color: Colors.white70, fontSize: 13),
+                  style: const TextStyle(
+                      color: PopoTheme.textSecondary, fontSize: 13),
                 ),
                 const SizedBox(height: 12),
-                _quoteRow(_isUrdu ? 'کل لاگت' : 'Total Cost', '${quote['totalCoinAmount']} Coins', _goldCoin),
+                _quoteRow(_isUrdu ? 'کل لاگت' : 'Total Cost',
+                    '${quote['totalCoinAmount']} Coins', _goldCoin),
                 const SizedBox(height: 4),
-                _quoteRow(_isUrdu ? 'موجودہ بیلنس' : 'Current Balance', '${quote['currentCoinBalance']} Coins', Colors.white),
+                _quoteRow(
+                    _isUrdu ? 'موجودہ بیلنس' : 'Current Balance',
+                    '${quote['currentCoinBalance']} Coins',
+                    PopoTheme.textPrimary),
                 const SizedBox(height: 4),
                 _quoteRow(
                   _isUrdu ? 'باقی بیلنس' : 'Remaining Balance',
                   quote['insufficientBalance'] == true
                       ? '-${quote['shortfallCoins']} Coins'
                       : '${quote['remainingCoinBalance']} Coins',
-                  quote['insufficientBalance'] == true ? Colors.redAccent : Colors.greenAccent,
+                  quote['insufficientBalance'] == true
+                      ? Colors.redAccent
+                      : Colors.green,
                 ),
               ],
             ),
             actions: [
               TextButton(
                 onPressed: () => Navigator.of(ctx).pop(false),
-                child: Text(_isUrdu ? 'منسوخ' : 'Cancel', style: const TextStyle(color: Colors.white70)),
+                child: Text(_isUrdu ? 'منسوخ' : 'Cancel',
+                    style: const TextStyle(color: PopoTheme.textSecondary)),
               ),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: quote['insufficientBalance'] == true ? _goldCoin : _neonPink,
-                  foregroundColor: quote['insufficientBalance'] == true ? Colors.black : Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  backgroundColor: quote['insufficientBalance'] == true
+                      ? _goldCoin
+                      : _neonPink,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14)),
                 ),
                 onPressed: () => Navigator.of(ctx).pop(true),
                 child: Text(
@@ -309,8 +333,11 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: const TextStyle(color: Colors.white60, fontSize: 12)),
-        Text(val, style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 12)),
+        Text(label,
+            style: const TextStyle(color: Colors.white60, fontSize: 12)),
+        Text(val,
+            style: TextStyle(
+                color: color, fontWeight: FontWeight.w700, fontSize: 12)),
       ],
     );
   }
@@ -343,7 +370,8 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
 
       final data = jsonDecode(res.body) as Map<String, dynamic>;
       if (res.statusCode == 200 && data['success'] == true) {
-        final updatedWallet = (data['updatedSenderWallet'] as Map<String, dynamic>?) ?? {};
+        final updatedWallet =
+            (data['updatedSenderWallet'] as Map<String, dynamic>?) ?? {};
         setState(() {
           if (updatedWallet['availableCoins'] != null) {
             _availableCoins = (updatedWallet['availableCoins'] as num).toInt();
@@ -378,7 +406,8 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
             .where((q) => q >= _globalMinQty && q <= giftMaxQty)
             .toList()
         : [1, 5, 10, 66, 99];
-    final int coinPrice = gift != null ? ((gift['coinPrice'] as num?)?.toInt() ?? 0) : 0;
+    final int coinPrice =
+        gift != null ? ((gift['coinPrice'] as num?)?.toInt() ?? 0) : 0;
     final int totalCoins = coinPrice * _quantity;
 
     return Directionality(
@@ -392,7 +421,8 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
         child: _loading
             ? const SizedBox(
                 height: 260,
-                child: Center(child: CircularProgressIndicator(color: _neonPink)),
+                child:
+                    Center(child: CircularProgressIndicator(color: _neonPink)),
               )
             : Column(
                 mainAxisSize: MainAxisSize.min,
@@ -402,23 +432,31 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                     children: [
                       Text(
                         _isUrdu ? 'تحفہ بھیجیں' : 'Send Gift to',
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 13),
+                        style: const TextStyle(
+                            color: PopoTheme.textPrimary,
+                            fontWeight: FontWeight.w800,
+                            fontSize: 13),
                       ),
                       const Spacer(),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
                           color: _cardDark,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: _goldCoin.withOpacity(0.4)),
+                          border: Border.all(color: PopoTheme.borderSubtle),
                         ),
                         child: Row(
                           children: [
-                            const Icon(Icons.monetization_on_rounded, color: _goldCoin, size: 14),
+                            const Icon(Icons.monetization_on_rounded,
+                                color: _goldCoin, size: 14),
                             const SizedBox(width: 4),
                             Text(
                               '$_availableCoins',
-                              style: const TextStyle(color: _goldCoin, fontWeight: FontWeight.w800, fontSize: 12),
+                              style: const TextStyle(
+                                  color: _goldCoin,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 12),
                             ),
                           ],
                         ),
@@ -427,14 +465,19 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                       InkWell(
                         onTap: () => setState(() => _lowEndMode = !_lowEndMode),
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
                             color: _cardDark,
                             borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: PopoTheme.borderSubtle),
                           ),
                           child: Text(
                             _lowEndMode ? 'Lite' : 'Full FX',
-                            style: const TextStyle(color: Colors.white70, fontSize: 10, fontWeight: FontWeight.w700),
+                            style: const TextStyle(
+                                color: PopoTheme.textSecondary,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700),
                           ),
                         ),
                       ),
@@ -448,15 +491,21 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                           child: InkWell(
-                            onTap: () => setState(() => _selectedHostId = host['hostId'].toString()),
+                            onTap: () => setState(() =>
+                                _selectedHostId = host['hostId'].toString()),
                             borderRadius: BorderRadius.circular(16),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 8),
                               decoration: BoxDecoration(
-                                color: isSelected ? const Color(0xFF2B104B) : _cardDark,
+                                color: isSelected
+                                    ? PopoTheme.searchFill
+                                    : PopoTheme.surface,
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
-                                  color: isSelected ? _neonPink : Colors.white12,
+                                  color: isSelected
+                                      ? _neonPink
+                                      : PopoTheme.borderSubtle,
                                   width: isSelected ? 1.5 : 1,
                                 ),
                               ),
@@ -464,8 +513,10 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                                 children: [
                                   CircleAvatar(
                                     radius: 16,
-                                    backgroundColor: const Color(0xFF3A1A66),
-                                    backgroundImage: NetworkImage(_resolveAssetUrl(host['avatarUrl']?.toString())),
+                                    backgroundColor: PopoTheme.searchFill,
+                                    backgroundImage: NetworkImage(
+                                        _resolveAssetUrl(
+                                            host['avatarUrl']?.toString())),
                                   ),
                                   const SizedBox(width: 8),
                                   Expanded(
@@ -473,7 +524,10 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                                       '${host['nickname']} (${host['badge']})',
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
+                                      style: const TextStyle(
+                                          color: PopoTheme.textPrimary,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700),
                                     ),
                                   ),
                                 ],
@@ -495,18 +549,27 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                         final cat = _categories[idx];
                         final active = cat['categoryId'] == _activeCategoryId;
                         return InkWell(
-                          onTap: () => setState(() => _activeCategoryId = cat['categoryId'].toString()),
+                          onTap: () => setState(() =>
+                              _activeCategoryId = cat['categoryId'].toString()),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 5),
                             decoration: BoxDecoration(
                               color: active ? _neonPink : _cardDark,
                               borderRadius: BorderRadius.circular(18),
                             ),
                             child: Text(
                               _isUrdu
-                                  ? (cat['shortNameUr'] ?? cat['nameUr']).toString()
-                                  : (cat['shortName'] ?? cat['name']).toString(),
-                              style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700),
+                                  ? (cat['shortNameUr'] ?? cat['nameUr'])
+                                      .toString()
+                                  : (cat['shortName'] ?? cat['name'])
+                                      .toString(),
+                              style: TextStyle(
+                                  color: active
+                                      ? Colors.white
+                                      : PopoTheme.textSecondary,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700),
                             ),
                           ),
                         );
@@ -518,7 +581,8 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                     height: 168,
                     child: GridView.builder(
                       itemCount: _filteredGifts.length,
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 4,
                         mainAxisSpacing: 8,
                         crossAxisSpacing: 8,
@@ -531,7 +595,8 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                           onTap: () {
                             setState(() {
                               _selectedGiftId = item['giftId'].toString();
-                              final cap = min(_globalMaxQty, (item['maxQuantity'] as num?)?.toInt() ?? 99);
+                              final cap = min(_globalMaxQty,
+                                  (item['maxQuantity'] as num?)?.toInt() ?? 99);
                               if (_quantity > cap) _quantity = cap;
                             });
                           },
@@ -539,30 +604,49 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                           child: Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
-                              color: _cardDark,
+                              color: selected
+                                  ? PopoTheme.searchFill
+                                  : PopoTheme.surface,
                               borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: selected ? _neonPink : Colors.white10),
+                              border: Border.all(
+                                color: selected
+                                    ? _neonPink
+                                    : PopoTheme.borderSubtle,
+                                width: selected ? 1.5 : 1,
+                              ),
                             ),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Image.network(
-                                  _resolveAssetUrl(item['thumbnailUrl']?.toString()),
+                                  _resolveAssetUrl(
+                                      item['thumbnailUrl']?.toString()),
                                   height: 36,
                                   width: 36,
                                   fit: BoxFit.contain,
-                                  errorBuilder: (_, __, ___) => const Icon(Icons.card_giftcard, color: _neonPink, size: 30),
+                                  errorBuilder: (_, __, ___) => const Icon(
+                                      Icons.card_giftcard,
+                                      color: _neonPink,
+                                      size: 30),
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  _isUrdu ? item['nameUr'].toString() : item['name'].toString(),
+                                  _isUrdu
+                                      ? item['nameUr'].toString()
+                                      : item['name'].toString(),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700),
+                                  style: const TextStyle(
+                                      color: PopoTheme.textPrimary,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w700),
                                 ),
                                 Text(
                                   '${item['coinPrice']}',
-                                  style: const TextStyle(color: _goldCoin, fontSize: 10, fontWeight: FontWeight.w800),
+                                  style: const TextStyle(
+                                      color: _goldCoin,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w800),
                                 ),
                               ],
                             ),
@@ -584,13 +668,15 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                           Expanded(
                             child: Text(
                               _errorMsg!,
-                              style: const TextStyle(color: Colors.white, fontSize: 11),
+                              style: const TextStyle(
+                                  color: Colors.white, fontSize: 11),
                             ),
                           ),
                           if (_showTopUpAction && widget.onOpenWallet != null)
                             TextButton(
                               onPressed: widget.onOpenWallet,
-                              child: Text(_isUrdu ? 'ری چارج' : 'Top-up', style: const TextStyle(color: _goldCoin)),
+                              child: Text(_isUrdu ? 'ری چارج' : 'Top-up',
+                                  style: const TextStyle(color: _goldCoin)),
                             ),
                         ],
                       ),
@@ -603,17 +689,29 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                         Expanded(
                           child: Text(
                             '${_isUrdu ? gift['nameUr'] : gift['name']} x$_quantity • $totalCoins ${_isUrdu ? 'سکے' : 'Coins'}',
-                            style: const TextStyle(color: _goldCoin, fontWeight: FontWeight.w800, fontSize: 12),
+                            style: const TextStyle(
+                                color: _goldCoin,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 12),
                           ),
                         ),
                       IconButton(
-                        onPressed: _quantity > _globalMinQty ? () => setState(() => _quantity--) : null,
-                        icon: const Icon(Icons.remove_circle_outline, color: Colors.white70, size: 20),
+                        onPressed: _quantity > _globalMinQty
+                            ? () => setState(() => _quantity--)
+                            : null,
+                        icon: const Icon(Icons.remove_circle_outline,
+                            color: PopoTheme.textSecondary, size: 20),
                       ),
-                      Text('$_quantity', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+                      Text('$_quantity',
+                          style: const TextStyle(
+                              color: PopoTheme.textPrimary,
+                              fontWeight: FontWeight.w800)),
                       IconButton(
-                        onPressed: _quantity < giftMaxQty ? () => setState(() => _quantity++) : null,
-                        icon: const Icon(Icons.add_circle_outline, color: Colors.white70, size: 20),
+                        onPressed: _quantity < giftMaxQty
+                            ? () => setState(() => _quantity++)
+                            : null,
+                        icon: const Icon(Icons.add_circle_outline,
+                            color: PopoTheme.textSecondary, size: 20),
                       ),
                     ],
                   ),
@@ -622,7 +720,12 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                     children: presets.map((p) {
                       final active = _quantity == p;
                       return ChoiceChip(
-                        label: Text('x$p', style: TextStyle(color: active ? Colors.white : Colors.white70, fontSize: 11)),
+                        label: Text('x$p',
+                            style: TextStyle(
+                                color: active
+                                    ? Colors.white
+                                    : PopoTheme.textSecondary,
+                                fontSize: 11)),
                         selected: active,
                         selectedColor: _neonPink,
                         backgroundColor: _cardDark,
@@ -632,16 +735,22 @@ class _GiftSendingSheetState extends State<GiftSendingSheet> {
                   ),
                   const SizedBox(height: 10),
                   ElevatedButton(
-                    onPressed: (_isRoomLive && !_sending && gift != null) ? _openConfirmAndSend : null,
+                    onPressed: (_isRoomLive && !_sending && gift != null)
+                        ? _openConfirmAndSend
+                        : null,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _neonPink,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(18)),
                     ),
                     child: Text(
-                      _sending ? (_isUrdu ? 'بھیجا جا رہا ہے...' : 'Sending...') : (_isUrdu ? 'تحفہ بھیجیں' : 'Send Gift'),
-                      style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900),
+                      _sending
+                          ? (_isUrdu ? 'بھیجا جا رہا ہے...' : 'Sending...')
+                          : (_isUrdu ? 'تحفہ بھیجیں' : 'Send Gift'),
+                      style: const TextStyle(
+                          fontSize: 15, fontWeight: FontWeight.w900),
                     ),
                   ),
                 ],
