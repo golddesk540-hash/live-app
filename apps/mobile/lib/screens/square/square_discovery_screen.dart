@@ -164,7 +164,7 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
         'Square',
         key: Key('square_feed_title'),
         style: TextStyle(
-          color: Colors.white,
+          color: PopoTheme.textPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w900,
           letterSpacing: 0.3,
@@ -194,7 +194,7 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
         controller: _tabController,
         indicatorColor: PopoTheme.primary,
         indicatorWeight: 3,
-        labelColor: Colors.white,
+        labelColor: PopoTheme.primary,
         unselectedLabelColor: PopoTheme.textSecondary,
         labelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
         tabs: const [

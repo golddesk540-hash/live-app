@@ -28,8 +28,10 @@ class _CountryChipsState extends State<CountryChips> {
 
   static const List<DiscoveryCountry> _defaultFixtureCountries = [
     DiscoveryCountry(code: 'ALL', name: 'Popular', flag: '🔥', activeRooms: 8),
-    DiscoveryCountry(code: 'PK', name: 'Pakistan', flag: '🇵🇰', activeRooms: 8),
-    DiscoveryCountry(code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦', activeRooms: 0),
+    DiscoveryCountry(
+        code: 'PK', name: 'Pakistan', flag: '🇵🇰', activeRooms: 8),
+    DiscoveryCountry(
+        code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦', activeRooms: 0),
     DiscoveryCountry(code: 'AE', name: 'UAE', flag: '🇦🇪', activeRooms: 0),
     DiscoveryCountry(code: 'TR', name: 'Turkey', flag: '🇹🇷', activeRooms: 0),
     DiscoveryCountry(code: 'US', name: 'USA', flag: '🇺🇸', activeRooms: 0),
@@ -85,18 +87,16 @@ class _CountryChipsState extends State<CountryChips> {
               decoration: BoxDecoration(
                 color: isSelected
                     ? PopoTheme.primary.withOpacity(0.18)
-                    : PopoTheme.surface,
+                    : PopoTheme.searchFill,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: isSelected
-                      ? PopoTheme.primary
-                      : PopoTheme.borderSubtle,
+                  color: isSelected ? PopoTheme.primary : PopoTheme.divider,
                   width: isSelected ? 1.5 : 1.0,
                 ),
                 boxShadow: isSelected
                     ? [
                         BoxShadow(
-                          color: PopoTheme.primary.withOpacity(0.25),
+                          color: PopoTheme.primary.withOpacity(0.20),
                           blurRadius: 8,
                           offset: const Offset(0, 2),
                         ),
@@ -114,12 +114,11 @@ class _CountryChipsState extends State<CountryChips> {
                     country.name,
                     style: TextStyle(
                       color: isSelected
-                          ? PopoTheme.textPrimary
+                          ? PopoTheme.primary
                           : PopoTheme.textSecondary,
                       fontSize: 12,
-                      fontWeight: isSelected
-                          ? FontWeight.bold
-                          : FontWeight.w500,
+                      fontWeight:
+                          isSelected ? FontWeight.bold : FontWeight.w500,
                     ),
                   ),
                 ],
