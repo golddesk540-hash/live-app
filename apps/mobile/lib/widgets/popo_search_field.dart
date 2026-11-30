@@ -10,6 +10,7 @@ class PopoSearchField extends StatelessWidget {
   final VoidCallback? onClear;
   final String hintText;
   final bool readOnly;
+  final bool autofocus;
   final VoidCallback? onTap;
   final double height;
   final EdgeInsetsGeometry padding;
@@ -22,6 +23,7 @@ class PopoSearchField extends StatelessWidget {
     this.onClear,
     this.hintText = 'Search...',
     this.readOnly = false,
+    this.autofocus = false,
     this.onTap,
     this.height = 42.0,
     this.padding = EdgeInsets.zero,
@@ -36,6 +38,7 @@ class PopoSearchField extends StatelessWidget {
         child: TextField(
           controller: controller,
           readOnly: readOnly,
+          autofocus: autofocus,
           onTap: onTap,
           onChanged: onChanged,
           onSubmitted: onSubmitted,

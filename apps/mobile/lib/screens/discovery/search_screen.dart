@@ -10,13 +10,15 @@ import '../../widgets/popo_loading_indicator.dart';
 import '../../widgets/popo_empty_state.dart';
 import '../../widgets/popo_error_state.dart';
 import '../../widgets/popo_icon_button.dart';
+import '../../widgets/popo_search_field.dart';
 import '../profile/public_profile_screen.dart';
 import 'room_preview_screen.dart';
 import 'room_card.dart';
 
 /// Full Search Screen supporting Host ID, Username, and Room Tags
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({super.key});
+  final DiscoveryRepository? repository;
+  const SearchScreen({super.key, this.repository});
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -24,7 +26,8 @@ class SearchScreen extends StatefulWidget {
 
 class _SearchScreenState extends State<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
-  final DiscoveryRepository _repository = DiscoveryRepository.instance;
+  late final DiscoveryRepository _repository =
+      widget.repository ?? DiscoveryRepository.instance;
   Timer? _debounceTimer;
 
   String _currentQuery = '';
@@ -117,49 +120,17 @@ class _SearchScreenState extends State<SearchScreen> {
         titleSpacing: 0,
         title: Padding(
           padding: const EdgeInsets.only(right: 16),
-          child: Container(
-            height: 42,
-            decoration: BoxDecoration(
-              color: PopoTheme.surfaceLight,
-              borderRadius: BorderRadius.circular(21),
-              border: Border.all(color: PopoTheme.borderSubtle),
-            ),
-            child: TextField(
-              controller: _searchController,
-              autofocus: true,
-              style: const TextStyle(
-                color: PopoTheme.textPrimary,
-                fontSize: 13,
-              ),
-              decoration: InputDecoration(
-                hintText: PopoStrings.get('search_hint'),
-                hintStyle: const TextStyle(
-                  color: PopoTheme.textTertiary,
-                  fontSize: 12,
-                ),
-                prefixIcon: const Icon(
-                  Icons.search_rounded,
-                  color: PopoTheme.cyan,
-                  size: 20,
-                ),
-                suffixIcon: _searchController.text.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(
-                          Icons.clear_rounded,
-                          size: 18,
-                          color: PopoTheme.textSecondary,
-                        ),
-                        onPressed: _clearSearch,
-                      )
-                    : null,
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(vertical: 11),
-              ),
-              onChanged: (val) {
-                setState(() {});
-                _onQueryChanged(val);
-              },
-            ),
+          child: PopoSearchField(
+            key: const Key('search_screen_input'),
+            controller: _searchController,
+            autofocus: true,
+            hintText: PopoStrings.get('search_hint'),
+            onChanged: (val) {
+              setState(() {});
+              _onQueryChanged(val);
+            },
+            onSubmitted: (_) => _performSearch(),
+            onClear: _clearSearch,
           ),
         ),
         bottom: PreferredSize(
@@ -170,7 +141,7 @@ class _SearchScreenState extends State<SearchScreen> {
             decoration: const BoxDecoration(
               color: PopoTheme.surface,
               border: Border(
-                bottom: BorderSide(color: PopoTheme.borderSubtle, width: 0.5),
+                bottom: BorderSide(color: PopoTheme.divider, width: 0.8),
               ),
             ),
             child: Row(
@@ -192,6 +163,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget _buildFilterChip(String type, String label) {
     final isSelected = _selectedType == type;
     return GestureDetector(
+      key: Key('filter_chip_$type'),
       onTap: () {
         if (_selectedType == type) return;
         setState(() {
@@ -200,21 +172,20 @@ class _SearchScreenState extends State<SearchScreen> {
         _performSearch();
       },
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected
-              ? PopoTheme.primary.withOpacity(0.18)
-              : PopoTheme.surfaceLight,
+          color: isSelected ? PopoTheme.primary : PopoTheme.searchFill,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected ? PopoTheme.primary : PopoTheme.borderSubtle,
+            width: 1.0,
           ),
         ),
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected ? PopoTheme.primary : PopoTheme.textSecondary,
-            fontSize: 11,
+            color: isSelected ? Colors.white : PopoTheme.textSecondary,
+            fontSize: 12,
             fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
           ),
         ),
@@ -224,7 +195,8 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Widget _buildBody() {
     if (_isLoading) {
-      return const Center(child: PopoLoadingIndicator(color: PopoTheme.cyan));
+      return const Center(
+          child: PopoLoadingIndicator(color: PopoTheme.primary));
     }
 
     if (_errorMessage != null) {
@@ -239,7 +211,7 @@ class _SearchScreenState extends State<SearchScreen> {
             Icon(
               Icons.search_rounded,
               size: 56,
-              color: PopoTheme.cyan.withOpacity(0.3),
+              color: PopoTheme.primary.withOpacity(0.3),
             ),
             const SizedBox(height: 12),
             Text(
@@ -247,6 +219,7 @@ class _SearchScreenState extends State<SearchScreen> {
               style: const TextStyle(
                 color: PopoTheme.textSecondary,
                 fontSize: 13,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],
@@ -277,7 +250,7 @@ class _SearchScreenState extends State<SearchScreen> {
               PopoStrings.get('search_users'),
               style: const TextStyle(
                 color: PopoTheme.textPrimary,
-                fontSize: 14,
+                fontSize: 15,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -295,7 +268,7 @@ class _SearchScreenState extends State<SearchScreen> {
               PopoStrings.get('search_rooms'),
               style: const TextStyle(
                 color: PopoTheme.textPrimary,
-                fontSize: 14,
+                fontSize: 15,
                 fontWeight: FontWeight.bold,
               ),
             ),
@@ -336,117 +309,148 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   Widget _buildUserRow(SearchUser user) {
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-      leading: Stack(
-        children: [
-          CircleAvatar(
-            radius: 20,
-            backgroundColor: PopoTheme.surfaceLight,
-            backgroundImage:
-                user.avatarUrl.isNotEmpty &&
-                    !user.avatarUrl.contains('default.png') &&
-                    user.avatarUrl.startsWith('http')
-                ? NetworkImage(user.avatarUrl)
-                : null,
-            child:
-                (user.avatarUrl.isEmpty ||
-                    user.avatarUrl.contains('default.png') ||
-                    !user.avatarUrl.startsWith('http'))
-                ? Text(
-                    user.nickname.isNotEmpty
-                        ? user.nickname[0].toUpperCase()
-                        : 'P',
-                    style: const TextStyle(
-                      color: PopoTheme.cyan,
-                      fontWeight: FontWeight.bold,
+    final userId = user.id.isNotEmpty ? user.id : user.poppoId;
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      decoration: BoxDecoration(
+        color: PopoTheme.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: PopoTheme.borderSubtle, width: 1.0),
+        boxShadow: [
+          BoxShadow(
+            color: PopoTheme.primary.withOpacity(0.04),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: ListTile(
+          key: Key('search_user_$userId'),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          leading: Stack(
+            children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: PopoTheme.primary.withOpacity(0.12),
+                backgroundImage: user.avatarUrl.isNotEmpty &&
+                        !user.avatarUrl.contains('default.png') &&
+                        user.avatarUrl.startsWith('http')
+                    ? NetworkImage(user.avatarUrl)
+                    : null,
+                child: (user.avatarUrl.isEmpty ||
+                        user.avatarUrl.contains('default.png') ||
+                        !user.avatarUrl.startsWith('http'))
+                    ? Text(
+                        user.nickname.isNotEmpty
+                            ? user.nickname[0].toUpperCase()
+                            : 'P',
+                        style: const TextStyle(
+                          color: PopoTheme.primary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      )
+                    : null,
+              ),
+              if (user.isLive)
+                Positioned(
+                  right: 0,
+                  bottom: 0,
+                  child: Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: PopoTheme.liveBadge,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: PopoTheme.surface, width: 1.5),
                     ),
-                  )
-                : null,
-          ),
-          if (user.isLive)
-            Positioned(
-              right: 0,
-              bottom: 0,
-              child: Container(
-                width: 10,
-                height: 10,
-                decoration: BoxDecoration(
-                  color: PopoTheme.primary,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: PopoTheme.background, width: 1.5),
-                ),
-              ),
-            ),
-        ],
-      ),
-      title: Row(
-        children: [
-          Flexible(
-            child: Text(
-              user.nickname,
-              style: const TextStyle(
-                color: PopoTheme.textPrimary,
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-          const SizedBox(width: 6),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(
-              color: PopoTheme.gold.withOpacity(0.18),
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: Text(
-              'Lv.${user.hostLevel}',
-              style: const TextStyle(
-                color: PopoTheme.gold,
-                fontSize: 9,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          ),
-        ],
-      ),
-      subtitle: Text(
-        'ID: ${user.poppoId}',
-        style: const TextStyle(color: PopoTheme.textSecondary, fontSize: 11),
-      ),
-      trailing: user.isLive && user.liveRoomId != null
-          ? ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (_) => RoomPreviewScreen(roomId: user.liveRoomId!),
                   ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: PopoTheme.primary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
                 ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 6,
-                ),
-              ),
-              child: const Text(
-                'WATCH',
-                style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
-              ),
-            )
-          : null,
-      onTap: () {
-        final userId = user.id.isNotEmpty ? user.id : user.poppoId;
-        Navigator.of(context).push(
-          MaterialPageRoute(
-            builder: (_) => PublicProfileScreen(userId: userId),
+            ],
           ),
-        );
-      },
+          title: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  user.nickname,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: PopoTheme.textPrimary,
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: PopoTheme.gold.withOpacity(0.18),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Text(
+                  'Lv.${user.hostLevel}',
+                  style: const TextStyle(
+                    color: PopoTheme.gold,
+                    fontSize: 9,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          subtitle: Text(
+            'ID: ${user.poppoId}',
+            style:
+                const TextStyle(color: PopoTheme.textSecondary, fontSize: 11),
+          ),
+          trailing: user.isLive && user.liveRoomId != null
+              ? Container(
+                  decoration: BoxDecoration(
+                    gradient: PopoTheme.ctaGradient,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(16),
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (_) =>
+                                RoomPreviewScreen(roomId: user.liveRoomId!),
+                          ),
+                        );
+                      },
+                      child: const Padding(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                        child: Text(
+                          'WATCH',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              : null,
+          onTap: () {
+            Navigator.of(context).push(
+              MaterialPageRoute(
+                builder: (_) => PublicProfileScreen(userId: userId),
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }
