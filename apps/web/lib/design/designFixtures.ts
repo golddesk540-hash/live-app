@@ -165,6 +165,7 @@ export interface FixturePartyRoom {
   maxSeats: number;
   occupiedSeatCount: number;
   joinStatus: string;
+  isFollowed?: boolean;
   seats: FixturePartySeat[];
 }
 

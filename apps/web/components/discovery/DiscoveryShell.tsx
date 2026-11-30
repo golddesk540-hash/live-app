@@ -275,7 +275,7 @@ export function DiscoveryShell({
 
   return (
     <div
-      className="min-h-screen bg-[#F8F9FA] text-gray-900 flex flex-col font-sans antialiased pb-16 md:pb-0"
+      className="min-h-screen bg-bgPage text-textPrimary flex flex-col font-sans antialiased pb-16 md:pb-0"
       dir={isUr ? 'rtl' : 'ltr'}
     >
       {/* 1. TOP NAVIGATION BAR */}
@@ -340,7 +340,7 @@ export function DiscoveryShell({
                           onClick={() => handleCountrySelect(c.code)}
                           className={`px-3.5 py-1.5 rounded-full font-bold flex items-center gap-1.5 shrink-0 transition-all ${
                             isSelected
-                              ? 'bg-pink-50 text-[#FF1A6C] border border-pink-300 shadow-2xs'
+                              ? 'bg-primary/10 text-primary border border-primary/30 shadow-2xs'
                               : 'bg-white hover:bg-gray-100 text-gray-700 border border-gray-200/80'
                           }`}
                         >
@@ -352,16 +352,16 @@ export function DiscoveryShell({
 
                     {/* Custom Country Pill */}
                     {isCustomCountrySelected && (
-                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pink-50 border border-pink-300 text-[#FF1A6C] font-bold shrink-0 shadow-2xs">
+                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary font-bold shrink-0 shadow-2xs">
                         <span className="text-sm leading-none">{getCountryFlag(selectedCountry)}</span>
                         <span>{getCountryName(selectedCountry)}</span>
                         <button
                           type="button"
                           onClick={() => handleCountrySelect('ALL')}
-                          className="hover:bg-pink-100 rounded-full p-0.5 ml-0.5"
+                          className="hover:bg-primary/20 rounded-full p-0.5 ml-0.5"
                           title="Clear country filter"
                         >
-                          <X className="w-3 h-3 text-[#FF1A6C]" />
+                          <X className="w-3 h-3 text-primary" />
                         </button>
                       </div>
                     )}
@@ -372,7 +372,7 @@ export function DiscoveryShell({
                       onClick={() => setShowCountryModal(true)}
                       className="px-3.5 py-1.5 rounded-full bg-white hover:bg-gray-100 text-gray-700 border border-gray-200/80 font-bold flex items-center gap-1.5 shrink-0 transition-colors"
                     >
-                      <Globe className="w-3.5 h-3.5 text-[#FF1A6C]" />
+                      <Globe className="w-3.5 h-3.5 text-primary" />
                       <span>More Countries</span>
                       <ChevronDown className="w-3 h-3 text-gray-400" />
                     </button>
@@ -382,11 +382,11 @@ export function DiscoveryShell({
                   <div className="space-y-3" data-testid="live-now-section">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#FF1A6C] animate-pulse" />
-                        <h2 className="text-sm sm:text-base font-extrabold text-gray-900 tracking-tight">
+                        <span className="w-2.5 h-2.5 rounded-full bg-liveBadge animate-pulse" />
+                        <h2 className="text-sm sm:text-base font-extrabold text-textPrimary tracking-tight">
                           {isUr ? 'اس وقت لائیو' : 'Live Now'}
                         </h2>
-                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-pink-100 text-[#FF1A6C]">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary">
                           {filteredLiveRooms.length}
                         </span>
                       </div>
@@ -407,7 +407,7 @@ export function DiscoveryShell({
                             DesignFixtures.reset();
                             window.location.reload();
                           }}
-                          className="px-4 py-2 rounded-xl bg-[#FF1A6C] text-white text-xs font-bold shadow-xs hover:bg-[#e0125c] transition-colors"
+                          className="px-4 py-2 rounded-xl bg-primary hover:bg-primaryDeep text-white text-xs font-bold shadow-xs transition-colors"
                         >
                           {isUr ? 'دوبارہ کوشش کریں' : 'Retry'}
                         </button>
@@ -426,7 +426,7 @@ export function DiscoveryShell({
                         <button
                           type="button"
                           onClick={() => handleCountrySelect('ALL')}
-                          className="px-4 py-2 rounded-xl bg-[#FF1A6C] text-white text-xs font-bold shadow-xs hover:bg-[#e0125c]"
+                          className="px-4 py-2 rounded-xl bg-primary hover:bg-primaryDeep text-white text-xs font-bold shadow-xs transition-colors"
                         >
                           View All Countries (🔥)
                         </button>
@@ -480,13 +480,13 @@ export function DiscoveryShell({
                     {DesignFixtures.userProfiles.map((creator) => (
                       <div
                         key={creator.userId}
-                        className="p-4 rounded-2xl bg-white border border-gray-200 hover:border-pink-300 shadow-xs flex flex-col justify-between space-y-3"
+                        className="p-4 rounded-2xl bg-white border border-gray-200 hover:border-primary/40 shadow-xs flex flex-col justify-between space-y-3"
                       >
                         <div className="flex items-center gap-3">
                           <img
                             src={creator.avatarUrl}
                             alt={creator.nickname}
-                            className="w-12 h-12 rounded-full object-cover ring-2 ring-[#FF1A6C]/30"
+                            className="w-12 h-12 rounded-full object-cover ring-2 ring-primary/30"
                           />
                           <div className="min-w-0 flex-1">
                             <h3 className="text-xs font-bold text-gray-900 truncate">
@@ -594,7 +594,7 @@ export function DiscoveryShell({
                   value={countryModalSearch}
                   onChange={(e) => setCountryModalSearch(e.target.value)}
                   placeholder="Search country"
-                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-gray-100 text-sm text-gray-900 placeholder-gray-400 border border-transparent focus:border-[#FF1A6C] focus:bg-white outline-none transition-all"
+                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-gray-100 text-sm text-gray-900 placeholder-gray-400 border border-transparent focus:border-primary focus:bg-white outline-none transition-all"
                 />
                 {countryModalSearch && (
                   <button
@@ -618,7 +618,7 @@ export function DiscoveryShell({
                   onClick={() => handleCountrySelect('ALL')}
                   className={`w-full flex items-center justify-between p-3 rounded-2xl transition-all ${
                     selectedCountry === 'ALL'
-                      ? 'bg-pink-50 text-[#FF1A6C] font-bold'
+                      ? 'bg-primary/10 text-primary font-bold'
                       : 'hover:bg-gray-50 text-gray-700 font-semibold'
                   }`}
                 >
@@ -629,7 +629,7 @@ export function DiscoveryShell({
                   <div
                     className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                       selectedCountry === 'ALL'
-                        ? 'border-[#FF1A6C] bg-[#FF1A6C]'
+                        ? 'border-primary bg-primary'
                         : 'border-gray-300'
                     }`}
                   >
@@ -650,7 +650,7 @@ export function DiscoveryShell({
                     onClick={() => handleCountrySelect(c.code)}
                     className={`w-full flex items-center justify-between p-3 rounded-2xl transition-all ${
                       isSelected
-                        ? 'bg-pink-50 text-[#FF1A6C] font-bold'
+                        ? 'bg-primary/10 text-primary font-bold'
                         : 'hover:bg-gray-50 text-gray-700 font-semibold'
                     }`}
                   >
@@ -661,7 +661,7 @@ export function DiscoveryShell({
                     <div
                       className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
                         isSelected
-                          ? 'border-[#FF1A6C] bg-[#FF1A6C]'
+                          ? 'border-primary bg-primary'
                           : 'border-gray-300'
                       }`}
                     >
@@ -683,7 +683,7 @@ export function DiscoveryShell({
                 <button
                   type="button"
                   onClick={() => handleCountrySelect('ALL')}
-                  className="text-[#FF1A6C] hover:text-[#e0125c] font-bold"
+                  className="text-primary hover:text-primaryDeep font-bold"
                 >
                   Clear Selection
                 </button>

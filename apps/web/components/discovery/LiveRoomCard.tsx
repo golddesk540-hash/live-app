@@ -170,7 +170,7 @@ export const LiveRoomCard: React.FC<LiveRoomCardProps> = ({
       data-testid={`live-room-card-${roomId}`}
     >
       {/* 1. PORTRAIT CARD CONTAINER (3:4 ASPECT RATIO) */}
-      <div className="relative aspect-[3/4] w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-pink-900/30 via-gray-900 to-purple-900/30 border border-gray-200/90 shadow-xs group-hover:shadow-lg group-hover:border-pink-300 transition-all duration-300 transform group-hover:-translate-y-1">
+      <div className="relative aspect-[3/4] w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-purple-950/40 via-gray-900 to-purple-900/30 border border-gray-200/90 shadow-xs group-hover:shadow-lg group-hover:border-primary/40 transition-all duration-300 transform group-hover:-translate-y-1">
         {/* Cover Image */}
         <img
           src={coverSource}

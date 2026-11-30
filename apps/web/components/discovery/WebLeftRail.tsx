@@ -183,7 +183,11 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
                   </div>
 
                   {/* Label: Shown on Desktop, hidden on Tablet */}
-                  <span className="hidden lg:inline tracking-tight text-[13.5px]">
+                  <span
+                    className={`hidden lg:inline tracking-tight text-[13.5px] ${
+                      isActive ? 'text-primary font-bold' : ''
+                    }`}
+                  >
                     {isUr ? item.label_ur : item.label_en}
                   </span>
                 </div>

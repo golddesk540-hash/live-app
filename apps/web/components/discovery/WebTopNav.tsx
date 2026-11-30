@@ -127,7 +127,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
             }
             className={`w-full ${
               isUr ? 'pr-10 pl-9' : 'pl-10 pr-9'
-            } py-2 bg-gray-100 hover:bg-gray-200/60 focus:bg-white text-sm text-gray-900 placeholder-gray-400 border border-transparent focus:border-[#FF1A6C] focus:ring-2 focus:ring-pink-100 rounded-full outline-none transition-all`}
+            } py-2 bg-gray-100 hover:bg-gray-200/60 focus:bg-white text-sm text-gray-900 placeholder-gray-400 border border-transparent focus:border-primary focus:ring-2 focus:ring-primary/10 rounded-full outline-none transition-all`}
           />
           {localSearch && (
             <button
@@ -250,7 +250,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
               } mt-2 w-64 rounded-2xl bg-white border border-gray-200 shadow-2xl p-2 z-50 text-xs space-y-1 animate-in fade-in slide-in-from-top-2 duration-150`}
             >
               {/* Profile Card Header */}
-              <div className="p-3 bg-gradient-to-br from-pink-50/50 to-purple-50/30 rounded-xl border border-pink-100/60 mb-1">
+              <div className="p-3 bg-gradient-to-br from-bgPage to-purple-50/40 rounded-xl border border-divider mb-1">
                 <div className="flex items-center gap-2.5">
                   <img
                     src={user.avatarUrl}
@@ -265,7 +265,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
                     VIP {user.vipLevel}
                   </span>
                 </div>
-                <div className="mt-2.5 pt-2 border-t border-pink-100 flex items-center justify-between text-[11px]">
+                <div className="mt-2.5 pt-2 border-t border-divider flex items-center justify-between text-[11px]">
                   <span className="text-gray-500">{isUr ? 'سکے بیلنس' : 'Coin Balance'}:</span>
                   <span className="font-extrabold text-amber-600 flex items-center gap-1">
                     <Coins className="w-3 h-3" />
@@ -349,7 +349,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
                 }
               }}
               placeholder="Search streamers, rooms, ID..."
-              className="w-full pl-10 pr-9 py-2 bg-gray-100 text-sm text-gray-900 rounded-full border border-gray-200 outline-none focus:border-[#FF1A6C]"
+              className="w-full pl-10 pr-9 py-2 bg-gray-100 text-sm text-gray-900 rounded-full border border-gray-200 outline-none focus:border-primary"
             />
             <button
               type="button"
