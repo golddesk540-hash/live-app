@@ -65,6 +65,8 @@ apps/mobile/screens_backup_*/
 # Temporary Emulator Screenshots
 *.png
 **/*.png
+!apps/web/public/assets/brand/*.png
+!apps/web/public/avatars/*.png
 
 # Android Keystore & Release Signing Secrets
 *.keystore
