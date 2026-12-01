@@ -94,7 +94,7 @@ export const InviteHistoryPanel: React.FC<InviteHistoryPanelProps> = ({
       return {
         testId: 'empty-invite-history',
         title: 'No invitation history',
-        description: 'Share your Popo Live demo invite link or invite demo contacts to see records here.',
+        description: 'Share your Kigio Live demo invite link or invite demo contacts to see records here.',
         Icon: History,
         actionLabel: 'Restore Sample History',
         onAction: onRestoreDemoHistory,
@@ -197,7 +197,7 @@ export const InviteHistoryPanel: React.FC<InviteHistoryPanelProps> = ({
               onClick={() => setStatusFilter(tab.id)}
               className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-all ${
                 active
-                  ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                   : 'bg-[#211042] text-purple-100/80 border border-purple-400/20 hover:bg-[#2B1754]'
               }`}
             >
@@ -236,7 +236,7 @@ export const InviteHistoryPanel: React.FC<InviteHistoryPanelProps> = ({
                 onClick={() => onSelectRecord(rec)}
                 className={`w-full text-left rounded-2xl p-3 border flex items-center justify-between gap-3 transition-all ${
                   isSelected
-                    ? 'bg-[#251049] border-[#FF1A6C]/65 shadow-glow-pink'
+                    ? 'bg-[#251049] border-primary/65 shadow-glow-purple'
                     : 'bg-[#110523]/95 border-purple-400/15 hover:border-purple-400/40'
                 }`}
               >

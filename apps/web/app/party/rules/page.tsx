@@ -2,7 +2,7 @@ import React from 'react';
 import PartyRulesScreen from '@/components/party/PartyRulesScreen';
 
 export const metadata = {
-  title: 'Party Rules — Popo Live Party',
+  title: 'Party Rules — Kigio Live Party',
   description: 'Party Rules, Safety Policies, and Community Guidelines (Module 5.10)',
 };
 

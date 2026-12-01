@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../models/video_call/video_call_models.dart';
 import '../../services/video_call/video_call_api_service.dart';
 import 'call_request_screen.dart';
+import '../../theme/popo_theme.dart';
 
 /// POPO LIVE — VIDEO CALL RATE CARD & PRE-FLIGHT BALANCE SHEET
 class VideoCallRateCardSheet extends StatefulWidget {
@@ -57,8 +58,10 @@ class _VideoCallRateCardSheetState extends State<VideoCallRateCardSheet> {
     });
 
     try {
-      final rates = await VideoCallApiService.instance.fetchRates(hostUserId: widget.hostUserId);
-      final balance = await VideoCallApiService.instance.fetchWalletCoinBalance();
+      final rates = await VideoCallApiService.instance
+          .fetchRates(hostUserId: widget.hostUserId);
+      final balance =
+          await VideoCallApiService.instance.fetchWalletCoinBalance();
 
       if (mounted) {
         setState(() {
@@ -88,7 +91,7 @@ class _VideoCallRateCardSheetState extends State<VideoCallRateCardSheet> {
             'Insufficient coins! You need at least $coinsRequired coins for 1 minute (Available: $_walletBalance).',
             style: const TextStyle(fontWeight: FontWeight.bold),
           ),
-          backgroundColor: const Color(0xFFFF1A6C),
+          backgroundColor: PopoTheme.primary,
         ),
       );
       return;
@@ -139,7 +142,8 @@ class _VideoCallRateCardSheetState extends State<VideoCallRateCardSheet> {
             radius: 36,
             backgroundImage: widget.hostAvatarUrl.startsWith('http')
                 ? NetworkImage(widget.hostAvatarUrl)
-                : const AssetImage('assets/images/default_avatar.png') as ImageProvider,
+                : const AssetImage('assets/images/default_avatar.png')
+                    as ImageProvider,
           ),
           const SizedBox(height: 10),
           Text(
@@ -160,14 +164,33 @@ class _VideoCallRateCardSheetState extends State<VideoCallRateCardSheet> {
           if (_isLoading)
             const Padding(
               padding: EdgeInsets.all(24.0),
-              child: CircularProgressIndicator(color: Color(0xFFFF1A6C)),
+              child: CircularProgressIndicator(color: PopoTheme.primary),
             )
           else if (_errorMessage != null)
             Padding(
               padding: const EdgeInsets.all(16.0),
-              child: Text(
-                _errorMessage!,
-                style: const TextStyle(color: Color(0xFFFF4D8D), fontSize: 13),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    _errorMessage!,
+                    textAlign: TextAlign.center,
+                    style:
+                        const TextStyle(color: Color(0xFF9B4DFF), fontSize: 13),
+                  ),
+                  const SizedBox(height: 10),
+                  TextButton.icon(
+                    onPressed: _loadData,
+                    icon: const Icon(Icons.refresh_rounded,
+                        color: PopoTheme.primary, size: 16),
+                    label: const Text(
+                      'Retry',
+                      style: TextStyle(
+                          color: PopoTheme.primary,
+                          fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ],
               ),
             )
           else ...[
@@ -190,7 +213,8 @@ class _VideoCallRateCardSheetState extends State<VideoCallRateCardSheet> {
                       ),
                       Row(
                         children: [
-                          const Icon(Icons.monetization_on, color: Colors.amber, size: 18),
+                          const Icon(Icons.monetization_on,
+                              color: Colors.amber, size: 18),
                           const SizedBox(width: 4),
                           Text(
                             '$coinsRequired coins / min',
@@ -215,15 +239,21 @@ class _VideoCallRateCardSheetState extends State<VideoCallRateCardSheet> {
                       Row(
                         children: [
                           Icon(
-                            hasEnoughCoins ? Icons.check_circle : Icons.warning_rounded,
-                            color: hasEnoughCoins ? Colors.greenAccent : const Color(0xFFFF4D8D),
+                            hasEnoughCoins
+                                ? Icons.check_circle
+                                : Icons.warning_rounded,
+                            color: hasEnoughCoins
+                                ? Colors.greenAccent
+                                : const Color(0xFF9B4DFF),
                             size: 16,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             '$_walletBalance coins',
                             style: TextStyle(
-                              color: hasEnoughCoins ? Colors.white : const Color(0xFFFF4D8D),
+                              color: hasEnoughCoins
+                                  ? Colors.white
+                                  : const Color(0xFF9B4DFF),
                               fontWeight: FontWeight.bold,
                               fontSize: 15,
                             ),
@@ -252,8 +282,10 @@ class _VideoCallRateCardSheetState extends State<VideoCallRateCardSheet> {
               child: ElevatedButton(
                 onPressed: _onStartCall,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: hasEnoughCoins ? const Color(0xFFFF1A6C) : Colors.white12,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
+                  backgroundColor:
+                      hasEnoughCoins ? PopoTheme.primary : Colors.white12,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(25)),
                   elevation: hasEnoughCoins ? 4 : 0,
                 ),
                 child: Row(
@@ -262,7 +294,9 @@ class _VideoCallRateCardSheetState extends State<VideoCallRateCardSheet> {
                     const Icon(Icons.videocam_rounded, color: Colors.white),
                     const SizedBox(width: 8),
                     Text(
-                      hasEnoughCoins ? 'Call Now ($coinsRequired coins/min)' : 'Insufficient Coins (Need $coinsRequired)',
+                      hasEnoughCoins
+                          ? 'Call Now ($coinsRequired coins/min)'
+                          : 'Insufficient Coins (Need $coinsRequired)',
                       style: TextStyle(
                         color: hasEnoughCoins ? Colors.white : Colors.white54,
                         fontSize: 15,

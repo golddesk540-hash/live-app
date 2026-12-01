@@ -115,7 +115,7 @@ export const STATUS_METADATA_MAP: Record<EarningIdentityStatus, StatusDisplayMet
  * so reviewers can test front/back preview states without external storage.
  */
 export function buildSampleDocumentPreview(side: 'Front' | 'Back', docType: string): UploadedIdentityFile {
-  const accent = side === 'Front' ? '#FF1A6C' : '#A855F7';
+  const accent = side === 'Front' ? '#7B2BFF' : '#A855F7';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380">
     <defs>
       <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -126,10 +126,10 @@ export function buildSampleDocumentPreview(side: 'Front' | 'Back', docType: stri
     <rect width="640" height="380" rx="28" fill="url(#bg)" stroke="${accent}" stroke-width="4"/>
     <rect x="36" y="34" width="120" height="28" rx="14" fill="${accent}" fill-opacity="0.22"/>
     <text x="96" y="53" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="13" font-weight="bold" text-anchor="middle">${side.toUpperCase()} PREVIEW</text>
-    <text x="596" y="53" fill="#C4B5FD" font-family="Arial,sans-serif" font-size="13" text-anchor="end">POPO LIVE DEMO DOC</text>
+    <text x="596" y="53" fill="#C4B5FD" font-family="Arial,sans-serif" font-size="13" text-anchor="end">KIGIO LIVE DEMO DOC</text>
     <rect x="36" y="92" width="132" height="164" rx="16" fill="#2A1250" stroke="#7E22CE" stroke-opacity="0.5"/>
-    <circle cx="102" cy="152" r="30" fill="#FF4D8D" fill-opacity="0.35"/>
-    <rect x="66" y="196" width="72" height="36" rx="18" fill="#FF4D8D" fill-opacity="0.25"/>
+    <circle cx="102" cy="152" r="30" fill="#9B4DFF" fill-opacity="0.35"/>
+    <rect x="66" y="196" width="72" height="36" rx="18" fill="#9B4DFF" fill-opacity="0.25"/>
     <text x="196" y="118" fill="#E9D5FF" font-family="Arial,sans-serif" font-size="18" font-weight="bold">${docType}</text>
     <rect x="196" y="140" width="280" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.22"/>
     <rect x="196" y="172" width="220" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.14"/>

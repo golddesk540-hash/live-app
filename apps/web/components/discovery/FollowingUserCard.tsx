@@ -94,7 +94,7 @@ export default function FollowingUserCard({
         className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1 cursor-pointer"
       >
         {/* Circular Avatar with subtle pink ring matching 03_08_following.png */}
-        <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full shrink-0 ring-2 ring-pink-500/80 p-[2px] bg-gradient-to-tr from-pink-500 via-rose-500 to-purple-600 shadow-md shadow-pink-500/20">
+        <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full shrink-0 ring-2 ring-primary/80 p-[2px] bg-gradient-to-tr from-[#9B4DFF] via-rose-500 to-purple-600 shadow-md shadow-pink-500/20">
           <img
             src={user.avatarUrl || '/avatars/default.png'}
             alt={user.nickname}
@@ -108,7 +108,7 @@ export default function FollowingUserCard({
 
         {/* User Nickname & Watching Count */}
         <div className="min-w-0 space-y-1">
-          <h3 className="text-base sm:text-lg font-bold text-white tracking-tight truncate hover:text-pink-300 transition-colors">
+          <h3 className="text-base sm:text-lg font-bold text-white tracking-tight truncate hover:text-purple-300 transition-colors">
             {user.nickname}
           </h3>
 
@@ -159,7 +159,7 @@ export default function FollowingUserCard({
 
       {/* Feedback Toast */}
       {toastMsg && (
-        <div className="absolute -top-3 right-4 z-20 px-3 py-1 rounded-full bg-black/90 border border-pink-500/40 text-[11px] text-pink-300 font-bold shadow-lg animate-fadeIn pointer-events-none">
+        <div className="absolute -top-3 right-4 z-20 px-3 py-1 rounded-full bg-black/90 border border-primary/40 text-[11px] text-purple-300 font-bold shadow-lg animate-fadeIn pointer-events-none">
           {toastMsg}
         </div>
       )}

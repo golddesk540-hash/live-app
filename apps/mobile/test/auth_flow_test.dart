@@ -20,12 +20,73 @@ import 'package:popo_live/widgets/popo_primary_button.dart';
 
 /// Transparent 1x1 PNG bytes for network image mock in tests
 final Uint8List _kTransparentImageBytes = Uint8List.fromList(<int>[
-  0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49,
-  0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06,
-  0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4, 0x89, 0x00, 0x00, 0x00, 0x0A, 0x49, 0x44,
-  0x41, 0x54, 0x78, 0x9C, 0x63, 0x00, 0x01, 0x00, 0x00, 0x05, 0x00, 0x01, 0x0D,
-  0x0A, 0x2D, 0xB4, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42,
-  0x60, 0x82
+  0x89,
+  0x50,
+  0x4E,
+  0x47,
+  0x0D,
+  0x0A,
+  0x1A,
+  0x0A,
+  0x00,
+  0x00,
+  0x00,
+  0x0D,
+  0x49,
+  0x48,
+  0x44,
+  0x52,
+  0x00,
+  0x00,
+  0x00,
+  0x01,
+  0x00,
+  0x00,
+  0x00,
+  0x01,
+  0x08,
+  0x06,
+  0x00,
+  0x00,
+  0x00,
+  0x1F,
+  0x15,
+  0xC4,
+  0x89,
+  0x00,
+  0x00,
+  0x00,
+  0x0A,
+  0x49,
+  0x44,
+  0x41,
+  0x54,
+  0x78,
+  0x9C,
+  0x63,
+  0x00,
+  0x01,
+  0x00,
+  0x00,
+  0x05,
+  0x00,
+  0x01,
+  0x0D,
+  0x0A,
+  0x2D,
+  0xB4,
+  0x00,
+  0x00,
+  0x00,
+  0x00,
+  0x49,
+  0x45,
+  0x4E,
+  0x44,
+  0xAE,
+  0x42,
+  0x60,
+  0x82
 ]);
 
 class _TestHttpOverrides extends HttpOverrides {
@@ -131,8 +192,8 @@ void main() {
         ),
       );
 
-      // Verify Popo Live logo and splash branding
-      expect(find.text('PL'), findsOneWidget);
+      // Verify Kigio Live logo and splash branding
+      expect(find.byType(Image), findsOneWidget);
       expect(find.text(PopoStrings.appName), findsOneWidget);
 
       // Advance through splash delay (800ms) and route transition
@@ -186,7 +247,8 @@ void main() {
       expect(find.text(PopoStrings.get('login_title')), findsOneWidget);
     });
 
-    testWidgets('3. Login screen supports validation, fixture login, and landing on Explore',
+    testWidgets(
+        '3. Login screen supports validation, fixture login, and landing on Explore',
         (WidgetTester tester) async {
       setMobileScreenSize(tester);
 
@@ -206,7 +268,8 @@ void main() {
       // Validation test: Empty inputs
       await tester.tap(find.text(PopoStrings.get('login_btn')));
       await tester.pump();
-      expect(find.text(PopoStrings.get('err_empty_identifier')), findsOneWidget);
+      expect(
+          find.text(PopoStrings.get('err_empty_identifier')), findsOneWidget);
 
       // Tap Quick Login with Fixture User (Amina Noor)
       await tester.tap(find.text(PopoStrings.get('login_fixture_user')));
@@ -222,25 +285,48 @@ void main() {
 
       // Verify lands on AppShell with Explore tab (index 1) active
       expect(find.byType(AppShell), findsOneWidget);
-      final indexedStack = tester.widget<IndexedStack>(find.byType(IndexedStack).first);
+      final indexedStack =
+          tester.widget<IndexedStack>(find.byType(IndexedStack).first);
       expect(indexedStack.index, 1); // Explore tab active
 
       // Verify 5-tab bottom navigation is active and all 5 destinations accessible
       expect(find.byType(PopoBottomNavigation), findsOneWidget);
-      expect(find.descendant(of: find.byType(PopoBottomNavigation), matching: find.text(PopoStrings.tabLive)), findsOneWidget);
-      expect(find.descendant(of: find.byType(PopoBottomNavigation), matching: find.text(PopoStrings.tabParty)), findsOneWidget);
-      expect(find.descendant(of: find.byType(PopoBottomNavigation), matching: find.text(PopoStrings.tabSquare)), findsOneWidget);
-      expect(find.descendant(of: find.byType(PopoBottomNavigation), matching: find.text(PopoStrings.tabMessage)), findsOneWidget);
-      expect(find.descendant(of: find.byType(PopoBottomNavigation), matching: find.text(PopoStrings.tabMe)), findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(PopoBottomNavigation),
+              matching: find.text(PopoStrings.tabLive)),
+          findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(PopoBottomNavigation),
+              matching: find.text(PopoStrings.tabParty)),
+          findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(PopoBottomNavigation),
+              matching: find.text(PopoStrings.tabSquare)),
+          findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(PopoBottomNavigation),
+              matching: find.text(PopoStrings.tabMessage)),
+          findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(PopoBottomNavigation),
+              matching: find.text(PopoStrings.tabMe)),
+          findsOneWidget);
 
       // Switch to Me tab (index 4)
       await tester.tap(find.text(PopoStrings.tabMe));
       await tester.pump();
-      final updatedStack = tester.widget<IndexedStack>(find.byType(IndexedStack).first);
+      final updatedStack =
+          tester.widget<IndexedStack>(find.byType(IndexedStack).first);
       expect(updatedStack.index, 4);
     });
 
-    testWidgets('4. Registration flow validates fields and navigates to Phone OTP',
+    testWidgets(
+        '4. Registration flow validates fields and navigates to Phone OTP',
         (WidgetTester tester) async {
       setMobileScreenSize(tester);
 
@@ -256,8 +342,8 @@ void main() {
       expect(find.text(PopoStrings.get('register_title')), findsWidgets);
 
       // Validation test: Empty email/phone submission
-      final registerButtonFinder =
-          find.widgetWithText(PopoPrimaryButton, PopoStrings.get('register_btn'));
+      final registerButtonFinder = find.widgetWithText(
+          PopoPrimaryButton, PopoStrings.get('register_btn'));
       expect(registerButtonFinder, findsOneWidget);
       await tester.tap(registerButtonFinder);
       await tester.pump();
@@ -265,7 +351,8 @@ void main() {
 
       // Fill valid registration fields
       final textFields = find.byType(TextField);
-      expect(textFields, findsNWidgets(4)); // Nickname, Email, Password, Confirm Password
+      expect(textFields,
+          findsNWidgets(4)); // Nickname, Email, Password, Confirm Password
 
       await tester.enterText(textFields.at(0), 'Amina Noor');
       await tester.enterText(textFields.at(1), 'amina.noor@popolive.com');
@@ -284,7 +371,8 @@ void main() {
       expect(find.text(PopoStrings.get('phone_otp_title')), findsOneWidget);
     });
 
-    testWidgets('5. Phone OTP sends fixture code, validates wrong code, and accepts 123456',
+    testWidgets(
+        '5. Phone OTP sends fixture code, validates wrong code, and accepts 123456',
         (WidgetTester tester) async {
       setMobileScreenSize(tester);
 
@@ -306,8 +394,8 @@ void main() {
 
       // Code sent: Verify OTP input and fixture hint are shown
       expect(find.text(PopoStrings.get('fixture_otp_hint')), findsOneWidget);
-      final verifyButtonFinder =
-          find.widgetWithText(PopoPrimaryButton, PopoStrings.get('verify_and_login'));
+      final verifyButtonFinder = find.widgetWithText(
+          PopoPrimaryButton, PopoStrings.get('verify_and_login'));
       expect(verifyButtonFinder, findsOneWidget);
 
       // Validation test: Enter wrong OTP
@@ -330,10 +418,12 @@ void main() {
 
       // Should transition to CompleteProfileScreen
       expect(find.byType(CompleteProfileScreen), findsOneWidget);
-      expect(find.text(PopoStrings.get('complete_profile_title')), findsOneWidget);
+      expect(
+          find.text(PopoStrings.get('complete_profile_title')), findsOneWidget);
     });
 
-    testWidgets('6. Complete Profile validates data, completes profile, and lands on Explore',
+    testWidgets(
+        '6. Complete Profile validates data, completes profile, and lands on Explore',
         (WidgetTester tester) async {
       setMobileScreenSize(tester);
 
@@ -348,15 +438,16 @@ void main() {
       );
 
       // Verify Complete Profile screen elements
-      expect(find.text(PopoStrings.get('complete_profile_title')), findsOneWidget);
+      expect(
+          find.text(PopoStrings.get('complete_profile_title')), findsOneWidget);
 
       // First TextField is Nickname
       final nicknameField = find.byType(TextField).first;
       await tester.enterText(nicknameField, 'A'); // Short nickname (< 3 chars)
       await tester.pump();
 
-      final saveButtonFinder =
-          find.widgetWithText(PopoPrimaryButton, PopoStrings.get('save_and_continue'));
+      final saveButtonFinder = find.widgetWithText(
+          PopoPrimaryButton, PopoStrings.get('save_and_continue'));
       expect(saveButtonFinder, findsOneWidget);
       await tester.tap(saveButtonFinder);
       await tester.pump();
@@ -382,11 +473,31 @@ void main() {
 
       // All 5 bottom navigation destinations available
       expect(find.byType(PopoBottomNavigation), findsOneWidget);
-      expect(find.descendant(of: find.byType(PopoBottomNavigation), matching: find.text(PopoStrings.tabLive)), findsOneWidget);
-      expect(find.descendant(of: find.byType(PopoBottomNavigation), matching: find.text(PopoStrings.tabParty)), findsOneWidget);
-      expect(find.descendant(of: find.byType(PopoBottomNavigation), matching: find.text(PopoStrings.tabSquare)), findsOneWidget);
-      expect(find.descendant(of: find.byType(PopoBottomNavigation), matching: find.text(PopoStrings.tabMessage)), findsOneWidget);
-      expect(find.descendant(of: find.byType(PopoBottomNavigation), matching: find.text(PopoStrings.tabMe)), findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(PopoBottomNavigation),
+              matching: find.text(PopoStrings.tabLive)),
+          findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(PopoBottomNavigation),
+              matching: find.text(PopoStrings.tabParty)),
+          findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(PopoBottomNavigation),
+              matching: find.text(PopoStrings.tabSquare)),
+          findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(PopoBottomNavigation),
+              matching: find.text(PopoStrings.tabMessage)),
+          findsOneWidget);
+      expect(
+          find.descendant(
+              of: find.byType(PopoBottomNavigation),
+              matching: find.text(PopoStrings.tabMe)),
+          findsOneWidget);
     });
   });
 }

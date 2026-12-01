@@ -58,7 +58,7 @@ export default function ContactUsPage() {
         <section className="pt-10 sm:pt-16 pb-12 bg-gradient-to-b from-purple-50/40 via-white to-white text-center">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <span className="text-[11px] font-bold text-[#5653FE] uppercase tracking-wider bg-purple-50 px-3 py-1 rounded-full border border-purple-100">
-              {isUr ? 'پوپو لائیو کسٹمر و کاروباری رابطہ' : 'Official Poppo Live Contact Desk'}
+              {isUr ? 'کیگیو لائیو کسٹمر و کاروباری رابطہ' : 'Official Kigio Live Contact Desk'}
             </span>
             <h1 className="text-2xl sm:text-4xl md:text-[44px] font-extrabold text-gray-950 mt-3 tracking-tight uppercase">
               {isUr ? 'ہم سے رابطہ کریں' : 'GET IN TOUCH WITH US'}
@@ -91,12 +91,12 @@ export default function ContactUsPage() {
           <div className="relative w-full aspect-[21/9] sm:aspect-[24/9] rounded-3xl overflow-hidden shadow-2xl border border-gray-150">
             <img
               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&auto=format&fit=crop&q=80"
-              alt="Poppo Live Global Support Network"
+              alt="Kigio Live Global Support Network"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
               <span className="text-xs font-bold uppercase tracking-wider text-purple-300">
-                Poppo Live Global Operations
+                Kigio Live Global Operations
               </span>
               <h2 className="text-2xl sm:text-4xl font-black mt-1">
                 {isUr ? '24/7 کسٹمر سپورٹ اور ایجنسی کوآپریشن نیٹ ورک' : 'Global Creator Operations & Support Network'}
@@ -121,8 +121,8 @@ export default function ContactUsPage() {
                   </h2>
                   <p className="text-base text-gray-600 leading-relaxed">
                     {isUr
-                      ? 'پوپو لائیو ایپ میں فوری کسٹمر سروس ٹکٹ جمع کرائیں اور ہماری تصدیق شدہ سپورٹ ٹیم سے چند منٹوں میں جواب حاصل کریں۔'
-                      : 'For immediate assistance regarding live stream verification, coin top-ups, or security issues, submit a ticket directly within the Poppo Live mobile app.'}
+                      ? 'کیگیو لائیو ایپ میں فوری کسٹمر سروس ٹکٹ جمع کرائیں اور ہماری تصدیق شدہ سپورٹ ٹیم سے چند منٹوں میں جواب حاصل کریں۔'
+                      : 'For immediate assistance regarding live stream verification, coin top-ups, or security issues, submit a ticket directly within the Kigio Live mobile app.'}
                   </p>
 
                   <div className="space-y-4 pt-2">
@@ -132,7 +132,7 @@ export default function ContactUsPage() {
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-gray-900">
-                          {isUr ? 'پوپو لائیو ایپ میں "Me" ٹیب کھولیں' : 'Open the Poppo App and go to "Me"'}
+                          {isUr ? 'کیگیو لائیو ایپ میں "Me" ٹیب کھولیں' : 'Open the Kigio App and go to "Me"'}
                         </h4>
                         <p className="text-xs text-gray-500">
                           {isUr ? 'اپنے اکاؤنٹ کے مرکزی ڈیش بورڈ پر جائیں۔' : 'Access your personal user center in the bottom navigation.'}
@@ -250,10 +250,10 @@ export default function ContactUsPage() {
                 <div className="p-4 rounded-2xl bg-gray-50 border border-gray-150 flex items-center justify-between">
                   <div>
                     <div className="text-[10px] text-gray-400 font-bold uppercase">Official Email</div>
-                    <div className="text-sm font-bold text-[#5653FE]">business@poppolive.com</div>
+                    <div className="text-sm font-bold text-[#5653FE]">business@kigolive.com</div>
                   </div>
                   <a
-                    href="mailto:business@poppolive.com"
+                    href="mailto:business@kigolive.com"
                     className="px-4 py-1.5 rounded-full bg-[#5653FE] text-white text-xs font-bold hover:bg-[#433ffd]"
                   >
                     Send Email
@@ -277,10 +277,10 @@ export default function ContactUsPage() {
                 <div className="p-4 rounded-2xl bg-gray-50 border border-gray-150 flex items-center justify-between">
                   <div>
                     <div className="text-[10px] text-gray-400 font-bold uppercase">Official Email</div>
-                    <div className="text-sm font-bold text-gray-900">support@poppolive.com</div>
+                    <div className="text-sm font-bold text-gray-900">support@kigolive.com</div>
                   </div>
                   <a
-                    href="mailto:support@poppolive.com"
+                    href="mailto:support@kigolive.com"
                     className="px-4 py-1.5 rounded-full bg-gray-900 text-white text-xs font-bold hover:bg-gray-800"
                   >
                     Send Email
@@ -342,7 +342,7 @@ export default function ContactUsPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">
-                        {isUr ? 'پوپو لائیو یوزر آئی ڈی' : 'Poppo Live User ID'}
+                        {isUr ? 'کیگیو لائیو یوزر آئی ڈی' : 'Kigio Live User ID'}
                       </label>
                       <input
                         type="text"

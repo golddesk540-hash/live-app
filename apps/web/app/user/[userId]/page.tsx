@@ -215,8 +215,8 @@ function PublicProfileContent() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${profile?.nickname} on Popo Live`,
-          text: `Check out ${profile?.nickname}'s live streams and rooms on Popo Live!`,
+          title: `${profile?.nickname} on Kigio Live`,
+          text: `Check out ${profile?.nickname}'s live streams and rooms on Kigio Live!`,
           url: shareUrl,
         });
         return;
@@ -254,7 +254,7 @@ function PublicProfileContent() {
 
       setIsReportModalOpen(false);
       setReportDescription('');
-      showToast(isUr ? 'رپورٹ موصول ہوگئی ہے۔ شکریہ!' : 'Report submitted. Thank you for keeping Popo Live safe.');
+      showToast(isUr ? 'رپورٹ موصول ہوگئی ہے۔ شکریہ!' : 'Report submitted. Thank you for keeping Kigio Live safe.');
     } catch (err) {
       showToast('Network error submitting report.');
     } finally {
@@ -296,7 +296,7 @@ function PublicProfileContent() {
     return (
       <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF2E74]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#9B4DFF]" />
           <p className="text-xs text-white/60">{isUr ? 'پروفائل لوڈ ہو رہی ہے...' : 'Loading profile...'}</p>
         </div>
       </div>
@@ -307,14 +307,14 @@ function PublicProfileContent() {
     return (
       <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white p-4">
         <div className="max-w-xs text-center space-y-4 p-6 rounded-3xl bg-white/[0.03] border border-white/10">
-          <AlertCircle className="w-10 h-10 text-[#FF2E74] mx-auto" />
+          <AlertCircle className="w-10 h-10 text-[#9B4DFF] mx-auto" />
           <h2 className="text-base font-bold text-white">{error || 'User Not Found'}</h2>
           <p className="text-xs text-white/60">
             {isUr ? 'صارف موجود نہیں ہے یا اکاؤنٹ غیر فعال ہے۔' : 'The requested profile does not exist or has been suspended.'}
           </p>
           <Link
             href="/"
-            className="inline-block px-5 py-2.5 rounded-full bg-[#FF2E74] text-white text-xs font-bold shadow-md shadow-[#FF2E74]/30"
+            className="inline-block px-5 py-2.5 rounded-full bg-[#9B4DFF] text-white text-xs font-bold shadow-md shadow-[#9B4DFF]/30"
           >
             {isUr ? 'ہوم پیج پر جائیں' : 'Back to Home'}
           </Link>
@@ -324,7 +324,7 @@ function PublicProfileContent() {
   }
 
   const genderSymbol = profile.gender === 'female' ? '♀' : profile.gender === 'male' ? '♂' : '⚧';
-  const genderColor = profile.gender === 'female' ? 'text-[#FF2E74]' : profile.gender === 'male' ? 'text-cyan-400' : 'text-purple-400';
+  const genderColor = profile.gender === 'female' ? 'text-[#9B4DFF]' : profile.gender === 'male' ? 'text-cyan-400' : 'text-purple-400';
 
   return (
     <main className="min-h-screen bg-[#070514] text-white flex justify-center py-0 sm:py-8 px-0 sm:px-4">
@@ -333,7 +333,7 @@ function PublicProfileContent() {
 
         {/* Toast Notification */}
         {toastMessage && (
-          <div className="absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#FF2E74] text-white text-xs font-bold shadow-lg shadow-[#FF2E74]/40 flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
+          <div className="absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#9B4DFF] text-white text-xs font-bold shadow-lg shadow-[#9B4DFF]/40 flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
             <Check className="w-3.5 h-3.5" />
             <span>{toastMessage}</span>
           </div>
@@ -369,7 +369,7 @@ function PublicProfileContent() {
                   onClick={handleShareProfile}
                   className="w-full px-3 py-2 text-left text-xs font-medium text-white/90 hover:text-white hover:bg-white/10 rounded-xl flex items-center gap-2 transition-colors"
                 >
-                  <Share2 className="w-3.5 h-3.5 text-[#FF2E74]" />
+                  <Share2 className="w-3.5 h-3.5 text-[#9B4DFF]" />
                   <span>{isUr ? 'پروفائل شیئر کریں' : 'Share Profile'}</span>
                 </button>
 
@@ -437,9 +437,9 @@ function PublicProfileContent() {
                 className={`text-2xl font-extrabold tracking-wide drop-shadow-md ${
                   profile.storeEquipment?.nameDecoration
                     ? profile.storeEquipment.nameDecoration.visualStyle?.nameClass ||
-                      'bg-gradient-to-r from-pink-300 via-amber-200 to-fuchsia-300 bg-clip-text text-transparent'
+                      'bg-gradient-to-r -purple- via-amber-200 to-fuchsia-300 bg-clip-text text-transparent'
                     : profile.vip?.hasActiveVip && profile.vip.activeBenefitKeys?.includes('vip_name_decoration')
-                    ? 'bg-gradient-to-r from-amber-200 via-yellow-300 to-pink-300 bg-clip-text text-transparent'
+                    ? 'bg-gradient-to-r from-amber-200 via-yellow-300 -purple- bg-clip-text text-transparent'
                     : 'text-white'
                 }`}
               >
@@ -448,7 +448,7 @@ function PublicProfileContent() {
               {profile.storeEquipment?.specialBadge && (
                 <span
                   data-testid="public-profile-store-badge"
-                  className="px-2 py-0.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-pink-500 text-white text-[10px] font-black shadow-md"
+                  className="px-2 py-0.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-[#6A1BFF] text-white text-[10px] font-black shadow-md"
                 >
                   {profile.storeEquipment.specialBadge.visualStyle?.badgeLabel || profile.storeEquipment.specialBadge.name}
                 </span>
@@ -469,7 +469,7 @@ function PublicProfileContent() {
             {/* Level Badge + User ID + Copy Icon (matches reference 02_06) */}
             <div className="flex items-center gap-2">
               {/* Pink Star / Crown badge */}
-              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#FF2E74] to-[#C026D3] flex items-center justify-center text-white text-[11px] shadow-sm">
+              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-[#9B4DFF] to-[#C026D3] flex items-center justify-center text-white text-[11px] shadow-sm">
                 ★
               </div>
 
@@ -538,7 +538,7 @@ function PublicProfileContent() {
             {profile.isSelf ? (
               <Link
                 href="/profile/edit"
-                className="flex-1 py-3 rounded-2xl bg-[#FF2E74] hover:bg-[#E02664] text-white text-xs font-bold text-center shadow-lg shadow-[#FF2E74]/30 transition-all"
+                className="flex-1 py-3 rounded-2xl bg-[#9B4DFF] hover:bg-[#E02664] text-white text-xs font-bold text-center shadow-lg shadow-[#9B4DFF]/30 transition-all"
               >
                 {isUr ? 'پروفائل میں ترمیم کریں' : 'Edit Profile'}
               </Link>
@@ -550,7 +550,7 @@ function PublicProfileContent() {
                 className={`flex-1 py-3 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-md active:scale-[0.99] disabled:opacity-50 ${
                   isFollowing
                     ? 'bg-white/10 hover:bg-white/15 text-white/90 border border-white/15'
-                    : 'bg-gradient-to-r from-[#FF2E74] to-[#D92662] hover:brightness-110 text-white shadow-lg shadow-[#FF2E74]/30'
+                    : 'bg-gradient-to-r from-[#9B4DFF] to-[#D92662] hover:brightness-110 text-white shadow-lg shadow-[#9B4DFF]/30'
                 }`}
               >
                 {followLoading ? (
@@ -610,7 +610,7 @@ function PublicProfileContent() {
               >
                 <span>{tab.label}</span>
                 {activeTab === tab.id && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-[#FF2E74] shadow-[0_0_8px_#FF2E74]" />
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-full bg-[#9B4DFF] shadow-[0_0_8px_#9B4DFF]" />
                 )}
               </button>
             ))}
@@ -632,7 +632,7 @@ function PublicProfileContent() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
-                  <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#FF2E74] text-white text-[10px] font-bold flex items-center gap-1 shadow-md">
+                  <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#9B4DFF] text-white text-[10px] font-bold flex items-center gap-1 shadow-md">
                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
                     <span>Live</span>
                   </div>
@@ -651,7 +651,7 @@ function PublicProfileContent() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30" />
-                  <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#FF2E74] text-white text-[10px] font-bold flex items-center gap-1 shadow-md">
+                  <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#9B4DFF] text-white text-[10px] font-bold flex items-center gap-1 shadow-md">
                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
                     <span>Live</span>
                   </div>
@@ -667,7 +667,7 @@ function PublicProfileContent() {
           {/* TAB 2: VIDEOS / POSTS */}
           {activeTab === 'videos' && (
             <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/5 text-center space-y-2">
-              <Video className="w-8 h-8 text-[#FF2E74] mx-auto opacity-70" />
+              <Video className="w-8 h-8 text-[#9B4DFF] mx-auto opacity-70" />
               <p className="text-xs font-bold text-white/80">{isUr ? 'کوئی ویڈیو ریکارڈنگ دستیاب نہیں' : 'No Recorded Broadcasts'}</p>
               <p className="text-[11px] text-white/50">
                 {isUr ? 'جب یہ میزبان لائیو نشریات مکمل کریں گے، وہ یہاں دکھائی دیں گی۔' : 'Recorded stream highlights will appear here after live broadcasts.'}
@@ -678,7 +678,7 @@ function PublicProfileContent() {
           {/* TAB 3: PHOTOS */}
           {activeTab === 'photos' && (
             <div className="p-6 rounded-2xl bg-white/[0.03] border border-white/5 text-center space-y-2">
-              <ImageIcon className="w-8 h-8 text-[#FF2E74] mx-auto opacity-70" />
+              <ImageIcon className="w-8 h-8 text-[#9B4DFF] mx-auto opacity-70" />
               <p className="text-xs font-bold text-white/80">{isUr ? 'کوئی تصویر پوسٹ نہیں کی گئی' : 'No Photos Shared'}</p>
               <p className="text-[11px] text-white/50">
                 {isUr ? 'سٹریمر نے ابھی تک کوئی فوٹو البم شیئر نہیں کیا۔' : 'Streamer has not uploaded photo albums yet.'}
@@ -746,7 +746,7 @@ function PublicProfileContent() {
                   {(
                     [
                       { key: 'wealth', label: isUr ? 'دولت' : 'Wealth', badge: 'text-amber-300', bar: 'from-amber-400 to-yellow-500', data: profile.recognition.wealth },
-                      { key: 'shining', label: isUr ? 'شائننگ' : 'Shining', badge: 'text-pink-300', bar: 'from-[#FF2E74] to-[#EC4899]', data: profile.recognition.shining },
+                      { key: 'shining', label: isUr ? 'شائننگ' : 'Shining', badge: 'text-purple-300', bar: 'from-[#9B4DFF] to-[#EC4899]', data: profile.recognition.shining },
                       { key: 'honor', label: isUr ? 'اعزاز' : 'Honor', badge: 'text-emerald-300', bar: 'from-emerald-400 to-cyan-400', data: profile.recognition.honor },
                     ] as const
                   ).map((c) => (
@@ -767,11 +767,11 @@ function PublicProfileContent() {
 
               {/* Privacy Notice Card */}
               <div className="p-3 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-2 text-[11px] text-white/40">
-                <Lock className="w-3.5 h-3.5 shrink-0 text-[#FF2E74]" />
+                <Lock className="w-3.5 h-3.5 shrink-0 text-[#9B4DFF]" />
                 <span>
                   {isUr
                     ? 'صارف کی ذاتی تاریخ پیدائش، ای میل اور فون نمبر رازداری کے قواعد کے تحت محفوظ ہیں۔'
-                    : 'Private birthday, email and phone numbers are strictly protected under Popo Live Privacy Policies.'}
+                    : 'Private birthday, email and phone numbers are strictly protected under Kigio Live Privacy Policies.'}
                 </span>
               </div>
             </div>
@@ -784,7 +784,7 @@ function PublicProfileContent() {
             href={`/user/${profile.poppoId}/followers`}
             className="flex items-center gap-1 text-white/70 hover:text-white transition-colors"
           >
-            <Users className="w-3.5 h-3.5 text-[#FF2E74]" />
+            <Users className="w-3.5 h-3.5 text-[#9B4DFF]" />
             <span>{isUr ? 'فالوورز کی فہرست دیکھیں' : 'View Followers'}</span>
           </Link>
 
@@ -803,7 +803,7 @@ function PublicProfileContent() {
       {isMessageModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
           <div className="relative w-full max-w-sm rounded-3xl bg-[#181135] border border-white/15 p-6 shadow-2xl text-center">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#FF2E74] to-[#A855F7] mx-auto mb-3 flex items-center justify-center text-white shadow-lg shadow-[#FF2E74]/40">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#9B4DFF] to-[#A855F7] mx-auto mb-3 flex items-center justify-center text-white shadow-lg shadow-[#9B4DFF]/40">
               <MessageCircle className="w-6 h-6" />
             </div>
             <h3 className="text-base font-bold text-white mb-1">
@@ -817,7 +817,7 @@ function PublicProfileContent() {
             <button
               type="button"
               onClick={() => setIsMessageModalOpen(false)}
-              className="w-full py-2.5 rounded-xl bg-[#FF2E74] text-white text-xs font-bold shadow-md shadow-[#FF2E74]/30"
+              className="w-full py-2.5 rounded-xl bg-[#9B4DFF] text-white text-xs font-bold shadow-md shadow-[#9B4DFF]/30"
             >
               {isUr ? 'سمجھ گیا' : 'Got It'}
             </button>
@@ -851,7 +851,7 @@ function PublicProfileContent() {
                 <select
                   value={reportReason}
                   onChange={(e) => setReportReason(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-[#FF2E74]"
+                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-[#9B4DFF]"
                 >
                   <option value="harassment" className="bg-[#181135]">Harassment / Bullying</option>
                   <option value="inappropriate_content" className="bg-[#181135]">Inappropriate / NSFW Content</option>
@@ -872,7 +872,7 @@ function PublicProfileContent() {
                   value={reportDescription}
                   onChange={(e) => setReportDescription(e.target.value)}
                   placeholder="Provide any additional context or incident timestamps..."
-                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#FF2E74] resize-none"
+                  className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#9B4DFF] resize-none"
                 />
               </div>
 
@@ -942,7 +942,7 @@ export default function PublicProfilePage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF2E74]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#9B4DFF]" />
         </div>
       }
     >

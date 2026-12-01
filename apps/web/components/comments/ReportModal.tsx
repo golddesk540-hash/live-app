@@ -109,7 +109,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({
 
           <div className="space-y-1.5">
             <h4 className="text-base font-black text-white">
-              Thank You for Helping Keep Popo Live Safe
+              Thank You for Helping Keep Kigio Live Safe
             </h4>
             <p className="text-xs text-purple-100/80 leading-relaxed max-w-sm mx-auto">
               Your local demo report against{' '}
@@ -171,7 +171,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({
             className="rounded-2xl bg-[#1A0D35] border border-white/10 p-3 space-y-1.5"
           >
             <div className="flex items-center justify-between gap-2 text-[11px]">
-              <span className="font-extrabold text-[#FF4D8D] uppercase tracking-wider">
+              <span className="font-extrabold text-[#9B4DFF] uppercase tracking-wider">
                 {isPost ? 'Post Preview' : 'Comment Preview'}
               </span>
               <span className="text-purple-200/60">
@@ -214,13 +214,13 @@ export const ReportModal: React.FC<ReportModalProps> = ({
                     }}
                     className={`w-full text-left px-3.5 py-2.5 rounded-2xl border transition-all flex items-start gap-2.5 ${
                       active
-                        ? 'bg-[#FF1A6C]/20 border-[#FF1A6C] text-white shadow-sm'
+                        ? 'bg-primary/20 border-primary text-white shadow-sm'
                         : 'bg-[#180B30] border-white/10 text-purple-100/80 hover:border-purple-300/35'
                     }`}
                   >
                     <span
                       className={`mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                        active ? 'border-[#FF1A6C] bg-[#FF1A6C]' : 'border-purple-300/45'
+                        active ? 'border-primary bg-primary' : 'border-purple-300/45'
                       }`}
                     >
                       {active && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -261,7 +261,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({
               onChange={(e) => setDetails(e.target.value)}
               data-testid="report-details-input"
               placeholder="Share extra context for this local demo report..."
-              className="w-full rounded-2xl bg-[#0C041C] border border-purple-400/20 focus:border-[#FF1A6C] outline-none px-3.5 py-2.5 text-xs text-white placeholder:text-purple-200/40 resize-none"
+              className="w-full rounded-2xl bg-[#0C041C] border border-purple-400/20 focus:border-primary outline-none px-3.5 py-2.5 text-xs text-white placeholder:text-purple-200/40 resize-none"
             />
           </div>
 

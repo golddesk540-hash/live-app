@@ -196,19 +196,16 @@ void main() {
         final scaffold = tester.widget<Scaffold>(find.byType(Scaffold));
         expect(scaffold.backgroundColor, equals(PopoTheme.bgSurface));
 
-        // Verify 'PL' emblem text and Popo Live title
-        expect(find.text('PL'), findsOneWidget);
-        expect(find.text('Popo Live'), findsOneWidget);
+        // Verify Kigio Live logo emblem and Kigio Live title
+        expect(find.byType(Image), findsOneWidget);
+        expect(find.text('Kigio Live'), findsOneWidget);
 
-        // Verify emblem Container with gradient decoration
+        // Verify emblem Container with shadow decoration
         final emblemFinder = find.ancestor(
-          of: find.text('PL'),
+          of: find.byType(Image),
           matching: find.byType(Container),
         );
         expect(emblemFinder, findsWidgets);
-        final container = tester.widget<Container>(emblemFinder.first);
-        final decoration = container.decoration as BoxDecoration;
-        expect(decoration.gradient, equals(PopoTheme.ctaGradient));
         // Advance through splash delay to complete pending timer
         await tester.pump(const Duration(milliseconds: 900));
         await tester.pump(const Duration(milliseconds: 350));
@@ -234,7 +231,7 @@ void main() {
 
         // Verify Header text and fields
         expect(find.text(PopoStrings.get('login_title')), findsOneWidget);
-        expect(find.text('Email, Phone or Poppo ID'), findsOneWidget);
+        expect(find.text('Email, Phone or Kigio ID'), findsOneWidget);
         expect(find.text('Password'), findsOneWidget);
 
         // Verify Login CTA and Phone Sign-in
@@ -247,7 +244,8 @@ void main() {
         expect(find.text('Apple'), findsOneWidget);
 
         // Verify Quick Fixture Login button
-        expect(find.text('Quick Login with Fixture User (Demo)'), findsOneWidget);
+        expect(
+            find.text('Quick Login with Fixture User (Demo)'), findsOneWidget);
       },
     );
 
@@ -321,8 +319,7 @@ void main() {
 
         // Verify Registration Fields
         expect(find.text('Create Account'), findsWidgets);
-        expect(find.widgetWithText(TextField, 'Nickname'),
-            findsOneWidget);
+        expect(find.widgetWithText(TextField, 'Nickname'), findsOneWidget);
         expect(find.widgetWithText(TextField, 'Email Address'), findsOneWidget);
         expect(find.widgetWithText(TextField, 'Password'), findsOneWidget);
         expect(
@@ -361,7 +358,8 @@ void main() {
 
         // Verify sheet content
         expect(find.text('Reset Password'), findsOneWidget);
-        expect(find.widgetWithText(PopoPrimaryButton, 'Send Reset Instructions'),
+        expect(
+            find.widgetWithText(PopoPrimaryButton, 'Send Reset Instructions'),
             findsOneWidget);
       },
     );

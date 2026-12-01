@@ -22,7 +22,7 @@ export {
 };
 
 /**
- * POPO LIVE — PHASE 7 (P7-P10)
+ * KIGIO LIVE — PHASE 7 (P7-P10)
  * COMMUNITY MODULE CENTRAL SERVICE & LOCKED RULES ENGINE
  * 
  * Single authoritative service for:
@@ -1112,7 +1112,7 @@ export async function getUserInviteCode(user: AuthUser): Promise<InviteCodeInfo>
   return {
     userId: user.id,
     inviteCode,
-    shareUrl: `https://popolive.com/download?ref=${encodeURIComponent(inviteCode)}`,
+    shareUrl: `https://kigolive.com/download?ref=${encodeURIComponent(inviteCode)}`,
     totalInvitedCount,
     totalCoinsEarned,
     bonusPerInviteCoins: 100,
@@ -1134,7 +1134,7 @@ export async function getInviteSharePayload(user: AuthUser): Promise<{
   return {
     success: true,
     inviteCode: codeInfo.inviteCode,
-    shareText: `Join me on POPO LIVE! Live streaming, PK battles & awesome communities. Use my invite code [${codeInfo.inviteCode}] to receive 100 welcome bonus coins!`,
+    shareText: `Join me on KIGIO LIVE! Live streaming, PK battles & awesome communities. Use my invite code [${codeInfo.inviteCode}] to receive 100 welcome bonus coins!`,
     shareUrl: codeInfo.shareUrl,
     qrCodeUrl: `/api/community/invite/qr/${encodeURIComponent(codeInfo.inviteCode)}`,
   };
@@ -1354,7 +1354,7 @@ export async function getInviteHistory(userId: string): Promise<{
       invitationId: r.id,
       codeUsed: r.code_used,
       inviterId: r.inviter_uuid,
-      inviterNickname: r.inviter_nickname || 'Popo User',
+      inviterNickname: r.inviter_nickname || 'Kigio User',
       inviterAvatarUrl: r.inviter_avatar || '',
       acceptedAt: r.created_at ? new Date(r.created_at).toISOString() : '',
     };
@@ -1508,8 +1508,8 @@ export async function getAchievementPosterPayload(user: AuthUser): Promise<Achie
       totalDiamondsEarned: wallet.diamondPoints,
       fanClubsJoinedCount,
     },
-    qrCodePlaceholder: `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://popolive.com/user/${user.poppo_id}`,
-    shareableDeepLink: `https://popolive.com/profile/${user.poppo_id}?from=poster`,
+    qrCodePlaceholder: `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://kigolive.com/user/${user.poppo_id}`,
+    shareableDeepLink: `https://kigolive.com/profile/${user.poppo_id}?from=poster`,
   };
 }
 

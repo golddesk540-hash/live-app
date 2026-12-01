@@ -272,7 +272,7 @@ function LoginContent() {
       setSuccessMessage(
         isUr
           ? `کامیابی! خوش آمدید ${data.user.nickname}`
-          : `Success! Welcome to Popo Live, ${data.user.nickname}`
+          : `Success! Welcome to Kigio Live, ${data.user.nickname}`
       );
       const target = data.user?.isProfileCompleted ? '/' : '/complete-profile';
       setTimeout(() => {
@@ -299,7 +299,7 @@ function LoginContent() {
       return;
     }
     if (!signupAdultConfirmed) {
-      setErrorMessage(isUr ? 'پوپو لائیو استعمال کرنے کے لیے آپ کی عمر کم از کم ۱۸ سال ہونی چاہیے۔' : 'You must confirm that you are at least 18 years of age.');
+      setErrorMessage(isUr ? 'کیگیو لائیو استعمال کرنے کے لیے آپ کی عمر کم از کم ۱۸ سال ہونی چاہیے۔' : 'You must confirm that you are at least 18 years of age.');
       return;
     }
 
@@ -323,8 +323,8 @@ function LoginContent() {
 
       setSuccessMessage(
         isUr
-          ? `اکاؤنٹ بن گیا! پوپو آئی ڈی: ${data.user.poppoId}`
-          : `Account created successfully! Your Poppo ID: ${data.user.poppoId}`
+          ? `اکاؤنٹ بن گیا! کیگیو آئی ڈی: ${data.user.poppoId}`
+          : `Account created successfully! Your Kigio ID: ${data.user.poppoId}`
       );
       setTimeout(() => {
         router.push('/complete-profile');
@@ -339,11 +339,11 @@ function LoginContent() {
   return (
     <div
       dir={isUr ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#07040E] text-white flex flex-col justify-between selection:bg-[#FF1A6C] selection:text-white relative overflow-hidden"
+      className="min-h-screen bg-[#07040E] text-white flex flex-col justify-between selection:bg-primary selection:text-white relative overflow-hidden"
     >
       {/* Ambient glowing atmosphere matching 02_02_login_system.png */}
-      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[700px] h-[550px] sm:h-[700px] bg-gradient-to-tr from-purple-800/25 via-[#FF1A6C]/20 to-transparent rounded-full blur-[130px] pointer-events-none" />
-      <div className="fixed bottom-10 right-10 w-[350px] h-[350px] bg-pink-600/15 rounded-full blur-[120px] pointer-events-none" />
+      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[700px] h-[550px] sm:h-[700px] bg-gradient-to-tr from-purple-800/25 via-[#7B2BFF]/20 to-transparent rounded-full blur-[130px] pointer-events-none" />
+      <div className="fixed bottom-10 right-10 w-[350px] h-[350px] bg-primaryDeep/15 rounded-full blur-[120px] pointer-events-none" />
 
       {/* Top Header Bar */}
       <header className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-5 flex items-center justify-between z-10">
@@ -364,7 +364,7 @@ function LoginContent() {
             onClick={() => setLang('en')}
             className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
               !isUr
-                ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-sm'
+                ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-sm'
                 : 'text-gray-300 hover:text-white'
             }`}
           >
@@ -375,7 +375,7 @@ function LoginContent() {
             onClick={() => setLang('ur')}
             className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
               isUr
-                ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-sm'
+                ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-sm'
                 : 'text-gray-300 hover:text-white'
             }`}
           >
@@ -388,7 +388,7 @@ function LoginContent() {
       <main className="max-w-[430px] mx-auto w-full px-4 py-6 z-10 my-auto">
         <div className="relative rounded-[32px] sm:rounded-[36px] bg-gradient-to-b from-[#140C29] via-[#0E091E] to-[#0A0614] border border-[#2D1B4E]/90 p-6 sm:p-8 shadow-[0_20px_70px_rgba(0,0,0,0.85),0_0_35px_rgba(168,85,247,0.18)] flex flex-col gap-5 text-center overflow-hidden animate-in fade-in zoom-in-95 duration-200">
           {/* Subtle top edge glow */}
-          <div className="absolute top-0 left-10 right-10 h-[2px] bg-gradient-to-r from-transparent via-[#FF1A6C] to-transparent opacity-80" />
+          <div className="absolute top-0 left-10 right-10 h-[2px] bg-gradient-to-r from-transparent via-[#7B2BFF] to-transparent opacity-80" />
 
           {/* Back button within modal if inside sub-forms */}
           {activeView !== 'overview' && (
@@ -409,9 +409,9 @@ function LoginContent() {
           {/* Logo & Header (Directly from 02_02_login_system.png) */}
           <div className="flex flex-col items-center gap-2">
             <div className="relative mb-1">
-              <div className="absolute inset-0 bg-[#FF1A6C] blur-md opacity-60 rounded-full" />
+              <div className="absolute inset-0 bg-primary blur-md opacity-60 rounded-full" />
               <svg
-                className="relative w-12 h-12 text-[#FF1A6C]"
+                className="relative w-12 h-12 text-primary"
                 viewBox="0 0 100 100"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -432,20 +432,20 @@ function LoginContent() {
                 <defs>
                   <linearGradient id="loginHeartGrad" x1="18" y1="16" x2="82" y2="82" gradientUnits="userSpaceOnUse">
                     <stop stopColor="#FF2E93" />
-                    <stop offset="1" stopColor="#E0125C" />
+                    <stop offset="1" stopColor="#5B1FD6" />
                   </linearGradient>
                 </defs>
               </svg>
             </div>
 
             <h2 className="text-sm font-bold tracking-wide text-gray-300 uppercase">
-              Popo Live
+              Kigio Live
             </h2>
 
             <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
               {activeView === 'signup'
                 ? isUr ? 'نیا اکاؤنٹ بنائیں' : 'Create Popo Account'
-                : isUr ? 'پوپو لائیو میں خوش آمدید' : 'Welcome to Popo Live'}
+                : isUr ? 'کیگیو لائیو میں خوش آمدید' : 'Welcome to Kigio Live'}
             </h1>
 
             <p className="text-xs text-[#B3A8C7] leading-relaxed">
@@ -536,7 +536,7 @@ function LoginContent() {
                   setActiveView('email');
                   setErrorMessage(null);
                 }}
-                className="flex items-center justify-center gap-3 w-full py-3.5 px-5 rounded-2xl bg-[#1C1333] hover:bg-[#251A43] border border-white/10 hover:border-pink-500/40 text-white font-bold text-xs sm:text-sm transition-all transform active:scale-[0.99] shadow-md"
+                className="flex items-center justify-center gap-3 w-full py-3.5 px-5 rounded-2xl bg-[#1C1333] hover:bg-[#251A43] border border-white/10 hover:border-primary/40 text-white font-bold text-xs sm:text-sm transition-all transform active:scale-[0.99] shadow-md"
               >
                 <Mail className="w-4 h-4 text-purple-300" />
                 <span>{isUr ? 'ای میل کے ذریعے لاگ ان کریں' : 'Login with Email'}</span>
@@ -549,9 +549,9 @@ function LoginContent() {
                   setActiveView('phone');
                   setErrorMessage(null);
                 }}
-                className="flex items-center justify-center gap-3 w-full py-3.5 px-5 rounded-2xl bg-[#1C1333] hover:bg-[#251A43] border border-white/10 hover:border-pink-500/40 text-white font-bold text-xs sm:text-sm transition-all transform active:scale-[0.99] shadow-md"
+                className="flex items-center justify-center gap-3 w-full py-3.5 px-5 rounded-2xl bg-[#1C1333] hover:bg-[#251A43] border border-white/10 hover:border-primary/40 text-white font-bold text-xs sm:text-sm transition-all transform active:scale-[0.99] shadow-md"
               >
-                <Smartphone className="w-4 h-4 text-pink-400" />
+                <Smartphone className="w-4 h-4 text-[#9B4DFF]" />
                 <span>{isUr ? 'فون نمبر کے ذریعے لاگ ان کریں' : 'Login with Phone'}</span>
               </button>
             </div>
@@ -574,7 +574,7 @@ function LoginContent() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
                     required
-                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-[#FF1A6C] focus:ring-1 focus:ring-[#FF1A6C] transition-all"
+                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
                   />
                 </div>
               </div>
@@ -591,7 +591,7 @@ function LoginContent() {
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
                     required
-                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-[#FF1A6C] focus:ring-1 focus:ring-[#FF1A6C] transition-all"
+                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
                   />
                   <button
                     type="button"
@@ -609,7 +609,7 @@ function LoginContent() {
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-white/20 bg-black/40 text-[#FF1A6C] focus:ring-[#FF1A6C]"
+                    className="w-4 h-4 rounded border-white/20 bg-black/40 text-primary focus:ring-primary"
                   />
                   <span>{isUr ? 'مجھے یاد رکھیں' : 'Remember Me'}</span>
                 </label>
@@ -625,7 +625,7 @@ function LoginContent() {
               <button
                 type="submit"
                 disabled={isEmailSubmitting}
-                className="w-full mt-2 py-3.5 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#FF1A6C] via-[#FF2E80] to-[#E0125C] shadow-[0_8px_25px_rgba(255,26,108,0.4)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+                className="w-full mt-2 py-3.5 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#9B4DFF] via-[#FF2E80] to-[#5B1FD6] shadow-[0_8px_25px_rgba(255,26,108,0.4)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
               >
                 {isEmailSubmitting ? (
                   <>
@@ -654,7 +654,7 @@ function LoginContent() {
                       <select
                         value={countryCode}
                         onChange={(e) => setCountryCode(e.target.value)}
-                        className="w-32 bg-[#18102E] text-white text-xs rounded-xl px-2.5 py-2.5 border border-white/10 outline-none focus:border-[#FF1A6C]"
+                        className="w-32 bg-[#18102E] text-white text-xs rounded-xl px-2.5 py-2.5 border border-white/10 outline-none focus:border-primary"
                       >
                         {countryCodes.map((c) => (
                           <option key={c.code} value={c.code} className="bg-[#120B24] text-white">
@@ -668,7 +668,7 @@ function LoginContent() {
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         placeholder="300 1234567"
                         required
-                        className="flex-1 bg-[#18102E] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-[#FF1A6C] focus:ring-1 focus:ring-[#FF1A6C]"
+                        className="flex-1 bg-[#18102E] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                       />
                     </div>
                   </div>
@@ -682,7 +682,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={isOtpSending}
-                    className="w-full mt-2 py-3.5 px-6 rounded-full font-bold text-sm text-white bg-gradient-to-r from-[#FF1A6C] via-[#FF2E80] to-[#E0125C] shadow-[0_8px_25px_rgba(255,26,108,0.4)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+                    className="w-full mt-2 py-3.5 px-6 rounded-full font-bold text-sm text-white bg-gradient-to-r from-[#9B4DFF] via-[#FF2E80] to-[#5B1FD6] shadow-[0_8px_25px_rgba(255,26,108,0.4)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
                   >
                     {isOtpSending ? (
                       <>
@@ -711,7 +711,7 @@ function LoginContent() {
                         maxLength={1}
                         value={digit}
                         onChange={(e) => handleOtpChange(idx, e.target.value)}
-                        className="w-10 h-12 text-center text-lg font-bold font-mono bg-[#18102E] text-white rounded-xl border border-white/15 focus:border-[#FF1A6C] focus:ring-2 focus:ring-[#FF1A6C]/30 outline-none"
+                        className="w-10 h-12 text-center text-lg font-bold font-mono bg-[#18102E] text-white rounded-xl border border-white/15 focus:border-primary focus:ring-2 focus:ring-primary/30 outline-none"
                       />
                     ))}
                   </div>
@@ -738,7 +738,7 @@ function LoginContent() {
                   <button
                     type="submit"
                     disabled={isOtpVerifying}
-                    className="w-full mt-2 py-3.5 px-6 rounded-full font-bold text-sm text-white bg-gradient-to-r from-[#FF1A6C] via-[#FF2E80] to-[#E0125C] shadow-[0_8px_25px_rgba(255,26,108,0.4)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+                    className="w-full mt-2 py-3.5 px-6 rounded-full font-bold text-sm text-white bg-gradient-to-r from-[#9B4DFF] via-[#FF2E80] to-[#5B1FD6] shadow-[0_8px_25px_rgba(255,26,108,0.4)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
                   >
                     {isOtpVerifying ? (
                       <>
@@ -771,7 +771,7 @@ function LoginContent() {
                     onChange={(e) => setSignupEmail(e.target.value)}
                     placeholder="name@example.com"
                     required
-                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-[#FF1A6C]"
+                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary"
                   />
                 </div>
               </div>
@@ -785,7 +785,7 @@ function LoginContent() {
                   value={signupNickname}
                   onChange={(e) => setSignupNickname(e.target.value)}
                   placeholder="e.g. StarCreator"
-                  className="w-full bg-[#18102E] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-[#FF1A6C]"
+                  className="w-full bg-[#18102E] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary"
                 />
               </div>
 
@@ -802,7 +802,7 @@ function LoginContent() {
                     placeholder="••••••••"
                     required
                     minLength={8}
-                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-[#FF1A6C]"
+                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary"
                   />
                   <button
                     type="button"
@@ -825,14 +825,14 @@ function LoginContent() {
                 <span>
                   {isUr
                     ? 'میں تصدیق کرتا ہوں کہ میری عمر ۱۸ سال یا اس سے زیادہ ہے۔'
-                    : 'I confirm that I am at least 18 years of age to use Popo Live.'}
+                    : 'I confirm that I am at least 18 years of age to use Kigio Live.'}
                 </span>
               </label>
 
               <button
                 type="submit"
                 disabled={isSignupSubmitting}
-                className="w-full mt-2 py-3.5 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#FF1A6C] via-[#FF2E80] to-[#E0125C] shadow-[0_8px_25px_rgba(255,26,108,0.4)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
+                className="w-full mt-2 py-3.5 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#9B4DFF] via-[#FF2E80] to-[#5B1FD6] shadow-[0_8px_25px_rgba(255,26,108,0.4)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2"
               >
                 {isSignupSubmitting ? (
                   <>
@@ -857,7 +857,7 @@ function LoginContent() {
                     setActiveView('overview');
                     setErrorMessage(null);
                   }}
-                  className="text-[#FF1A6C] font-bold hover:underline"
+                  className="text-primary font-bold hover:underline"
                 >
                   {isUr ? 'لاگ ان کریں' : 'Log In'}
                 </button>
@@ -871,7 +871,7 @@ function LoginContent() {
                     setActiveView('signup');
                     setErrorMessage(null);
                   }}
-                  className="text-[#FF1A6C] font-bold hover:underline"
+                  className="text-primary font-bold hover:underline"
                 >
                   {isUr ? 'سائن اپ کریں' : 'Sign Up'}
                 </button>
@@ -883,7 +883,7 @@ function LoginContent() {
 
       {/* Footer copyright */}
       <footer className="max-w-7xl mx-auto w-full px-4 py-5 text-center text-xs text-gray-500 z-10">
-        <span>© 2026 Popo Live Global Inc. All rights reserved. Strict 18+ Entertainment Platform.</span>
+        <span>© 2026 Kigio Live Global Inc. All rights reserved. Strict 18+ Entertainment Platform.</span>
       </footer>
 
       {/* ============================================================ */}
@@ -912,7 +912,7 @@ function LoginContent() {
 
             <div className="bg-[#0A0614] rounded-xl p-3 border border-white/10 text-xs font-mono space-y-1.5 text-left mb-4">
               {unconfiguredProviderModal.requiredEnv.map((envVar) => (
-                <div key={envVar} className="text-pink-400">
+                <div key={envVar} className="text-[#9B4DFF]">
                   {envVar}=your_{envVar.toLowerCase()}
                 </div>
               ))}
@@ -928,7 +928,7 @@ function LoginContent() {
             <button
               type="button"
               onClick={() => setUnconfiguredProviderModal(null)}
-              className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white font-bold text-xs sm:text-sm shadow-md"
+              className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white font-bold text-xs sm:text-sm shadow-md"
             >
               {isUr ? 'سمجھ گیا / بند کریں' : 'Understood, Close'}
             </button>
@@ -944,7 +944,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#07040E] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF1A6C]" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

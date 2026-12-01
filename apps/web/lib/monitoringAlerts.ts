@@ -1,6 +1,6 @@
 /**
  * =============================================================================
- * POPO LIVE — FULL PARITY PHASE F7: PRODUCTION MONITORING & ALERTS (PROMPT 3)
+ * KIGIO LIVE — FULL PARITY PHASE F7: PRODUCTION MONITORING & ALERTS (PROMPT 3)
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Pages 3–4 — F7)
  *
  * Monitors error rates, API failures, provider failures, WebSocket failures,

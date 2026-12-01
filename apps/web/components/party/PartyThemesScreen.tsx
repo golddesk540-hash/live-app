@@ -181,7 +181,7 @@ export default function PartyThemesScreen({
           </div>
         )}
 
-        {/* Top App Header (Back, Popo Live Logo, Cast Icon) */}
+        {/* Top App Header (Back, Kigio Live Logo, Cast Icon) */}
         {!isModal && (
           <div className="flex items-center justify-between py-2.5">
             <button
@@ -193,13 +193,13 @@ export default function PartyThemesScreen({
               <span className="text-lg leading-none font-light">‹</span>
             </button>
 
-            {/* Glowing Popo Live Logo */}
+            {/* Glowing Kigio Live Logo */}
             <div className="flex items-center gap-1.5">
               <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#9333EA] to-[#C084FC] flex items-center justify-center shadow-md shadow-[#9333EA]/40">
                 <span className="text-white font-extrabold text-sm tracking-tight">P</span>
               </div>
               <span className="font-bold text-base tracking-wide bg-gradient-to-r from-white via-white/95 to-white/80 bg-clip-text text-transparent">
-                Popo Live
+                Kigio Live
               </span>
             </div>
 

@@ -568,7 +568,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-16 z-50 px-4 py-2 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-white text-xs font-medium shadow-xl animate-fade-in flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-pink-500 animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           {toastMessage}
         </div>
       )}
@@ -606,12 +606,12 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
           {/* Avatar placeholder if camera is toggled OFF */}
           {!isCameraOn && (
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/75 backdrop-blur-sm z-20 text-center p-6">
-              <div className="w-24 h-24 rounded-full border-2 border-pink-500/80 p-1 mb-3 animate-pulse">
+              <div className="w-24 h-24 rounded-full border-2 border-primary/80 p-1 mb-3 animate-pulse">
                 <div className="w-full h-full rounded-full overflow-hidden relative">
                   <Image src={host.avatarUrl} alt={host.nickname} fill className="object-cover" />
                 </div>
               </div>
-              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-300 text-xs font-semibold mb-2">
+              <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/20 border border-primary/40 text-purple-300 text-xs font-semibold mb-2">
                 <VideoOff className="w-3.5 h-3.5" /> Camera Paused
               </div>
               <p className="text-zinc-300 text-xs max-w-xs">Tap the camera button on the right to resume your live video stream.</p>
@@ -642,7 +642,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
                 </div>
               )}
               {selectedEffect === 'neon' && (
-                <div className="absolute inset-4 rounded-3xl border-4 border-pink-500 shadow-[inset_0_0_30px_rgba(255,45,85,0.7),0_0_30px_rgba(255,45,85,0.7)] pointer-events-none animate-pulse" />
+                <div className="absolute inset-4 rounded-3xl border-4 border-primary shadow-[inset_0_0_30px_rgba(255,45,85,0.7),0_0_30px_rgba(255,45,85,0.7)] pointer-events-none animate-pulse" />
               )}
             </div>
           )}
@@ -672,7 +672,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
           {/* Host Profile Capsule (1:1 with 04_03_host_studio.png) */}
           <div className="flex items-center gap-2 bg-black/45 backdrop-blur-md border border-white/10 rounded-full pl-1.5 pr-3 py-1 shadow-lg max-w-[210px]">
             {/* Host Avatar */}
-            <div className="w-8 h-8 rounded-full overflow-hidden border border-pink-500/80 relative flex-shrink-0">
+            <div className="w-8 h-8 rounded-full overflow-hidden border border-primary/80 relative flex-shrink-0">
               <Image src={host.avatarUrl} alt={host.nickname} fill className="object-cover" />
             </div>
 
@@ -684,7 +684,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="text-[10px] text-zinc-300 font-medium">ID: {host.poppoId}</span>
-                <span className="text-[9px] px-1 rounded bg-gradient-to-r from-amber-500 to-pink-500 text-white font-bold">
+                <span className="text-[9px] px-1 rounded bg-gradient-to-r from-amber-500 to-[#6A1BFF] text-white font-bold">
                   Lv.{host.wealthLevel || 12}
                 </span>
               </div>
@@ -699,7 +699,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
               className="flex items-center gap-1 bg-black/45 backdrop-blur-md border border-white/10 rounded-full px-2.5 py-1 text-white text-[11px] font-semibold cursor-pointer hover:bg-black/60 transition-colors"
               title="Broadcast Duration & Agora RTC Status"
             >
-              <Clock className="w-3 h-3 text-pink-400" />
+              <Clock className="w-3 h-3 text-[#9B4DFF]" />
               <span>{formatTimer(elapsedSeconds)}</span>
             </div>
 
@@ -729,9 +729,9 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
 
         {/* Agora / WebRTC Connection Status Pill (collapsible) */}
         {showConnectionInfo && (
-          <div className="relative z-30 mx-4 mt-2 p-2.5 rounded-2xl bg-black/85 backdrop-blur-md border border-pink-500/30 text-xs shadow-2xl flex flex-col gap-1.5 animate-fade-in">
+          <div className="relative z-30 mx-4 mt-2 p-2.5 rounded-2xl bg-black/85 backdrop-blur-md border border-primary/30 text-xs shadow-2xl flex flex-col gap-1.5 animate-fade-in">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-pink-400 font-bold">
+              <div className="flex items-center gap-1.5 text-[#9B4DFF] font-bold">
                 <Radio className="w-3.5 h-3.5 animate-pulse" />
                 <span>
                   {sessionData?.agora?.isDemo ? 'Local WebRTC Camera Preview (Test Mode)' : 'Agora RTC Interactive Live Stream'}
@@ -770,7 +770,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
               <button
                 type="button"
                 onClick={() => setShowRulesGate(true)}
-                className="text-[10px] text-pink-400 hover:text-pink-300 underline font-semibold"
+                className="text-[10px] text-[#9B4DFF] hover:text-purple-300 underline font-semibold"
               >
                 Rules
               </button>
@@ -809,7 +809,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
           {/* Room Title Pill */}
           <div className="self-start mt-1 pointer-events-auto">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-white/90 text-xs">
-              <span className="w-1.5 h-1.5 rounded-full bg-pink-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
               <span className="font-medium truncate max-w-[220px]">{room.title || 'Come and chat with me 💕'}</span>
               <span className="text-zinc-400 text-[10px]">#{room.category || 'Live Chat'}</span>
             </div>
@@ -881,7 +881,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
               onClick={() => setActiveDrawer(activeDrawer === 'sound' ? 'none' : 'sound')}
               className={`w-11 h-11 rounded-full backdrop-blur-md flex items-center justify-center transition-all shadow-lg hover:scale-105 active:scale-95 ${
                 activeDrawer === 'sound'
-                  ? 'bg-gradient-to-tr from-amber-500 to-pink-500 border border-white text-white'
+                  ? 'bg-gradient-to-tr from-amber-500 to-[#6A1BFF] border border-white text-white'
                   : 'bg-black/50 border border-white/20 text-white hover:bg-black/70'
               }`}
               title="Sound Effects Palette"
@@ -895,7 +895,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
               onClick={() => setActiveDrawer(activeDrawer === 'settings' ? 'none' : 'settings')}
               className={`w-11 h-11 rounded-full backdrop-blur-md flex items-center justify-center transition-all shadow-lg hover:scale-105 active:scale-95 ${
                 activeDrawer === 'settings'
-                  ? 'bg-gradient-to-tr from-purple-500 to-pink-500 border border-white text-white'
+                  ? 'bg-gradient-to-tr from-purple-500 to-[#6A1BFF] border border-white text-white'
                   : 'bg-black/50 border border-white/20 text-white hover:bg-black/70'
               }`}
               title="Broadcast Settings"
@@ -984,7 +984,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
           <div className="absolute inset-x-0 bottom-0 z-40 bg-[#121326]/95 backdrop-blur-xl border-t border-white/10 rounded-t-[32px] p-5 animate-slide-up shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <span className="text-sm font-bold text-white flex items-center gap-2">
-                <Wand2 className="w-4 h-4 text-pink-400" /> Interactive Face Stickers & Effects
+                <Wand2 className="w-4 h-4 text-[#9B4DFF]" /> Interactive Face Stickers & Effects
               </span>
               <button
                 type="button"
@@ -1012,7 +1012,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
                   }}
                   className={`flex flex-col items-center gap-1 p-2 rounded-2xl border transition-all ${
                     selectedEffect === item.id
-                      ? 'bg-pink-500/20 border-pink-500 text-white scale-105'
+                      ? 'bg-primary/20 border-primary text-white scale-105'
                       : 'bg-white/5 border-white/5 text-zinc-400 hover:bg-white/10'
                   }`}
                 >
@@ -1029,7 +1029,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
           <div className="absolute inset-x-0 bottom-0 z-40 bg-[#121326]/95 backdrop-blur-xl border-t border-white/10 rounded-t-[32px] p-5 animate-slide-up shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <span className="text-sm font-bold text-white flex items-center gap-2">
-                <Palette className="w-4 h-4 text-pink-400" /> Camera Color Filters
+                <Palette className="w-4 h-4 text-[#9B4DFF]" /> Camera Color Filters
               </span>
               <button
                 type="button"
@@ -1057,7 +1057,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
                   }}
                   className={`flex flex-col items-center gap-1.5 p-2 rounded-2xl border transition-all ${
                     selectedFilter === item.id
-                      ? 'bg-pink-500/20 border-pink-500 text-white scale-105'
+                      ? 'bg-primary/20 border-primary text-white scale-105'
                       : 'bg-white/5 border-white/5 text-zinc-400 hover:bg-white/10'
                   }`}
                 >
@@ -1074,7 +1074,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
           <div className="absolute inset-x-0 bottom-0 z-40 bg-[#121326]/95 backdrop-blur-xl border-t border-white/10 rounded-t-[32px] p-5 animate-slide-up shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <span className="text-sm font-bold text-white flex items-center gap-2">
-                <Share2 className="w-4 h-4 text-pink-400" /> Share Live Stream
+                <Share2 className="w-4 h-4 text-[#9B4DFF]" /> Share Live Stream
               </span>
               <button
                 type="button"
@@ -1086,7 +1086,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
             </div>
             <div className="flex items-center justify-around gap-2 mb-4">
               {[
-                { name: 'Copy Link', icon: <Copy className="w-5 h-5 text-pink-400" />, action: () => {
+                { name: 'Copy Link', icon: <Copy className="w-5 h-5 text-[#9B4DFF]" />, action: () => {
                   if (typeof navigator !== 'undefined') {
                     navigator.clipboard?.writeText(window.location.origin + `/live/room/${sessionData?.room?.roomNumber || '880219'}`);
                     triggerToast('Live Room Link Copied to Clipboard!');
@@ -1117,7 +1117,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
           <div className="absolute inset-x-0 bottom-0 z-40 bg-[#121326]/95 backdrop-blur-xl border-t border-white/10 rounded-t-[32px] p-5 animate-slide-up shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <span className="text-sm font-bold text-white flex items-center gap-2">
-                <Music className="w-4 h-4 text-pink-400" /> Host Soundboard & Atmosphere
+                <Music className="w-4 h-4 text-[#9B4DFF]" /> Host Soundboard & Atmosphere
               </span>
               <button
                 type="button"
@@ -1144,7 +1144,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
                     spawnFloatingHeart(sound.emoji);
                     triggerToast(`Playing ${sound.label}`);
                   }}
-                  className="flex items-center justify-center gap-2 py-3 px-2 rounded-2xl bg-white/5 hover:bg-pink-500/20 border border-white/10 hover:border-pink-500/50 text-white font-semibold text-xs active:scale-95 transition-all shadow-md"
+                  className="flex items-center justify-center gap-2 py-3 px-2 rounded-2xl bg-white/5 hover:bg-primary/20 border border-white/10 hover:border-primary/50 text-white font-semibold text-xs active:scale-95 transition-all shadow-md"
                 >
                   <span>{sound.label}</span>
                 </button>
@@ -1158,7 +1158,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
           <div className="absolute inset-x-0 bottom-0 z-40 bg-[#121326]/95 backdrop-blur-xl border-t border-white/10 rounded-t-[32px] p-5 animate-slide-up shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <span className="text-sm font-bold text-white flex items-center gap-2">
-                <Sliders className="w-4 h-4 text-pink-400" /> Studio & Video Quality Settings
+                <Sliders className="w-4 h-4 text-[#9B4DFF]" /> Studio & Video Quality Settings
               </span>
               <button
                 type="button"
@@ -1183,7 +1183,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
                       triggerToast('Resolution set to 720p HD (Optimal)');
                     }}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
-                      streamResolution === '720p' ? 'bg-pink-500 text-white' : 'text-zinc-400'
+                      streamResolution === '720p' ? 'bg-primary text-white' : 'text-zinc-400'
                     }`}
                   >
                     720p
@@ -1195,7 +1195,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
                       triggerToast('Resolution set to 1080p Full HD');
                     }}
                     className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
-                      streamResolution === '1080p' ? 'bg-pink-500 text-white' : 'text-zinc-400'
+                      streamResolution === '1080p' ? 'bg-primary text-white' : 'text-zinc-400'
                     }`}
                   >
                     1080p
@@ -1216,7 +1216,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
                     triggerToast(noiseSuppression ? 'Noise Suppression: OFF' : 'Noise Suppression: ON');
                   }}
                   className={`w-11 h-6 rounded-full transition-colors relative ${
-                    noiseSuppression ? 'bg-pink-500' : 'bg-zinc-700'
+                    noiseSuppression ? 'bg-primary' : 'bg-zinc-700'
                   }`}
                 >
                   <span
@@ -1240,7 +1240,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
                     triggerToast(mirrorMode ? 'Mirror Mode: OFF' : 'Mirror Mode: ON');
                   }}
                   className={`w-11 h-6 rounded-full transition-colors relative ${
-                    mirrorMode ? 'bg-pink-500' : 'bg-zinc-700'
+                    mirrorMode ? 'bg-primary' : 'bg-zinc-700'
                   }`}
                 >
                   <span
@@ -1254,13 +1254,13 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
               {/* Module 4.9: Quality & Cost Guard Link */}
               <Link
                 href={`/live/quality?roomId=${sessionData?.room?.roomNumber || '880219'}`}
-                className="w-full p-3 rounded-2xl bg-gradient-to-r from-purple-900/40 to-pink-900/30 border border-pink-500/30 flex items-center justify-between text-xs font-semibold text-white hover:brightness-110 transition"
+                className="w-full p-3 rounded-2xl bg-gradient-to-r from-purple-900/40 -purple-/30 border border-primary/30 flex items-center justify-between text-xs font-semibold text-white hover:brightness-110 transition"
               >
                 <div className="flex items-center gap-2">
                   <span className="text-base">🛡️</span>
                   <span>Quality &amp; Cost Guard (Auto-Adaptive)</span>
                 </div>
-                <span className="text-pink-400 font-bold">Configure →</span>
+                <span className="text-[#9B4DFF] font-bold">Configure →</span>
               </Link>
             </div>
           </div>
@@ -1271,7 +1271,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
           <div className="absolute inset-x-0 bottom-0 z-40 bg-[#121326]/95 backdrop-blur-xl border-t border-white/10 rounded-t-[32px] p-5 animate-slide-up shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <span className="text-sm font-bold text-white flex items-center gap-2">
-                <MoreHorizontal className="w-4 h-4 text-pink-400" /> More Broadcast Options
+                <MoreHorizontal className="w-4 h-4 text-[#9B4DFF]" /> More Broadcast Options
               </span>
               <button
                 type="button"
@@ -1290,7 +1290,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
                 className="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center justify-between cursor-pointer transition-colors"
               >
                 <div className="flex items-center gap-2 text-xs font-semibold">
-                  <Radio className="w-4 h-4 text-pink-400" /> Stream Statistics & Agora Token
+                  <Radio className="w-4 h-4 text-[#9B4DFF]" /> Stream Statistics & Agora Token
                 </div>
                 <ChevronRight className="w-4 h-4 text-zinc-500" />
               </div>
@@ -1318,7 +1318,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
                 className="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center justify-between cursor-pointer transition-colors"
               >
                 <div className="flex items-center gap-2 text-xs font-semibold">
-                  <ShieldCheck className="w-4 h-4 text-pink-400" /> Host Rules on Screen (Module 4.10)
+                  <ShieldCheck className="w-4 h-4 text-[#9B4DFF]" /> Host Rules on Screen (Module 4.10)
                 </div>
                 <ChevronRight className="w-4 h-4 text-zinc-500" />
               </div>
@@ -1358,7 +1358,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
                   type="button"
                   disabled={isEnding}
                   onClick={handleConfirmEndLive}
-                  className="w-full py-3 rounded-full bg-gradient-to-r from-red-600 to-pink-600 text-white font-bold text-xs shadow-lg shadow-red-500/40 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-full bg-gradient-to-r from-red-600 to-[#5B1FD6] text-white font-bold text-xs shadow-lg shadow-red-500/40 hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2"
                 >
                   {isEnding ? (
                     <>
@@ -1386,7 +1386,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
         {/* ========================================================= */}
         {broadcastSummary && (
           <div className="absolute inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-6 animate-fade-in">
-            <div className="w-full max-w-sm bg-[#121326] border border-pink-500/30 rounded-[32px] p-6 text-center shadow-2xl flex flex-col items-center relative">
+            <div className="w-full max-w-sm bg-[#121326] border border-primary/30 rounded-[32px] p-6 text-center shadow-2xl flex flex-col items-center relative">
               <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#e91e63] to-[#ff2d55] flex items-center justify-center text-white mb-4 shadow-lg shadow-pink-500/50">
                 <Award className="w-8 h-8" />
               </div>
@@ -1398,7 +1398,7 @@ export default function HostStudioScreen({ initialRoomId }: { initialRoomId?: st
               <div className="w-full grid grid-cols-2 gap-2.5 mb-6 text-left">
                 <div className="p-3 rounded-2xl bg-white/5 border border-white/5">
                   <div className="text-[10px] text-zinc-400 flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-pink-400" /> Duration
+                    <Clock className="w-3 h-3 text-[#9B4DFF]" /> Duration
                   </div>
                   <div className="text-lg font-bold text-white mt-0.5">{broadcastSummary.durationFormatted || '00:12:34'}</div>
                 </div>

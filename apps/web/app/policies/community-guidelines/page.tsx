@@ -19,8 +19,8 @@ export default function CommunityGuidelinesPolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'پوپو لائیو مثبت تفریح، دوستی اور ثقافتی ہم آہنگی کا عالمی پلیٹ فارم ہے۔ ہم توقع کرتے ہیں کہ تمام براڈکاسٹرز، پارٹی روم ممبرز اور ناظرین ایک دوسرے کا احترام کریں گے۔ رنگ، نسل، مذہب، قومیت یا جنس کی بنیاد پر تعصب سختی سے منع ہے۔'
-            : 'Poppo Live is built upon friendship, joy, and respectful creative expression. Broadcasters, party lounge guests, and viewers must treat one another with dignity. Discrimination or hatred based on race, ethnicity, religion, or gender is strictly prohibited.'}
+            ? 'کیگیو لائیو مثبت تفریح، دوستی اور ثقافتی ہم آہنگی کا عالمی پلیٹ فارم ہے۔ ہم توقع کرتے ہیں کہ تمام براڈکاسٹرز، پارٹی روم ممبرز اور ناظرین ایک دوسرے کا احترام کریں گے۔ رنگ، نسل، مذہب، قومیت یا جنس کی بنیاد پر تعصب سختی سے منع ہے۔'
+            : 'Kigio Live is built upon friendship, joy, and respectful creative expression. Broadcasters, party lounge guests, and viewers must treat one another with dignity. Discrimination or hatred based on race, ethnicity, religion, or gender is strictly prohibited.'}
         </p>
       </section>
 

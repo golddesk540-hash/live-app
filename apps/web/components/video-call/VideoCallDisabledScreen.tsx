@@ -20,26 +20,26 @@ export const VideoCallDisabledScreen: React.FC = () => {
       data-testid="video-call-disabled-screen"
       className="min-h-screen bg-[#0D031B] text-white flex flex-col pb-24 lg:pb-10"
     >
-      {/* Popo Live Branded App Bar */}
+      {/* Kigio Live Branded App Bar */}
       <header className="sticky top-0 z-40 border-b border-purple-400/20 bg-[#120624]/95 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <Link
               href="/live"
-              aria-label="Back to Popo Live Home"
+              aria-label="Back to Kigio Live Home"
               className="p-2 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-white/10 text-purple-100/90 transition-colors shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
 
             <Link href="/live" className="flex items-center gap-2 shrink-0">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF1A6C] to-[#9333EA] flex items-center justify-center shadow-glow-pink">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#9B4DFF] to-[#9333EA] flex items-center justify-center shadow-glow-purple">
                 <span className="font-black text-white text-sm tracking-tight">P</span>
               </div>
               <div className="leading-tight">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-black text-sm tracking-tight text-white">Popo Live</span>
-                  <span className="px-1.5 py-0.5 rounded-md bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-[9px] font-extrabold text-[#FF6BA3] uppercase tracking-wider">
+                  <span className="font-black text-sm tracking-tight text-white">Kigio Live</span>
+                  <span className="px-1.5 py-0.5 rounded-md bg-primary/20 border border-primary/45 text-[9px] font-extrabold text-[#FF6BA3] uppercase tracking-wider">
                     Video Call · OFF
                   </span>
                 </div>
@@ -64,8 +64,8 @@ export const VideoCallDisabledScreen: React.FC = () => {
       <main className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-6 space-y-5">
         <section className="rounded-3xl bg-[#110523]/90 border border-purple-400/20 p-4 sm:p-5 shadow-2xl flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#261148] border border-[#FF1A6C]/40 flex items-center justify-center shrink-0">
-              <VideoOff className="w-5 h-5 text-[#FF4D8D]" />
+            <div className="w-11 h-11 rounded-2xl bg-[#261148] border border-primary/40 flex items-center justify-center shrink-0">
+              <VideoOff className="w-5 h-5 text-[#9B4DFF]" />
             </div>
             <div>
               <h1 className="text-2xl sm:text-[28px] font-black tracking-tight text-white">
@@ -113,7 +113,7 @@ export const VideoCallDisabledScreen: React.FC = () => {
         <Link
           href="/square/create"
           aria-label="Create Post"
-          className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] to-[#9333EA] flex items-center justify-center text-white shadow-glow-pink"
+          className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#9B4DFF] to-[#9333EA] flex items-center justify-center text-white shadow-glow-purple"
         >
           <PlusSquare className="w-5 h-5" />
         </Link>
@@ -126,7 +126,7 @@ export const VideoCallDisabledScreen: React.FC = () => {
         </Link>
         <Link
           href="/profile"
-          className="flex flex-col items-center gap-0.5 text-[#FF1A6C]"
+          className="flex flex-col items-center gap-0.5 text-primary"
         >
           <User className="w-5 h-5" />
           <span className="text-[10px] font-extrabold">Me</span>

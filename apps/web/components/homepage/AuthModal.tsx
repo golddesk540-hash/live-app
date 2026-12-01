@@ -24,7 +24,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={isUr ? 'پوپو لائیو میں لاگ ان کریں' : 'Welcome to Popo Live'}
+      title={isUr ? 'کیگیو لائیو میں لاگ ان کریں' : 'Welcome to Kigio Live'}
       subtitle={isUr ? 'براہ راست اسٹریمنگ اور تحائف کے لیے لاگ ان کریں' : 'Sign in to watch live broadcasts, chat & send gifts'}
       maxWidth="md"
     >
@@ -143,7 +143,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <span>
             {isUr
               ? 'صرف ۱۸ سال اور زائد عمر کے لیے۔ آپ پاپو لائیو کے شرائط و ضوابط اور رازداری پالیسی سے متفق ہیں۔'
-              : 'Strict 18+ policy. By continuing you agree to Popo Live Terms of Service and Privacy Policy.'}
+              : 'Strict 18+ policy. By continuing you agree to Kigio Live Terms of Service and Privacy Policy.'}
           </span>
         </div>
       </div>

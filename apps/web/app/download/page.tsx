@@ -66,7 +66,7 @@ function DownloadContent() {
       title: isUr ? 'لائیو اسٹریمنگ' : 'Live Streaming',
       desc: isUr ? 'لائیو اسٹریمز دیکھیں اور خود لائیو براڈکاسٹ کریں۔' : 'Watch and host live streams.',
       icon: Radio,
-      badgeColor: 'from-pink-500/20 to-rose-500/20 text-pink-400 border-pink-500/30',
+      badgeColor: 'from-[#9B4DFF]/20 to-rose-500/20 text-[#9B4DFF] border-primary/30',
     },
     {
       title: isUr ? 'پارٹی رومز' : 'Party Rooms',
@@ -112,7 +112,7 @@ function DownloadContent() {
         <div className="w-full h-full bg-[#0D111D] flex flex-col justify-between text-white text-[11px] p-3.5">
           {/* Top Bar */}
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
-            <span className="font-black text-xs text-popo-pink tracking-wider">POPO LIVE</span>
+            <span className="font-black text-xs text-popo-pink tracking-wider">KIGIO LIVE</span>
             <div className="flex items-center gap-2 text-[10px] text-gray-300">
               <span className="text-popo-pink font-bold border-b border-popo-pink pb-0.5">Explore</span>
               <span>Following</span>
@@ -120,7 +120,7 @@ function DownloadContent() {
             </div>
           </div>
           {/* Banner */}
-          <div className="rounded-xl bg-gradient-to-r from-purple-900 to-pink-900 p-2.5 my-2 border border-white/10 text-left">
+          <div className="rounded-xl bg-gradient-to-r from-purple-900 -purple- p-2.5 my-2 border border-white/10 text-left">
             <span className="text-[9px] font-bold text-amber-400 uppercase tracking-widest block">Weekend PK Carnival</span>
             <span className="text-xs font-black text-white">Win 2,000,000 Coins Pool</span>
           </div>
@@ -133,7 +133,7 @@ function DownloadContent() {
               </div>
               <div className="mt-8 text-left">
                 <span className="font-bold text-white block truncate">Ayesha_Voice</span>
-                <span className="text-[9px] text-pink-400">Singing Lounge</span>
+                <span className="text-[9px] text-[#9B4DFF]">Singing Lounge</span>
               </div>
             </div>
             <div className="rounded-xl bg-gradient-to-b from-[#1C1C2A] to-[#12121A] p-2 border border-white/5 flex flex-col justify-between relative overflow-hidden">
@@ -169,7 +169,7 @@ function DownloadContent() {
           {/* Header */}
           <div className="flex items-center justify-between z-10">
             <div className="flex items-center gap-1.5 bg-black/60 px-2 py-1 rounded-full border border-white/10">
-              <div className="w-4 h-4 rounded-full bg-pink-500 font-bold text-[8px] flex items-center justify-center">S</div>
+              <div className="w-4 h-4 rounded-full bg-primary font-bold text-[8px] flex items-center justify-center">S</div>
               <div className="flex flex-col text-left">
                 <span className="text-[9px] font-bold leading-none">Sara_Online</span>
                 <span className="text-[8px] text-amber-400">Lv.5 Streamer</span>
@@ -179,7 +179,7 @@ function DownloadContent() {
           </div>
           {/* Animated Float effect */}
           <div className="my-auto text-center flex flex-col items-center gap-1">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-400 p-1 animate-pulse">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#9B4DFF] via-purple-600 to-cyan-400 p-1 animate-pulse">
               <div className="w-full h-full rounded-full bg-black/60 flex items-center justify-center text-xl">
                 🚀
               </div>
@@ -189,10 +189,10 @@ function DownloadContent() {
           {/* Chat overlay */}
           <div className="flex flex-col gap-1 text-[9px] text-left z-10">
             <span className="bg-black/40 px-2 py-0.5 rounded-lg text-gray-300"><strong className="text-cyan-400">Ali99:</strong> Beautiful music today! 🎵</span>
-            <span className="bg-black/40 px-2 py-0.5 rounded-lg text-gray-300"><strong className="text-pink-400">Zoya:</strong> Sent 100 Hearts ❤️</span>
+            <span className="bg-black/40 px-2 py-0.5 rounded-lg text-gray-300"><strong className="text-[#9B4DFF]">Zoya:</strong> Sent 100 Hearts ❤️</span>
             <div className="flex items-center justify-between pt-1">
               <span className="bg-white/10 px-3 py-1 rounded-full text-gray-400 text-[9px]">Say something...</span>
-              <span className="w-7 h-7 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">🎁</span>
+              <span className="w-7 h-7 rounded-full bg-gradient-to-r from-[#9B4DFF] to-purple-600 flex items-center justify-center shadow-lg">🎁</span>
             </div>
           </div>
         </div>
@@ -218,7 +218,7 @@ function DownloadContent() {
           <div className="grid grid-cols-3 gap-2 my-auto">
             {/* Host Seat */}
             <div className="flex flex-col items-center">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-400 to-pink-500 p-0.5 relative">
+              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-amber-400 to-[#6A1BFF] p-0.5 relative">
                 <div className="w-full h-full rounded-full bg-black flex items-center justify-center font-bold text-[9px]">👑</div>
                 <span className="absolute -bottom-1 text-[7px] bg-red-500 px-1 rounded-full">Host</span>
               </div>
@@ -256,17 +256,17 @@ function DownloadContent() {
             <div className="bg-red-500/20 px-2 py-0.5 rounded-full border border-red-500/30 text-red-400 font-mono font-bold text-[9px]">
               02:18
             </div>
-            <span className="text-[9px] font-black text-pink-400 bg-pink-500/10 px-2 py-0.5 rounded-full border border-pink-500/20">PINK</span>
+            <span className="text-[9px] font-black text-[#9B4DFF] bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">PINK</span>
           </div>
           {/* Dynamic Score Bar */}
           <div className="my-2">
             <div className="flex items-center justify-between text-[9px] font-bold mb-1">
               <span className="text-cyan-400">18,400 pts</span>
-              <span className="text-pink-400">14,200 pts</span>
+              <span className="text-[#9B4DFF]">14,200 pts</span>
             </div>
             <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden flex">
               <div className="h-full bg-cyan-400 transition-all duration-300" style={{ width: '56%' }} />
-              <div className="h-full bg-pink-500 transition-all duration-300" style={{ width: '44%' }} />
+              <div className="h-full bg-primary transition-all duration-300" style={{ width: '44%' }} />
             </div>
           </div>
           {/* Split Hosts Visual */}
@@ -276,10 +276,10 @@ function DownloadContent() {
               <span className="font-bold text-[9px] text-white">Hamza_Live</span>
               <span className="text-[8px] text-cyan-300">Leading</span>
             </div>
-            <div className="rounded-xl bg-pink-950/40 border border-pink-500/30 flex flex-col items-center justify-center text-center p-2">
+            <div className="rounded-xl bg-purple-950/40 border border-primary/30 flex flex-col items-center justify-center text-center p-2">
               <span className="text-lg">⚡</span>
               <span className="font-bold text-[9px] text-white">Komal_Star</span>
-              <span className="text-[8px] text-pink-300">Catching up!</span>
+              <span className="text-[8px] text-purple-300">Catching up!</span>
             </div>
           </div>
           <span className="text-[8px] text-center text-gray-400">Send Gifts to Boost Score</span>
@@ -316,9 +316,9 @@ function DownloadContent() {
               <span className="text-sm block">🌹</span>
               <span className="text-[8px] text-amber-300 font-bold">10 C</span>
             </div>
-            <div className="p-1 rounded-lg bg-pink-500/15 border border-pink-500/30 text-center">
+            <div className="p-1 rounded-lg bg-primary/15 border border-primary/30 text-center">
               <span className="text-sm block">🏎️</span>
-              <span className="text-[8px] text-pink-300 font-bold">1,200 C</span>
+              <span className="text-[8px] text-purple-300 font-bold">1,200 C</span>
             </div>
             <div className="p-1 rounded-lg bg-white/5 border border-white/10 text-center">
               <span className="text-sm block">🏰</span>
@@ -344,7 +344,7 @@ function DownloadContent() {
           </div>
           {/* Profile Card */}
           <div className="flex items-center gap-2.5 my-2">
-            <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 p-0.5">
+            <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-[#9B4DFF] to-purple-600 p-0.5">
               <div className="w-full h-full rounded-full bg-black flex items-center justify-center font-bold text-xs">
                 P
               </div>
@@ -399,10 +399,10 @@ function DownloadContent() {
     },
     {
       step: '03',
-      title: isUr ? 'پوپو لائیو انسٹال کر کے کھولیں' : 'Install Popo Live and Open the App',
+      title: isUr ? 'کیگیو لائیو انسٹال کر کے کھولیں' : 'Install Kigio Live and Open the App',
       desc: isUr
         ? 'انسٹال مکمل ہونے پر ایپ کھولیں، زبان منتخب کریں اور لائیو کمیونٹی کا حصہ بنیں۔'
-        : 'Launch Popo Live, set your preferred language (English or Urdu), and start connecting instantly.',
+        : 'Launch Kigio Live, set your preferred language (English or Urdu), and start connecting instantly.',
       icon: CheckCircle2,
     },
   ];
@@ -410,44 +410,44 @@ function DownloadContent() {
   // Section 8: Frequently Asked Questions (6 exact items)
   const faqs = [
     {
-      q: isUr ? 'کیا پوپو لائیو اینڈرائڈ پر دستیاب ہے؟' : 'Is Popo Live available on Android?',
+      q: isUr ? 'کیا کیگیو لائیو اینڈرائڈ پر دستیاب ہے؟' : 'Is Kigio Live available on Android?',
       a: isUr
-        ? 'جی ہاں! پوپو لائیو اینڈرائڈ 8.0 اور اس سے جدید تمام اسمارٹ فونز اور ٹیبلٹس کے لیے تیار کیا گیا ہے اور گوگل پلے اسٹور کے ذریعے باضابطہ فراہم کیا جائے گا۔'
-        : 'Yes. Popo Live is engineered for Android 8.0 and above, supporting high-definition streaming across all modern smartphones and tablets via the Google Play Store.',
+        ? 'جی ہاں! کیگیو لائیو اینڈرائڈ 8.0 اور اس سے جدید تمام اسمارٹ فونز اور ٹیبلٹس کے لیے تیار کیا گیا ہے اور گوگل پلے اسٹور کے ذریعے باضابطہ فراہم کیا جائے گا۔'
+        : 'Yes. Kigio Live is engineered for Android 8.0 and above, supporting high-definition streaming across all modern smartphones and tablets via the Google Play Store.',
     },
     {
-      q: isUr ? 'کیا پوپو لائیو آئی فون (iPhone) پر دستیاب ہے؟' : 'Is Popo Live available on iPhone?',
+      q: isUr ? 'کیا کیگیو لائیو آئی فون (iPhone) پر دستیاب ہے؟' : 'Is Kigio Live available on iPhone?',
       a: isUr
-        ? 'جی ہاں! پوپو لائیو ایپل آئی او ایس 14.0 اور اس سے بعد کے تمام آئی فون اور آئی پیڈ ماڈلز کے لیے ایپل ایپ اسٹور پر دستیاب ہوگا۔'
-        : 'Yes. Popo Live is fully optimized for Apple iOS 14.0 and higher on iPhone and iPad, featuring low-latency Agora audio and video integration.',
+        ? 'جی ہاں! کیگیو لائیو ایپل آئی او ایس 14.0 اور اس سے بعد کے تمام آئی فون اور آئی پیڈ ماڈلز کے لیے ایپل ایپ اسٹور پر دستیاب ہوگا۔'
+        : 'Yes. Kigio Live is fully optimized for Apple iOS 14.0 and higher on iPhone and iPad, featuring low-latency Agora audio and video integration.',
     },
     {
-      q: isUr ? 'میں پوپو لائیو کہاں سے ڈاؤنلوڈ کر سکتا ہوں؟' : 'Where can I download Popo Live?',
+      q: isUr ? 'میں کیگیو لائیو کہاں سے ڈاؤنلوڈ کر سکتا ہوں؟' : 'Where can I download Kigio Live?',
       a: storeVisibility?.directApk?.visible && storeVisibility.directApk.approvedVersion
         ? isUr
-          ? `پوپو لائیو باضابطہ ایپ اسٹورز اور تصدیق شدہ دستخطی ڈائریکٹ اے پی کے (v${storeVisibility.directApk.approvedVersion}) کے ذریعے دستیاب ہے۔ ڈاؤنلوڈ کا محفوظ راستہ /api/release/apk ہے۔ انسٹالیشن کے لیے اپنی ڈیوائس سیٹنگز میں Install unknown apps فعال کریں اور SHA-256 چیک سم (${storeVisibility.directApk.sha256}) کی تصدیق کریں۔`
-          : `Popo Live is available on official app stores and via signed Direct APK (v${storeVisibility.directApk.approvedVersion}). Download securely via the official endpoint at /api/release/apk. To install, enable "Install unknown apps" in Android Settings and verify that the file SHA-256 checksum matches ${storeVisibility.directApk.sha256}.`
+          ? `کیگیو لائیو باضابطہ ایپ اسٹورز اور تصدیق شدہ دستخطی ڈائریکٹ اے پی کے (v${storeVisibility.directApk.approvedVersion}) کے ذریعے دستیاب ہے۔ ڈاؤنلوڈ کا محفوظ راستہ /api/release/apk ہے۔ انسٹالیشن کے لیے اپنی ڈیوائس سیٹنگز میں Install unknown apps فعال کریں اور SHA-256 چیک سم (${storeVisibility.directApk.sha256}) کی تصدیق کریں۔`
+          : `Kigio Live is available on official app stores and via signed Direct APK (v${storeVisibility.directApk.approvedVersion}). Download securely via the official endpoint at /api/release/apk. To install, enable "Install unknown apps" in Android Settings and verify that the file SHA-256 checksum matches ${storeVisibility.directApk.sha256}.`
         : isUr
-        ? 'اس وقت کوئی ڈائریکٹ اے پی کے ڈاؤنلوڈ دستیاب نہیں ہے۔ پوپو لائیو صرف آفیشل گوگل پلے اسٹور اور ایپل ایپ اسٹور سے ڈاؤنلوڈ کیا جا سکتا ہے۔ سیکیورٹی تحفظ اور اسٹور پالیسی کے پیشِ نظر براہ راست APK ڈاؤنلوڈ غیر فعال ہیں۔'
-        : 'No direct APK download is currently available. Popo Live is distributed exclusively through the official Google Play Store and Apple App Store. Direct APK downloads are intentionally disabled for user safety and store compliance.',
+        ? 'اس وقت کوئی ڈائریکٹ اے پی کے ڈاؤنلوڈ دستیاب نہیں ہے۔ کیگیو لائیو صرف آفیشل گوگل پلے اسٹور اور ایپل ایپ اسٹور سے ڈاؤنلوڈ کیا جا سکتا ہے۔ سیکیورٹی تحفظ اور اسٹور پالیسی کے پیشِ نظر براہ راست APK ڈاؤنلوڈ غیر فعال ہیں۔'
+        : 'No direct APK download is currently available. Kigio Live is distributed exclusively through the official Google Play Store and Apple App Store. Direct APK downloads are intentionally disabled for user safety and store compliance.',
     },
     {
-      q: isUr ? 'کیا پوپو لائیو ڈاؤنلوڈ کرنا مفت ہے؟' : 'Is Popo Live free to download?',
+      q: isUr ? 'کیا کیگیو لائیو ڈاؤنلوڈ کرنا مفت ہے؟' : 'Is Kigio Live free to download?',
       a: isUr
-        ? 'جی ہاں! پوپو لائیو مکمل طور پر مفت ڈاؤنلوڈ کیا جا سکتا ہے۔ ایپ میں لائیو براڈکاسٹ دیکھنا اور پارٹی رومز میں شامل ہونا مفت ہے، جبکہ اضافی تحائف کے لیے ورچوئل کوائنز اختیاری ہیں۔'
-        : 'Yes. Popo Live is 100% free to download and install. Viewing streams, joining party rooms, and chatting are free, with optional in-app coin packages available for social gifting.',
+        ? 'جی ہاں! کیگیو لائیو مکمل طور پر مفت ڈاؤنلوڈ کیا جا سکتا ہے۔ ایپ میں لائیو براڈکاسٹ دیکھنا اور پارٹی رومز میں شامل ہونا مفت ہے، جبکہ اضافی تحائف کے لیے ورچوئل کوائنز اختیاری ہیں۔'
+        : 'Yes. Kigio Live is 100% free to download and install. Viewing streams, joining party rooms, and chatting are free, with optional in-app coin packages available for social gifting.',
     },
     {
       q: isUr ? 'میں ایپلی کیشن کو کیسے اپ ڈیٹ کروں؟' : 'How do I update the application?',
       a: isUr
         ? 'جب بھی نیا ورژن جاری ہوگا، آپ گوگل پلے اسٹور یا ایپل ایپ اسٹور کے ذریعے &quot;Update&quot; بٹن دبا کر تازہ ترین ورژن حاصل کر سکتے ہیں۔'
-        : 'You can update Popo Live directly through Google Play or Apple App Store. Automatic updates can also be toggled within your device app store settings.',
+        : 'You can update Kigio Live directly through Google Play or Apple App Store. Automatic updates can also be toggled within your device app store settings.',
     },
     {
       q: isUr ? 'مجھے تکنیکی سپورٹ کہاں سے مل سکتی ہے؟' : 'Where can I get technical support?',
       a: isUr
-        ? 'کسی بھی تکنیکی مسئلے، لاگ ان سپورٹ یا سوال کے لیے آپ ہماری ٹیم سے tech@popolive.com پر رابطہ کر سکتے ہیں یا ہماری ویب سائٹ کے Contact پیج سے پیغام بھیج سکتے ہیں۔'
-        : 'For technical troubleshooting, bug reporting, or account recovery, reach out to our dedicated technical desk at tech@popolive.com or visit our Contact Us page.',
+        ? 'کسی بھی تکنیکی مسئلے، لاگ ان سپورٹ یا سوال کے لیے آپ ہماری ٹیم سے tech@kigolive.com پر رابطہ کر سکتے ہیں یا ہماری ویب سائٹ کے Contact پیج سے پیغام بھیج سکتے ہیں۔'
+        : 'For technical troubleshooting, bug reporting, or account recovery, reach out to our dedicated technical desk at tech@kigolive.com or visit our Contact Us page.',
     },
   ];
 
@@ -503,7 +503,7 @@ function DownloadContent() {
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
                 {isUr ? (
                   <>
-                    پوپو لائیو ڈاؤنلوڈ کریں{' '}
+                    کیگیو لائیو ڈاؤنلوڈ کریں{' '}
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-popo-pink via-purple-400 to-indigo-400">
                       اور لائیو جڑیں
                     </span>
@@ -512,7 +512,7 @@ function DownloadContent() {
                   <>
                     Download{' '}
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-popo-pink via-purple-400 to-indigo-400">
-                      Popo Live
+                      Kigio Live
                     </span>
                   </>
                 )}
@@ -522,10 +522,10 @@ function DownloadContent() {
               {fromApp && (
                 <div
                   data-testid="from-app-notice"
-                  className="p-4 rounded-2xl bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-indigo-500/20 border border-pink-500/40 text-white text-base sm:text-lg font-bold shadow-lg shadow-pink-500/10 flex items-center gap-3 animate-in fade-in"
+                  className="p-4 rounded-2xl bg-gradient-to-r from-[#9B4DFF]/20 via-purple-500/20 to-indigo-500/20 border border-primary/40 text-white text-base sm:text-lg font-bold shadow-lg shadow-pink-500/10 flex items-center gap-3 animate-in fade-in"
                 >
-                  <Smartphone className="w-6 h-6 text-pink-400 shrink-0" />
-                  <span>This part of Popo Live is in the Android and iOS app.</span>
+                  <Smartphone className="w-6 h-6 text-[#9B4DFF] shrink-0" />
+                  <span>This part of Kigio Live is in the Android and iOS app.</span>
                 </div>
               )}
 
@@ -537,8 +537,8 @@ function DownloadContent() {
                 </h2>
                 <p className="text-sm sm:text-base text-gray-400 leading-relaxed max-w-2xl">
                   {isUr
-                    ? 'پوپو لائیو ڈاؤنلوڈ کریں اور لوگوں سے جڑیں، لائیو اسٹریمنگ رومز میں شامل ہوں، پارٹی رومز کا لطف اٹھائیں اور سماجی تفریح دریافت کریں۔'
-                    : 'Download Popo Live and connect with people, join live streaming rooms, enjoy party rooms and discover social entertainment.'}
+                    ? 'کیگیو لائیو ڈاؤنلوڈ کریں اور لوگوں سے جڑیں، لائیو اسٹریمنگ رومز میں شامل ہوں، پارٹی رومز کا لطف اٹھائیں اور سماجی تفریح دریافت کریں۔'
+                    : 'Download Kigio Live and connect with people, join live streaming rooms, enjoy party rooms and discover social entertainment.'}
                 </p>
               </div>
 
@@ -623,7 +623,7 @@ function DownloadContent() {
                       <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
                       <span>
                         {isUr
-                          ? 'پوپو لائیو کے آفیشل اسٹور لنکس تصدیق مکمل ہونے پر فوری دستیاب ہوں گے۔'
+                          ? 'کیگیو لائیو کے آفیشل اسٹور لنکس تصدیق مکمل ہونے پر فوری دستیاب ہوں گے۔'
                           : 'Official mobile store listings are currently completing verification. Official links will activate once verified.'}
                       </span>
                     </div>
@@ -638,7 +638,7 @@ function DownloadContent() {
 
               {/* Login link for existing web users */}
               <div className={`flex items-center gap-2 text-xs text-gray-400 pt-2 ${isUr ? 'justify-end' : 'justify-start'}`}>
-                <span>{isUr ? 'کیا آپ کے پاس پہلے سے اکاؤنٹ ہے؟' : 'Already have a Popo Live account?'}</span>
+                <span>{isUr ? 'کیا آپ کے پاس پہلے سے اکاؤنٹ ہے؟' : 'Already have a Kigio Live account?'}</span>
                 <Link href="/login" className="text-popo-pink font-bold hover:underline flex items-center gap-1">
                   <span>{isUr ? 'ویب لاگ ان پر جائیں' : 'Log In to Web Portal'}</span>
                   <LogIn className="w-3.5 h-3.5" />
@@ -646,7 +646,7 @@ function DownloadContent() {
               </div>
             </div>
 
-            {/* Right Original Smartphone Mockup with Real Popo Live UI Sample */}
+            {/* Right Original Smartphone Mockup with Real Kigio Live UI Sample */}
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-[320px] aspect-[9/18.5] rounded-[44px] bg-black border-[5px] border-white/20 shadow-2xl shadow-purple-950/50 p-3 flex flex-col justify-between overflow-hidden">
                 {/* Phone Speaker Notch */}
@@ -775,7 +775,7 @@ function DownloadContent() {
               {isUr ? 'ایپ انٹرفیس پریویو' : 'App Preview'}
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white">
-              {isUr ? 'پوپو لائیو کے اصل اسکرینز کا معائنہ کریں' : 'Explore Sample Popo Live Screens'}
+              {isUr ? 'کیگیو لائیو کے اصل اسکرینز کا معائنہ کریں' : 'Explore Sample Kigio Live Screens'}
             </h2>
             <p className="text-sm text-gray-400">
               {isUr
@@ -817,7 +817,7 @@ function DownloadContent() {
               <div className="pt-2">
                 <span className="inline-flex items-center gap-2 text-xs text-emerald-400 font-semibold bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
                   <Check className="w-3.5 h-3.5" />
-                  Original Popo Live UI Architecture
+                  Original Kigio Live UI Architecture
                 </span>
               </div>
             </div>
@@ -838,7 +838,7 @@ function DownloadContent() {
               {isUr ? 'اہم خصوصیات' : 'Core Capabilities'}
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white">
-              {isUr ? 'پوپو لائیو ایپ کے نمایاں فیچرز' : 'Main App Features'}
+              {isUr ? 'کیگیو لائیو ایپ کے نمایاں فیچرز' : 'Main App Features'}
             </h2>
             <p className="text-sm text-gray-400">
               {isUr
@@ -881,7 +881,7 @@ function DownloadContent() {
               {isUr ? 'آسان انسٹالیشن گائیڈ' : 'Simple Setup'}
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white">
-              {isUr ? 'پوپو لائیو ڈاؤنلوڈ کیسے کریں' : 'How to Download'}
+              {isUr ? 'کیگیو لائیو ڈاؤنلوڈ کیسے کریں' : 'How to Download'}
             </h2>
             <p className="text-sm text-gray-400">
               {isUr
@@ -918,14 +918,14 @@ function DownloadContent() {
         </section>
 
         {/* 7. QR Code Section */}
-        <section className="rounded-3xl bg-gradient-to-r from-purple-900/30 via-[#171722] to-pink-900/30 border border-white/10 p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-10">
+        <section className="rounded-3xl bg-gradient-to-r from-purple-900/30 via-[#171722] -purple-/30 border border-white/10 p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-10">
           <div className={`flex flex-col gap-3 max-w-lg ${isUr ? 'text-right' : 'text-left'}`}>
             <span className="text-xs font-bold uppercase tracking-widest text-amber-400 flex items-center gap-2">
               <QrCode className="w-4 h-4" />
               {isUr ? 'فوری اسکیننگ' : 'Instant Device Scan'}
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-white">
-              {isUr ? 'کیو آر کوڈ اسکین کر کے ڈاؤنلوڈ کریں' : 'Scan to Download Popo Live'}
+              {isUr ? 'کیو آر کوڈ اسکین کر کے ڈاؤنلوڈ کریں' : 'Scan to Download Kigio Live'}
             </h2>
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
               {isUr
@@ -956,8 +956,8 @@ function DownloadContent() {
             </h2>
             <p className="text-sm text-gray-400">
               {isUr
-                ? 'پوپو لائیو کی ڈاؤنلوڈ اور دستیابی کے متعلق اہم ترین معلومات۔'
-                : 'Everything you need to know about Popo Live app availability and installation.'}
+                ? 'کیگیو لائیو کی ڈاؤنلوڈ اور دستیابی کے متعلق اہم ترین معلومات۔'
+                : 'Everything you need to know about Kigio Live app availability and installation.'}
             </p>
           </div>
 
@@ -1004,7 +1004,7 @@ function DownloadContent() {
         </section>
 
         {/* 9. Download Call to Action (CTA) */}
-        <section className="relative rounded-3xl bg-gradient-to-r from-purple-900/60 via-[#171722] to-pink-900/50 border border-white/15 p-8 sm:p-12 lg:p-16 overflow-hidden text-center flex flex-col items-center gap-6 shadow-2xl">
+        <section className="relative rounded-3xl bg-gradient-to-r from-purple-900/60 via-[#171722] -purple-/50 border border-white/15 p-8 sm:p-12 lg:p-16 overflow-hidden text-center flex flex-col items-center gap-6 shadow-2xl">
           <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-popo-pink/20 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col items-center gap-3 max-w-2xl">
@@ -1012,7 +1012,7 @@ function DownloadContent() {
               {isUr ? 'آج ہی شامل ہوں' : 'Ready to Stream?'}
             </span>
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white">
-              {isUr ? 'آج ہی پوپو لائیو کمیونٹی کا حصہ بنیں' : 'Join the Popo Live Community Today'}
+              {isUr ? 'آج ہی کیگیو لائیو کمیونٹی کا حصہ بنیں' : 'Join the Kigio Live Community Today'}
             </h2>
             <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
               {isUr

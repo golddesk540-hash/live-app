@@ -64,8 +64,8 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
                   ? `سیٹ #${seatIndex} پر شامل ہوں (موبائل ایپ)`
                   : `Join Seat #${seatIndex} on Mobile`
                 : isUr
-                ? 'براڈکاسٹنگ پوپو لائیو موبائل پر دستیاب ہے'
-                : 'Go Live on Popo Live Mobile'}
+                ? 'براڈکاسٹنگ کیگیو لائیو موبائل پر دستیاب ہے'
+                : 'Go Live on Kigio Live Mobile'}
             </h2>
           </div>
         </div>
@@ -75,11 +75,11 @@ export const GoLiveRedirectSheet: React.FC<GoLiveRedirectSheetProps> = ({
           <p className="text-textSecondary leading-relaxed">
             {hasSeat
               ? isUr
-                ? `کیمرہ اور مائیکروفون براڈکاسٹنگ آپ کے موبائل فون پر رہتی ہے۔ سیٹ #${seatIndex} پر بولنے اور آڈیو اسٹریمنگ کے لیے پوپو لائیو موبائل ایپ استعمال کریں۔`
-                : `Camera and microphone stay on phone. Speaking and broadcasting from Seat #${seatIndex} are hosted exclusively on the Popo Live mobile app.`
+                ? `کیمرہ اور مائیکروفون براڈکاسٹنگ آپ کے موبائل فون پر رہتی ہے۔ سیٹ #${seatIndex} پر بولنے اور آڈیو اسٹریمنگ کے لیے کیگیو لائیو موبائل ایپ استعمال کریں۔`
+                : `Camera and microphone stay on phone. Speaking and broadcasting from Seat #${seatIndex} are hosted exclusively on the Kigio Live mobile app.`
               : isUr
-              ? 'کیمرہ براڈکاسٹنگ، بیوٹی فلٹرز، اسٹوڈیو اینیمیشنز اور پی کے بیٹلز مکمل طور پر پوپو لائیو موبائل ایپ پر میسر ہیں۔ کیمرہ اور مائیکروفون فون پر رہتے ہیں۔'
-              : 'Camera and microphone stay on phone. Live camera streaming, face beautification filters, virtual studio effects, and PK battles are hosted exclusively on the Popo Live mobile app.'}
+              ? 'کیمرہ براڈکاسٹنگ، بیوٹی فلٹرز، اسٹوڈیو اینیمیشنز اور پی کے بیٹلز مکمل طور پر کیگیو لائیو موبائل ایپ پر میسر ہیں۔ کیمرہ اور مائیکروفون فون پر رہتے ہیں۔'
+              : 'Camera and microphone stay on phone. Live camera streaming, face beautification filters, virtual studio effects, and PK battles are hosted exclusively on the Kigio Live mobile app.'}
           </p>
           <div className="flex items-center gap-2 text-[11px] text-amber-800 font-semibold pt-1">
             <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />

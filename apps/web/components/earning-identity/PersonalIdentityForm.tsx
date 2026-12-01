@@ -111,7 +111,7 @@ export const PersonalIdentityForm: React.FC<PersonalIdentityFormProps> = ({
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/30 text-[11px] font-bold text-purple-200 self-start sm:self-auto">
-          <Lock className="w-3 h-3 text-[#FF4D8D]" />
+          <Lock className="w-3 h-3 text-[#9B4DFF]" />
           <span>Masked Summary Protection</span>
         </span>
       </div>
@@ -129,7 +129,7 @@ export const PersonalIdentityForm: React.FC<PersonalIdentityFormProps> = ({
           }}
           error={errors.legalFullName}
           leftIcon={<User className="w-4 h-4" />}
-          className="bg-[#1B0B38] border-purple-400/25 focus:border-[#FF1A6C]"
+          className="bg-[#1B0B38] border-purple-400/25 focus:border-primary"
         />
 
         {/* 2. Country Selector */}
@@ -147,7 +147,7 @@ export const PersonalIdentityForm: React.FC<PersonalIdentityFormProps> = ({
               data-testid="identity-country-select"
               value={draft.countryCode}
               onChange={(e) => handleCountryChange(e.target.value)}
-              className="w-full bg-[#1B0B38] text-white text-sm rounded-xl pl-10 pr-4 py-2.5 border border-purple-400/25 outline-none focus:border-[#FF1A6C] focus:ring-2 focus:ring-[#FF1A6C]/20 appearance-none"
+              className="w-full bg-[#1B0B38] text-white text-sm rounded-xl pl-10 pr-4 py-2.5 border border-purple-400/25 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 appearance-none"
             >
               {COUNTRIES_LIST.map((country) => (
                 <option key={country.code} value={country.code} className="bg-[#15062B] text-white">
@@ -174,7 +174,7 @@ export const PersonalIdentityForm: React.FC<PersonalIdentityFormProps> = ({
           error={errors.dateOfBirth}
           helperText="Displayed masked (•• / •• / YYYY) in dashboard summary views"
           leftIcon={<Calendar className="w-4 h-4" />}
-          className="bg-[#1B0B38] border-purple-400/25 focus:border-[#FF1A6C] [color-scheme:dark]"
+          className="bg-[#1B0B38] border-purple-400/25 focus:border-primary [color-scheme:dark]"
         />
 
         {/* 4. Identity Document Type */}
@@ -197,7 +197,7 @@ export const PersonalIdentityForm: React.FC<PersonalIdentityFormProps> = ({
                   documentType: e.target.value as IdentityDocumentType,
                 }))
               }
-              className="w-full bg-[#1B0B38] text-white text-sm rounded-xl pl-10 pr-4 py-2.5 border border-purple-400/25 outline-none focus:border-[#FF1A6C] focus:ring-2 focus:ring-[#FF1A6C]/20 appearance-none"
+              className="w-full bg-[#1B0B38] text-white text-sm rounded-xl pl-10 pr-4 py-2.5 border border-purple-400/25 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 appearance-none"
             >
               {DOCUMENT_TYPE_OPTIONS.map((opt) => (
                 <option key={opt.id} value={opt.id} className="bg-[#15062B] text-white">
@@ -236,7 +236,7 @@ export const PersonalIdentityForm: React.FC<PersonalIdentityFormProps> = ({
               {showDocNumber ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
           }
-          className="bg-[#1B0B38] border-purple-400/25 focus:border-[#FF1A6C]"
+          className="bg-[#1B0B38] border-purple-400/25 focus:border-primary"
         />
 
         {/* 6. Contact Information */}
@@ -252,7 +252,7 @@ export const PersonalIdentityForm: React.FC<PersonalIdentityFormProps> = ({
           }}
           error={errors.contactPhone}
           leftIcon={<Phone className="w-4 h-4" />}
-          className="bg-[#1B0B38] border-purple-400/25 focus:border-[#FF1A6C]"
+          className="bg-[#1B0B38] border-purple-400/25 focus:border-primary"
         />
 
         <div className="md:col-span-2">
@@ -268,7 +268,7 @@ export const PersonalIdentityForm: React.FC<PersonalIdentityFormProps> = ({
             }}
             error={errors.contactEmail}
             leftIcon={<Mail className="w-4 h-4" />}
-            className="bg-[#1B0B38] border-purple-400/25 focus:border-[#FF1A6C]"
+            className="bg-[#1B0B38] border-purple-400/25 focus:border-primary"
           />
         </div>
       </div>

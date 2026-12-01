@@ -182,7 +182,7 @@ export const FanClubProfileView: React.FC<FanClubProfileViewProps> = ({
 
           <div className="flex items-center flex-wrap gap-x-2.5 gap-y-1.5 text-xs text-purple-200/75">
             <span className="inline-flex items-center gap-1.5 font-bold text-white" data-testid="club-member-count">
-              <Users className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <Users className="w-3.5 h-3.5 text-[#9B4DFF]" />
               {effectiveMemberCount.toLocaleString()} fans
             </span>
             <span className="px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/30 text-[11px] text-amber-300 font-bold">
@@ -216,7 +216,7 @@ export const FanClubProfileView: React.FC<FanClubProfileViewProps> = ({
                   onClick={() => onTabChange(t.id)}
                   className={`py-2 px-3.5 sm:px-2 rounded-full text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white shadow-glow-pink'
+                      ? 'bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white shadow-glow-purple'
                       : 'bg-[#211042] text-purple-100/80 hover:bg-[#2B1754]'
                   }`}
                 >
@@ -255,7 +255,7 @@ export const FanClubProfileView: React.FC<FanClubProfileViewProps> = ({
                   type="button"
                   data-testid="overview-join-cta"
                   onClick={() => onOpenJoin(club)}
-                  className="w-full max-w-xs py-3 px-6 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white text-sm font-black shadow-glow-pink hover:brightness-110 active:scale-95 transition-all"
+                  className="w-full max-w-xs py-3 px-6 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white text-sm font-black shadow-glow-purple hover:brightness-110 active:scale-95 transition-all"
                 >
                   Join Fan Club
                 </button>
@@ -276,7 +276,7 @@ export const FanClubProfileView: React.FC<FanClubProfileViewProps> = ({
                   ) : b.iconKey === 'sparkle' ? (
                     <Sparkles className="w-5 h-5 text-amber-300" />
                   ) : (
-                    <Heart className="w-5 h-5 text-[#FF4D8D]" />
+                    <Heart className="w-5 h-5 text-[#9B4DFF]" />
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -318,7 +318,7 @@ export const FanClubProfileView: React.FC<FanClubProfileViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenBadge(club)}
-                  className="px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-400/20 to-pink-500/20 border border-amber-300/45 text-xs font-black text-amber-200 inline-flex items-center gap-1.5 shrink-0"
+                  className="px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-400/20 to-[#6A1BFF]/20 border border-amber-300/45 text-xs font-black text-amber-200 inline-flex items-center gap-1.5 shrink-0"
                 >
                   <Crown className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
                   <span>{club.badgeLabel}</span>
@@ -327,7 +327,7 @@ export const FanClubProfileView: React.FC<FanClubProfileViewProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="rounded-2xl bg-[#110624] border border-white/10 p-3 flex items-center gap-2.5">
-                  <Calendar className="w-4 h-4 text-[#FF4D8D] shrink-0" />
+                  <Calendar className="w-4 h-4 text-[#9B4DFF] shrink-0" />
                   <div>
                     <div className="text-purple-200/55 text-[10px] uppercase font-bold">Join Date</div>
                     <div className="font-bold text-white">{membership.joinedDateLabel}</div>
@@ -399,7 +399,7 @@ export const FanClubProfileView: React.FC<FanClubProfileViewProps> = ({
                 Club Members ({effectiveMembers.length} shown · {effectiveMemberCount.toLocaleString()} total)
               </h3>
               <p className="text-[11px] text-purple-200/60">
-                Tap any fan to preview their Popo Live profile card
+                Tap any fan to preview their Kigio Live profile card
               </p>
             </div>
             <div className="w-full sm:w-60">
@@ -465,7 +465,7 @@ export const FanClubProfileView: React.FC<FanClubProfileViewProps> = ({
                           {m.name}
                         </span>
                         {m.isCurrentDemoUser && (
-                          <span className="px-1.5 py-0.5 rounded-full bg-[#FF1A6C]/20 text-[9px] font-bold text-[#FF6BA3]">
+                          <span className="px-1.5 py-0.5 rounded-full bg-primary/20 text-[9px] font-bold text-[#FF6BA3]">
                             You
                           </span>
                         )}
@@ -539,7 +539,7 @@ export const FanClubProfileView: React.FC<FanClubProfileViewProps> = ({
                     </div>
 
                     {upd.tag && (
-                      <span className="px-2 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-[10px] font-bold text-[#FF6BA3] shrink-0">
+                      <span className="px-2 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-[10px] font-bold text-[#FF6BA3] shrink-0">
                         {upd.tag}
                       </span>
                     )}

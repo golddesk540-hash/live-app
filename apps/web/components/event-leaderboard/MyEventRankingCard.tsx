@@ -53,7 +53,7 @@ export const MyEventRankingCard: React.FC<MyEventRankingCardProps> = ({
         </div>
         <span
           data-testid={`${testIdPrefix}my-event-name-badge`}
-          className="px-2.5 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-[10px] font-black text-pink-200 truncate max-w-[155px]"
+          className="px-2.5 py-0.5 rounded-full bg-primary/20 border border-primary/45 text-[10px] font-black text-purple-200 truncate max-w-[155px]"
         >
           {eventTitle}
         </span>
@@ -124,7 +124,7 @@ export const MyEventRankingCard: React.FC<MyEventRankingCardProps> = ({
               <span className="text-purple-200/70">Steady</span>
             )}
             {myEntry.movement === 'new' && (
-              <span className="text-pink-300">Registered</span>
+              <span className="text-purple-300">Registered</span>
             )}
           </div>
         </div>

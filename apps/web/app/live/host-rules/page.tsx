@@ -3,8 +3,8 @@ import { Metadata } from 'next';
 import HostRulesScreen from '@/components/live/HostRulesScreen';
 
 export const metadata: Metadata = {
-  title: 'Host Rules on Screen | Poppo Live',
-  description: 'Popo Live Module 4.10 Host Rules on Screen - Official Safety Standards',
+  title: 'Host Rules on Screen | Kigio Live',
+  description: 'Kigio Live Module 4.10 Host Rules on Screen - Official Safety Standards',
 };
 
 export default function HostRulesAliasPage() {

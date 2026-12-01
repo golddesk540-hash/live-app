@@ -19,7 +19,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   };
 
   const variants = {
-    pink: 'border-popo-pink/20 border-t-popo-pink shadow-glow-pink',
+    pink: 'border-popo-pink/20 border-t-popo-pink shadow-glow-purple',
     gold: 'border-popo-gold/20 border-t-popo-gold shadow-glow-gold',
     cyan: 'border-popo-cyan/20 border-t-popo-cyan shadow-glow-cyan',
     white: 'border-white/20 border-t-white',

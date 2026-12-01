@@ -273,7 +273,7 @@ export async function dispatchFollowedHostLiveAlert(params: {
       const res = await dispatchPushNotification(f.follower_id, {
         type: 'live_broadcast',
         title: `${hostName} is Live Now! ✨`,
-        body: title || `Join ${hostName}'s live stream now on Popo Live!`,
+        body: title || `Join ${hostName}'s live stream now on Kigio Live!`,
         data: {
           type: 'live_broadcast',
           roomId,

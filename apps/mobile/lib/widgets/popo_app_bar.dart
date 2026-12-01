@@ -49,28 +49,30 @@ class PopoAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading = Padding(
         padding: const EdgeInsets.only(left: 16.0, right: 8.0),
         child: Center(
-          child: Container(
-            width: 32,
-            height: 32,
-            decoration: BoxDecoration(
-              gradient: PopoTheme.primaryGradient,
-              borderRadius: BorderRadius.circular(9),
-              boxShadow: [
-                BoxShadow(
-                  color: PopoTheme.primary.withOpacity(0.35),
-                  blurRadius: 6,
-                  offset: const Offset(0, 2),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(9),
+            child: Image.asset(
+              'assets/brand/kigio_logo.png',
+              width: 32,
+              height: 32,
+              fit: BoxFit.contain,
+              errorBuilder: (_, __, ___) => Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  gradient: PopoTheme.primaryGradient,
+                  borderRadius: BorderRadius.circular(9),
                 ),
-              ],
-            ),
-            alignment: Alignment.center,
-            child: const Text(
-              'PL',
-              style: TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-                fontSize: 13,
-                letterSpacing: 0.5,
+                alignment: Alignment.center,
+                child: const Text(
+                  'KL',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13,
+                    letterSpacing: 0.5,
+                  ),
+                ),
               ),
             ),
           ),

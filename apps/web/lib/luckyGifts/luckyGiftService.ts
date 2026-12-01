@@ -1,6 +1,6 @@
 /**
  * =============================================================================
- * POPO LIVE — FULL PARITY PHASE F3: AUTHORITATIVE LUCKY GIFT SERVICE
+ * KIGIO LIVE — FULL PARITY PHASE F3: AUTHORITATIVE LUCKY GIFT SERVICE
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Page 3 — F3)
  *
  * Responsibilities:

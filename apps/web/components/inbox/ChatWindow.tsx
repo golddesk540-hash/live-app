@@ -60,7 +60,7 @@ const DEMO_ATTACHMENTS: Array<{
     id: 'photo',
     label: 'Photo Card',
     text: 'Sent a photo',
-    icon: <ImageIcon className="w-4 h-4 text-[#FF4D8D]" />,
+    icon: <ImageIcon className="w-4 h-4 text-[#9B4DFF]" />,
     attachment: {
       type: 'photo',
       title: 'Live Stage Preview.jpg',
@@ -139,8 +139,8 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
   if (!conversation) {
     return (
       <div className="hidden lg:flex flex-col items-center justify-center h-full min-h-[540px] rounded-3xl bg-[#130728]/80 border border-purple-400/15 p-10 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#FF1A6C]/25 to-[#7928CA]/25 border border-[#FF1A6C]/35 flex items-center justify-center mb-4 shadow-glow-pink">
-          <Send className="w-7 h-7 text-[#FF4D8D]" />
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#9B4DFF]/25 to-[#7928CA]/25 border border-primary/35 flex items-center justify-center mb-4 shadow-glow-purple">
+          <Send className="w-7 h-7 text-[#9B4DFF]" />
         </div>
         <h3 className="text-lg font-extrabold text-white">Select a Conversation</h3>
         <p className="text-xs text-purple-200/65 max-w-xs mt-1.5 leading-relaxed">
@@ -202,11 +202,11 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
             className="text-left min-w-0 group"
           >
             <div className="flex items-center gap-1.5">
-              <span className="text-sm font-extrabold text-white group-hover:text-[#FF4D8D] transition-colors truncate">
+              <span className="text-sm font-extrabold text-white group-hover:text-[#9B4DFF] transition-colors truncate">
                 {user.name}
               </span>
               {user.isOfficial && <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />}
-              {conversation.isPinned && <Pin className="w-3 h-3 text-[#FF4D8D] shrink-0" />}
+              {conversation.isPinned && <Pin className="w-3 h-3 text-[#9B4DFF] shrink-0" />}
               {conversation.isMuted && <BellOff className="w-3 h-3 text-purple-300/60 shrink-0" />}
             </div>
             <p className="text-[11px] flex items-center gap-1.5 truncate">
@@ -215,7 +215,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   user.status === 'online'
                     ? 'bg-emerald-400'
                     : user.status === 'live'
-                    ? 'bg-[#FF1A6C] animate-pulse'
+                    ? 'bg-primary animate-pulse'
                     : 'bg-zinc-500'
                 }`}
               />
@@ -224,7 +224,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   user.status === 'online'
                     ? 'text-emerald-400 font-medium'
                     : user.status === 'live'
-                    ? 'text-[#FF4D8D] font-semibold'
+                    ? 'text-[#9B4DFF] font-semibold'
                     : 'text-purple-200/55'
                 }
               >
@@ -266,7 +266,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 }}
                 className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
               >
-                <User className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                <User className="w-3.5 h-3.5 text-[#9B4DFF]" />
                 View Profile Preview
               </button>
               <button
@@ -400,7 +400,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                   <div
                     className={`max-w-[82%] sm:max-w-[72%] rounded-2xl px-3.5 py-2.5 shadow-sm ${
                       isMine
-                        ? 'bg-gradient-to-br from-[#FF1A6C] via-[#E11D84] to-[#A21CAF] text-white rounded-br-md shadow-glow-pink'
+                        ? 'bg-gradient-to-br from-[#9B4DFF] via-[#E11D84] to-[#A21CAF] text-white rounded-br-md shadow-glow-purple'
                         : 'bg-[#1D0F39] text-purple-50 border border-purple-300/15 rounded-bl-md'
                     }`}
                   >
@@ -465,7 +465,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                 key={emoji}
                 type="button"
                 onClick={() => handleEmojiInsert(emoji)}
-                className="w-8 h-8 rounded-xl bg-[#25124B] hover:bg-[#FF1A6C]/30 text-base flex items-center justify-center transition-transform active:scale-90 shrink-0"
+                className="w-8 h-8 rounded-xl bg-[#25124B] hover:bg-primary/30 text-base flex items-center justify-center transition-transform active:scale-90 shrink-0"
               >
                 {emoji}
               </button>
@@ -531,7 +531,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           aria-label="Open attachments"
           className={`p-2 rounded-full border transition-colors shrink-0 ${
             showAttachTray
-              ? 'bg-[#FF1A6C]/20 border-[#FF1A6C] text-[#FF4D8D]'
+              ? 'bg-primary/20 border-primary text-[#9B4DFF]'
               : 'bg-[#231147] hover:bg-[#2F185E] border-white/10 text-purple-200'
           }`}
         >
@@ -548,7 +548,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           aria-label="Open emoji picker"
           className={`p-2 rounded-full border transition-colors shrink-0 ${
             showEmojiPicker
-              ? 'bg-[#FF1A6C]/20 border-[#FF1A6C] text-[#FF4D8D]'
+              ? 'bg-primary/20 border-primary text-[#9B4DFF]'
               : 'bg-[#231147] hover:bg-[#2F185E] border-white/10 text-purple-200'
           }`}
         >
@@ -562,7 +562,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           onChange={(e) => setDraft(e.target.value)}
           data-testid="chat-message-input"
           placeholder={`Message ${user.name}...`}
-          className="flex-1 min-w-0 bg-[#0F0522] hover:bg-[#14072C] focus:bg-[#160830] text-white placeholder:text-purple-200/45 text-xs sm:text-sm rounded-full px-4 py-2.5 border border-purple-400/20 focus:border-[#FF1A6C] outline-none transition-all"
+          className="flex-1 min-w-0 bg-[#0F0522] hover:bg-[#14072C] focus:bg-[#160830] text-white placeholder:text-purple-200/45 text-xs sm:text-sm rounded-full px-4 py-2.5 border border-purple-400/20 focus:border-primary outline-none transition-all"
         />
 
         <button
@@ -570,7 +570,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           data-testid="chat-send-btn"
           disabled={!draft.trim()}
           aria-label="Send message"
-          className="px-4 py-2.5 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] hover:brightness-110 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-bold shadow-glow-pink active:scale-95 transition-all inline-flex items-center gap-1.5 shrink-0"
+          className="px-4 py-2.5 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] hover:brightness-110 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-bold shadow-glow-purple active:scale-95 transition-all inline-flex items-center gap-1.5 shrink-0"
         >
           <Send className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">Send</span>

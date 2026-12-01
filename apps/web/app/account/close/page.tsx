@@ -40,8 +40,8 @@ interface SecurityInfo {
 const CLOSURE_REASONS = [
   {
     id: 'no_longer_use',
-    label_en: 'I no longer use Popo Live',
-    label_ur: 'اب پوپو لائیو استعمال نہیں کرتا',
+    label_en: 'I no longer use Kigio Live',
+    label_ur: 'اب کیگیو لائیو استعمال نہیں کرتا',
     desc_en: 'Taking a break or switched to another platform',
     desc_ur: 'وقفہ لے رہا ہوں یا کسی دوسرے پلیٹ فارم پر منتقل ہو گیا ہوں',
   },
@@ -210,7 +210,7 @@ function AccountClosureContent() {
     >
       {/* Background ambient lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-[-15%] left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-gradient-to-b from-pink-600/15 via-purple-700/10 to-transparent blur-[120px] rounded-full" />
+        <div className="absolute top-[-15%] left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-gradient-to-b from-[#7B2BFF]/15 via-purple-700/10 to-transparent blur-[120px] rounded-full" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[450px] h-[450px] bg-red-600/10 blur-[130px] rounded-full" />
       </div>
 
@@ -360,7 +360,7 @@ function AccountClosureContent() {
           {account && (
             <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center text-white font-bold text-sm ring-2 ring-white/10 overflow-hidden">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#9B4DFF] to-purple-600 flex items-center justify-center text-white font-bold text-sm ring-2 ring-white/10 overflow-hidden">
                   {account.avatarUrl ? (
                     <img src={account.avatarUrl} alt={account.nickname} className="w-full h-full object-cover" />
                   ) : (
@@ -377,7 +377,7 @@ function AccountClosureContent() {
                   <p className="text-[10px] text-white/50 font-mono">ID: {account.poppoId}</p>
                 </div>
               </div>
-              <span className="text-[10px] text-white/40">Popo Live User</span>
+              <span className="text-[10px] text-white/40">Kigio Live User</span>
             </div>
           )}
 
@@ -480,7 +480,7 @@ function AccountClosureContent() {
           <div className="text-center pt-1 border-t border-white/10">
             <Link
               href="/account/close/status"
-              className="inline-flex items-center gap-1.5 text-xs text-[#FF4B8B] hover:text-pink-300 font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs text-[#FF4B8B] hover:text-purple-300 font-medium transition-colors"
             >
               <span>{isUr ? 'موجودہ درخواست کی حیثیت چیک کریں →' : 'Check Existing Closure Request Status →'}</span>
             </Link>
@@ -591,7 +591,7 @@ function AccountClosureContent() {
                 type="button"
                 disabled={submitting || !authCredential}
                 onClick={handleSubmitRequest}
-                className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-pink-600 hover:brightness-110 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 disabled:opacity-40"
+                className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-[#5B1FD6] hover:brightness-110 text-white text-xs font-bold transition-all flex items-center justify-center gap-1.5 disabled:opacity-40"
               >
                 {submitting ? (
                   <>

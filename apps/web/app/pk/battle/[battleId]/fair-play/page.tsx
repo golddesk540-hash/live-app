@@ -3,8 +3,8 @@ import { Metadata } from 'next';
 import PKFairPlayScreen from '@/components/pk/PKFairPlayScreen';
 
 export const metadata: Metadata = {
-  title: 'PK Fair Play & Anti-Cheat | Popo Live',
-  description: 'Official PK Fair Play rules, anti-cheat security guard, and community reporting for Popo Live PK Battles.',
+  title: 'PK Fair Play & Anti-Cheat | Kigio Live',
+  description: 'Official PK Fair Play rules, anti-cheat security guard, and community reporting for Kigio Live PK Battles.',
 };
 
 export default function PKBattleFairPlayPage({

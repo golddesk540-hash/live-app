@@ -46,7 +46,7 @@ assert(!topNavContent.includes('border-pink-'), 'WebTopNav has 0 occurrences of 
 assert(topNavContent.includes('focus:border-primary'), 'WebTopNav desktop search uses focus:border-primary');
 assert(topNavContent.includes('focus:ring-primary/10'), 'WebTopNav desktop search uses focus:ring-primary/10');
 assert(topNavContent.includes('bg-gradient-to-br from-bgPage to-purple-50/40 rounded-xl border border-divider'), 'WebTopNav user dropdown uses bgPage and border-divider');
-assert(topNavContent.includes('Popo Live'), 'WebTopNav maintains official Popo Live branding');
+assert(topNavContent.includes('Kigio') && topNavContent.includes('/assets/brand/kigio-logo.png'), 'WebTopNav maintains official Kigio Live branding');
 
 // 3. WebLeftRail Tests
 console.log('\n--- 3. WebLeftRail.tsx Checks ---');

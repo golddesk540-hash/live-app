@@ -72,7 +72,7 @@ export const MobileNavigation: React.FC<MobileNavigationProps> = ({
                 {item.label}
               </span>
               {isActive && (
-                <span className="w-1.5 h-1.5 rounded-full bg-popo-pink shadow-glow-pink mt-0.5" />
+                <span className="w-1.5 h-1.5 rounded-full bg-popo-pink shadow-glow-purple mt-0.5" />
               )}
             </button>
           );

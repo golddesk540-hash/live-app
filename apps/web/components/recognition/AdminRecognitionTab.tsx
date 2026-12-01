@@ -250,7 +250,7 @@ export function AdminRecognitionTab({ canManage, onStatusMessage }: AdminRecogni
                 {cat === 'wealth' ? (
                   <Crown className="w-4 h-4 text-amber-400" />
                 ) : cat === 'shining' ? (
-                  <Star className="w-4 h-4 text-pink-400" />
+                  <Star className="w-4 h-4 text-[#9B4DFF]" />
                 ) : (
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 )}
@@ -266,10 +266,10 @@ export function AdminRecognitionTab({ canManage, onStatusMessage }: AdminRecogni
           );
         })}
 
-        <div className="rounded-2xl bg-[#160B30] border border-pink-500/30 p-4 flex flex-col justify-between">
+        <div className="rounded-2xl bg-[#160B30] border border-primary/30 p-4 flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-pink-200">Promo Coins Rule</span>
-            <Sparkles className="w-4 h-4 text-pink-400" />
+            <span className="text-xs font-extrabold uppercase tracking-wider text-purple-200">Promo Coins Rule</span>
+            <Sparkles className="w-4 h-4 text-[#9B4DFF]" />
           </div>
           <div className="mt-2 flex items-center justify-between">
             <span className="text-xs font-bold text-white">
@@ -279,7 +279,7 @@ export function AdminRecognitionTab({ canManage, onStatusMessage }: AdminRecogni
               <button
                 type="button"
                 onClick={handleToggleRulePromo}
-                className="px-2.5 py-1 rounded-lg bg-[#FF2E74]/20 hover:bg-[#FF2E74]/35 text-pink-200 text-[10px] font-extrabold border border-pink-400/30"
+                className="px-2.5 py-1 rounded-lg bg-[#FF2E74]/20 hover:bg-[#FF2E74]/35 text-purple-200 text-[10px] font-extrabold border border-primary/50/30"
               >
                 Toggle
               </button>
@@ -351,7 +351,7 @@ export function AdminRecognitionTab({ canManage, onStatusMessage }: AdminRecogni
                       <div className="font-bold text-white">{lvl.levelName}</div>
                       <div className="text-[10px] text-white/50">{lvl.levelNameUr}</div>
                     </td>
-                    <td className="py-2 pr-2 font-mono text-pink-200">
+                    <td className="py-2 pr-2 font-mono text-purple-200">
                       {lvl.requiredThreshold.toLocaleString()}
                     </td>
                     <td className="py-2 pr-2 text-[10px] text-purple-200">{lvl.wingStyle}</td>
@@ -383,7 +383,7 @@ export function AdminRecognitionTab({ canManage, onStatusMessage }: AdminRecogni
 
         {/* Create / Edit Level Form */}
         <div className="rounded-2xl bg-[#140A2B] border border-purple-500/20 p-4">
-          <h4 className="text-xs font-extrabold uppercase tracking-wider text-pink-300 mb-3 flex items-center gap-1.5">
+          <h4 className="text-xs font-extrabold uppercase tracking-wider text-purple-300 mb-3 flex items-center gap-1.5">
             <Plus className="w-3.5 h-3.5" />
             <span>{editingLevelId ? `Edit ${editingLevelId}` : `Create / Update ${activeCategory} Level`}</span>
           </h4>
@@ -443,7 +443,7 @@ export function AdminRecognitionTab({ canManage, onStatusMessage }: AdminRecogni
                 <option value="emerald_wings">Emerald Wings</option>
               </select>
               <label className="flex items-center justify-center gap-1.5 bg-[#0D0520] border border-white/15 rounded-lg px-2 py-1.5 cursor-pointer text-white/80 hover:text-white">
-                <Upload className="w-3.5 h-3.5 text-pink-400" />
+                <Upload className="w-3.5 h-3.5 text-[#9B4DFF]" />
                 <span>Upload Badge</span>
                 <input type="file" accept="image/png,image/webp,image/jpeg" className="hidden" onChange={handleBadgeUpload} />
               </label>
@@ -623,7 +623,7 @@ export function AdminRecognitionTab({ canManage, onStatusMessage }: AdminRecogni
               <div key={t.historyId} className="rounded-xl bg-[#0D0520] px-3 py-2 flex items-center justify-between">
                 <div>
                   <span className="font-bold text-white">{t.nickname}</span>{' '}
-                  <span className="text-[10px] uppercase text-pink-300">[{t.category}]</span>
+                  <span className="text-[10px] uppercase text-purple-300">[{t.category}]</span>
                   <div className="text-[11px] text-white/60">
                     Lv.{t.previousLevelNumber} → <strong className="text-amber-300">Lv.{t.newLevelNumber}</strong> ({t.changeReason})
                   </div>

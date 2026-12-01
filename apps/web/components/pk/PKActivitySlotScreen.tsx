@@ -276,7 +276,7 @@ export default function PKActivitySlotScreen({
           <div className="grid grid-cols-2 gap-3">
             {/* Reward Card 1: +50 Points */}
             <div className="bg-[#18112c]/90 border border-[#2e1d4d] rounded-2xl p-3.5 flex flex-col items-center justify-center text-center shadow-lg hover:border-[#ff2d78]/50 transition-all">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500/20 to-purple-500/20 flex items-center justify-center mb-2 border border-pink-500/30">
+              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#9B4DFF]/20 to-purple-500/20 flex items-center justify-center mb-2 border border-primary/30">
                 <Gift className="w-6 h-6 text-[#ff2d78]" />
               </div>
               <span className="text-sm font-extrabold text-white">
@@ -406,7 +406,7 @@ export default function PKActivitySlotScreen({
 
       {/* BOTTOM WATERMARK (Exact match to 06_07_activity_slot.png) */}
       <div className="relative z-30 py-4 px-4 flex justify-center bg-gradient-to-t from-[#090514] via-[#090514]/90 to-transparent">
-        <div className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#831843] via-[#9d174d] to-[#be185d] text-white font-bold text-sm tracking-wide shadow-[0_4px_20px_rgba(190,24,93,0.4)] border border-pink-500/30">
+        <div className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#831843] via-[#9d174d] to-[#be185d] text-white font-bold text-sm tracking-wide shadow-[0_4px_20px_rgba(190,24,93,0.4)] border border-primary/30">
           {isRtl ? '6.7 ایکٹیویٹی سلاٹ' : '6.7 Activity Slot'}
         </div>
       </div>

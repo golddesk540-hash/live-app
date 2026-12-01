@@ -30,7 +30,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        'bg-popo-pink hover:bg-popo-pink-hover text-white shadow-glow-pink focus-visible:ring-popo-pink border border-transparent',
+        'bg-popo-pink hover:bg-popo-pink-hover text-white shadow-glow-purple focus-visible:ring-popo-pink border border-transparent',
       secondary:
         'bg-transparent hover:bg-popo-pink/15 text-white border-2 border-popo-pink focus-visible:ring-popo-pink',
       outline:

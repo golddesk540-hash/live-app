@@ -25,7 +25,7 @@ export const INITIAL_SYSTEM_NOTICES: SystemNoticeItem[] = [
     title: 'Your profile is ready',
     shortDescription: 'Your profile information has been updated. Add a photo and bio so people can find you.',
     fullMessage: [
-      'Great news! Your Popo Live account profile details are active and synced across web and mobile discovery.',
+      'Great news! Your Kigio Live account profile details are active and synced across web and mobile discovery.',
       'Adding a verified profile avatar, country badge, and short bio helps hosts and community members recognize you faster in party lounges and direct chats.',
     ],
     highlights: [
@@ -50,9 +50,9 @@ export const INITIAL_SYSTEM_NOTICES: SystemNoticeItem[] = [
     category: 'security_safety',
     categoryBadge: 'SECURITY',
     title: 'Security Notice: New login detected',
-    shortDescription: 'A new sign-in was detected on your Popo Live web session. Verify active devices if this looks unfamiliar.',
+    shortDescription: 'A new sign-in was detected on your Kigio Live web session. Verify active devices if this looks unfamiliar.',
     fullMessage: [
-      'We noticed a new web login to your Popo Live account from Chrome on Windows earlier today.',
+      'We noticed a new web login to your Kigio Live account from Chrome on Windows earlier today.',
       'If this was you, no further action is needed. If you do not recognize this activity, review your active sessions immediately and update your account password.',
     ],
     highlights: [
@@ -77,13 +77,13 @@ export const INITIAL_SYSTEM_NOTICES: SystemNoticeItem[] = [
     category: 'important',
     categoryBadge: 'IMPORTANT',
     title: 'Official Account & Recharge Protection',
-    shortDescription: 'Important safety reminder: Only top up coins and claim VIP perks through official Popo Live screens.',
+    shortDescription: 'Important safety reminder: Only top up coins and claim VIP perks through official Kigio Live screens.',
     fullMessage: [
-      'Popo Live staff and System Notices will never send external payment links or request your login PIN or password inside direct messages.',
-      'Every authorized coin top-up, VIP subscription, and store purchase on Popo Live issues an official PL-RCP receipt directly inside your Receipts & Finance Center.',
+      'Kigio Live staff and System Notices will never send external payment links or request your login PIN or password inside direct messages.',
+      'Every authorized coin top-up, VIP subscription, and store purchase on Kigio Live issues an official PL-RCP receipt directly inside your Receipts & Finance Center.',
     ],
     highlights: [
-      'Official Popo Live domain: kigolive.com',
+      'Official Kigio Live domain: kigolive.com',
       'Zero external third-party password verification requests',
       'Report impersonators directly inside Inbox or Help Center',
     ],
@@ -106,7 +106,7 @@ export const INITIAL_SYSTEM_NOTICES: SystemNoticeItem[] = [
     title: 'Community reminder',
     shortDescription: 'Keep chats respectful. Report content that breaks the rules across live rooms and Inbox.',
     fullMessage: [
-      'Please follow Popo Live Community Guidelines whenever broadcasting live, hosting 9-seat audio rooms, or messaging friends in Inbox.',
+      'Please follow Kigio Live Community Guidelines whenever broadcasting live, hosting 9-seat audio rooms, or messaging friends in Inbox.',
       'You can report inappropriate messages or block disruptive senders right from conversation menus and message request cards.',
     ],
     highlights: [
@@ -132,8 +132,8 @@ export const INITIAL_SYSTEM_NOTICES: SystemNoticeItem[] = [
     title: 'Square is here — explore community updates',
     shortDescription: 'Explore the new Square section! Share posts, backstage moments, and see what hosts are doing.',
     fullMessage: [
-      'Welcome to the next chapter of Popo Live Social! Our upcoming Square experience lets creators post highlights, announcements, and community moments beyond live streams.',
-      'In the meantime, your new Inbox and System Notices hubs keep direct conversations and official Popo Live alerts cleanly organized.',
+      'Welcome to the next chapter of Kigio Live Social! Our upcoming Square experience lets creators post highlights, announcements, and community moments beyond live streams.',
+      'In the meantime, your new Inbox and System Notices hubs keep direct conversations and official Kigio Live alerts cleanly organized.',
     ],
     highlights: [
       'Quickly connect with creators between live broadcasts',
@@ -158,7 +158,7 @@ export const INITIAL_SYSTEM_NOTICES: SystemNoticeItem[] = [
     title: 'Gift points updated',
     shortDescription: 'Your latest gift activity and non-cash Host Points balance snapshot are ready to view.',
     fullMessage: [
-      'Your gift activity has been updated cleanly in your Popo Live Wallet. Supporters send Coins for animated gifts, while Creators receive separate non-cash Host Points (70% share).',
+      'Your gift activity has been updated cleanly in your Kigio Live Wallet. Supporters send Coins for animated gifts, while Creators receive separate non-cash Host Points (70% share).',
       'View itemized gift breakdowns and verified PDF receipts anytime inside your Finance Center.',
     ],
     highlights: [
@@ -181,10 +181,10 @@ export const INITIAL_SYSTEM_NOTICES: SystemNoticeItem[] = [
     referenceCode: 'PLT-2026-5081',
     category: 'platform',
     categoryBadge: 'PLATFORM',
-    title: 'Platform Update: New features available on Popo Live',
-    shortDescription: 'New features are available on Popo Live, including responsive split-view Inbox and smoother PK animations.',
+    title: 'Platform Update: New features available on Kigio Live',
+    shortDescription: 'New features are available on Kigio Live, including responsive split-view Inbox and smoother PK animations.',
     fullMessage: [
-      'We have rolled out Popo Live Web & Mobile UI upgrades focused on cleaner navigation, faster page transitions, and dark-purple lounge contrast.',
+      'We have rolled out Kigio Live Web & Mobile UI upgrades focused on cleaner navigation, faster page transitions, and dark-purple lounge contrast.',
       'Explore updated PK Discovery filters, Virtual Store equip previews, and the redesigned System Notices center.',
     ],
     highlights: [

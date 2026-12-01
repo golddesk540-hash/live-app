@@ -3,8 +3,8 @@ import { Metadata } from 'next';
 import PKReactionsScreen from '@/components/pk/PKReactionsScreen';
 
 export const metadata: Metadata = {
-  title: 'PK Battle Reactions | Popo Live',
-  description: 'Real-time interactive audience reactions, floating hearts, and emojis for Popo Live PK Battles.',
+  title: 'PK Battle Reactions | Kigio Live',
+  description: 'Real-time interactive audience reactions, floating hearts, and emojis for Kigio Live PK Battles.',
 };
 
 export default function PKBattleReactionsPage({

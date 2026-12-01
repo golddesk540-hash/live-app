@@ -180,7 +180,7 @@ export const HostRankingsScreen: React.FC = () => {
     }
     if (entry.movement === 'new') {
       return (
-        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-[10px] font-extrabold text-pink-200 uppercase">
+        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-[10px] font-extrabold text-purple-200 uppercase">
           New
         </span>
       );
@@ -220,11 +220,11 @@ export const HostRankingsScreen: React.FC = () => {
             </button>
 
             <Link href="/live" className="flex items-center gap-2 shrink-0">
-              <div className="w-8 h-8 rounded-full bg-[#1F0B3B] border-2 border-[#FF1A6C] flex items-center justify-center shadow-glow-pink">
+              <div className="w-8 h-8 rounded-full bg-[#1F0B3B] border-2 border-primary flex items-center justify-center shadow-glow-purple">
                 <div className="w-2.5 h-2.5 rounded-full bg-white" />
               </div>
               <div className="leading-tight flex items-center gap-1.5">
-                <span className="font-black text-sm tracking-tight text-white">Popo Live</span>
+                <span className="font-black text-sm tracking-tight text-white">Kigio Live</span>
                 <span className="hidden xs:inline-block px-1.5 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/35 text-[9px] font-extrabold text-amber-300 uppercase tracking-wider">
                   Phase 9.5
                 </span>
@@ -247,7 +247,7 @@ export const HostRankingsScreen: React.FC = () => {
                 href={item.href}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
                   item.active
-                    ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                    ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                     : 'text-purple-200/75 hover:text-white hover:bg-[#1E0E3D]'
                 }`}
               >
@@ -265,7 +265,7 @@ export const HostRankingsScreen: React.FC = () => {
             >
               <Bell className="w-4 h-4 text-[#FF6BA3]" />
               {unreadNotifications > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#FF1A6C] text-white text-[9px] font-black flex items-center justify-center border border-[#120624]">
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-primary text-white text-[9px] font-black flex items-center justify-center border border-[#120624]">
                   {unreadNotifications}
                 </span>
               )}
@@ -411,7 +411,7 @@ export const HostRankingsScreen: React.FC = () => {
                   data-testid={`period-tab-${period}`}
                   className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-black capitalize transition-all whitespace-nowrap ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                      ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                       : 'text-purple-200/75 hover:text-white hover:bg-[#220F42]'
                   }`}
                 >
@@ -440,7 +440,7 @@ export const HostRankingsScreen: React.FC = () => {
                     data-testid={`filter-category-${chip.id}`}
                     className={`px-3 py-1.5 rounded-full text-xs font-bold border transition-colors whitespace-nowrap ${
                       active
-                        ? 'bg-[#2C1356] border-[#FF2E74]/60 text-pink-200'
+                        ? 'bg-[#2C1356] border-[#FF2E74]/60 text-purple-200'
                         : 'bg-[#16082E] border-purple-400/20 text-purple-200/70 hover:text-white'
                     }`}
                   >
@@ -589,7 +589,7 @@ export const HostRankingsScreen: React.FC = () => {
                                     />
                                   )}
                                   {entry.isCurrentUser && (
-                                    <span className="px-1.5 py-0.5 rounded-full bg-[#FF1A6C]/25 border border-[#FF1A6C]/45 text-[9px] font-black text-pink-200 shrink-0">
+                                    <span className="px-1.5 py-0.5 rounded-full bg-primary/25 border border-primary/45 text-[9px] font-black text-purple-200 shrink-0">
                                       YOU
                                     </span>
                                   )}

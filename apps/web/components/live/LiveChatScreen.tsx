@@ -289,7 +289,7 @@ export default function LiveChatScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070814] text-white flex flex-col items-center justify-start antialiased selection:bg-pink-500 selection:text-white">
+    <div className="min-h-screen bg-[#070814] text-white flex flex-col items-center justify-start antialiased selection:bg-primary selection:text-white">
       {/* Mobile Frame Container */}
       <div className="w-full max-w-[420px] min-h-screen bg-[#090b1c] flex flex-col shadow-2xl relative overflow-hidden">
         
@@ -306,7 +306,7 @@ export default function LiveChatScreen() {
             </svg>
           </button>
 
-          {/* Centered Poppo Live Logo */}
+          {/* Centered Kigio Live Logo */}
           <div className="flex items-center justify-center">
             <span className="font-extrabold text-lg tracking-tight text-white flex items-center gap-1 font-sans">
               poppo <span className="text-[#a855f7] font-semibold text-base">Live</span>
@@ -319,7 +319,7 @@ export default function LiveChatScreen() {
               onClick={() => setShowSafetyTools(true)}
               title="Open Safety Tools (Report, Block, Mute)"
               aria-label="Safety Tools"
-              className="w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-pink-400 hover:bg-white/10 transition active:scale-95"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-[#9B4DFF] hover:bg-white/10 transition active:scale-95"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -382,7 +382,7 @@ export default function LiveChatScreen() {
         )}
 
         {giftEffect && (
-          <div className="mx-4 mt-2 px-4 py-2 bg-gradient-to-r from-pink-500/90 to-purple-600/90 text-white font-bold text-xs rounded-full text-center shadow-lg shadow-pink-500/40 animate-bounce">
+          <div className="mx-4 mt-2 px-4 py-2 bg-gradient-to-r from-[#9B4DFF]/90 to-purple-600/90 text-white font-bold text-xs rounded-full text-center shadow-lg shadow-pink-500/40 animate-bounce">
             {giftEffect}
           </div>
         )}
@@ -436,13 +436,13 @@ export default function LiveChatScreen() {
           {activeTab === 'audience' && (
             <div className="flex-1 overflow-y-auto px-4 py-3 space-y-2.5 custom-scrollbar">
               <div className="flex items-center justify-between pb-2 border-b border-white/5 text-xs text-white/60">
-                <span>Viewers Online: <strong className="text-pink-400">7.6K</strong></span>
+                <span>Viewers Online: <strong className="text-[#9B4DFF]">7.6K</strong></span>
                 <span>Active Rank</span>
               </div>
               {audience.map((user) => (
                 <div
                   key={user.id}
-                  className="flex items-center justify-between p-2 rounded-xl bg-[#13152c] border border-white/5 hover:border-pink-500/20 transition"
+                  className="flex items-center justify-between p-2 rounded-xl bg-[#13152c] border border-white/5 hover:border-primary/20 transition"
                 >
                   <div className="flex items-center gap-2.5">
                     <img
@@ -467,7 +467,7 @@ export default function LiveChatScreen() {
                     className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
                       user.isFollowing
                         ? 'bg-white/10 text-white/70'
-                        : 'bg-pink-500 text-white shadow-sm shadow-pink-500/20'
+                        : 'bg-primary text-white shadow-sm shadow-pink-500/20'
                     }`}
                   >
                     {user.isFollowing ? 'Followed' : '+ Follow'}
@@ -506,7 +506,7 @@ export default function LiveChatScreen() {
                     />
                     <div>
                       <span className="text-white font-semibold text-xs sm:text-sm block">{fan.nickname}</span>
-                      <span className="text-[11px] text-pink-400 font-medium">
+                      <span className="text-[11px] text-[#9B4DFF] font-medium">
                         💎 {fan.coinsContributed.toLocaleString()} coins
                       </span>
                     </div>
@@ -539,7 +539,7 @@ export default function LiveChatScreen() {
           <div className="p-3 bg-[#0a0c20]/95 backdrop-blur border-t border-white/5">
             <form onSubmit={handleSendMessage} className="flex items-center gap-2">
               {/* Rounded Input Pill */}
-              <div className="flex-1 flex items-center bg-[#171933] border border-white/10 rounded-full px-4 py-2 focus-within:border-pink-500/50 transition">
+              <div className="flex-1 flex items-center bg-[#171933] border border-white/10 rounded-full px-4 py-2 focus-within:border-primary/50 transition">
                 <input
                   type="text"
                   value={inputText}
@@ -572,7 +572,7 @@ export default function LiveChatScreen() {
                     type="submit"
                     disabled={isSending}
                     aria-label="Send Message"
-                    className="ml-2 w-6 h-6 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 flex items-center justify-center text-white text-xs font-bold hover:scale-105 active:scale-95 transition"
+                    className="ml-2 w-6 h-6 rounded-full bg-gradient-to-r from-[#9B4DFF] to-rose-500 flex items-center justify-center text-white text-xs font-bold hover:scale-105 active:scale-95 transition"
                   >
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />

@@ -170,7 +170,7 @@ export const ParticipantDetailView: React.FC<ParticipantDetailViewProps> = ({
                 <span className="text-purple-200/80">Steady</span>
               )}
               {participant.movement === 'new' && (
-                <span className="text-pink-300">Registered Entry</span>
+                <span className="text-purple-300">Registered Entry</span>
               )}
             </div>
           </div>
@@ -190,7 +190,7 @@ export const ParticipantDetailView: React.FC<ParticipantDetailViewProps> = ({
               type="button"
               size="md"
               rightIcon={<ExternalLink className="w-4 h-4" />}
-              className="bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] shadow-glow-pink"
+              className="bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] shadow-glow-purple"
             >
               {participant.isCurrentUser ? 'View My Profile' : 'View Profile'}
             </Button>

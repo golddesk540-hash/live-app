@@ -5,7 +5,7 @@ import { getOrCreateUserWallet } from '@/lib/economyApiService';
 import { resolveUserByIdentifier } from '@/lib/userLookup';
 
 /**
- * POPO LIVE — PHASE 7 (P7-P11) FINAL
+ * KIGIO LIVE — PHASE 7 (P7-P11) FINAL
  * BUSINESS CENTERS, SUPPORT, SETTINGS, PROFILES & ADMIN SERVICE
  * 
  * Authoritative backend service implementing:

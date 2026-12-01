@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import '../api_config.dart';
 
 typedef WsEventHandler = void Function(dynamic data);
@@ -122,7 +123,13 @@ class WsService {
           _emitLocal(event, data);
         }
       }
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('[WebSocket] Failed to parse incoming message: $e');
+      _emitLocal('error', {
+        'category': 'parse_error',
+        'message': 'Malformed WebSocket payload',
+      });
+    }
   }
 
   void _onSocketClosed() {
@@ -242,7 +249,9 @@ class WsService {
       for (final h in handlers.toList()) {
         try {
           h(data);
-        } catch (_) {}
+        } catch (e) {
+          debugPrint('[WebSocket] Listener error for event "$event": $e');
+        }
       }
     }
   }

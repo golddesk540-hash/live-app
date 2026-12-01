@@ -274,8 +274,8 @@ export function AdminReportsExportTab({ canManage, onStatusMessage }: AdminRepor
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#180c34] border border-pink-500/30 p-3.5">
-            <div className="text-[10px] font-bold text-pink-300 uppercase flex items-center gap-1">
+          <div className="rounded-2xl bg-[#180c34] border border-primary/30 p-3.5">
+            <div className="text-[10px] font-bold text-purple-300 uppercase flex items-center gap-1">
               <Star className="w-3.5 h-3.5" />
               <span>Host Points (70% Non-Cash)</span>
             </div>
@@ -557,7 +557,7 @@ export function AdminReportsExportTab({ canManage, onStatusMessage }: AdminRepor
               {exportAudits.map((a) => (
                 <div key={a.auditId} className="flex flex-wrap items-center justify-between gap-2 py-1.5 border-b border-white/5">
                   <div>
-                    <span className="font-bold text-pink-300">{a.actionType}</span>{' '}
+                    <span className="font-bold text-purple-300">{a.actionType}</span>{' '}
                     <span className="text-white/75">— {a.details}</span>
                   </div>
                   <div className="text-white/45 font-mono text-[10px]">

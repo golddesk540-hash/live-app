@@ -300,7 +300,7 @@ function WebAccountContent() {
   };
 
   const handleLogout = async () => {
-    if (!confirm(isUr ? 'کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟' : 'Are you sure you want to log out of your Popo Live account?')) {
+    if (!confirm(isUr ? 'کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟' : 'Are you sure you want to log out of your Kigio Live account?')) {
       return;
     }
     try {
@@ -394,7 +394,7 @@ function WebAccountContent() {
               onClick={toggleLang}
               className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white/90 flex items-center gap-1.5 transition-all"
             >
-              <Globe className="w-3.5 h-3.5 text-pink-400" />
+              <Globe className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span>{isUr ? 'English' : 'اردو'}</span>
             </button>
 
@@ -450,14 +450,14 @@ function WebAccountContent() {
                       className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-white/5 transition-colors group text-left"
                     >
                       <div className="flex items-center gap-3">
-                        <Icon className="w-4 h-4 text-white/50 group-hover:text-pink-400 transition-colors" />
+                        <Icon className="w-4 h-4 text-white/50 group-hover:text-[#9B4DFF] transition-colors" />
                         <span className="text-xs font-semibold text-white/80 group-hover:text-white">
                           {label}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         {item.badge !== undefined && item.badge > 0 && (
-                          <span className="px-2 py-0.5 rounded-full bg-pink-500/20 text-[10px] font-bold text-pink-300 border border-pink-500/30">
+                          <span className="px-2 py-0.5 rounded-full bg-primary/20 text-[10px] font-bold text-purple-300 border border-primary/30">
                             {item.badge}
                           </span>
                         )}
@@ -477,15 +477,15 @@ function WebAccountContent() {
                     }}
                     className={`w-full flex items-center justify-between p-3 rounded-2xl transition-all text-left ${
                       isActive
-                        ? 'bg-gradient-to-r from-pink-600/30 to-purple-600/20 border border-pink-500/40 text-white font-bold shadow-md'
+                        ? 'bg-gradient-to-r from-[#7B2BFF]/30 to-purple-600/20 border border-primary/40 text-white font-bold shadow-md'
                         : 'hover:bg-white/5 text-white/70 hover:text-white border border-transparent'
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-pink-400' : 'text-white/50'}`} />
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#9B4DFF]' : 'text-white/50'}`} />
                       <span className="text-xs font-semibold">{label}</span>
                     </div>
-                    {isActive && <div className="w-1.5 h-1.5 rounded-full bg-pink-400 shadow-[0_0_6px_#ff2d55]" />}
+                    {isActive && <div className="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_6px_#ff2d55]" />}
                   </button>
                 );
               })}
@@ -508,7 +508,7 @@ function WebAccountContent() {
 
             {/* REFERENCE HERO BANNER (02_09_web_account.png) */}
             {showWebAccountHero && (
-              <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#1a113d] via-[#120a2a] to-[#0d0720] border border-pink-500/30 shadow-2xl overflow-hidden animate-in fade-in">
+              <div className="relative p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#1a113d] via-[#120a2a] to-[#0d0720] border border-primary/30 shadow-2xl overflow-hidden animate-in fade-in">
                 <button
                   type="button"
                   onClick={() => setShowWebAccountHero(false)}
@@ -520,30 +520,30 @@ function WebAccountContent() {
 
                 <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
                   {/* Laptop Icon illustration matching reference */}
-                  <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-br from-pink-500/20 to-purple-600/20 border border-white/15 flex items-center justify-center p-4 shadow-xl shrink-0 group">
-                    <Laptop className="w-16 h-16 sm:w-20 sm:h-20 text-pink-400 group-hover:scale-105 transition-transform" />
+                  <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-br from-[#9B4DFF]/20 to-purple-600/20 border border-white/15 flex items-center justify-center p-4 shadow-xl shrink-0 group">
+                    <Laptop className="w-16 h-16 sm:w-20 sm:h-20 text-[#9B4DFF] group-hover:scale-105 transition-transform" />
                   </div>
 
                   <div className="space-y-3 text-center sm:text-left flex-1">
                     <h2 className="text-lg sm:text-xl font-bold text-white tracking-wide">
-                      {isUr ? 'یہ آپ کا پوپو لائیو ویب اکاؤنٹ ہے' : 'This is your Popo Live web account.'}
+                      {isUr ? 'یہ آپ کا کیگیو لائیو ویب اکاؤنٹ ہے' : 'This is your Kigio Live web account.'}
                     </h2>
 
                     <div className="space-y-2 text-xs sm:text-sm text-white/80">
                       <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-                        <div className="w-4 h-4 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-400 flex items-center justify-center">
+                        <div className="w-4 h-4 rounded-full bg-primary/20 border border-primary/40 text-[#9B4DFF] flex items-center justify-center">
                           <Check className="w-2.5 h-2.5" />
                         </div>
                         <span>{isUr ? 'ویب براؤزر پر اپنا اکاؤنٹ استعمال کریں' : 'Use your account on web browser'}</span>
                       </div>
                       <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-                        <div className="w-4 h-4 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-400 flex items-center justify-center">
+                        <div className="w-4 h-4 rounded-full bg-primary/20 border border-primary/40 text-[#9B4DFF] flex items-center justify-center">
                           <Check className="w-2.5 h-2.5" />
                         </div>
                         <span>{isUr ? 'اپنے پروفائل اور ترتیبات تک رسائی حاصل کریں' : 'Access your profile and settings'}</span>
                       </div>
                       <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-                        <div className="w-4 h-4 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-400 flex items-center justify-center">
+                        <div className="w-4 h-4 rounded-full bg-primary/20 border border-primary/40 text-[#9B4DFF] flex items-center justify-center">
                           <Check className="w-2.5 h-2.5" />
                         </div>
                         <span>{isUr ? 'ویب پر لائیو اسٹریمنگ سے لطف اندوز ہوں' : 'Enjoy live streaming on web'}</span>
@@ -554,7 +554,7 @@ function WebAccountContent() {
                       <button
                         type="button"
                         onClick={() => setActiveTab('overview')}
-                        className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-xs font-bold text-white shadow-lg shadow-pink-600/30 transition-transform active:scale-95 inline-flex items-center gap-2"
+                        className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-purple-600 hover:from-[#9B4DFF] hover:to-purple-500 text-xs font-bold text-white shadow-lg shadow-pink-600/30 transition-transform active:scale-95 inline-flex items-center gap-2"
                       >
                         <Laptop className="w-4 h-4" />
                         <span>{isUr ? 'ویب ڈیش بورڈ جاری رکھیں' : 'Continue to Web Dashboard'}</span>
@@ -575,7 +575,7 @@ function WebAccountContent() {
                     <img
                       src={account.avatarUrl}
                       alt={account.nickname}
-                      className="w-20 h-20 rounded-2xl object-cover border-2 border-pink-500/50 shadow-lg shadow-pink-500/20"
+                      className="w-20 h-20 rounded-2xl object-cover border-2 border-primary/50 shadow-lg shadow-pink-500/20"
                     />
 
                     <div className="space-y-1.5 text-center sm:text-left flex-1">
@@ -592,7 +592,7 @@ function WebAccountContent() {
                       {/* Numeric User ID with copy button */}
                       <div className="flex items-center gap-2 justify-center sm:justify-start">
                         <span className="text-xs text-white/50">{isUr ? 'یوزر آئی ڈی:' : 'User ID:'}</span>
-                        <span className="font-mono text-xs font-bold text-pink-400 bg-white/5 px-2 py-0.5 rounded border border-white/5">
+                        <span className="font-mono text-xs font-bold text-[#9B4DFF] bg-white/5 px-2 py-0.5 rounded border border-white/5">
                           {account.poppoId}
                         </span>
                         <button
@@ -616,13 +616,13 @@ function WebAccountContent() {
                         onClick={() => setActiveTab('edit')}
                         className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors flex items-center justify-center gap-1.5"
                       >
-                        <Edit3 className="w-3.5 h-3.5 text-pink-400" />
+                        <Edit3 className="w-3.5 h-3.5 text-[#9B4DFF]" />
                         <span>{isUr ? 'پروفائل تبدیل کریں' : 'Edit Profile'}</span>
                       </button>
 
                       <Link
                         href="/profile"
-                        className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-pink-600/30 hover:bg-pink-600/40 border border-pink-500/40 text-xs font-semibold text-pink-300 transition-colors flex items-center justify-center gap-1.5"
+                        className="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-primaryDeep/30 hover:bg-primaryDeep/40 border border-primary/40 text-xs font-semibold text-purple-300 transition-colors flex items-center justify-center gap-1.5"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                         <span>{isUr ? 'پروفائل پیج' : 'View Profile'}</span>
@@ -634,11 +634,11 @@ function WebAccountContent() {
                   <div className="pt-4 border-t border-white/5 space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-white/60">{isUr ? 'پروفائل کی تکمیل:' : 'Profile Completion:'}</span>
-                      <span className="font-bold text-pink-400">{account.profileCompletionPercent}%</span>
+                      <span className="font-bold text-[#9B4DFF]">{account.profileCompletionPercent}%</span>
                     </div>
                     <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden">
                       <div
-                        className="bg-gradient-to-r from-pink-500 to-purple-600 h-2 transition-all duration-500"
+                        className="bg-gradient-to-r from-[#9B4DFF] to-purple-600 h-2 transition-all duration-500"
                         style={{ width: `${account.profileCompletionPercent}%` }}
                       />
                     </div>
@@ -699,7 +699,7 @@ function WebAccountContent() {
                       ) : (
                         <Link
                           href="/settings"
-                          className="text-[10px] font-bold text-pink-400 hover:text-pink-300"
+                          className="text-[10px] font-bold text-[#9B4DFF] hover:text-purple-300"
                         >
                           Enable PIN →
                         </Link>
@@ -717,7 +717,7 @@ function WebAccountContent() {
                       <button
                         type="button"
                         onClick={() => setActiveTab('sessions')}
-                        className="text-[10px] font-bold text-pink-400 hover:text-pink-300"
+                        className="text-[10px] font-bold text-[#9B4DFF] hover:text-purple-300"
                       >
                         Manage →
                       </button>
@@ -729,7 +729,7 @@ function WebAccountContent() {
                 {security?.lastLogin && (
                   <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between text-xs text-white/70">
                     <div className="flex items-center gap-2.5">
-                      <Monitor className="w-4 h-4 text-pink-400 shrink-0" />
+                      <Monitor className="w-4 h-4 text-[#9B4DFF] shrink-0" />
                       <span>
                         {isUr ? 'آخری لاگ ان:' : 'Last Login:'} {security.lastLogin.browser} on {security.lastLogin.os} ({security.lastLogin.location})
                       </span>
@@ -747,7 +747,7 @@ function WebAccountContent() {
                     onClick={() => setActiveTab('security')}
                     className="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 text-center transition-colors group"
                   >
-                    <KeyRound className="w-5 h-5 text-pink-400 mx-auto mb-1.5 group-hover:scale-110 transition-transform" />
+                    <KeyRound className="w-5 h-5 text-[#9B4DFF] mx-auto mb-1.5 group-hover:scale-110 transition-transform" />
                     <span className="text-xs font-semibold text-white">{isUr ? 'پاس ورڈ تبدیل کریں' : 'Change Password'}</span>
                   </button>
 
@@ -806,7 +806,7 @@ function WebAccountContent() {
                       required
                       value={editForm.nickname}
                       onChange={(e) => setEditForm({ ...editForm, nickname: e.target.value })}
-                      className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white"
+                      className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white"
                     />
                   </div>
 
@@ -820,7 +820,7 @@ function WebAccountContent() {
                         type="text"
                         value={editForm.country}
                         onChange={(e) => setEditForm({ ...editForm, country: e.target.value })}
-                        className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white"
+                        className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white"
                       />
                     </div>
 
@@ -831,7 +831,7 @@ function WebAccountContent() {
                       <select
                         value={editForm.gender}
                         onChange={(e) => setEditForm({ ...editForm, gender: e.target.value })}
-                        className="w-full py-2.5 px-3.5 rounded-xl bg-[#1d163d] border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white"
+                        className="w-full py-2.5 px-3.5 rounded-xl bg-[#1d163d] border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white"
                       >
                         <option value="male">Male</option>
                         <option value="female">Female</option>
@@ -851,7 +851,7 @@ function WebAccountContent() {
                       value={editForm.bio}
                       onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })}
                       placeholder="Share a short introduction about yourself..."
-                      className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white resize-y"
+                      className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white resize-y"
                     />
                   </div>
 
@@ -859,7 +859,7 @@ function WebAccountContent() {
                     <button
                       type="submit"
                       disabled={isSavingProfile}
-                      className="py-2.5 px-6 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-xs font-bold text-white shadow-md shadow-pink-600/30 transition-all disabled:opacity-50"
+                      className="py-2.5 px-6 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-purple-600 hover:from-[#9B4DFF] hover:to-purple-500 text-xs font-bold text-white shadow-md shadow-pink-600/30 transition-all disabled:opacity-50"
                     >
                       {isSavingProfile ? (isUr ? 'محفوظ کیا جا رہا ہے...' : 'Saving...') : (isUr ? 'تبدیلیاں محفوظ کریں' : 'Save Changes')}
                     </button>
@@ -891,7 +891,7 @@ function WebAccountContent() {
                         required
                         value={passwordForm.currentPassword}
                         onChange={(e) => setPasswordForm({ ...passwordForm, currentPassword: e.target.value })}
-                        className="w-full py-2 px-3 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs text-white"
+                        className="w-full py-2 px-3 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs text-white"
                       />
                     </div>
 
@@ -905,7 +905,7 @@ function WebAccountContent() {
                         minLength={8}
                         value={passwordForm.newPassword}
                         onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })}
-                        className="w-full py-2 px-3 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs text-white"
+                        className="w-full py-2 px-3 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs text-white"
                       />
                     </div>
 
@@ -919,7 +919,7 @@ function WebAccountContent() {
                         minLength={8}
                         value={passwordForm.confirmPassword}
                         onChange={(e) => setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })}
-                        className="w-full py-2 px-3 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs text-white"
+                        className="w-full py-2 px-3 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs text-white"
                       />
                     </div>
 
@@ -939,7 +939,7 @@ function WebAccountContent() {
                     <button
                       type="submit"
                       disabled={isChangingPassword}
-                      className="py-2.5 px-5 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white transition-colors disabled:opacity-50"
+                      className="py-2.5 px-5 rounded-xl bg-primaryDeep hover:bg-primary text-xs font-bold text-white transition-colors disabled:opacity-50"
                     >
                       {isChangingPassword ? (isUr ? 'اپ ڈیٹ ہو رہا ہے...' : 'Updating...') : (isUr ? 'پاس ورڈ اپ ڈیٹ کریں' : 'Update Password')}
                     </button>
@@ -967,7 +967,7 @@ function WebAccountContent() {
 
                 {sessionsLoading ? (
                   <div className="py-12 text-center text-white/50">
-                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-pink-500 mb-2" />
+                    <Loader2 className="w-6 h-6 animate-spin mx-auto text-primary mb-2" />
                     <span className="text-xs">Loading sessions...</span>
                   </div>
                 ) : (
@@ -977,12 +977,12 @@ function WebAccountContent() {
                         key={s.id}
                         className={`p-4 rounded-2xl border flex items-center justify-between gap-4 ${
                           s.isCurrent
-                            ? 'bg-[#1e1540] border-pink-500/40 shadow-lg'
+                            ? 'bg-[#1e1540] border-primary/40 shadow-lg'
                             : 'bg-white/5 border-white/10'
                         }`}
                       >
                         <div className="flex items-center gap-3.5">
-                          <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-pink-400">
+                          <div className="w-10 h-10 rounded-xl bg-white/5 flex items-center justify-center text-[#9B4DFF]">
                             {s.deviceType === 'mobile' ? <Smartphone className="w-5 h-5" /> : <Monitor className="w-5 h-5" />}
                           </div>
                           <div>
@@ -991,7 +991,7 @@ function WebAccountContent() {
                                 {s.browserName} on {s.osName}
                               </span>
                               {s.isCurrent && (
-                                <span className="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 border border-pink-500/30 text-[9px] font-bold">
+                                <span className="px-2 py-0.5 rounded-full bg-primary/20 text-[#9B4DFF] border border-primary/30 text-[9px] font-bold">
                                   Current Device
                                 </span>
                               )}
@@ -1041,7 +1041,7 @@ function WebAccountContent() {
                 <div className="pt-2">
                   <Link
                     href="/settings"
-                    className="inline-flex items-center gap-1.5 text-xs text-pink-400 hover:text-pink-300 font-semibold"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#9B4DFF] hover:text-purple-300 font-semibold"
                   >
                     <span>{isUr ? 'مکمل ترتیبات تبدیل کریں →' : 'Edit Granular Settings in Account Settings →'}</span>
                   </Link>
@@ -1065,7 +1065,7 @@ function WebAccountContent() {
                     <button
                       type="button"
                       onClick={toggleLang}
-                      className="px-3.5 py-1.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white"
+                      className="px-3.5 py-1.5 rounded-xl bg-primaryDeep hover:bg-primary text-xs font-bold text-white"
                     >
                       {lang === 'ur' ? 'اردو (Urdu)' : 'English'}
                     </button>
@@ -1084,7 +1084,7 @@ function WebAccountContent() {
                       <span className="text-xs font-bold text-white">{isUr ? 'اسٹریم ویڈیو کوالٹی' : 'Streaming Video Quality'}</span>
                       <p className="text-[11px] text-white/50">{isUr ? 'ڈیفالٹ ریزولوشن' : 'Default resolution for live player'}</p>
                     </div>
-                    <span className="text-xs font-semibold text-pink-400">1080p HD (Auto)</span>
+                    <span className="text-xs font-semibold text-[#9B4DFF]">1080p HD (Auto)</span>
                   </div>
                 </div>
               </div>
@@ -1104,7 +1104,7 @@ function WebAccountContent() {
                     activities.map((a, i) => (
                       <div key={i} className="p-3.5 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400">
+                          <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-[#9B4DFF]">
                             <Clock className="w-4 h-4" />
                           </div>
                           <div>
@@ -1133,7 +1133,7 @@ export default function WebAccountPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-pink-500" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

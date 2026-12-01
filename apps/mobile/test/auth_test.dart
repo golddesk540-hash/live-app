@@ -102,7 +102,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Welcome Back'), findsOneWidget);
-        expect(find.text('Email, Phone or Poppo ID'), findsOneWidget);
+        expect(find.text('Email, Phone or Kigio ID'), findsOneWidget);
         expect(find.text('Password'), findsOneWidget);
         expect(find.text('Forgot Password?'), findsOneWidget);
         expect(find.text('Log In'), findsOneWidget);
@@ -121,7 +121,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.text('Please enter your email, phone, or Poppo ID.'),
+        find.text('Please enter your email, phone, or Kigio ID.'),
         findsOneWidget,
       );
     });

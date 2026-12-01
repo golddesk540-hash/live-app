@@ -1,5 +1,5 @@
 /**
- * POPO LIVE â€” NEAR PRESENCE & LOCATION CONSENT SERVICE
+ * KIGIO LIVE â€” NEAR PRESENCE & LOCATION CONSENT SERVICE
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Phase F1 Prompt 1)
  *
  * Privacy Guarantees:

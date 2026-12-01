@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/popo_theme.dart';
 
 /// POPO LIVE — SERVER-CONFIRMED CALL END SUMMARY DIALOG
 class CallEndSummaryDialog extends StatelessWidget {
@@ -107,7 +108,7 @@ class CallEndSummaryDialog extends StatelessWidget {
                     _buildMetricRow(
                       'Coins Deducted',
                       '$coinsCharged coins',
-                      highlightColor: const Color(0xFFFF4D8D),
+                      highlightColor: const Color(0xFF9B4DFF),
                     )
                   else
                     _buildMetricRow(
@@ -127,7 +128,7 @@ class CallEndSummaryDialog extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: () => Navigator.pop(context),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFF1A6C),
+                  backgroundColor: PopoTheme.primary,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
                 ),
                 child: const Text(

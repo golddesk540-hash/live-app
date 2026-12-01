@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import PKActivitySlotScreen from '@/components/pk/PKActivitySlotScreen';
 
 export const metadata: Metadata = {
-  title: 'PK Activity Details | Popo Live',
+  title: 'PK Activity Details | Kigio Live',
   description: 'View PK activity details, participating streamers, and linked battles.',
 };
 

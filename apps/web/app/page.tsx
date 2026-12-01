@@ -42,7 +42,7 @@ export default function MarketingHomePage() {
 
   const giftItems = {
     vehicles: [
-      { name: 'Pink Cyber Car', icon: '🏎️', coins: '10,000 Coins', color: 'from-pink-500 to-rose-500' },
+      { name: 'Pink Cyber Car', icon: '🏎️', coins: '10,000 Coins', color: 'from-[#9B4DFF] to-rose-500' },
       { name: 'Luxury Yacht', icon: '🛥️', coins: '25,000 Coins', color: 'from-blue-500 to-cyan-500' },
       { name: 'Golden Helicopter', icon: '🚁', coins: '50,000 Coins', color: 'from-amber-400 to-yellow-600' },
     ],
@@ -74,7 +74,7 @@ export default function MarketingHomePage() {
         <section className="relative pt-6 sm:pt-12 pb-14 sm:pb-24 overflow-hidden bg-gradient-to-b from-[#FAF5FF]/70 via-[#F8F9FF]/40 to-white">
           
           {/* Subtle Ambient Glows */}
-          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[340px] sm:w-[720px] h-[300px] sm:h-[360px] bg-gradient-to-r from-purple-200/30 via-pink-200/25 to-blue-200/30 blur-3xl rounded-full" />
+          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[340px] sm:w-[720px] h-[300px] sm:h-[360px] bg-gradient-to-r from-purple-200/30 -purple-/25 to-blue-200/30 blur-3xl rounded-full" />
           
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
@@ -94,12 +94,12 @@ export default function MarketingHomePage() {
                 <div className="relative">
                   <h1 className="text-[28px] xs:text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-extrabold text-gray-950 tracking-[-0.03em] leading-[1.14]">
                     <span>FROM </span>
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5653FE] via-purple-600 to-pink-500">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5653FE] via-purple-600 to-[#6A1BFF]">
                       STRANGERS
                     </span>
                     <br className="inline" />
                     <span> TO </span>
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-rose-500 to-[#5653FE]">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#9B4DFF] via-rose-500 to-[#5653FE]">
                       FRIENDS
                     </span>
                   </h1>
@@ -114,7 +114,7 @@ export default function MarketingHomePage() {
                 {/* Subtitle */}
                 <p className="text-xs sm:text-sm md:text-[15px] text-gray-600 max-w-lg mx-auto lg:mx-0 leading-relaxed font-normal">
                   {isUr
-                    ? 'پوپو لائیو پر دنیا بھر کے دوستوں سے جڑیں، ایچ ڈی لائیو سٹریمز دیکھیں، ۹ سیٹوں والے پارٹی رومز میں گفتگو کریں اور شاندار تھری ڈی تحائف سے دوستی کو یادگار بنائیں۔'
+                    ? 'کیگیو لائیو پر دنیا بھر کے دوستوں سے جڑیں، ایچ ڈی لائیو سٹریمز دیکھیں، ۹ سیٹوں والے پارٹی رومز میں گفتگو کریں اور شاندار تھری ڈی تحائف سے دوستی کو یادگار بنائیں۔'
                     : 'Go live, meet interesting people worldwide, join lively audio & video party rooms, send stunning 3D virtual gifts, and celebrate friendship every single day.'}
                 </p>
 
@@ -163,7 +163,7 @@ export default function MarketingHomePage() {
                   </div>
                   <div className="w-px h-6 sm:h-8 bg-gray-200" />
                   <div>
-                    <div className="text-lg sm:text-2xl font-black text-pink-500 tracking-tight">24/7</div>
+                    <div className="text-lg sm:text-2xl font-black text-primary tracking-tight">24/7</div>
                     <div className="text-[10px] sm:text-[11px] text-gray-500 font-medium">{isUr ? 'نان سٹاپ لائیو' : 'HD Broadcast'}</div>
                   </div>
                 </div>
@@ -173,7 +173,7 @@ export default function MarketingHomePage() {
               <div className="lg:col-span-5 relative flex justify-center py-2 px-2 sm:px-0">
                 
                 {/* Subtle Ambient Pulse Backdrop */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-[#5653FE]/20 via-pink-500/15 to-transparent filter blur-2xl rounded-full transform -rotate-3" />
+                <div className="absolute inset-0 bg-gradient-to-tr from-[#5653FE]/20 via-[#7B2BFF]/15 to-transparent filter blur-2xl rounded-full transform -rotate-3" />
 
                 {/* Smartphone Device Frame: max 260px on small mobile, 300px on desktop */}
                 <div className="relative w-[250px] xs:w-[270px] sm:w-[300px] aspect-[9/19] rounded-[40px] sm:rounded-[44px] bg-gray-950 p-2.5 sm:p-3 shadow-2xl ring-1 ring-black/10 shadow-purple-500/15">
@@ -219,7 +219,7 @@ export default function MarketingHomePage() {
                       <div className="px-2 py-0.5 rounded-full bg-black/45 backdrop-blur-md text-[9px] sm:text-[10px] font-bold text-white flex items-center gap-1 border border-white/15">
                         <div className="flex items-center gap-0.5 h-2.5 sm:h-3">
                           <span className="w-0.5 bg-[#5653FE] animate-wave-bar-1" />
-                          <span className="w-0.5 bg-pink-400 animate-wave-bar-2" />
+                          <span className="w-0.5 bg-purple-400 animate-wave-bar-2" />
                           <span className="w-0.5 bg-yellow-400 animate-wave-bar-3" />
                         </div>
                         <span>14.2K</span>
@@ -228,10 +228,10 @@ export default function MarketingHomePage() {
 
                     {/* Animated Gift Banner Trigger */}
                     <div className="relative z-10 px-2.5 sm:px-3 py-1">
-                      <div className="bg-gradient-to-r from-pink-600/90 to-purple-600/90 backdrop-blur-md rounded-xl p-1.5 sm:p-2 flex items-center gap-2 border border-pink-400/30 shadow-md">
+                      <div className="bg-gradient-to-r from-[#7B2BFF]/90 to-purple-600/90 backdrop-blur-md rounded-xl p-1.5 sm:p-2 flex items-center gap-2 border border-primary/50/30 shadow-md">
                         <div className="text-xl sm:text-2xl animate-bounce">🏎️</div>
                         <div className="text-left leading-tight">
-                          <div className="text-[8px] sm:text-[9px] text-pink-200">Alex_King sent</div>
+                          <div className="text-[8px] sm:text-[9px] text-purple-200">Alex_King sent</div>
                           <div className="text-[10px] sm:text-[11px] font-bold text-white">Pink Cyber Supercar! 💥</div>
                         </div>
                       </div>
@@ -308,7 +308,7 @@ export default function MarketingHomePage() {
             {/* Section Header */}
             <div className="text-center max-w-xl mx-auto mb-10 sm:mb-12">
               <span className="text-[10px] sm:text-[11px] font-bold text-[#5653FE] uppercase tracking-wider bg-purple-50 px-3 py-1 rounded-full border border-purple-100">
-                {isUr ? 'پوپو لائیو خصوصیات' : 'Core Experiences'}
+                {isUr ? 'کیگیو لائیو خصوصیات' : 'Core Experiences'}
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-[34px] font-bold text-gray-950 mt-2 tracking-tight">
                 {isUr ? 'ہر سٹریم کی ایک کہانی ہے' : 'Every Stream Tells A Story'}
@@ -354,10 +354,10 @@ export default function MarketingHomePage() {
               {/* Card 2: Spark Gifts */}
               <div className="group bg-white rounded-3xl p-5 sm:p-7 border border-gray-200/80 hover:border-[#5653FE]/40 hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1">
                 <div>
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-105 transition-transform">
+                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-purple-50 text-primary flex items-center justify-center mb-4 sm:mb-5 group-hover:scale-105 transition-transform">
                     <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1.5 group-hover:text-pink-600 transition-colors">
+                  <h3 className="text-base sm:text-lg font-bold text-gray-900 mb-1.5 group-hover:text-primary transition-colors">
                     {isUr ? 'سپارک گفٹس (Spark Gifts)' : 'Spark Gifts'}
                   </h3>
                   <p className="text-xs sm:text-[13px] text-gray-500 leading-relaxed mb-4 sm:mb-5">

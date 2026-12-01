@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — CENTRAL FEATURE FLAGS SYSTEM
+ * KIGIO LIVE — CENTRAL FEATURE FLAGS SYSTEM
  *
  * PHASE 3 MODULE 3.9: NEAR (DEFAULT OFF)
  *
@@ -13,7 +13,7 @@
 export const NEAR_FEATURE_ENABLED = true;
 
 /**
- * POPO LIVE — OFFICIAL PRODUCTION STAY-OFF LIST
+ * KIGIO LIVE — OFFICIAL PRODUCTION STAY-OFF LIST
  * Full Parity Phase F1 & F2 Directives:
  * Near / GPS Location Discovery is formally UNLOCKED & ACTIVE (true).
  * Paid 1-to-1 Video Calls are formally UNLOCKED & ACTIVE (true).

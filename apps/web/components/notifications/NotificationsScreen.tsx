@@ -98,7 +98,7 @@ const CATEGORY_EMPTY_CONFIG: Record<
   },
   live: {
     title: 'No live activity notifications',
-    description: 'Alerts when followed Popo Live hosts go live will show up here.',
+    description: 'Alerts when followed Kigio Live hosts go live will show up here.',
     Icon: Radio,
   },
 };
@@ -377,7 +377,7 @@ export const NotificationsScreen: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#130626] via-[#0B0418] to-[#070312] text-white flex flex-col pb-20 lg:pb-10">
-      {/* Top Bar matching 08_07_notifications.png & Popo Live identity */}
+      {/* Top Bar matching 08_07_notifications.png & Kigio Live identity */}
       <header className="sticky top-0 z-40 bg-[#120624]/95 backdrop-blur-xl border-b border-purple-400/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -390,11 +390,11 @@ export const NotificationsScreen: React.FC = () => {
             </Link>
 
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-pink group-hover:scale-105 transition-transform">
+              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-purple group-hover:scale-105 transition-transform">
                 <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm" />
               </div>
               <span className="text-base sm:text-lg font-black tracking-tight text-white">
-                Popo <span className="text-[#FF1A6C]">Live</span>
+                Kigio <span className="text-primary">Live</span>
               </span>
             </Link>
           </div>
@@ -418,7 +418,7 @@ export const NotificationsScreen: React.FC = () => {
               aria-label="Search notifications"
               className={`p-2 rounded-full border transition-colors ${
                 showMobileSearch || searchQuery
-                  ? 'bg-[#FF1A6C]/20 border-[#FF1A6C] text-[#FF4D8D]'
+                  ? 'bg-primary/20 border-primary text-[#9B4DFF]'
                   : 'bg-[#1C0D38] hover:bg-[#28154D] border-white/10 text-purple-100/85'
               }`}
             >
@@ -434,13 +434,13 @@ export const NotificationsScreen: React.FC = () => {
               title={unreadOnly ? 'Showing unread notifications only' : 'Show unread only'}
               className={`p-2 rounded-full border transition-colors relative ${
                 unreadOnly
-                  ? 'bg-[#FF1A6C] border-[#FF1A6C] text-white shadow-glow-pink'
+                  ? 'bg-primary border-primary text-white shadow-glow-purple'
                   : 'bg-[#1C0D38] hover:bg-[#28154D] border-white/10 text-purple-100/85'
               }`}
             >
               <Heart className={`w-4 h-4 ${unreadOnly ? 'fill-white' : ''}`} />
               {unreadTotal > 0 && !unreadOnly && (
-                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#FF1A6C] ring-2 ring-[#120624]" />
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-primary ring-2 ring-[#120624]" />
               )}
             </button>
 
@@ -477,7 +477,7 @@ export const NotificationsScreen: React.FC = () => {
                     }}
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <CheckCheck className="w-3.5 h-3.5 text-[#FF4D8D]" /> Mark All as Read
+                    <CheckCheck className="w-3.5 h-3.5 text-[#9B4DFF]" /> Mark All as Read
                   </button>
                   <button
                     type="button"
@@ -535,9 +535,9 @@ export const NotificationsScreen: React.FC = () => {
                     href="/invites"
                     onClick={() => setShowHeaderMenu(false)}
                     data-testid="notifications-menu-invites-link"
-                    className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-pink-200 hover:bg-white/10 flex items-center gap-2"
+                    className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-200 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <UserPlus className="w-3.5 h-3.5 text-[#FF4D8D]" /> Invite Friends
+                    <UserPlus className="w-3.5 h-3.5 text-[#9B4DFF]" /> Invite Friends
                   </Link>
                 </div>
               )}
@@ -573,7 +573,7 @@ export const NotificationsScreen: React.FC = () => {
                 onClick={handleMarkAllRead}
                 className={`px-3 py-1.5 rounded-full text-[11px] font-bold border transition-all inline-flex items-center gap-1.5 shrink-0 ${
                   unreadTotal > 0
-                    ? 'bg-[#FF1A6C]/20 border-[#FF1A6C]/45 text-[#FF6BA3] hover:bg-[#FF1A6C] hover:text-white'
+                    ? 'bg-primary/20 border-primary/45 text-[#FF6BA3] hover:bg-primary hover:text-white'
                     : 'bg-[#1D0D39] border-white/10 text-purple-200/60'
                 }`}
               >
@@ -589,7 +589,7 @@ export const NotificationsScreen: React.FC = () => {
                   data-testid="notifications-total-unread"
                   className={`px-2.5 py-0.5 rounded-full font-extrabold border ${
                     unreadTotal > 0
-                      ? 'bg-[#FF1A6C]/20 border-[#FF1A6C]/45 text-[#FF6BA3]'
+                      ? 'bg-primary/20 border-primary/45 text-[#FF6BA3]'
                       : 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200'
                   }`}
                 >
@@ -651,7 +651,7 @@ export const NotificationsScreen: React.FC = () => {
                     onClick={() => setSelectedCategory(cat.id)}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 transition-all ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                        ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                         : 'bg-[#211042] text-purple-100/80 border border-purple-400/20 hover:bg-[#2B1754]'
                     }`}
                   >
@@ -661,8 +661,8 @@ export const NotificationsScreen: React.FC = () => {
                         data-testid={`notif-tab-unread-${cat.id}`}
                         className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${
                           isActive
-                            ? 'bg-white text-[#FF1A6C]'
-                            : 'bg-[#FF1A6C]/25 text-[#FF6BA3]'
+                            ? 'bg-white text-primary'
+                            : 'bg-primary/25 text-[#FF6BA3]'
                         }`}
                       >
                         {catUnread}
@@ -784,7 +784,7 @@ export const NotificationsScreen: React.FC = () => {
           <Link
             href="/square/create"
             aria-label="Create Post"
-            className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] to-[#9333EA] flex items-center justify-center text-white shadow-glow-pink"
+            className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#9B4DFF] to-[#9333EA] flex items-center justify-center text-white shadow-glow-purple"
           >
             <PlusSquare className="w-5 h-5" />
           </Link>
@@ -797,7 +797,7 @@ export const NotificationsScreen: React.FC = () => {
           </Link>
           <Link
             href="/profile"
-            className="flex flex-col items-center gap-0.5 text-[#FF1A6C]"
+            className="flex flex-col items-center gap-0.5 text-primary"
           >
             <User className="w-5 h-5" />
             <span className="text-[10px] font-extrabold">Me</span>
@@ -809,7 +809,7 @@ export const NotificationsScreen: React.FC = () => {
       {toast && (
         <div
           data-testid="notifications-toast"
-          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-[#FF1A6C]/50 text-white text-xs font-bold shadow-glow-pink backdrop-blur-md whitespace-nowrap pointer-events-none"
+          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-primary/50 text-white text-xs font-bold shadow-glow-purple backdrop-blur-md whitespace-nowrap pointer-events-none"
         >
           {toast}
         </div>

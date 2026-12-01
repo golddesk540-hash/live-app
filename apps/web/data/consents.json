@@ -1618,5 +1618,41 @@
     "language": "en",
     "ipHash": "87e6331ac4bd914f",
     "userAgent": "Unknown"
+  },
+  {
+    "consentId": "cs_1796122974000_7f74a88d",
+    "anonymousSessionId": "sess_uksggijtb3_1796122973952",
+    "termsVersion": "v4.2.0",
+    "privacyVersion": "v4.2.0",
+    "status": "accepted",
+    "acceptedAt": "2026-12-01T11:02:53.998Z",
+    "isAdultConfirmed": true,
+    "language": "en",
+    "ipHash": "87e6331ac4bd914f",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "consentId": "cs_1796130311235_e31bbcbb",
+    "anonymousSessionId": "sess_b1iniu9whp_1796130311224",
+    "termsVersion": "v4.2.0",
+    "privacyVersion": "v4.2.0",
+    "status": "accepted",
+    "acceptedAt": "2026-12-01T13:05:11.234Z",
+    "isAdultConfirmed": true,
+    "language": "en",
+    "ipHash": "87e6331ac4bd914f",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  {
+    "consentId": "cs_1796132145490_82986711",
+    "anonymousSessionId": "sess_u33hog7cl8_1794915611562",
+    "termsVersion": "v4.2.0",
+    "privacyVersion": "v4.2.0",
+    "status": "accepted",
+    "acceptedAt": "2026-12-01T13:35:45.488Z",
+    "isAdultConfirmed": true,
+    "language": "en",
+    "ipHash": "87e6331ac4bd914f",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.7977.167 Safari/537.36 Antigravity/2.34.0"
   }
 ]

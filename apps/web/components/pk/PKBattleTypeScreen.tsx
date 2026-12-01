@@ -170,7 +170,7 @@ export default function PKBattleTypeScreen({
   return (
     <div
       className={`relative w-full max-w-[375px] mx-auto min-h-[667px] max-h-[667px] bg-[#0c0822] text-white flex flex-col justify-between overflow-hidden shadow-2xl select-none ${
-        isModal ? 'rounded-3xl border border-pink-500/30' : ''
+        isModal ? 'rounded-3xl border border-primary/30' : ''
       }`}
       style={{
         background: 'radial-gradient(circle at 50% 12%, #2d1045 0%, #130a28 50%, #080516 100%)',
@@ -221,10 +221,10 @@ export default function PKBattleTypeScreen({
           onClick={() => setLanguage((prev) => (prev === 'en' ? 'ur' : 'en'))}
           data-action="toggle-language"
           data-testid="btn-toggle-language"
-          className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-pink-500/30 text-[11px] font-bold text-pink-200 flex items-center gap-1 transition-all active:scale-95"
+          className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-primary/30 text-[11px] font-bold text-purple-200 flex items-center gap-1 transition-all active:scale-95"
           title="Switch Language / زبان تبدیل کریں"
         >
-          <Globe className="w-3 h-3 text-pink-400" />
+          <Globe className="w-3 h-3 text-[#9B4DFF]" />
           <span>{isUrdu ? 'EN' : 'اردو'}</span>
         </button>
       </div>
@@ -259,7 +259,7 @@ export default function PKBattleTypeScreen({
                   {isUrdu ? t.oneVsOneName : '1 vs 1'}
                 </span>
                 {/* Active Tag */}
-                <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-primary/20 text-purple-300 border border-primary/30">
                   {isUrdu ? 'فعال' : 'Active'}
                 </span>
               </div>
@@ -272,10 +272,10 @@ export default function PKBattleTypeScreen({
             <div className="flex items-center space-x-2 shrink-0">
               <div className="relative w-10 h-10 rounded-full bg-gradient-to-tr from-[#8b5cf6] to-[#ec4899] p-0.5 shadow-md shadow-purple-500/30 flex items-center justify-center">
                 <div className="w-full h-full rounded-full bg-[#1e1136] flex items-center justify-center">
-                  <User className="w-5 h-5 text-pink-300" />
+                  <User className="w-5 h-5 text-purple-300" />
                 </div>
               </div>
-              <span className="text-[11px] font-black text-pink-400 italic">VS</span>
+              <span className="text-[11px] font-black text-[#9B4DFF] italic">VS</span>
               <div className="relative w-10 h-10 rounded-full bg-gradient-to-tr from-[#ec4899] to-[#a855f7] p-0.5 shadow-md shadow-pink-500/30 flex items-center justify-center">
                 <div className="w-full h-full rounded-full bg-[#1e1136] flex items-center justify-center">
                   <User className="w-5 h-5 text-purple-300" />
@@ -318,7 +318,7 @@ export default function PKBattleTypeScreen({
             {/* Right Graphic: 4-Slot Grid Icon */}
             <div className="grid grid-cols-2 gap-1 shrink-0 p-1 rounded-xl bg-cyan-950/40 border border-cyan-500/30">
               <div className="w-4 h-4 rounded bg-cyan-400/80 flex items-center justify-center text-[8px] font-bold text-black">1</div>
-              <div className="w-4 h-4 rounded bg-pink-400/80 flex items-center justify-center text-[8px] font-bold text-white">2</div>
+              <div className="w-4 h-4 rounded bg-purple-400/80 flex items-center justify-center text-[8px] font-bold text-white">2</div>
               <div className="w-4 h-4 rounded bg-purple-400/80 flex items-center justify-center text-[8px] font-bold text-white">3</div>
               <div className="w-4 h-4 rounded bg-amber-400/80 flex items-center justify-center text-[8px] font-bold text-black">4</div>
             </div>
@@ -335,7 +335,7 @@ export default function PKBattleTypeScreen({
           data-testid="btn-continue"
           className={`w-full h-12 rounded-2xl font-bold text-[16px] tracking-wide text-white flex items-center justify-center shadow-lg transition-all active:scale-[0.98] ${
             isContinueDisabled
-              ? 'bg-pink-950/40 text-white/40 cursor-not-allowed border border-pink-500/20'
+              ? 'bg-purple-950/40 text-white/40 cursor-not-allowed border border-primary/20'
               : 'bg-gradient-to-r from-[#ff2a75] to-[#f43f5e] hover:brightness-110 shadow-pink-600/40'
           }`}
         >
@@ -354,12 +354,12 @@ export default function PKBattleTypeScreen({
       <div className="w-full flex justify-center pb-4 pt-1 z-10">
         <div
           data-testid="pk-watermark-pill"
-          className="px-6 py-2 rounded-[24px] bg-[#831853] border border-pink-400/40 text-center shadow-xl backdrop-blur-md"
+          className="px-6 py-2 rounded-[24px] bg-[#831853] border border-primary/50/40 text-center shadow-xl backdrop-blur-md"
         >
           <div className="text-[12px] font-extrabold text-white leading-tight tracking-wide">
             {t.watermarkTop}
           </div>
-          <div className="text-[11px] font-medium text-pink-200/90 leading-tight">
+          <div className="text-[11px] font-medium text-purple-200/90 leading-tight">
             {t.watermarkBottom}
           </div>
         </div>
@@ -367,8 +367,8 @@ export default function PKBattleTypeScreen({
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="absolute top-16 left-4 right-4 bg-purple-950/95 border border-pink-500/60 rounded-xl px-4 py-2.5 text-xs text-pink-100 shadow-2xl flex items-center space-x-2 z-50 animate-fade-in backdrop-blur-md">
-          <Sparkles className="w-4 h-4 text-pink-400 shrink-0" />
+        <div className="absolute top-16 left-4 right-4 bg-purple-950/95 border border-primary/60 rounded-xl px-4 py-2.5 text-xs text-purple-100 shadow-2xl flex items-center space-x-2 z-50 animate-fade-in backdrop-blur-md">
+          <Sparkles className="w-4 h-4 text-[#9B4DFF] shrink-0" />
           <span>{toastMessage}</span>
         </div>
       )}

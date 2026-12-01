@@ -538,7 +538,7 @@ export default function WebPartyRoomScreen({
           className="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-[#1F1938]/95 border border-[#8B5CF6] text-white text-xs px-5 py-2.5 rounded-full shadow-2xl backdrop-blur-md flex items-center gap-2 animate-fade-in"
           data-testid="web-party-toast"
         >
-          <Sparkles className="w-3.5 h-3.5 text-pink-400" />
+          <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -561,7 +561,7 @@ export default function WebPartyRoomScreen({
               <span className="text-white font-extrabold text-sm">P</span>
             </div>
             <span className="font-bold text-base tracking-wide bg-gradient-to-r from-white via-white/95 to-white/80 bg-clip-text text-transparent">
-              Popo Live <span className="text-xs font-semibold text-purple-300 ml-1">Web Party</span>
+              Kigio Live <span className="text-xs font-semibold text-purple-300 ml-1">Web Party</span>
             </span>
           </div>
 
@@ -608,7 +608,7 @@ export default function WebPartyRoomScreen({
             className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-purple-500/30 text-xs font-bold text-purple-200 flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer"
             title="Change Party Theme"
           >
-            <Palette className="w-3.5 h-3.5 text-pink-400" />
+            <Palette className="w-3.5 h-3.5 text-[#9B4DFF]" />
             <span>{activeTheme.name}</span>
           </button>
 

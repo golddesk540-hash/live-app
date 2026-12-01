@@ -19,8 +19,8 @@ export default function LiveAgreementPolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'پوپو لائیو پر براڈکاسٹنگ کی اجازت صرف ان افراد کو دی جاتی ہے جن کی عمر کم از کم ۱۸ سال ہو اور جنہوں نے باضابطہ ویڈیو فیشل اسکیننگ اور شناختی کارڈ کی تصدیق کا عمل کامیابی سے مکمل کیا ہو۔'
-            : 'Live broadcasting privileges on Poppo Live are strictly reserved for individuals who are at least 18 years old and have successfully passed our mandatory facial biometric and government identification verification process.'}
+            ? 'کیگیو لائیو پر براڈکاسٹنگ کی اجازت صرف ان افراد کو دی جاتی ہے جن کی عمر کم از کم ۱۸ سال ہو اور جنہوں نے باضابطہ ویڈیو فیشل اسکیننگ اور شناختی کارڈ کی تصدیق کا عمل کامیابی سے مکمل کیا ہو۔'
+            : 'Live broadcasting privileges on Kigio Live are strictly reserved for individuals who are at least 18 years old and have successfully passed our mandatory facial biometric and government identification verification process.'}
         </p>
       </section>
 

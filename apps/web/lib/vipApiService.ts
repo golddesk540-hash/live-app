@@ -4,7 +4,7 @@ import { AuthUser, calculateAge, isStaffMember } from '@/lib/auth';
 import { getOrCreateUserWallet } from '@/lib/economyApiService';
 
 /**
- * POPO LIVE — PHASE 7 (P7-P8)
+ * KIGIO LIVE — PHASE 7 (P7-P8)
  * VIP, REWARDS & RANKINGS CENTRAL SERVICE & LOCKED RULES ENGINE
  * Single authoritative service for VIP subscriptions, task rewards, derived rankings,
  * honor level bars, and read-only medal wall.
@@ -787,7 +787,7 @@ export async function claimReward({
       ) VALUES (
         gen_random_uuid(), $1, $2, $3, 'task_reward', 'credit',
         $4, 0, 100.00, 'Daily Task Reward',
-        'system', 'Popo Live Tasks', $5, $6, 'completed', $7,
+        'system', 'Kigio Live Tasks', $5, $6, 'completed', $7,
         $8, $9, $10, 'system', NOW(), NOW()
       )`,
       [

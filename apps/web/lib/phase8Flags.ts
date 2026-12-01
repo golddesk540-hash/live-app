@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — PHASE 8 FEATURE FLAG CATALOG
+ * KIGIO LIVE — PHASE 8 FEATURE FLAG CATALOG
  * 
  * Central registry of production service feature flags.
  * Every flag MUST strictly default to false.

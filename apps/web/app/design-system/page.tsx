@@ -71,7 +71,7 @@ export default function DesignSystemPage() {
   ];
 
   const colorTokens = [
-    { name: 'Popo Pink (Primary)', hex: '#FF1A6C', desc: 'Main branding, CTAs, follow & live accents', glow: 'shadow-glow-pink' },
+    { name: 'Popo Pink (Primary)', hex: '#7B2BFF', desc: 'Main branding, CTAs, follow & live accents', glow: 'shadow-glow-purple' },
     { name: 'Electric Purple', hex: '#7928CA', desc: 'Party rooms, VIP accents, gradient bridges' },
     { name: 'PK Cyan (Secondary)', hex: '#00E5FF', desc: 'PK Battle Blue corner, active speaker waves', glow: 'shadow-glow-cyan' },
     { name: 'Imperial Gold (VIP)', hex: '#FFB800', desc: 'Coins, wealth levels, donor crowns', glow: 'shadow-glow-gold' },
@@ -89,7 +89,7 @@ export default function DesignSystemPage() {
       <div className="border-b border-white/10 bg-gradient-to-r from-popo-dark-950 via-popo-dark-900 to-popo-dark-950 px-6 py-6 sticky top-0 z-30 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-popo-pink via-purple-600 to-popo-cyan p-[2px] shadow-glow-pink">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-popo-pink via-purple-600 to-popo-cyan p-[2px] shadow-glow-purple">
               <div className="w-full h-full bg-popo-dark-950 rounded-[14px] flex items-center justify-center font-black text-xl text-popo-pink">
                 P
               </div>
@@ -97,7 +97,7 @@ export default function DesignSystemPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-xl md:text-2xl font-black tracking-tight text-white">
-                  POPO LIVE <span className="text-popo-pink">DESIGN SYSTEM</span>
+                  KIGIO LIVE <span className="text-popo-pink">DESIGN SYSTEM</span>
                 </h1>
                 <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-popo-pink/20 text-popo-pink border border-popo-pink/30">
                   v1.0 Ready
@@ -111,7 +111,7 @@ export default function DesignSystemPage() {
 
           <div className="flex items-center gap-2">
             <span className="text-xs text-popo-text-muted hidden sm:inline">
-              Source: Poppo Live Specification
+              Source: Kigio Live Specification
             </span>
             <Button
               variant="outline"
@@ -148,16 +148,16 @@ export default function DesignSystemPage() {
                     <Sparkles className="w-4 h-4" /> 1. Brand Identity & Visual Language
                   </span>
                   <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
-                    Popo Live Design System Foundation
+                    Kigio Live Design System Foundation
                   </h2>
                   <p className="text-sm md:text-base text-popo-text-secondary leading-relaxed">
-                    Popo Live is built on a high-contrast dark obsidian foundation accented with electric neon pink (`#FF1A6C`), vibrant purple (`#7038FF`), and deep slate surfaces (`#131A2B`). Every component is designed strictly following the 01_design_system.png specification.
+                    Kigio Live is built on a high-contrast dark obsidian foundation accented with electric neon pink (`#7B2BFF`), vibrant purple (`#7038FF`), and deep slate surfaces (`#131A2B`). Every component is designed strictly following the 01_design_system.png specification.
                   </p>
 
                   <div className="grid grid-cols-2 gap-3 mt-2">
                     <div className="p-3 rounded-xl bg-black/40 border border-white/10 flex flex-col gap-1">
                       <span className="text-[11px] text-popo-text-muted">Primary Accent</span>
-                      <span className="text-sm font-bold text-popo-pink">#FF1A6C (Neon Pink)</span>
+                      <span className="text-sm font-bold text-popo-pink">#7B2BFF (Neon Pink)</span>
                     </div>
                     <div className="p-3 rounded-xl bg-black/40 border border-white/10 flex flex-col gap-1">
                       <span className="text-[11px] text-popo-text-muted">Secondary Accent</span>
@@ -305,7 +305,7 @@ export default function DesignSystemPage() {
                   <div>
                     <span className="text-[11px] font-mono text-popo-text-muted text-left block">Urdu Heading (36px)</span>
                     <h1 className="text-3xl font-extrabold text-white mt-1 leading-normal">
-                      پوپو لائیو کے ساتھ دنیا سے جڑیں
+                      کیگیو لائیو کے ساتھ دنیا سے جڑیں
                     </h1>
                   </div>
 
@@ -667,7 +667,7 @@ export default function DesignSystemPage() {
         {activeTab === 'references' && (
           <section className="flex flex-col gap-10 animate-in fade-in duration-300">
             <div>
-              <h3 className="text-lg font-bold text-white">Poppo Live Core Reference Previews</h3>
+              <h3 className="text-lg font-bold text-white">Kigio Live Core Reference Previews</h3>
               <p className="text-xs text-popo-text-secondary">
                 Studied directly from reference screenshots: Explore Feed, Solo Live Overlay, 9-Seat Party Room & User Profile.
               </p>
@@ -782,7 +782,7 @@ export default function DesignSystemPage() {
       {/* Footer Documentation / Future Reuse Guidance */}
       <footer className="max-w-7xl mx-auto px-4 md:px-8 pt-8 mt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-popo-text-secondary">
         <div>
-          <span>Popo Live Design System v1.0 • Built with Next.js, TypeScript & Tailwind CSS</span>
+          <span>Kigio Live Design System v1.0 • Built with Next.js, TypeScript & Tailwind CSS</span>
         </div>
         <div className="flex items-center gap-4">
           <span className="text-popo-pink font-bold">100% Phase-1 Scope Compliant</span>

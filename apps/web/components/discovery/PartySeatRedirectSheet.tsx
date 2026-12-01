@@ -53,7 +53,7 @@ export const PartySeatRedirectSheet: React.FC<PartySeatRedirectSheetProps> = ({
               Seat #{seatIndex}
             </span>
             <h2 className="text-base sm:text-lg font-extrabold text-white tracking-tight mt-1">
-              {isUr ? 'وائس سیٹ پوپو لائیو موبائل پر دستیاب ہے' : 'Voice Seats on Popo Live Mobile'}
+              {isUr ? 'وائس سیٹ کیگیو لائیو موبائل پر دستیاب ہے' : 'Voice Seats on Kigio Live Mobile'}
             </h2>
           </div>
         </div>
@@ -62,10 +62,10 @@ export const PartySeatRedirectSheet: React.FC<PartySeatRedirectSheetProps> = ({
         <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
           <p className="text-zinc-300 leading-relaxed">
             {isUr
-              ? `سیٹ #${seatIndex} پر مائیکروفون اسٹریمنگ اور بات چیت کی خصوصیات صرف پوپو لائیو موبائل ایپ پر میسر ہیں۔`
-              : `Interactive microphone audio streaming and speaking on Seat #${seatIndex} are hosted exclusively on the Popo Live mobile app.`}
+              ? `سیٹ #${seatIndex} پر مائیکروفون اسٹریمنگ اور بات چیت کی خصوصیات صرف کیگیو لائیو موبائل ایپ پر میسر ہیں۔`
+              : `Interactive microphone audio streaming and speaking on Seat #${seatIndex} are hosted exclusively on the Kigio Live mobile app.`}
           </p>
-          <div className="flex items-center gap-2 text-[11px] text-pink-300 font-semibold pt-1">
+          <div className="flex items-center gap-2 text-[11px] text-purple-300 font-semibold pt-1">
             <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span>
               {isUr
@@ -76,25 +76,25 @@ export const PartySeatRedirectSheet: React.FC<PartySeatRedirectSheetProps> = ({
         </div>
 
         {/* QR Code & Mobile Prompt */}
-        <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-950/40 via-pink-950/30 to-black border border-purple-500/30 flex items-center gap-4">
+        <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-950/40 -purple-/30 to-black border border-purple-500/30 flex items-center gap-4">
           {/* Simulated QR Code */}
           <div className="w-20 h-20 rounded-xl bg-white p-1.5 shrink-0 flex flex-col justify-between shadow-md">
             <div className="w-full h-full bg-gray-900 rounded-md p-1 flex flex-col justify-between">
               <div className="flex justify-between">
-                <div className="w-4 h-4 border border-white rounded-xs bg-pink-500" />
+                <div className="w-4 h-4 border border-white rounded-xs bg-primary" />
                 <div className="w-4 h-4 border border-white rounded-xs bg-white" />
               </div>
               <div className="text-[8px] font-black text-center text-white">POPO</div>
               <div className="flex justify-between">
                 <div className="w-4 h-4 border border-white rounded-xs bg-white" />
-                <div className="w-4 h-4 border border-white rounded-xs bg-pink-500" />
+                <div className="w-4 h-4 border border-white rounded-xs bg-primary" />
               </div>
             </div>
           </div>
 
           <div className="space-y-1.5 flex-1 min-w-0">
             <div className="flex items-center gap-1.5 text-xs font-bold text-white">
-              <Smartphone className="w-3.5 h-3.5 text-pink-400" />
+              <Smartphone className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span>{isUr ? 'کیمرہ سے اسکین کریں' : 'Scan to Open in App'}</span>
             </div>
             <p className="text-[11px] text-zinc-400 leading-tight">

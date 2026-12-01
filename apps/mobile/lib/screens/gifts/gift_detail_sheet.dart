@@ -214,12 +214,12 @@ class _GiftDetailSheetState extends State<GiftDetailSheet>
                           Icon(
                             _playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                             size: 15,
-                            color: Colors.pink.shade200,
+                            color: const Color(0xFFB56CFF),
                           ),
                           const SizedBox(width: 4),
                           Text(
                             _playing ? (ur ? 'روکیں' : 'Pause') : (ur ? 'چلائیں' : 'Play'),
-                            style: TextStyle(color: Colors.pink.shade100, fontSize: 11),
+                            style: TextStyle(color: const Color(0xFFE0CCFF), fontSize: 11),
                           ),
                         ],
                       ),
@@ -299,7 +299,7 @@ class _GiftDetailSheetState extends State<GiftDetailSheet>
                     child: _metaTile(
                       ur ? 'مقبولیت' : 'Sends',
                       '$usageCount',
-                      Colors.pink.shade200,
+                      const Color(0xFFB56CFF),
                     ),
                   ),
                   const SizedBox(width: 8),

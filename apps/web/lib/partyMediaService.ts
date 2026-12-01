@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — PARTY MEDIA SERVICE (WEB RUNTIME)
+ * KIGIO LIVE — PARTY MEDIA SERVICE (WEB RUNTIME)
  * 
  * Manages:
  * - SFU Room Token Issuance for 9-Seat Party Rooms
@@ -46,7 +46,7 @@ export class WebPartyMediaService {
   private mutedTracks: Map<string, boolean> = new Map();
 
   constructor() {
-    this.sfuEndpoint = process.env.NEXT_PUBLIC_PARTY_SFU_ENDPOINT || 'wss://sfu.popolive.com/party';
+    this.sfuEndpoint = process.env.NEXT_PUBLIC_PARTY_SFU_ENDPOINT || 'wss://sfu.kigolive.com/party';
   }
 
   public isRealPartyMediaEnabled(): boolean {

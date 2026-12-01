@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../models/gifts/gift_models.dart';
 import '../../../services/gifts/gift_session_manager.dart';
 import '../../../theme/popo_theme.dart';
+import '../../../widgets/popo_loading_indicator.dart';
 import '../../wallet/coin_packages_screen.dart';
 
 /// Universal Gift Sending Bottom Sheet Panel
@@ -139,7 +140,7 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
             _manager.errorMessage ??
                 (_isUrdu ? 'تحفہ بھیجنے میں ناکامی' : 'Failed to send gift.'),
           ),
-          backgroundColor: const Color(0xFFFF1768),
+          backgroundColor: PopoTheme.primary,
         ),
       );
     }
@@ -443,134 +444,178 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                   height: 140,
                   child: _manager.isLoading
                       ? const Center(
-                          child: CircularProgressIndicator(
-                              color: PopoTheme.primary),
+                          child: PopoLoadingIndicator(
+                            key: Key('gift_panel_loading_state'),
+                            color: PopoTheme.primary,
+                          ),
                         )
-                      : gifts.isEmpty
+                      : (_manager.errorMessage != null && gifts.isEmpty)
                           ? Center(
-                              child: Text(
-                                _isUrdu
-                                    ? 'اس زمرے میں کوئی تحفہ دستیاب نہیں'
-                                    : 'No gifts available in this category',
-                                style: const TextStyle(
-                                    color: PopoTheme.textSecondary,
-                                    fontSize: 12),
+                              child: Column(
+                                key: const Key('gift_panel_error_state'),
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    _manager.errorMessage!,
+                                    textAlign: TextAlign.center,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: PopoTheme.dangerBadge,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  TextButton.icon(
+                                    onPressed: () => _manager.loadCatalog(
+                                      userId: widget.senderUserId,
+                                      previewDemo: true,
+                                    ),
+                                    icon: const Icon(
+                                      Icons.refresh_rounded,
+                                      size: 16,
+                                      color: PopoTheme.primary,
+                                    ),
+                                    label: Text(
+                                      _isUrdu ? 'دوبارہ کوشش کریں' : 'Retry',
+                                      style: const TextStyle(
+                                        color: PopoTheme.primary,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             )
-                          : ListView.separated(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: gifts.length,
-                              separatorBuilder: (_, __) =>
-                                  const SizedBox(width: 10),
-                              itemBuilder: (ctx, index) {
-                                final gift = gifts[index];
-                                final isSelected =
-                                    selectedGift?.giftId == gift.giftId;
+                          : gifts.isEmpty
+                              ? Center(
+                                  child: Text(
+                                    _isUrdu
+                                        ? 'اس زمرے میں کوئی تحفہ دستیاب نہیں'
+                                        : 'No gifts available in this category',
+                                    style: const TextStyle(
+                                        color: PopoTheme.textSecondary,
+                                        fontSize: 12),
+                                  ),
+                                )
+                              : ListView.separated(
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: gifts.length,
+                                  separatorBuilder: (_, __) =>
+                                      const SizedBox(width: 10),
+                                  itemBuilder: (ctx, index) {
+                                    final gift = gifts[index];
+                                    final isSelected =
+                                        selectedGift?.giftId == gift.giftId;
 
-                                return GestureDetector(
-                                  onTap: () {
-                                    _manager.selectGift(gift);
-                                    if (!gift.allowedQuantities
-                                        .contains(_quantity)) {
-                                      setState(() => _quantity = 1);
-                                    }
-                                  },
-                                  child: Container(
-                                    width: 100,
-                                    padding: const EdgeInsets.all(8),
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? PopoTheme.searchFill
-                                          : PopoTheme.surface,
-                                      borderRadius: BorderRadius.circular(14),
-                                      border: Border.all(
-                                        color: isSelected
-                                            ? PopoTheme.primary
-                                            : PopoTheme.borderSubtle,
-                                        width: isSelected ? 1.8 : 1,
-                                      ),
-                                      boxShadow: isSelected
-                                          ? [
-                                              BoxShadow(
-                                                color: PopoTheme.primary
-                                                    .withOpacity(0.2),
-                                                blurRadius: 8,
-                                                offset: const Offset(0, 2),
-                                              ),
-                                            ]
-                                          : null,
-                                    ),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        // Animation Tag
-                                        if (gift.hasAnimation)
-                                          Container(
-                                            margin: const EdgeInsets.only(
-                                                bottom: 2),
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 4, vertical: 1),
-                                            decoration: BoxDecoration(
-                                              color: PopoTheme.primary
-                                                  .withOpacity(0.12),
-                                              borderRadius:
-                                                  BorderRadius.circular(4),
-                                            ),
-                                            child: const Text(
-                                              'ANIMATED',
-                                              style: TextStyle(
-                                                color: PopoTheme.primary,
-                                                fontSize: 7.5,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                          ),
-
-                                        // Gift Graphic / Icon
-                                        _buildGiftIcon(gift.name),
-                                        const SizedBox(height: 6),
-
-                                        // Name
-                                        Text(
-                                          _isUrdu ? gift.nameUr : gift.name,
-                                          style: TextStyle(
+                                    return GestureDetector(
+                                      onTap: () {
+                                        _manager.selectGift(gift);
+                                        if (!gift.allowedQuantities
+                                            .contains(_quantity)) {
+                                          setState(() => _quantity = 1);
+                                        }
+                                      },
+                                      child: Container(
+                                        width: 100,
+                                        padding: const EdgeInsets.all(8),
+                                        decoration: BoxDecoration(
+                                          color: isSelected
+                                              ? PopoTheme.searchFill
+                                              : PopoTheme.surface,
+                                          borderRadius:
+                                              BorderRadius.circular(14),
+                                          border: Border.all(
                                             color: isSelected
-                                                ? PopoTheme.textPrimary
-                                                : PopoTheme.textSecondary,
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.bold,
+                                                ? PopoTheme.primary
+                                                : PopoTheme.borderSubtle,
+                                            width: isSelected ? 1.8 : 1,
                                           ),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          textAlign: TextAlign.center,
+                                          boxShadow: isSelected
+                                              ? [
+                                                  BoxShadow(
+                                                    color: PopoTheme.primary
+                                                        .withOpacity(0.2),
+                                                    blurRadius: 8,
+                                                    offset: const Offset(0, 2),
+                                                  ),
+                                                ]
+                                              : null,
                                         ),
-                                        const SizedBox(height: 4),
-
-                                        // Price
-                                        Row(
+                                        child: Column(
                                           mainAxisAlignment:
                                               MainAxisAlignment.center,
                                           children: [
-                                            const Text('🪙',
-                                                style: TextStyle(fontSize: 10)),
-                                            const SizedBox(width: 2),
-                                            Text(
-                                              '${gift.coinPrice}',
-                                              style: const TextStyle(
-                                                color: Color(0xFFD48806),
-                                                fontSize: 11,
-                                                fontWeight: FontWeight.w900,
+                                            // Animation Tag
+                                            if (gift.hasAnimation)
+                                              Container(
+                                                margin: const EdgeInsets.only(
+                                                    bottom: 2),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 4,
+                                                        vertical: 1),
+                                                decoration: BoxDecoration(
+                                                  color: PopoTheme.primary
+                                                      .withOpacity(0.12),
+                                                  borderRadius:
+                                                      BorderRadius.circular(4),
+                                                ),
+                                                child: const Text(
+                                                  'ANIMATED',
+                                                  style: TextStyle(
+                                                    color: PopoTheme.primary,
+                                                    fontSize: 7.5,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
                                               ),
+
+                                            // Gift Graphic / Icon
+                                            _buildGiftIcon(gift.name),
+                                            const SizedBox(height: 6),
+
+                                            // Name
+                                            Text(
+                                              _isUrdu ? gift.nameUr : gift.name,
+                                              style: TextStyle(
+                                                color: isSelected
+                                                    ? PopoTheme.textPrimary
+                                                    : PopoTheme.textSecondary,
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              textAlign: TextAlign.center,
+                                            ),
+                                            const SizedBox(height: 4),
+
+                                            // Price
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                const Text('🪙',
+                                                    style: TextStyle(
+                                                        fontSize: 10)),
+                                                const SizedBox(width: 2),
+                                                Text(
+                                                  '${gift.coinPrice}',
+                                                  style: const TextStyle(
+                                                    color: Color(0xFFD48806),
+                                                    fontSize: 11,
+                                                    fontWeight: FontWeight.w900,
+                                                  ),
+                                                ),
+                                              ],
                                             ),
                                           ],
                                         ),
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
+                                      ),
+                                    );
+                                  },
+                                ),
                 ),
 
                 const SizedBox(height: 14),
@@ -586,7 +631,8 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
                             color: PopoTheme.textSecondary, fontSize: 12),
                       ),
                       const SizedBox(width: 10),
-                      ...((selectedGift?.allowedQuantities ?? [1, 5, 10, 66, 99]))
+                      ...((selectedGift?.allowedQuantities ??
+                              [1, 5, 10, 66, 99]))
                           .map((q) {
                         final isSel = _quantity == q;
                         return Padding(
@@ -688,7 +734,7 @@ class _UniversalGiftPanelState extends State<UniversalGiftPanel> {
       return const Icon(Icons.rocket_launch,
           color: Color(0xFF00E5FF), size: 34);
     } else if (lower.contains('rose') || lower.contains('heart')) {
-      return const Icon(Icons.favorite, color: Color(0xFFFF1768), size: 34);
+      return const Icon(Icons.favorite, color: PopoTheme.primary, size: 34);
     } else if (lower.contains('teddy') || lower.contains('ring')) {
       return const Icon(Icons.diamond_rounded,
           color: Color(0xFF90CAF9), size: 34);

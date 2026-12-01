@@ -392,7 +392,7 @@ export function TopupRechargeScreen({ previewMode = true }: TopupRechargeScreenP
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#0c0219] text-white font-sans selection:bg-pink-500/30 pb-14"
+      className="min-h-screen bg-[#0c0219] text-white font-sans selection:bg-primary/30 pb-14"
     >
       {/* Ambient Radial Aura */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
@@ -423,7 +423,7 @@ export function TopupRechargeScreen({ previewMode = true }: TopupRechargeScreenP
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 whitespace-nowrap">
                 <span className="font-extrabold text-sm sm:text-base tracking-tight">
-                  {isRtl ? 'پوپو لائیو' : 'Popo Live'}
+                  {isRtl ? 'کیگیو لائیو' : 'Kigio Live'}
                 </span>
                 <span
                   className={`hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border whitespace-nowrap ${
@@ -455,7 +455,7 @@ export function TopupRechargeScreen({ previewMode = true }: TopupRechargeScreenP
               type="button"
               data-testid="topup-lang-toggle"
               onClick={toggleLang}
-              className="px-2 sm:px-2.5 h-8 sm:h-9 rounded-full bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/35 flex items-center gap-1 text-[11px] sm:text-xs font-bold text-pink-200 transition whitespace-nowrap"
+              className="px-2 sm:px-2.5 h-8 sm:h-9 rounded-full bg-primary/15 hover:bg-primary/25 border border-primary/50/35 flex items-center gap-1 text-[11px] sm:text-xs font-bold text-purple-200 transition whitespace-nowrap"
             >
               <Globe className="w-3.5 h-3.5" />
               <span>{isRtl ? 'EN' : 'UR'}</span>
@@ -595,7 +595,7 @@ export function TopupRechargeScreen({ previewMode = true }: TopupRechargeScreenP
                       onClick={() => setSelectedProviderKey(prov.providerKey)}
                       className={`rounded-xl p-2 text-center transition border ${
                         active
-                          ? 'border-pink-400 bg-pink-500/20 shadow-[0_0_15px_rgba(255,46,131,0.35)]'
+                          ? 'border-primary/50 bg-primary/20 shadow-[0_0_15px_rgba(255,46,131,0.35)]'
                           : 'border-purple-400/20 bg-white/5 hover:bg-white/10'
                       }`}
                     >
@@ -695,7 +695,7 @@ export function TopupRechargeScreen({ previewMode = true }: TopupRechargeScreenP
             >
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-pink-400" />
+                  <FileText className="w-4 h-4 text-[#9B4DFF]" />
                   <h2 className="text-base font-extrabold">{t.historyTitle}</h2>
                 </div>
                 <div className="flex gap-1.5 flex-wrap">
@@ -706,7 +706,7 @@ export function TopupRechargeScreen({ previewMode = true }: TopupRechargeScreenP
                       onClick={() => setHistoryFilter(st)}
                       className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase transition ${
                         historyFilter === st
-                          ? 'bg-pink-500 text-white'
+                          ? 'bg-primary text-white'
                           : 'bg-white/5 text-purple-200 hover:bg-white/10'
                       }`}
                     >
@@ -756,7 +756,7 @@ export function TopupRechargeScreen({ previewMode = true }: TopupRechargeScreenP
                             type="button"
                             data-testid={`view-receipt-${item.receiptId}`}
                             onClick={() => handleOpenReceipt(item.receiptId!)}
-                            className="px-3 py-1.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/35 border border-pink-400/40 text-pink-200 text-xs font-bold flex items-center gap-1"
+                            className="px-3 py-1.5 rounded-xl bg-primary/20 hover:bg-primary/35 border border-primary/50/40 text-purple-200 text-xs font-bold flex items-center gap-1"
                           >
                             <FileText className="w-3.5 h-3.5" />
                             <span>{t.viewReceipt}</span>
@@ -777,7 +777,7 @@ export function TopupRechargeScreen({ previewMode = true }: TopupRechargeScreenP
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
           <div
             data-testid="checkout-verification-modal"
-            className="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#2a0c52] to-[#17052f] border border-pink-400/40 p-6 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#2a0c52] to-[#17052f] border border-primary/50/40 p-6 shadow-2xl space-y-4"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-black text-white flex items-center gap-2">
@@ -817,7 +817,7 @@ export function TopupRechargeScreen({ previewMode = true }: TopupRechargeScreenP
               </div>
               <div className="flex justify-between">
                 <span className="text-purple-200/75">Charge Amount</span>
-                <span className="font-black text-pink-400 text-sm">
+                <span className="font-black text-[#9B4DFF] text-sm">
                   ${activeOrder.amount.toFixed(2)} {activeOrder.currency}
                 </span>
               </div>
@@ -920,7 +920,7 @@ export function TopupRechargeScreen({ previewMode = true }: TopupRechargeScreenP
               </div>
               <div className="flex justify-between font-bold">
                 <span className="text-purple-200">Amount Paid</span>
-                <span className="text-pink-400">
+                <span className="text-[#9B4DFF]">
                   ${Number(activeReceipt.amount).toFixed(2)} {activeReceipt.currency}
                 </span>
               </div>

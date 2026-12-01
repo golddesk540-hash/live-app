@@ -57,7 +57,7 @@ export const PaymentMethodGrid: React.FC<PaymentMethodGridProps> = ({
             onClick={() => onSelectMethod(method.id)}
             className={`text-left rounded-2xl p-4 border transition cursor-pointer flex flex-col justify-between gap-3 ${
               selected
-                ? 'bg-gradient-to-br from-[#2F165D] via-[#241148] to-[#1A0C36] border-pink-400 shadow-lg shadow-pink-500/15'
+                ? 'bg-gradient-to-br from-[#2F165D] via-[#241148] to-[#1A0C36] border-primary/50 shadow-lg shadow-pink-500/15'
                 : 'bg-[#1A0E33]/95 hover:bg-[#231245] border-purple-500/25'
             }`}
           >
@@ -65,7 +65,7 @@ export const PaymentMethodGrid: React.FC<PaymentMethodGridProps> = ({
               <div
                 className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
                   selected
-                    ? 'bg-pink-500/20 border-pink-400/50 text-pink-200'
+                    ? 'bg-primary/20 border-primary/50/50 text-purple-200'
                     : 'bg-white/5 border-white/10 text-amber-300'
                 }`}
               >
@@ -75,7 +75,7 @@ export const PaymentMethodGrid: React.FC<PaymentMethodGridProps> = ({
               <span
                 className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
                   selected
-                    ? 'bg-pink-500/25 border-pink-400 text-white'
+                    ? 'bg-primary/25 border-primary/50 text-white'
                     : 'bg-white/5 border-white/10 text-purple-300'
                 }`}
               >
@@ -199,7 +199,7 @@ export const AccountDetailsSection: React.FC<AccountDetailsSectionProps> = ({
             }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-purple-400/35 text-xs font-bold text-white transition cursor-pointer"
           >
-            <Edit3 className="w-3.5 h-3.5 text-pink-400" />
+            <Edit3 className="w-3.5 h-3.5 text-[#9B4DFF]" />
             {editing ? 'Cancel Edit' : 'Edit Account Details'}
           </button>
         </div>
@@ -220,7 +220,7 @@ export const AccountDetailsSection: React.FC<AccountDetailsSectionProps> = ({
                   value={holderName}
                   onChange={(e) => setHolderName(e.target.value)}
                   data-testid="account-holder-input"
-                  className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-400"
+                  className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-primary/50"
                 />
               </label>
 
@@ -232,7 +232,7 @@ export const AccountDetailsSection: React.FC<AccountDetailsSectionProps> = ({
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder={activeMethod.identifierPlaceholder}
                   data-testid="account-identifier-input"
-                  className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-400"
+                  className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-primary/50"
                 />
               </label>
 
@@ -244,7 +244,7 @@ export const AccountDetailsSection: React.FC<AccountDetailsSectionProps> = ({
                   onChange={(e) => setExtraField(e.target.value)}
                   placeholder={activeMethod.extraFieldPlaceholder}
                   data-testid="account-extra-input"
-                  className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-400"
+                  className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-primary/50"
                 />
               </label>
 
@@ -254,7 +254,7 @@ export const AccountDetailsSection: React.FC<AccountDetailsSectionProps> = ({
                   type="text"
                   value={additionalNote}
                   onChange={(e) => setAdditionalNote(e.target.value)}
-                  className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-400"
+                  className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-primary/50"
                 />
               </label>
             </div>

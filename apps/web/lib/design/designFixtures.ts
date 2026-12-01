@@ -1,5 +1,5 @@
 // ==============================================================================
-// POPO LIVE — WEB DESIGN FIXTURES (PHASE 1 - D0 - PROMPT 4)
+// KIGIO LIVE — WEB DESIGN FIXTURES (PHASE 1 - D0 - PROMPT 4)
 // Path: apps/web/lib/design/designFixtures.ts
 //
 // Complete parity with Mobile Design Fixtures (apps/mobile/lib/design/design_fixtures.dart)
@@ -1674,7 +1674,7 @@ export class DesignFixtures {
         senderId: 'u_popo_support',
         receiverId: 'u_amina_noor',
         peerUserId: 'u_popo_support',
-        peerNickname: 'Popo Support Bot',
+        peerNickname: 'Kigio Support Bot',
         peerAvatar: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?w=150',
         lastMessage: 'Your creator identity verification (KYC Level 2) is approved.',
         lastMessageTime: 'Nov 10',
@@ -2322,7 +2322,7 @@ export class DesignFixtures {
         category: 'Identity',
         rarity: 'Exclusive',
         iconEmoji: '✨',
-        description: 'Identity verified and certified by Popo Live Trust & Safety',
+        description: 'Identity verified and certified by Kigio Live Trust & Safety',
         isUnlocked: true,
         unlockedDate: '2026-08-01',
       },
@@ -2379,7 +2379,7 @@ export class DesignFixtures {
     if (this.isEmpty) {
       return {
         inviteCode: "POPO883901",
-        inviteUrl: "https://popolive.app/invite/POPO883901",
+        inviteUrl: "https://kigolive.com/invite/KIGIO883901",
         totalInvited: 0,
         totalCoinsEarned: 0,
         joinedUsers: [],
@@ -2387,7 +2387,7 @@ export class DesignFixtures {
     }
     return {
       inviteCode: "POPO883901",
-      inviteUrl: "https://popolive.app/invite/POPO883901",
+      inviteUrl: "https://kigolive.com/invite/KIGIO883901",
       totalInvited: 4,
       totalCoinsEarned: 20000,
       joinedUsers: [
@@ -2756,7 +2756,7 @@ export class DesignFixtures {
   // --------------------------------------------------------------------------
   public static get successfulRedeemCode(): FixtureRedeemCode {
     return {
-      code: 'POPO-WELCOME-2026',
+      code: 'KIGIO-WELCOME-2026',
       isValid: true,
       coinReward: 5000,
       bonusItem: '1-Day VIP Trial Pass + Karachi Nights Avatar Frame',
@@ -3263,7 +3263,7 @@ export class DesignFixtures {
       {
         id: 'help_04',
         category: 'Security',
-        question: 'How can I protect my Popo Live account from unauthorized access?',
+        question: 'How can I protect my Kigio Live account from unauthorized access?',
         answer: 'Bind your phone number and email in Settings > Account Security. Always enable two-factor OTP verification for new device logins.',
       },
       {

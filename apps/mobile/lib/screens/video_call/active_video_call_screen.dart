@@ -5,6 +5,7 @@ import '../../models/video_call/video_call_models.dart';
 import '../../services/video_call/agora_video_call_service.dart';
 import '../../services/video_call/video_call_api_service.dart';
 import 'call_end_summary_dialog.dart';
+import '../../theme/popo_theme.dart';
 
 /// POPO LIVE — ACTIVE 1-TO-1 AGORA VIDEO CALL SCREEN
 class ActiveVideoCallScreen extends StatefulWidget {
@@ -299,7 +300,7 @@ class _ActiveVideoCallScreenState extends State<ActiveVideoCallScreen> {
                                 ? const Color(0xFF00E676)
                                 : (_connState == CallMediaConnectionState.reconnecting
                                     ? Colors.amber
-                                    : const Color(0xFFFF1A6C)),
+                                    : PopoTheme.primary),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -346,7 +347,7 @@ class _ActiveVideoCallScreenState extends State<ActiveVideoCallScreen> {
               child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF1A6C).withOpacity(0.9),
+                  color: PopoTheme.primary.withOpacity(0.9),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
@@ -399,7 +400,7 @@ class _ActiveVideoCallScreenState extends State<ActiveVideoCallScreen> {
                 FloatingActionButton(
                   heroTag: 'hangup_active_call_fab',
                   onPressed: () => _hangup(reason: 'user_hangup'),
-                  backgroundColor: const Color(0xFFFF1A6C),
+                  backgroundColor: PopoTheme.primary,
                   child: const Icon(Icons.call_end_rounded, color: Colors.white, size: 28),
                 ),
               ],
@@ -421,7 +422,7 @@ class _ActiveVideoCallScreenState extends State<ActiveVideoCallScreen> {
         width: 50,
         height: 50,
         decoration: BoxDecoration(
-          color: isActive ? Colors.black54 : const Color(0xFFFF1A6C).withOpacity(0.8),
+          color: isActive ? Colors.black54 : PopoTheme.primary.withOpacity(0.8),
           shape: BoxShape.circle,
           border: Border.all(color: Colors.white24, width: 1.5),
         ),

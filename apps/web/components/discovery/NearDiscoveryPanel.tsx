@@ -104,13 +104,13 @@ export function NearDiscoveryPanel() {
       <div className="bg-gradient-to-r from-[#18192A] to-[#121320] border border-[#262840] rounded-2xl p-6 mb-6 shadow-md">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-[#FF1A6C]/10 border border-[#FF1A6C]/30 flex items-center justify-center text-[#FF1A6C]">
+            <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary">
               <Compass className="w-6 h-6 animate-pulse" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-lg font-bold text-white">Near Broadcasters</h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FF1A6C] text-white">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-white">
                   FULL PARITY F1
                 </span>
               </div>
@@ -126,7 +126,7 @@ export function NearDiscoveryPanel() {
               onClick={() => setActiveTab('app_sheet')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 activeTab === 'app_sheet'
-                  ? 'bg-[#FF1A6C] text-white'
+                  ? 'bg-primary text-white'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
@@ -137,7 +137,7 @@ export function NearDiscoveryPanel() {
               onClick={() => setActiveTab('web_browser')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 activeTab === 'web_browser'
-                  ? 'bg-[#FF1A6C] text-white'
+                  ? 'bg-primary text-white'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
@@ -151,11 +151,11 @@ export function NearDiscoveryPanel() {
       {/* Mode 1: Mobile App Sheet (Web-App Split Priority) */}
       {activeTab === 'app_sheet' && (
         <div className="bg-[#121320] border border-[#262840] rounded-2xl p-8 text-center max-w-lg mx-auto">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] to-[#FF5E8E] flex items-center justify-center text-white mx-auto mb-4 shadow-lg shadow-[#FF1A6C]/20">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#9B4DFF] to-[#FF5E8E] flex items-center justify-center text-white mx-auto mb-4 shadow-lg shadow-[#7B2BFF]/20">
             <Smartphone className="w-8 h-8" />
           </div>
           <h3 className="text-base font-bold text-white mb-2">
-            Experience Near on the Popo Live Mobile App
+            Experience Near on the Kigio Live Mobile App
           </h3>
           <p className="text-xs text-gray-400 leading-relaxed mb-6">
             For maximum privacy, real-time hardware GPS accuracy, and full radar proximity maps, open Near on your mobile device. Exact coordinates are protected server-side with coarse geohashing.
@@ -180,9 +180,9 @@ export function NearDiscoveryPanel() {
 
           <a
             href="/download"
-            className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#FF1A6C] text-white text-xs font-bold hover:bg-[#e0125c] transition-colors shadow-md"
+            className="inline-flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primaryDeep transition-colors shadow-md"
           >
-            Download Popo Live Mobile App
+            Download Kigio Live Mobile App
           </a>
         </div>
       )}
@@ -192,7 +192,7 @@ export function NearDiscoveryPanel() {
         <div className="bg-[#121320] border border-[#262840] rounded-2xl p-6">
           {!consentGranted && hosts.length === 0 && (
             <div className="max-w-md mx-auto text-center py-6">
-              <MapPin className="w-12 h-12 text-[#FF1A6C] mx-auto mb-3" />
+              <MapPin className="w-12 h-12 text-primary mx-auto mb-3" />
               <h3 className="text-sm font-bold text-white mb-1">Location Consent Required</h3>
               <p className="text-xs text-gray-400 mb-6">
                 Near discovery requires your consent to use coarse browser location. You can revoke consent anytime.
@@ -201,7 +201,7 @@ export function NearDiscoveryPanel() {
                 type="button"
                 onClick={handleRequestWebLocation}
                 disabled={isLoading}
-                className="px-6 py-2.5 rounded-xl bg-[#FF1A6C] text-white text-xs font-bold hover:bg-[#e0125c] transition-all disabled:opacity-50"
+                className="px-6 py-2.5 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primaryDeep transition-all disabled:opacity-50"
               >
                 {isLoading ? 'Requesting Location...' : 'Grant Consent & Discover'}
               </button>
@@ -244,7 +244,7 @@ export function NearDiscoveryPanel() {
                   {hosts.map((host) => (
                     <div
                       key={host.host_id}
-                      className="bg-[#18192A] border border-[#262840] rounded-xl p-3 flex items-center gap-3 hover:border-[#FF1A6C]/50 transition-all"
+                      className="bg-[#18192A] border border-[#262840] rounded-xl p-3 flex items-center gap-3 hover:border-primary/50 transition-all"
                     >
                       <img
                         src={host.avatar_url || '/avatars/default.png'}
@@ -257,7 +257,7 @@ export function NearDiscoveryPanel() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-1 mb-0.5">
                           <h4 className="text-xs font-bold text-white truncate">{host.nickname}</h4>
-                          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#FF1A6C]/15 text-[#FF1A6C]">
+                          <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-primary/15 text-primary">
                             {host.proximity_label}
                           </span>
                         </div>

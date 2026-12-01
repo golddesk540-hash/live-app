@@ -140,7 +140,7 @@ export const TaskDetailView: React.FC<TaskDetailViewProps> = ({
               key={idx}
               className="rounded-2xl bg-[#180A30] border border-purple-400/15 px-3.5 py-2.5 text-xs text-purple-100/85 flex items-start gap-2.5"
             >
-              <span className="w-5 h-5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-[#FF85B3] text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+              <span className="w-5 h-5 rounded-full bg-primary/20 border border-primary/40 text-[#B56CFF] text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
                 {idx + 1}
               </span>
               <span className="leading-relaxed">{item}</span>

@@ -26,11 +26,11 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({
       data-testid={`notice-card-${notice.id}`}
       className={`w-full text-left rounded-2xl p-4 sm:p-5 transition-all duration-200 border group relative overflow-hidden ${
         isSelected
-          ? 'bg-gradient-to-br from-[#230E48] via-[#1A0B36] to-[#140729] border-[#FF1A6C]/60 shadow-glow-pink'
+          ? 'bg-gradient-to-br from-[#230E48] via-[#1A0B36] to-[#140729] border-primary/60 shadow-glow-purple'
           : notice.isImportant
           ? 'bg-[#190B34]/95 border-amber-400/35 hover:border-amber-400/70'
           : !notice.isRead
-          ? 'bg-[#180A33] border-purple-400/30 hover:border-[#FF1A6C]/50'
+          ? 'bg-[#180A33] border-purple-400/30 hover:border-primary/50'
           : 'bg-[#130728]/85 border-purple-400/15 hover:border-purple-300/35'
       }`}
     >
@@ -56,9 +56,9 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({
           {!notice.isRead ? (
             <span
               data-testid={`notice-unread-dot-${notice.id}`}
-              className="inline-flex items-center gap-1 text-[10px] font-bold text-[#FF4D8D]"
+              className="inline-flex items-center gap-1 text-[10px] font-bold text-[#9B4DFF]"
             >
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF1A6C] shadow-glow-pink" />
+              <span className="w-2.5 h-2.5 rounded-full bg-primary shadow-glow-purple" />
               Unread
             </span>
           ) : (
@@ -69,7 +69,7 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({
 
       {/* Title */}
       <h3
-        className={`text-base sm:text-[17px] font-extrabold tracking-tight leading-snug group-hover:text-[#FF4D8D] transition-colors ${
+        className={`text-base sm:text-[17px] font-extrabold tracking-tight leading-snug group-hover:text-[#9B4DFF] transition-colors ${
           !notice.isRead ? 'text-white' : 'text-purple-100/90'
         }`}
       >
@@ -84,7 +84,7 @@ export const NoticeCard: React.FC<NoticeCardProps> = ({
       {/* Date and Time */}
       <div className="flex items-center justify-between gap-2 mt-3.5 pt-2.5 border-t border-white/5 text-[11px] text-purple-200/55">
         <span>{notice.displayTimestamp}</span>
-        <span className="text-[#FF4D8D] font-semibold opacity-80 group-hover:opacity-100 transition-opacity">
+        <span className="text-[#9B4DFF] font-semibold opacity-80 group-hover:opacity-100 transition-opacity">
           Open Notice →
         </span>
       </div>

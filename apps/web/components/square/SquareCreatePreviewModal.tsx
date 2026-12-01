@@ -41,14 +41,14 @@ export const SquareCreatePreviewModal: React.FC<SquareCreatePreviewModalProps> =
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="rounded-2xl bg-[#1A0D35] border border-purple-400/20 p-3 space-y-2 text-xs text-purple-200/80">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#FF4D8D] shrink-0" />
+            <Sparkles className="w-4 h-4 text-[#9B4DFF] shrink-0" />
             <span>Need multi-photo galleries, video playback preview, or audience controls?</span>
           </div>
           <Link
             href="/square/create"
             onClick={onClose}
             data-testid="modal-open-create-studio"
-            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#FF4D8D] hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#9B4DFF] hover:text-white transition-colors"
           >
             <span>Open Module 8.4 Create Post Studio ↗</span>
           </Link>
@@ -59,8 +59,8 @@ export const SquareCreatePreviewModal: React.FC<SquareCreatePreviewModalProps> =
           value={text}
           onChange={(e) => setText(e.target.value)}
           data-testid="square-quick-post-input"
-          placeholder="What would you like to share with the Popo Live community?"
-          className="w-full bg-[#0C041C] text-white placeholder:text-purple-200/45 text-sm rounded-2xl p-3.5 border border-purple-400/20 focus:border-[#FF1A6C] outline-none resize-none"
+          placeholder="What would you like to share with the Kigio Live community?"
+          className="w-full bg-[#0C041C] text-white placeholder:text-purple-200/45 text-sm rounded-2xl p-3.5 border border-purple-400/20 focus:border-primary outline-none resize-none"
         />
 
         <label className="flex items-center gap-2 text-xs font-semibold text-purple-100 cursor-pointer select-none">
@@ -68,9 +68,9 @@ export const SquareCreatePreviewModal: React.FC<SquareCreatePreviewModalProps> =
             type="checkbox"
             checked={includePhoto}
             onChange={(e) => setIncludePhoto(e.target.checked)}
-            className="accent-[#FF1A6C] rounded"
+            className="accent-[#7B2BFF] rounded"
           />
-          <ImageIcon className="w-3.5 h-3.5 text-[#FF4D8D]" />
+          <ImageIcon className="w-3.5 h-3.5 text-[#9B4DFF]" />
           <span>Attach demo concert stage photo preview</span>
         </label>
 

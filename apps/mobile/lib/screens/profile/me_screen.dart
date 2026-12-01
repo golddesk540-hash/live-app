@@ -15,6 +15,7 @@ import '../../widgets/popo_card.dart';
 import '../../widgets/popo_icon_button.dart';
 import '../../widgets/popo_empty_state.dart';
 import '../../widgets/popo_error_state.dart';
+import '../../widgets/popo_loading_indicator.dart';
 import '../daily_tasks/daily_host_tasks_screen.dart';
 import '../host_rankings/host_rankings_screen.dart';
 import '../store/store_screen.dart';
@@ -411,9 +412,19 @@ class _MeScreenState extends State<MeScreen> {
                     return const Center(
                       child: Padding(
                         padding: EdgeInsets.all(24.0),
-                        child:
-                            CircularProgressIndicator(color: Color(0xFFFF9100)),
+                        child: PopoLoadingIndicator(color: PopoTheme.primary),
                       ),
+                    );
+                  }
+                  if (snapshot.hasError ||
+                      (snapshot.data != null &&
+                          snapshot.data?.isSuccess == false)) {
+                    return PopoErrorState(
+                      title: 'Failed to load guardians',
+                      message: snapshot.data?.error ??
+                          snapshot.error?.toString() ??
+                          'Could not load guardians right now.',
+                      onRetry: () => setState(() {}),
                     );
                   }
                   final data = snapshot.data?.data;
@@ -1586,7 +1597,7 @@ class _MeScreenState extends State<MeScreen> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Text(
-                      '★ Popo Live Verified Broadcaster ★',
+                      '★ Kigio Live Verified Broadcaster ★',
                       style: TextStyle(
                           color: Color(0xFFFF80AB),
                           fontSize: 11,
@@ -1682,7 +1693,7 @@ class _MeScreenState extends State<MeScreen> {
 
   // Destination 9: Redeem Code Voucher Sheet
   void _openRedeemCodeSheet(BuildContext context) {
-    final controller = TextEditingController(text: 'POPO-WELCOME-2026');
+    final controller = TextEditingController(text: 'KIGIO-WELCOME-2026');
     bool isSubmitting = false;
 
     showModalBottomSheet<void>(
@@ -1755,7 +1766,7 @@ class _MeScreenState extends State<MeScreen> {
                   style: const TextStyle(
                       color: Colors.white, fontWeight: FontWeight.bold),
                   decoration: InputDecoration(
-                    hintText: 'Enter code (e.g. POPO-WELCOME-2026)',
+                    hintText: 'Enter code (e.g. KIGIO-WELCOME-2026)',
                     hintStyle: const TextStyle(color: Colors.white38),
                     filled: true,
                     fillColor: PopoTheme.surface,
@@ -2940,7 +2951,7 @@ class _MeScreenState extends State<MeScreen> {
         'key': const Key('me_feature_reward'),
         'title': 'Reward',
         'icon': Icons.card_giftcard_rounded,
-        'color': const Color(0xFFFF1768),
+        'color': PopoTheme.primary,
         'onTap': () {
           Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const DailyHostTasksScreen()),
@@ -3409,7 +3420,7 @@ class _MeScreenState extends State<MeScreen> {
             _buildLowerModuleRow(
               key: const Key('me_lower_video_call_history'),
               icon: Icons.videocam_rounded,
-              iconColor: const Color(0xFFFF1A6C),
+              iconColor: PopoTheme.primary,
               title: 'Video Call History',
               subtitle:
                   '1-to-1 video calls, session durations and billing logs',

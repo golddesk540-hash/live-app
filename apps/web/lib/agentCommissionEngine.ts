@@ -1,6 +1,6 @@
 /**
  * =============================================================================
- * POPO LIVE — FULL PARITY PHASE F5: SECOND-LEVEL AGENT COMMISSION (PROMPT 2)
+ * KIGIO LIVE — FULL PARITY PHASE F5: SECOND-LEVEL AGENT COMMISSION (PROMPT 2)
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Page 3 — F5)
  *
  * Responsibilities:

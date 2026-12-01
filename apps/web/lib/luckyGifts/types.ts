@@ -1,6 +1,6 @@
 /**
  * =============================================================================
- * POPO LIVE — FULL PARITY PHASE F3: LUCKY GIFTS TYPES
+ * KIGIO LIVE — FULL PARITY PHASE F3: LUCKY GIFTS TYPES
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Page 3 — F3)
  * =============================================================================
  */

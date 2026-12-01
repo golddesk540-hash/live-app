@@ -127,7 +127,7 @@ export const PopularLiveHostsSection: React.FC<PopularLiveHostsProps> = ({ lang 
 
               {/* Top Badges */}
               <div className="absolute top-3 inset-x-3 flex items-center justify-between z-10">
-                <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-popo-pink text-white text-[11px] font-black shadow-glow-pink">
+                <span className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-popo-pink text-white text-[11px] font-black shadow-glow-purple">
                   <Radio className="w-3 h-3 animate-pulse" />
                   LIVE
                 </span>
@@ -158,7 +158,7 @@ export const PopularLiveHostsSection: React.FC<PopularLiveHostsProps> = ({ lang 
           {visibleHosts.map((host) => (
             <div
               key={host.id}
-              className="group relative aspect-[3/4] sm:aspect-[4/5] rounded-3xl overflow-hidden bg-[#131A2B] border border-white/10 hover:border-popo-pink/50 transition-all duration-300 shadow-xl hover:shadow-glow-pink/30"
+              className="group relative aspect-[3/4] sm:aspect-[4/5] rounded-3xl overflow-hidden bg-[#131A2B] border border-white/10 hover:border-popo-pink/50 transition-all duration-300 shadow-xl hover:shadow-glow-purple/30"
             >
               {/* Host Portrait */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -173,7 +173,7 @@ export const PopularLiveHostsSection: React.FC<PopularLiveHostsProps> = ({ lang 
 
               {/* Top Badges */}
               <div className="absolute top-4 inset-x-4 flex items-center justify-between z-10">
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-popo-pink text-white text-xs font-black shadow-glow-pink">
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-popo-pink text-white text-xs font-black shadow-glow-purple">
                   <Radio className="w-3.5 h-3.5 animate-pulse" />
                   LIVE
                 </span>

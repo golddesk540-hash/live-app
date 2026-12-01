@@ -1409,7 +1409,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
         ? eventRankings[0]
         : const FixtureEventRanking(
             rank: 1,
-            eventName: 'Popo Live Star Hunt 2026',
+            eventName: 'Kigio Live Star Hunt 2026',
             hostNickname: 'Top Star Host',
             avatarUrl:
                 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150',
@@ -1420,7 +1420,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
         ? eventRankings[1]
         : const FixtureEventRanking(
             rank: 2,
-            eventName: 'Popo Live Star Hunt 2026',
+            eventName: 'Kigio Live Star Hunt 2026',
             hostNickname: 'Rising Creator',
             avatarUrl:
                 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',

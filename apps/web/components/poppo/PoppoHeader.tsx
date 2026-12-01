@@ -145,16 +145,18 @@ export const PoppoHeader: React.FC<PoppoHeaderProps> = ({ onOpenLogin }) => {
             <span>{isUr ? 'کوائنز حاصل کریں' : 'Get Coins'}</span>
           </Link>
 
-          {/* Download APK for Testing */}
-          <a
-            href="/popo-live.apk"
-            download="popo-live.apk"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-xs transition-all"
-            title="Download Android APK for Mobile Testing"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>{isUr ? 'ٹیسٹنگ APK ڈاؤنلوڈ' : 'Download APK for Testing'}</span>
-          </a>
+          {/* Download APK for Testing (hidden unless NEXT_PUBLIC_USE_DIRECT_APK=true) */}
+          {process.env.NEXT_PUBLIC_USE_DIRECT_APK === 'true' && (
+            <a
+              href="/popo-live.apk"
+              download="popo-live.apk"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-xs transition-all"
+              title="Download Android APK for Mobile Testing"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{isUr ? 'ٹیسٹنگ APK ڈاؤنلوڈ' : 'Download APK for Testing'}</span>
+            </a>
+          )}
         </nav>
 
         {/* Right Section: Language & Log in Button */}

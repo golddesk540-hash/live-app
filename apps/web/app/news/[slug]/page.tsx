@@ -21,10 +21,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const article = allNewsArticles.find((a) => a.slug === params.slug);
-  if (!article) return { title: 'Article Not Found — Poppo Live' };
+  if (!article) return { title: 'Article Not Found — Kigio Live' };
 
   return {
-    title: `${article.title} — Poppo Live Official News`,
+    title: `${article.title} — Kigio Live Official News`,
     description: article.description,
   };
 }

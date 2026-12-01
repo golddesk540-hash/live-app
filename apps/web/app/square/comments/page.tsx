@@ -2,8 +2,8 @@ import React, { Suspense } from 'react';
 import { CommentsAndReportsScreen } from '@/components/comments/CommentsAndReportsScreen';
 
 export const metadata = {
-  title: 'Comments & Reports | Popo Live Square',
-  description: 'Engage respectfully with comments, replies, and local safety reporting on Popo Live Square.',
+  title: 'Comments & Reports | Kigio Live Square',
+  description: 'Engage respectfully with comments, replies, and local safety reporting on Kigio Live Square.',
 };
 
 export default function SquareCommentsPage() {

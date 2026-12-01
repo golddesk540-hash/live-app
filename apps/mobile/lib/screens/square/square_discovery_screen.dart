@@ -3,6 +3,7 @@ import '../../design/design_fixtures.dart';
 import '../../theme/popo_theme.dart';
 import '../../widgets/popo_empty_state.dart';
 import '../../widgets/popo_error_state.dart';
+import '../../widgets/popo_loading_indicator.dart';
 import 'create_post_screen.dart';
 import 'square_comments_screen.dart';
 import 'square_state.dart';
@@ -18,13 +19,46 @@ class SquareDiscoveryScreen extends StatefulWidget {
 class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(() {
+      if (!_tabController.indexIsChanging && mounted) {
+        setState(() {});
+      }
+    });
     SquareStateManager.instance.resetToFixtures();
     SquareStateManager.instance.addListener(_onStateChange);
+  }
+
+  Future<void> _refreshFeed() async {
+    setState(() => _isLoading = true);
+    await Future.delayed(const Duration(milliseconds: 250));
+    SquareStateManager.instance.resetToFixtures();
+    if (mounted) {
+      setState(() => _isLoading = false);
+    }
+  }
+
+  List<LocalSquarePost> _getTabPosts(List<LocalSquarePost> allPosts) {
+    switch (_tabController.index) {
+      case 1: // Following
+        final currentUserId = DesignFixtures.currentUserProfile.userId;
+        return allPosts.where((p) => p.author.userId != currentUserId).toList();
+      case 2: // Trending
+        final sorted = List<LocalSquarePost>.from(allPosts);
+        sorted.sort(
+          (a, b) => (b.likesCount + b.comments.length)
+              .compareTo(a.likesCount + a.comments.length),
+        );
+        return sorted;
+      case 0: // For You
+      default:
+        return allPosts;
+    }
   }
 
   @override
@@ -111,7 +145,22 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
       );
     }
 
-    final posts = SquareStateManager.instance.posts;
+    // 2.5 Loading state handling
+    if (_isLoading) {
+      return Scaffold(
+        backgroundColor: PopoTheme.bgSurface,
+        appBar: _buildHeader(),
+        body: const Center(
+          child: PopoLoadingIndicator(
+            key: Key('square_loading_state'),
+            color: PopoTheme.primary,
+          ),
+        ),
+        floatingActionButton: _buildFab(),
+      );
+    }
+
+    final posts = _getTabPosts(SquareStateManager.instance.posts);
 
     return Scaffold(
       backgroundColor: PopoTheme.bgSurface,
@@ -120,21 +169,24 @@ class _SquareDiscoveryScreenState extends State<SquareDiscoveryScreen>
       body: SafeArea(
         child: RefreshIndicator(
           color: PopoTheme.primary,
-          onRefresh: () async {
-            setState(() {
-              SquareStateManager.instance.resetToFixtures();
-            });
-          },
+          onRefresh: _refreshFeed,
           child: posts.isEmpty
               ? Center(
                   child: PopoEmptyState(
                     key: const Key('square_empty_state'),
                     icon: Icons.dynamic_feed_rounded,
-                    title: 'No Posts Yet',
-                    message:
-                        'Be the first to share an update with the community!',
-                    actionText: 'Create Post',
-                    onActionTap: _openCreatePost,
+                    title: _tabController.index == 1
+                        ? 'No Following Posts'
+                        : 'No Posts Yet',
+                    message: _tabController.index == 1
+                        ? 'Follow creators to see their latest moments here.'
+                        : 'Be the first to share an update with the community!',
+                    actionText: _tabController.index == 1
+                        ? 'Explore For You'
+                        : 'Create Post',
+                    onActionTap: _tabController.index == 1
+                        ? () => _tabController.animateTo(0)
+                        : _openCreatePost,
                   ),
                 )
               : ListView.separated(

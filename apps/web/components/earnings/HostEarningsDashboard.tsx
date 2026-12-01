@@ -245,7 +245,7 @@ export default function HostEarningsDashboard({
             </div>
             <div>
               <span className="font-extrabold tracking-tight text-white text-base">
-                {isUrdu ? 'پوپو لائیو' : 'Popo Live'}
+                {isUrdu ? 'کیگیو لائیو' : 'Kigio Live'}
               </span>
               <span
                 className={`ml-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
@@ -264,10 +264,10 @@ export default function HostEarningsDashboard({
             <Link
               href="/withdrawals"
               data-testid="earnings-withdrawals-link"
-              className="h-8 px-3 rounded-full bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/35 hidden xl:inline-flex items-center gap-1.5 text-[11px] font-bold text-pink-200 transition whitespace-nowrap"
+              className="h-8 px-3 rounded-full bg-primary/15 hover:bg-primary/25 border border-primary/50/35 hidden xl:inline-flex items-center gap-1.5 text-[11px] font-bold text-purple-200 transition whitespace-nowrap"
               title="Withdrawals"
             >
-              <Wallet className="w-3.5 h-3.5 text-pink-300" />
+              <Wallet className="w-3.5 h-3.5 text-purple-300" />
               <span>{isUrdu ? 'نکاسی' : 'Withdrawals'}</span>
             </Link>
             <Link
@@ -318,7 +318,7 @@ export default function HostEarningsDashboard({
             <Link
               href="/new-host-pack"
               data-testid="earnings-new-host-pack-link"
-              className="h-8 px-3 rounded-full bg-[#ff2d78]/15 hover:bg-[#ff2d78]/25 border border-[#ff2d78]/35 hidden lg:inline-flex items-center gap-1.5 text-[11px] font-bold text-pink-200 transition whitespace-nowrap"
+              className="h-8 px-3 rounded-full bg-[#ff2d78]/15 hover:bg-[#ff2d78]/25 border border-[#ff2d78]/35 hidden lg:inline-flex items-center gap-1.5 text-[11px] font-bold text-purple-200 transition whitespace-nowrap"
               title="New-Host Starter Pack"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
@@ -336,7 +336,7 @@ export default function HostEarningsDashboard({
             <Link
               href="/daily-tasks"
               data-testid="earnings-daily-tasks-link"
-              className="h-8 px-3 rounded-full bg-[#ff2d78]/15 hover:bg-[#ff2d78]/25 border border-[#ff2d78]/35 hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold text-pink-200 transition whitespace-nowrap"
+              className="h-8 px-3 rounded-full bg-[#ff2d78]/15 hover:bg-[#ff2d78]/25 border border-[#ff2d78]/35 hidden sm:inline-flex items-center gap-1.5 text-[11px] font-bold text-purple-200 transition whitespace-nowrap"
               title="Daily Host Tasks"
             >
               <ListTodo className="w-3.5 h-3.5 text-[#ff2d78]" />
@@ -438,7 +438,7 @@ export default function HostEarningsDashboard({
             </div>
 
             <div className="flex flex-col items-center">
-              <div className="w-16 h-16 rounded-2xl bg-[#271055] border border-pink-400/35 p-2 flex items-center justify-center shadow-[0_0_24px_rgba(255,45,120,0.28)] mb-2">
+              <div className="w-16 h-16 rounded-2xl bg-[#271055] border border-primary/50/35 p-2 flex items-center justify-center shadow-[0_0_24px_rgba(255,45,120,0.28)] mb-2">
                 <img
                   src={resolveGiftImg(activeShowcase.giftId)}
                   alt={activeShowcase.giftName}
@@ -509,7 +509,7 @@ export default function HostEarningsDashboard({
                   : `Platform Share (${activeShowcase.platformSharePercentage}%)`}
                 :
               </span>
-              <span className="font-bold text-pink-300 tabular-nums">
+              <span className="font-bold text-purple-300 tabular-nums">
                 {activeShowcase.platformShareAmount.toLocaleString()}
               </span>
             </div>
@@ -589,11 +589,11 @@ export default function HostEarningsDashboard({
             <div className="mt-1 text-[10px] text-purple-200/70">Last 30 Days</div>
           </div>
 
-          <div className="rounded-2xl bg-[#190a39] border border-pink-500/30 p-3.5">
+          <div className="rounded-2xl bg-[#190a39] border border-primary/30 p-3.5">
             <div className="text-[11px] font-bold text-purple-200/75 uppercase">
               {isUrdu ? 'موصولہ تحائف' : 'Gifts Received'}
             </div>
-            <div data-testid="kpi-gifts-count" className="mt-1 text-xl font-black text-pink-300 tabular-nums">
+            <div data-testid="kpi-gifts-count" className="mt-1 text-xl font-black text-purple-300 tabular-nums">
               {loading ? '...' : (dashboard?.totalReceivedGiftsCount ?? 0).toLocaleString()}
             </div>
             <div className="mt-1 text-[10px] text-amber-300 font-bold">

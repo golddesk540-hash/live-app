@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../models/gifts/lucky_gift_models.dart';
 import '../../services/gifts/lucky_gift_service.dart';
+import '../../theme/popo_theme.dart';
+import '../../widgets/popo_empty_state.dart';
+import '../../widgets/popo_error_state.dart';
+import '../../widgets/popo_loading_indicator.dart';
 
 /// Popo Live — Lucky Gift Bottom Sheet Component
 /// Allows live stream viewers to browse lucky gifts with multipliers up to 500x,
@@ -39,9 +43,9 @@ class LuckyGiftSheet extends StatefulWidget {
 
 class _LuckyGiftSheetState extends State<LuckyGiftSheet> {
   static const Color _bgCard = Color(0xFF16092E);
-  static const Color _accentPurple = Color(0xFF7B2CBF);
+  static const Color _accentPurple = PopoTheme.primary;
   static const Color _goldAccent = Color(0xFFFFC83B);
-  static const Color _neonPink = Color(0xFFFF2E83);
+  static const Color _selectedBorder = PopoTheme.primary;
 
   final LuckyGiftService _service = LuckyGiftService.instance;
   List<LuckyGiftItemModel> _gifts = [];
@@ -101,7 +105,8 @@ class _LuckyGiftSheetState extends State<LuckyGiftSheet> {
       if (mounted) {
         if (res.isSuccess && res.data is Map) {
           final rollData = res.data['roll'] ?? res.data;
-          final result = LuckyGiftRollResultModel.fromJson(rollData as Map<String, dynamic>);
+          final result = LuckyGiftRollResultModel.fromJson(
+              rollData as Map<String, dynamic>);
           widget.onGiftSent?.call(result);
           Navigator.of(context).pop(result);
         } else {
@@ -169,84 +174,115 @@ class _LuckyGiftSheetState extends State<LuckyGiftSheet> {
             ],
           ),
 
+          // User Instructions
+          const Padding(
+            padding: EdgeInsets.only(bottom: 10),
+            child: Text(
+              'Select a lucky gift & tap Try Luck for server-authoritative odds up to 500x.',
+              style: TextStyle(color: Colors.white70, fontSize: 12),
+            ),
+          ),
+
           // Body Content
           Expanded(
             child: _isLoading
-                ? const Center(child: CircularProgressIndicator(color: _goldAccent))
+                ? const Center(
+                    child: PopoLoadingIndicator(
+                      key: Key('lucky_loading_state'),
+                      color: PopoTheme.primary,
+                    ),
+                  )
                 : _errorMessage != null && _gifts.isEmpty
-                    ? Center(
-                        child: Text(
-                          _errorMessage!,
-                          style: const TextStyle(color: Colors.redAccent),
-                        ),
+                    ? PopoErrorState(
+                        key: const Key('lucky_error_state'),
+                        title: 'Lucky Catalog Unavailable',
+                        message: _errorMessage!,
+                        onRetry: _loadCatalog,
                       )
-                    : GridView.builder(
-                        itemCount: _gifts.length,
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          childAspectRatio: 0.85,
-                          crossAxisSpacing: 10,
-                          mainAxisSpacing: 10,
-                        ),
-                        itemBuilder: (ctx, index) {
-                          final g = _gifts[index];
-                          final isSelected = g.giftId == _selectedGift?.giftId;
-                          return GestureDetector(
-                            onTap: () => setState(() => _selectedGift = g),
-                            child: AnimatedContainer(
-                              duration: const Duration(milliseconds: 180),
-                              decoration: BoxDecoration(
-                                color: isSelected ? _accentPurple.withOpacity(0.3) : const Color(0xFF220D45),
-                                borderRadius: BorderRadius.circular(16),
-                                border: Border.all(
-                                  color: isSelected ? _neonPink : Colors.white12,
-                                  width: isSelected ? 2 : 1,
-                                ),
-                              ),
-                              padding: const EdgeInsets.all(8),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    g.giftName,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
+                    : _gifts.isEmpty
+                        ? PopoEmptyState(
+                            key: const Key('lucky_empty_state'),
+                            icon: Icons.card_giftcard_rounded,
+                            title: 'No Lucky Gifts Available',
+                            message: 'Check back soon for lucky gift events.',
+                            actionText: 'Refresh',
+                            onActionTap: _loadCatalog,
+                          )
+                        : GridView.builder(
+                            itemCount: _gifts.length,
+                            gridDelegate:
+                                const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 3,
+                              childAspectRatio: 0.85,
+                              crossAxisSpacing: 10,
+                              mainAxisSpacing: 10,
+                            ),
+                            itemBuilder: (ctx, index) {
+                              final g = _gifts[index];
+                              final isSelected =
+                                  g.giftId == _selectedGift?.giftId;
+                              return GestureDetector(
+                                onTap: () => setState(() => _selectedGift = g),
+                                child: AnimatedContainer(
+                                  duration: const Duration(milliseconds: 180),
+                                  decoration: BoxDecoration(
+                                    color: isSelected
+                                        ? _accentPurple.withOpacity(0.3)
+                                        : const Color(0xFF220D45),
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(
+                                      color: isSelected
+                                          ? _selectedBorder
+                                          : Colors.white12,
+                                      width: isSelected ? 2 : 1,
                                     ),
                                   ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    '${g.maxMultiplier.toInt()}x Max',
-                                    style: const TextStyle(
-                                      color: _goldAccent,
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 6),
-                                  Row(
+                                  padding: const EdgeInsets.all(8),
+                                  child: Column(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
-                                      const Icon(Icons.monetization_on, color: _goldAccent, size: 14),
-                                      const SizedBox(width: 4),
                                       Text(
-                                        '${g.coinPrice}',
+                                        g.giftName,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
                                           color: Colors.white,
-                                          fontSize: 12,
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w600,
                                         ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        '${g.maxMultiplier.toInt()}x Max',
+                                        style: const TextStyle(
+                                          color: _goldAccent,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 6),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          const Icon(Icons.monetization_on,
+                                              color: _goldAccent, size: 14),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            '${g.coinPrice}',
+                                            style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ],
                                   ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      ),
+                                ),
+                              );
+                            },
+                          ),
           ),
 
           // Send Button
@@ -260,17 +296,20 @@ class _LuckyGiftSheetState extends State<LuckyGiftSheet> {
               ),
             ),
           ElevatedButton(
-            onPressed: (_selectedGift != null && !_isRolling) ? _sendGift : null,
+            onPressed:
+                (_selectedGift != null && !_isRolling) ? _sendGift : null,
             style: ElevatedButton.styleFrom(
-              backgroundColor: _neonPink,
+              backgroundColor: PopoTheme.primary,
               padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12)),
             ),
             child: _isRolling
                 ? const SizedBox(
                     width: 20,
                     height: 20,
-                    child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                    child: CircularProgressIndicator(
+                        color: Colors.white, strokeWidth: 2),
                   )
                 : Text(
                     _selectedGift != null

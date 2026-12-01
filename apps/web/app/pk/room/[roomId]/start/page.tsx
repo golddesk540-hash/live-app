@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import PKStartingBattleScreen from '@/components/pk/PKStartingBattleScreen';
 
 export const metadata = {
-  title: 'Start PK Battle - Popo Live',
+  title: 'Start PK Battle - Kigio Live',
   description: 'Invite a live host or find an opponent through random matchmaking.',
 };
 

@@ -121,7 +121,7 @@ export const LearningStepDetailView: React.FC<LearningStepDetailViewProps> = ({
             className={`px-2.5 py-1 rounded-full border text-[11px] font-extrabold ${
               isCompleted
                 ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
-                : 'bg-[#FF1A6C]/20 border-[#FF1A6C]/45 text-[#FF85B3]'
+                : 'bg-primary/20 border-primary/45 text-[#B56CFF]'
             }`}
           >
             {isCompleted ? 'Completed' : 'Pending'}
@@ -163,7 +163,7 @@ export const LearningStepDetailView: React.FC<LearningStepDetailViewProps> = ({
               key={idx}
               className="rounded-2xl bg-[#180A30] border border-purple-400/15 px-3.5 py-3 text-xs sm:text-sm text-purple-100/85 flex items-start gap-2.5"
             >
-              <span className="w-5 h-5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-[#FF85B3] text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
+              <span className="w-5 h-5 rounded-full bg-primary/20 border border-primary/40 text-[#B56CFF] text-[10px] font-black flex items-center justify-center shrink-0 mt-0.5">
                 {idx + 1}
               </span>
               <span className="leading-relaxed">{line}</span>
@@ -172,12 +172,12 @@ export const LearningStepDetailView: React.FC<LearningStepDetailViewProps> = ({
         </ul>
       </div>
 
-      {/* Connected Popo Live Screen Action */}
+      {/* Connected Kigio Live Screen Action */}
       <div className="rounded-2xl bg-[#190B34] border border-purple-400/25 p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5">
           <p className="text-xs font-extrabold text-white">Connected Creator Screen</p>
           <p className="text-[11px] text-purple-200/70">
-            Navigate directly to the existing Popo Live module without leaving the platform.
+            Navigate directly to the existing Kigio Live module without leaving the platform.
           </p>
         </div>
         <Link

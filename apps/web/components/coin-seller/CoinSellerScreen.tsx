@@ -212,7 +212,7 @@ export const CoinSellerScreen: React.FC = () => {
               <span className="w-5 h-5 rounded-full border-2 border-white flex items-center justify-center">
                 <span className="w-2.5 h-2.5 rounded-full bg-white" />
               </span>
-              <span className="text-base font-extrabold tracking-tight text-white">Popo Live</span>
+              <span className="text-base font-extrabold tracking-tight text-white">Kigio Live</span>
             </div>
           </div>
 
@@ -224,7 +224,7 @@ export const CoinSellerScreen: React.FC = () => {
             >
               <Bell className="w-4 h-4" />
               {unreadNotifications > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-pink-500" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" />
               )}
             </Link>
 
@@ -378,7 +378,7 @@ export const CoinSellerScreen: React.FC = () => {
                 onClick={() => handleNavigateTab(tab.id)}
                 className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition cursor-pointer ${
                   active
-                    ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-pink-400 text-white shadow-lg shadow-pink-500/20'
+                    ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-primary/50 text-white shadow-lg shadow-pink-500/20'
                     : 'bg-[#190D30] hover:bg-[#241445] border-purple-500/25 text-purple-200'
                 }`}
               >
@@ -450,7 +450,7 @@ export const CoinSellerScreen: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleNavigateTab('profile')}
-                        className="text-[11px] font-bold text-pink-300 hover:text-pink-200 underline cursor-pointer"
+                        className="text-[11px] font-bold text-purple-300 hover:text-purple-200 underline cursor-pointer"
                       >
                         Manage Profile & Status
                       </button>
@@ -496,7 +496,7 @@ export const CoinSellerScreen: React.FC = () => {
                             {formatCoinCount(metrics.todayOrdersCount)}
                           </p>
                         </div>
-                        <Package className="w-5 h-5 text-pink-300 shrink-0" />
+                        <Package className="w-5 h-5 text-purple-300 shrink-0" />
                       </div>
 
                       <button
@@ -626,7 +626,7 @@ export const CoinSellerScreen: React.FC = () => {
                       className="rounded-2xl bg-[#1A0E33] hover:bg-[#231247] border border-purple-500/25 p-4 text-left flex items-center justify-between gap-3 transition cursor-pointer"
                     >
                       <div>
-                        <p className="text-xs font-bold text-pink-300 flex items-center gap-1.5">
+                        <p className="text-xs font-bold text-purple-300 flex items-center gap-1.5">
                           <Sparkles className="w-3.5 h-3.5" />
                           Weekly & Monthly Volume
                         </p>
@@ -655,7 +655,7 @@ export const CoinSellerScreen: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => handleNavigateTab('sales_history')}
-                        className="text-xs font-bold text-pink-300 hover:text-pink-200 cursor-pointer"
+                        className="text-xs font-bold text-purple-300 hover:text-purple-200 cursor-pointer"
                       >
                         View All ({salesRecords.length})
                       </button>
@@ -710,7 +710,7 @@ export const CoinSellerScreen: React.FC = () => {
                         type="button"
                         data-testid="view-all-seller-activity-btn"
                         onClick={() => handleNavigateTab('activity')}
-                        className="text-xs font-bold text-pink-300 hover:text-pink-200 cursor-pointer"
+                        className="text-xs font-bold text-purple-300 hover:text-purple-200 cursor-pointer"
                       >
                         Activity Log
                       </button>

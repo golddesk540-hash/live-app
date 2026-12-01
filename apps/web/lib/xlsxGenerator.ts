@@ -1,7 +1,7 @@
 import zlib from 'zlib';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.10 — Pure Node Multi-Sheet OOXML (.xlsx) Builder
+// Kigio Live Phase 7 Module 7.10 — Pure Node Multi-Sheet OOXML (.xlsx) Builder
 // Produces genuine ZIP/OOXML workbooks (PK\x03\x04) compatible with Excel,
 // LibreOffice Calc, and Google Sheets, keeping Coins, Points, Platform Share,
 // and Cash Payment Amounts strictly separated with formula-injection protection.

@@ -17,7 +17,7 @@ export default function WebPartyShowcaseScreen({
   const [copied, setCopied] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  const displayUrl = 'live.popolive.com/party';
+  const displayUrl = 'live.kigolive.com/party';
   const fullWebUrl = typeof window !== 'undefined'
     ? `${window.location.origin}/party/web/${roomId}`
     : `https://kigolive.com/party/web/${roomId}`;
@@ -54,7 +54,7 @@ export default function WebPartyShowcaseScreen({
           className="fixed top-12 left-1/2 -translate-x-1/2 z-50 bg-[#1F1938]/95 border border-[#8B5CF6] text-white text-xs px-4 py-2.5 rounded-full shadow-lg backdrop-blur-md flex items-center gap-2 animate-fade-in"
           data-testid="showcase-toast"
         >
-          <Sparkles className="w-3.5 h-3.5 text-pink-400" />
+          <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -109,7 +109,7 @@ export default function WebPartyShowcaseScreen({
               </div>
             </div>
 
-            {/* Popo Live Badge + "Join on Web" Title */}
+            {/* Kigio Live Badge + "Join on Web" Title */}
             <div
               className="mt-3 flex items-center gap-2"
               data-testid="join-on-web-title"
@@ -123,7 +123,7 @@ export default function WebPartyShowcaseScreen({
             </div>
           </div>
 
-          {/* URL Pill Capsule (live.popolive.com/party) */}
+          {/* URL Pill Capsule (live.kigolive.com/party) */}
           <div className="w-full max-w-[340px] mt-4">
             <div
               className="flex items-center justify-between px-4 py-3 rounded-2xl border border-[#8B5CF6]/40 bg-[#161033]/90 shadow-xl backdrop-blur-md transition-all hover:border-[#8B5CF6]/70 group cursor-pointer"

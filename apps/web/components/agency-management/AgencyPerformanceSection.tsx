@@ -158,7 +158,7 @@ export const AgencyPerformanceSection: React.FC<AgencyPerformanceSectionProps> =
             </p>
           </div>
           <div className="flex items-center gap-3 text-[11px] font-semibold">
-            <span className="inline-flex items-center gap-1.5 text-pink-200">
+            <span className="inline-flex items-center gap-1.5 text-purple-200">
               <span className="w-2.5 h-2.5 rounded-sm bg-[#FF2E93]" />
               Sessions
             </span>

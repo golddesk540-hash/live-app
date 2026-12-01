@@ -207,7 +207,7 @@ function ReportProblemContent() {
             <p className="text-xs text-white/70 leading-relaxed max-w-sm mx-auto">
               {isUr
                 ? 'ہماری انجینئرنگ ٹیم کو آپ کی رپورٹ موصول ہو گئی ہے اور وہ جلد اس مسئلے کی جانچ کرے گی۔'
-                : 'Our engineering and quality assurance team has logged this incident. Thank you for helping keep Popo Live reliable.'}
+                : 'Our engineering and quality assurance team has logged this incident. Thank you for helping keep Kigio Live reliable.'}
             </p>
 
             <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
@@ -220,7 +220,7 @@ function ReportProblemContent() {
             <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
               <Link
                 href="/help"
-                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-xs font-bold text-white shadow-lg shadow-pink-600/30 transition-all text-center"
+                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-purple-600 hover:from-[#9B4DFF] hover:to-purple-500 text-xs font-bold text-white shadow-lg shadow-pink-600/30 transition-all text-center"
               >
                 {isUr ? 'ہیلپ سینٹر پر واپس جائیں' : 'Back to Help Center'}
               </Link>
@@ -256,12 +256,12 @@ function ReportProblemContent() {
             {/* Category */}
             <div>
               <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                {isUr ? 'مسئلے کی قسم' : 'Problem Category'} <span className="text-pink-400">*</span>
+                {isUr ? 'مسئلے کی قسم' : 'Problem Category'} <span className="text-[#9B4DFF]">*</span>
               </label>
               <select
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
-                className="w-full py-2.5 px-3.5 rounded-xl bg-[#1d163d] border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-[#1d163d] border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id} className="bg-[#181135]">
@@ -274,7 +274,7 @@ function ReportProblemContent() {
             {/* Page or Feature */}
             <div>
               <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                {isUr ? 'متاثرہ صفحہ یا فیچر' : 'Page or Feature'} <span className="text-pink-400">*</span>
+                {isUr ? 'متاثرہ صفحہ یا فیچر' : 'Page or Feature'} <span className="text-[#9B4DFF]">*</span>
               </label>
               <input
                 type="text"
@@ -282,14 +282,14 @@ function ReportProblemContent() {
                 value={form.pageOrFeature}
                 onChange={(e) => setForm({ ...form, pageOrFeature: e.target.value })}
                 placeholder="e.g. /profile, /settings, /recharge, Live room"
-                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
               />
             </div>
 
             {/* Problem Description */}
             <div>
               <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                {isUr ? 'خرابی کی تفصیل' : 'Problem Description'} <span className="text-pink-400">*</span>
+                {isUr ? 'خرابی کی تفصیل' : 'Problem Description'} <span className="text-[#9B4DFF]">*</span>
               </label>
               <textarea
                 required
@@ -301,7 +301,7 @@ function ReportProblemContent() {
                     ? 'خرابی کو دوبارہ پیدا کرنے کے مراحل اور اسکرین پر ظاہر ہونے والے ایرر میسج کی تفصیل بیان کریں...'
                     : 'Describe step-by-step what happened and any error messages shown...'
                 }
-                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30 resize-y"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30 resize-y"
               />
             </div>
 
@@ -309,9 +309,9 @@ function ReportProblemContent() {
             <div className="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between text-xs text-white/70">
               <div className="flex items-center gap-2">
                 {form.deviceType === 'mobile' ? (
-                  <Smartphone className="w-4 h-4 text-pink-400" />
+                  <Smartphone className="w-4 h-4 text-[#9B4DFF]" />
                 ) : (
-                  <Monitor className="w-4 h-4 text-pink-400" />
+                  <Monitor className="w-4 h-4 text-[#9B4DFF]" />
                 )}
                 <span>{form.deviceType.toUpperCase()} • {form.browserInfo}</span>
               </div>
@@ -333,9 +333,9 @@ function ReportProblemContent() {
               />
 
               {form.attachmentUrl ? (
-                <div className="p-3 rounded-xl bg-white/5 border border-pink-500/30 flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-white/5 border border-primary/30 flex items-center justify-between">
                   <div className="flex items-center gap-2 overflow-hidden">
-                    <FileText className="w-4 h-4 text-pink-400 shrink-0" />
+                    <FileText className="w-4 h-4 text-[#9B4DFF] shrink-0" />
                     <span className="text-xs text-white/90 truncate max-w-[200px]">
                       {attachmentName || 'Screenshot attached'}
                     </span>
@@ -355,9 +355,9 @@ function ReportProblemContent() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full py-3 px-4 rounded-xl border border-dashed border-white/20 hover:border-pink-500/50 bg-white/5 flex items-center justify-center gap-2 text-xs text-white/70 hover:text-white transition-colors"
+                  className="w-full py-3 px-4 rounded-xl border border-dashed border-white/20 hover:border-primary/50 bg-white/5 flex items-center justify-center gap-2 text-xs text-white/70 hover:text-white transition-colors"
                 >
-                  <Upload className="w-4 h-4 text-pink-400" />
+                  <Upload className="w-4 h-4 text-[#9B4DFF]" />
                   <span>{isUr ? 'اسکرین شاٹ منتخب کریں (زیادہ سے زیادہ 5MB)' : 'Attach screenshot of the error'}</span>
                 </button>
               )}
@@ -365,7 +365,7 @@ function ReportProblemContent() {
               {uploadProgress !== null && (
                 <div className="mt-2 w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="bg-gradient-to-r from-pink-500 to-purple-600 h-1.5 transition-all duration-300"
+                    className="bg-gradient-to-r from-[#9B4DFF] to-purple-600 h-1.5 transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -377,7 +377,7 @@ function ReportProblemContent() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 hover:from-pink-500 hover:to-rose-500 text-xs sm:text-sm font-bold text-white shadow-lg shadow-pink-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-rose-600 hover:from-[#9B4DFF] hover:to-rose-500 text-xs sm:text-sm font-bold text-white shadow-lg shadow-pink-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>
@@ -406,7 +406,7 @@ export default function ReportProblemPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-pink-500" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

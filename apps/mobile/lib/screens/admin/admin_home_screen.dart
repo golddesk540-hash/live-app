@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — Module 10.1 & 10.2 Admin Home, Roles, User and Host Admin
 /// Strictly frontend demo values and local UI state.
@@ -162,7 +163,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
       'id': 'LIV-88021',
       'room': '88021',
       'username': 'Host_Sara',
-      'title': 'Official Popo Partner Gala & PK 🏆',
+      'title': 'Official Kigio Partner Gala & PK 🏆',
       'category': 'Entertainment',
       'viewers': '15.2K',
       'duration': '1h 55m',
@@ -381,7 +382,7 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Popo Live Admin',
+                  'Kigio Live Admin',
                   style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 Text(
@@ -1422,8 +1423,8 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                        decoration: BoxDecoration(color: Colors.pink.withOpacity(0.2), borderRadius: BorderRadius.circular(8)),
-                        child: const Text('Events', style: TextStyle(color: Colors.pinkAccent, fontSize: 10, fontWeight: FontWeight.bold)),
+                        decoration: BoxDecoration(color: PopoTheme.primary.withOpacity(0.2), borderRadius: BorderRadius.circular(8)),
+                        child: const Text('Events', style: TextStyle(color: PopoTheme.primary, fontSize: 10, fontWeight: FontWeight.bold)),
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -1522,13 +1523,13 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
               decoration: BoxDecoration(
                 color: const Color(0xFF160A2D),
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: Colors.pink.withOpacity(0.25)),
+                border: Border.all(color: PopoTheme.primary.withOpacity(0.25)),
               ),
               child: Row(
                 children: [
                   CircleAvatar(
-                    backgroundColor: Colors.pink.withOpacity(0.2),
-                    child: const Icon(Icons.notifications_active, color: Colors.pinkAccent, size: 18),
+                    backgroundColor: PopoTheme.primary.withOpacity(0.2),
+                    child: const Icon(Icons.notifications_active, color: PopoTheme.primary, size: 18),
                   ),
                   const SizedBox(width: 12),
                   const Expanded(
@@ -1545,9 +1546,9 @@ class _AdminHomeScreenState extends State<AdminHomeScreen> {
                     decoration: BoxDecoration(
                       color: const Color(0xFF0E061E),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Colors.pink.withOpacity(0.3)),
+                      border: Border.all(color: PopoTheme.primary.withOpacity(0.3)),
                     ),
-                    child: const Text('Queued', style: TextStyle(color: Colors.pinkAccent, fontSize: 11, fontWeight: FontWeight.bold)),
+                    child: const Text('Queued', style: TextStyle(color: PopoTheme.primary, fontSize: 11, fontWeight: FontWeight.bold)),
                   ),
                 ],
               ),

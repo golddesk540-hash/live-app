@@ -20,11 +20,11 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-lg bg-white rounded-3xl border border-gray-200 shadow-2xl p-6 sm:p-8 text-gray-900 space-y-6 overflow-hidden animate-in zoom-in-95 duration-200"
+        className="relative w-full sm:max-w-lg max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl border border-gray-200 shadow-2xl p-6 sm:p-8 text-gray-900 space-y-6 animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
         dir={isUr ? 'rtl' : 'ltr'}
       >
@@ -47,7 +47,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
           </div>
           <div>
             <h2 className="text-xl font-extrabold text-gray-900 tracking-tight flex items-center gap-2">
-              <span>{isUr ? 'پوپو لائیو ایپ ڈاؤن لوڈ کریں' : 'Get Popo Live App'}</span>
+              <span>{isUr ? 'کیگیو لائیو ایپ ڈاؤن لوڈ کریں' : 'Get Kigio Live App'}</span>
               <span className="text-[11px] font-black uppercase px-2 py-0.5 rounded-full bg-primary/10 text-primary">
                 Official
               </span>
@@ -61,7 +61,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
         </div>
 
         {/* QR Code & Mobile Download Section */}
-        <div className="p-5 rounded-2xl bg-gradient-to-br from-pink-50/50 via-gray-50 to-purple-50/30 border border-pink-100/80 flex flex-col sm:flex-row items-center gap-5">
+        <div className="p-5 rounded-2xl bg-gradient-to-br -purple-/50 via-gray-50 to-purple-50/30 border border-purple-100/80 flex flex-col sm:flex-row items-center gap-5">
           {/* Simulated QR Code */}
           <div className="w-28 h-28 rounded-2xl bg-white p-2 border border-gray-200/80 shadow-sm shrink-0 flex flex-col items-center justify-center">
             <div className="w-full h-full bg-gray-900 rounded-lg p-1.5 flex flex-col justify-between">
@@ -81,10 +81,10 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
                   <div className="w-2.5 h-2.5 bg-white rounded-xs" />
                 </div>
                 <div className="grid grid-cols-2 gap-0.5">
-                  <div className="w-2 h-2 bg-pink-400 rounded-xs" />
+                  <div className="w-2 h-2 bg-purple-400 rounded-xs" />
                   <div className="w-2 h-2 bg-white rounded-xs" />
                   <div className="w-2 h-2 bg-white rounded-xs" />
-                  <div className="w-2 h-2 bg-pink-400 rounded-xs" />
+                  <div className="w-2 h-2 bg-purple-400 rounded-xs" />
                 </div>
               </div>
             </div>
@@ -139,7 +139,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
             </div>
             <div>
               <h4 className="text-xs font-bold text-gray-900">
-                {isUr ? 'پوپو لائیو برائے ڈیسک ٹاپ (PC & Mac)' : 'Popo Live for Desktop (PC & Mac)'}
+                {isUr ? 'کیگیو لائیو برائے ڈیسک ٹاپ (PC & Mac)' : 'Kigio Live for Desktop (PC & Mac)'}
               </h4>
               <p className="text-[11px] text-gray-500">
                 {isUr ? 'براڈکاسٹنگ اور بڑی اسکرین کے لیے' : 'Optimized for high-FPS broadcasts and creator tools'}

@@ -126,7 +126,7 @@ export const SalesOverviewSection: React.FC<SalesOverviewSectionProps> = ({
       suffix: 'Coins',
       description: 'Completed sales across this week',
       icon: TrendingUp,
-      accent: 'text-pink-300 border-pink-400/30 bg-pink-500/15',
+      accent: 'text-purple-300 border-primary/50/30 bg-primary/15',
       onClick: () => setPeriod('weekly'),
     },
     {
@@ -226,7 +226,7 @@ export const SalesOverviewSection: React.FC<SalesOverviewSectionProps> = ({
               type="button"
               data-testid={`overview-card-${card.id}`}
               onClick={card.onClick}
-              className="text-left rounded-2xl bg-[#1A0E33]/95 hover:bg-[#221242] border border-purple-500/25 hover:border-pink-400/45 p-4 transition shadow-md cursor-pointer group"
+              className="text-left rounded-2xl bg-[#1A0E33]/95 hover:bg-[#221242] border border-purple-500/25 hover:border-primary/50/45 p-4 transition shadow-md cursor-pointer group"
             >
               <div className="flex items-start justify-between gap-2">
                 <span className="text-xs font-bold text-purple-200/90 group-hover:text-white transition">

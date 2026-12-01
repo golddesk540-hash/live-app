@@ -47,7 +47,7 @@ void main() {
 
       // Verify Popo Live Pre-Prompt Rationale Dialog is visible
       expect(find.text('Near Streamers'), findsOneWidget);
-      expect(find.textContaining('Popo Live uses your approximate location'), findsOneWidget);
+      expect(find.textContaining('Kigio Live uses your approximate location'), findsOneWidget);
       expect(find.text('Continue'), findsOneWidget);
       expect(find.text('Not Now'), findsOneWidget);
 

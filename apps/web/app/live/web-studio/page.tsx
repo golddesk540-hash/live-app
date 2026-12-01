@@ -2,8 +2,8 @@ import React, { Suspense } from 'react';
 import WebWatchStudioScreen from '@/components/live/WebWatchStudioScreen';
 
 export const metadata = {
-  title: 'Web Studio | Popo Live',
-  description: 'Popo Live Web Studio - Real browser camera broadcast with Agora RTC (Module 4.7)',
+  title: 'Web Studio | Kigio Live',
+  description: 'Kigio Live Web Studio - Real browser camera broadcast with Agora RTC (Module 4.7)',
 };
 
 export default function WebStudioPage() {

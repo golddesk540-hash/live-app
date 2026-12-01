@@ -4,6 +4,7 @@ import '../../api/services/community_api_service.dart';
 import '../../design/design_fixtures.dart';
 import '../../widgets/popo_error_state.dart';
 import '../../widgets/popo_empty_state.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — Section 5 (R3) Fan Club Screen
 /// Displays Fan Club header, join/leave controls, member list, and fan club badge.
@@ -341,12 +342,12 @@ class _FanClubScreenState extends State<FanClubScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFFF1A6C), Color(0xFFFF8C00)],
+                colors: [PopoTheme.primary, Color(0xFFFF8C00)],
               ),
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFFF1A6C).withOpacity(0.3),
+                  color: PopoTheme.primary.withOpacity(0.3),
                   blurRadius: 8,
                 ),
               ],
@@ -378,7 +379,7 @@ class _FanClubScreenState extends State<FanClubScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: isJoined
                     ? const Color(0xFF1E293B)
-                    : const Color(0xFFFF1A6C),
+                    : PopoTheme.primary,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
@@ -522,7 +523,7 @@ class _FanClubScreenState extends State<FanClubScreen> {
                                 horizontal: 5, vertical: 1.5),
                             decoration: BoxDecoration(
                               gradient: const LinearGradient(
-                                colors: [Color(0xFFFF1A6C), Color(0xFFFF8C00)],
+                                colors: [PopoTheme.primary, Color(0xFFFF8C00)],
                               ),
                               borderRadius: BorderRadius.circular(6),
                             ),

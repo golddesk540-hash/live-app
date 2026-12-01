@@ -4,6 +4,7 @@ import '../../api/services/community_api_service.dart';
 import '../../design/design_fixtures.dart';
 import '../../widgets/popo_error_state.dart';
 import '../../widgets/popo_empty_state.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — Phase 4 Module 8: Host Earning Identity Screen
 /// KYC identification verification, document masking and earning clearance.
@@ -143,7 +144,7 @@ class _EarningIdentityScreenState extends State<EarningIdentityScreen> {
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFF1A6C),
+                backgroundColor: PopoTheme.primary,
                 foregroundColor: Colors.white,
               ),
               onPressed: () {
@@ -173,7 +174,7 @@ class _EarningIdentityScreenState extends State<EarningIdentityScreen> {
             final err = res.error ?? 'Failed to submit identity';
             if (!mounted) return;
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(err), backgroundColor: const Color(0xFFFF1A6C)),
+              SnackBar(content: Text(err), backgroundColor: PopoTheme.primary),
             );
             return;
           }
@@ -213,7 +214,7 @@ class _EarningIdentityScreenState extends State<EarningIdentityScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.toString().replaceFirst('Exception: ', '')),
-            backgroundColor: const Color(0xFFFF1A6C),
+            backgroundColor: PopoTheme.primary,
           ),
         );
       } finally {
@@ -239,7 +240,7 @@ class _EarningIdentityScreenState extends State<EarningIdentityScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _loadIdentity,
-        color: const Color(0xFFFF1A6C),
+        color: PopoTheme.primary,
         backgroundColor: const Color(0xFF160830),
         child: _buildBody(),
       ),
@@ -249,7 +250,7 @@ class _EarningIdentityScreenState extends State<EarningIdentityScreen> {
   Widget _buildBody() {
     if (_isLoading) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFFFF1A6C)),
+        child: CircularProgressIndicator(color: PopoTheme.primary),
       );
     }
 
@@ -290,7 +291,7 @@ class _EarningIdentityScreenState extends State<EarningIdentityScreen> {
     } else if (status == 'SUBMITTED' || status == 'UNDER_REVIEW') {
       statusColor = const Color(0xFFFFD166);
     } else {
-      statusColor = const Color(0xFFFF1A6C);
+      statusColor = PopoTheme.primary;
     }
 
     return ListView(
@@ -418,7 +419,7 @@ class _EarningIdentityScreenState extends State<EarningIdentityScreen> {
           width: double.infinity,
           child: ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF1A6C),
+              backgroundColor: PopoTheme.primary,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(vertical: 15),
               shape: const StadiumBorder(),

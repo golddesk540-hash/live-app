@@ -4,6 +4,7 @@ import '../../api/services/community_api_service.dart';
 import '../../design/design_fixtures.dart';
 import '../../widgets/popo_error_state.dart';
 import '../../widgets/popo_empty_state.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — Phase 4 Module 8: New Host Starter Pack Screen
 /// Onboarding rewards, starter guides, and one-time pack claim.
@@ -134,7 +135,7 @@ class _NewHostPackScreenState extends State<NewHostPackScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _loadStarterPack,
-        color: const Color(0xFFFF1A6C),
+        color: PopoTheme.primary,
         backgroundColor: const Color(0xFF160830),
         child: _buildBody(),
       ),
@@ -144,7 +145,7 @@ class _NewHostPackScreenState extends State<NewHostPackScreen> {
   Widget _buildBody() {
     if (_isLoading) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFFFF1A6C)),
+        child: CircularProgressIndicator(color: PopoTheme.primary),
       );
     }
 
@@ -172,7 +173,7 @@ class _NewHostPackScreenState extends State<NewHostPackScreen> {
     }
 
     final data = _packData ?? {};
-    final title = data['title'] ?? 'Popo Live Host Starter Pack';
+    final title = data['title'] ?? 'Kigio Live Host Starter Pack';
     final description = data['description'] ?? 'Welcome bonus for new streaming creators';
     final rewardPoints = data['rewardPoints'] ?? 200;
     final rewardCoins = data['rewardCoins'] ?? 50;
@@ -231,7 +232,7 @@ class _NewHostPackScreenState extends State<NewHostPackScreen> {
               Text(
                 description,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: Color(0xFFFF85B3), fontSize: 13),
+                style: const TextStyle(color: const Color(0xFFB56CFF), fontSize: 13),
               ),
               const SizedBox(height: 16),
 
@@ -254,7 +255,7 @@ class _NewHostPackScreenState extends State<NewHostPackScreen> {
                   _rewardPill(
                     icon: Icons.verified_rounded,
                     label: badgeName,
-                    color: const Color(0xFFFF1A6C),
+                    color: PopoTheme.primary,
                   ),
                 ],
               ),
@@ -267,7 +268,7 @@ class _NewHostPackScreenState extends State<NewHostPackScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: isClaimed
                         ? const Color(0xFF26183C)
-                        : const Color(0xFFFF1A6C),
+                        : PopoTheme.primary,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 14),
                     shape: const StadiumBorder(),
@@ -337,7 +338,7 @@ class _NewHostPackScreenState extends State<NewHostPackScreen> {
                   value: ratio,
                   minHeight: 10,
                   backgroundColor: const Color(0xFF2B174A),
-                  valueColor: const AlwaysStoppedAnimation(Color(0xFFFF1A6C)),
+                  valueColor: const AlwaysStoppedAnimation(PopoTheme.primary),
                 ),
               ),
             ],

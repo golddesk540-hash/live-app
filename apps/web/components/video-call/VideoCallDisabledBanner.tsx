@@ -11,11 +11,11 @@ export const VideoCallDisabledBanner: React.FC = () => {
     <div data-testid="video-call-disabled-banner" className="space-y-4">
       {/* Main Disabled Status Card matching 08_09_one_to_one_video_call_off.png */}
       <div className="rounded-3xl bg-[#16092D]/95 border border-purple-400/25 p-6 text-center space-y-3 shadow-xl">
-        <div className="w-14 h-14 rounded-2xl mx-auto bg-[#FF1A6C]/15 border border-[#FF1A6C]/45 flex items-center justify-center shadow-glow-pink">
-          <VideoOff className="w-7 h-7 text-[#FF4D8D]" />
+        <div className="w-14 h-14 rounded-2xl mx-auto bg-primary/15 border border-primary/45 flex items-center justify-center shadow-glow-purple">
+          <VideoOff className="w-7 h-7 text-[#9B4DFF]" />
         </div>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF1A6C]/15 border border-[#FF1A6C]/40 text-[11px] font-black text-[#FF6BA3] uppercase tracking-wider">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/15 border border-primary/40 text-[11px] font-black text-[#FF6BA3] uppercase tracking-wider">
           <Lock className="w-3 h-3" />
           <span>Currently Disabled · OFF</span>
         </div>
@@ -37,7 +37,7 @@ export const VideoCallDisabledBanner: React.FC = () => {
               <span className="text-sm font-extrabold text-white">1-to-1 video calls</span>
               <span
                 data-testid="video-call-status-badge-off"
-                className="px-2 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-[10px] font-black text-[#FF6BA3] uppercase"
+                className="px-2 py-0.5 rounded-full bg-primary/20 border border-primary/45 text-[10px] font-black text-[#FF6BA3] uppercase"
               >
                 {ONE_TO_ONE_VIDEO_CALL_FEATURE.defaultState}
               </span>
@@ -55,7 +55,7 @@ export const VideoCallDisabledBanner: React.FC = () => {
             aria-disabled="true"
             data-testid="video-call-locked-off-switch"
             onClick={() => setLockedNotice(true)}
-            className="w-12 h-7 rounded-full bg-[#241344] border border-purple-300/25 p-1 flex items-center justify-start cursor-not-allowed shrink-0 transition-colors hover:border-[#FF1A6C]/45"
+            className="w-12 h-7 rounded-full bg-[#241344] border border-purple-300/25 p-1 flex items-center justify-start cursor-not-allowed shrink-0 transition-colors hover:border-primary/45"
             title="Locked OFF until client approval"
           >
             <span className="w-5 h-5 rounded-full bg-purple-200/55 shadow" />
@@ -65,7 +65,7 @@ export const VideoCallDisabledBanner: React.FC = () => {
         {lockedNotice && (
           <div
             data-testid="video-call-locked-notice"
-            className="rounded-2xl bg-[#FF1A6C]/10 border border-[#FF1A6C]/35 px-3.5 py-2.5 text-[11px] font-semibold text-pink-200"
+            className="rounded-2xl bg-primary/10 border border-primary/35 px-3.5 py-2.5 text-[11px] font-semibold text-purple-200"
           >
             1-to-1 Video Calls are locked OFF in this build and cannot be activated without formal client approval.
           </div>
@@ -98,7 +98,7 @@ export const VideoCallDisabledBanner: React.FC = () => {
         <div className="space-y-2.5 pt-1">
           <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
             <span className="text-purple-200/60">Feature Status</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-[#FF6BA3] font-black">
+            <span className="px-2.5 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-[#FF6BA3] font-black">
               {ONE_TO_ONE_VIDEO_CALL_FEATURE.featureStatusLabel} (OFF)
             </span>
           </div>

@@ -16,7 +16,7 @@ import {
 } from '@/lib/recognition';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.9 — Complete Virtual Store Engine
+// Kigio Live Phase 7 Module 7.9 — Complete Virtual Store Engine
 // Authoritative backend catalog, configurable categories, atomic purchases,
 // server-enforced durations & expiry, VIP/Wealth/Shining/Honor gating,
 // slot-exclusive equipment, real-time SSE events, and Admin audit controls.

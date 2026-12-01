@@ -69,7 +69,7 @@ export const PKBattlesSection: React.FC<PKBattlesSectionProps> = ({ lang }) => {
             </div>
             <div className="w-full h-4 rounded-full bg-popo-dark-800 overflow-hidden flex border border-white/10 p-[1px]">
               <div
-                className="h-full bg-gradient-to-r from-red-600 via-popo-pink to-pink-500 transition-all duration-500 rounded-l-full"
+                className="h-full bg-gradient-to-r from-red-600 via-popo-pink to-[#6A1BFF] transition-all duration-500 rounded-l-full"
                 style={{ width: '56%' }}
               />
               <div
@@ -164,7 +164,7 @@ export const PKBattlesSection: React.FC<PKBattlesSectionProps> = ({ lang }) => {
                 el?.scrollIntoView({ behavior: 'smooth' });
               }}
               leftIcon={<Gift className="w-4 h-4" />}
-              className="w-full sm:w-auto shrink-0 shadow-glow-pink"
+              className="w-full sm:w-auto shrink-0 shadow-glow-purple"
             >
               {t.sendGiftBoost}
             </Button>

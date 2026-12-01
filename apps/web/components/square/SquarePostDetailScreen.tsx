@@ -358,7 +358,7 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
               Discovery
             </Link>
             <span>/</span>
-            <span className="text-[#FF4D8D] font-bold">Post Details</span>
+            <span className="text-[#9B4DFF] font-bold">Post Details</span>
           </div>
         </div>
 
@@ -433,12 +433,12 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
               >
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                    <MessageCircle className="w-4 h-4 text-[#FF4D8D]" />
+                    <MessageCircle className="w-4 h-4 text-[#9B4DFF]" />
                     <span>Comments ({post.comments.length})</span>
                   </h2>
                   <Link
                     href={`/square/comments?post=${post.id}`}
-                    className="text-xs font-bold text-[#FF4D8D] hover:underline"
+                    className="text-xs font-bold text-[#9B4DFF] hover:underline"
                   >
                     Moderate in Comments View ↗
                   </Link>
@@ -514,7 +514,7 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
             <aside className="space-y-5 lg:sticky lg:top-20">
               <div className="rounded-3xl bg-[#110523]/95 border border-purple-400/20 p-5 space-y-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-14 h-14 rounded-full overflow-hidden bg-[#241046] border-2 border-[#FF1A6C] shrink-0">
+                  <div className="w-14 h-14 rounded-full overflow-hidden bg-[#241046] border-2 border-primary shrink-0">
                     {post.creator.avatarUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={post.creator.avatarUrl} alt={post.creator.name} className="w-full h-full object-cover" />
@@ -555,7 +555,7 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
                     className={`flex-1 py-2 px-3 rounded-full text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition-all ${
                       followedIds.has(post.creator.id)
                         ? 'bg-[#25124A] border border-purple-300/25 text-purple-100'
-                        : 'bg-[#FF1A6C] text-white shadow-glow-pink'
+                        : 'bg-primary text-white shadow-glow-purple'
                     }`}
                   >
                     {followedIds.has(post.creator.id) ? (
@@ -581,7 +581,7 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
               {/* Related Posts */}
               <div className="rounded-3xl bg-[#110523]/95 border border-purple-400/20 p-5 space-y-3">
                 <h3 className="text-sm font-black text-white flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#FF4D8D]" />
+                  <Sparkles className="w-4 h-4 text-[#9B4DFF]" />
                   <span>More in Square Discovery</span>
                 </h3>
 
@@ -604,7 +604,7 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
 
                 <Link
                   href="/square/discovery"
-                  className="block w-full py-2 text-center rounded-full bg-[#1D0D3B] hover:bg-[#2A1554] border border-purple-400/20 text-xs font-bold text-[#FF4D8D]"
+                  className="block w-full py-2 text-center rounded-full bg-[#1D0D3B] hover:bg-[#2A1554] border border-purple-400/20 text-xs font-bold text-[#9B4DFF]"
                 >
                   Explore Full Discovery Hub →
                 </Link>
@@ -664,7 +664,7 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
                 className="w-full max-h-[380px] object-cover"
               />
               <div className="absolute inset-0 bg-black/45 flex flex-col items-center justify-center text-white gap-2">
-                <div className="w-16 h-16 rounded-full bg-[#FF1A6C] flex items-center justify-center shadow-glow-pink">
+                <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center shadow-glow-purple">
                   <Play className="w-7 h-7 fill-white ml-0.5" />
                 </div>
               </div>
@@ -683,7 +683,7 @@ export const SquarePostDetailScreen: React.FC<SquarePostDetailScreenProps> = ({ 
       {toast && (
         <div
           data-testid="post-detail-toast"
-          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-[#FF1A6C]/50 text-white text-xs font-bold shadow-glow-pink backdrop-blur-md whitespace-nowrap pointer-events-none"
+          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-primary/50 text-white text-xs font-bold shadow-glow-purple backdrop-blur-md whitespace-nowrap pointer-events-none"
         >
           {toast}
         </div>

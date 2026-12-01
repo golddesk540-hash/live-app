@@ -143,7 +143,7 @@ export default function PKFairPlayScreen({
 
         <button
           onClick={() => setLang(lang === 'en' ? 'ur' : 'en')}
-          className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-pink-400"
+          className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-[#9B4DFF]"
           title="Toggle Language"
         >
           <Globe className="w-5 h-5" />
@@ -233,7 +233,7 @@ export default function PKFairPlayScreen({
 
       {/* 4. BOTTOM WATERMARK BADGE (Exact match to 06_09: "6.9 Fair Play Basics") */}
       <div className="relative z-20 py-4 px-4 flex justify-center bg-gradient-to-t from-[#070414] via-[#070414]/90 to-transparent">
-        <div className="w-full max-w-xs py-3 rounded-2xl bg-gradient-to-r from-[#831843] via-[#881337] to-[#9f1239] text-white font-black text-center text-base tracking-wide shadow-[0_4px_20px_rgba(159,18,57,0.4)] border border-pink-500/30">
+        <div className="w-full max-w-xs py-3 rounded-2xl bg-gradient-to-r from-[#831843] via-[#881337] to-[#9f1239] text-white font-black text-center text-base tracking-wide shadow-[0_4px_20px_rgba(159,18,57,0.4)] border border-primary/30">
           {isRtl ? '6.9 فیئر پلے اصول' : '6.9 Fair Play Basics'}
         </div>
       </div>

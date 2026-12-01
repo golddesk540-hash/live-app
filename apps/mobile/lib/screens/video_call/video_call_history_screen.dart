@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../models/video_call/video_call_models.dart';
 import '../../services/video_call/video_call_api_service.dart';
+import '../../theme/popo_theme.dart';
 
 /// POPO LIVE — 1-TO-1 VIDEO CALL HISTORY SCREEN
 class VideoCallHistoryScreen extends StatefulWidget {
@@ -93,7 +94,7 @@ class _VideoCallHistoryScreenState extends State<VideoCallHistoryScreen> {
   Widget _buildBody() {
     if (_isLoading) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFFFF1A6C)),
+        child: CircularProgressIndicator(color: PopoTheme.primary),
       );
     }
 
@@ -104,7 +105,7 @@ class _VideoCallHistoryScreenState extends State<VideoCallHistoryScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.error_outline_rounded, color: Color(0xFFFF4D8D), size: 48),
+              const Icon(Icons.error_outline_rounded, color: const Color(0xFF9B4DFF), size: 48),
               const SizedBox(height: 12),
               Text(
                 _errorMessage!,
@@ -114,7 +115,7 @@ class _VideoCallHistoryScreenState extends State<VideoCallHistoryScreen> {
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: _loadHistory,
-                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFF1A6C)),
+                style: ElevatedButton.styleFrom(backgroundColor: PopoTheme.primary),
                 child: const Text('Retry'),
               ),
             ],
@@ -155,7 +156,7 @@ class _VideoCallHistoryScreenState extends State<VideoCallHistoryScreen> {
 
     return RefreshIndicator(
       onRefresh: _loadHistory,
-      color: const Color(0xFFFF1A6C),
+      color: PopoTheme.primary,
       child: ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: _history.length,
@@ -246,7 +247,7 @@ class _VideoCallHistoryScreenState extends State<VideoCallHistoryScreen> {
                       Text(
                         '-${item.coinsCharged} coins',
                         style: const TextStyle(
-                          color: Color(0xFFFF4D8D),
+                          color: const Color(0xFF9B4DFF),
                           fontWeight: FontWeight.bold,
                           fontSize: 13,
                         ),

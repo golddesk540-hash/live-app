@@ -260,17 +260,17 @@ export default function PreLiveTitleCategoryScreen() {
     <div className="min-h-screen bg-[#080915] text-white flex flex-col justify-between selection:bg-[#ff2465] selection:text-white relative overflow-hidden font-sans">
       {/* Ambient background glow (matching 04_02 reference) */}
       <div className="absolute top-0 right-0 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 left-0 w-64 h-64 bg-pink-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-0 w-64 h-64 bg-primaryDeep/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Main container constrained for mobile reference parity */}
       <div className="w-full max-w-md mx-auto flex-1 flex flex-col justify-between px-5 pt-4 pb-6 z-10">
         {/* Top Header */}
         <div className="w-full flex flex-col items-center">
-          {/* Popo Live Logo */}
+          {/* Kigio Live Logo */}
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-cyan-400 via-pink-500 to-yellow-400 p-[1.5px] shadow-[0_0_12px_rgba(255,46,116,0.3)]">
+            <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-cyan-400 via-[#7B2BFF] to-yellow-400 p-[1.5px] shadow-[0_0_12px_rgba(255,46,116,0.3)]">
               <div className="w-full h-full bg-[#121324] rounded-[6px] flex items-center justify-center">
-                <span className="text-[10px] font-black tracking-tighter bg-gradient-to-r from-pink-400 to-cyan-300 bg-clip-text text-transparent">
+                <span className="text-[10px] font-black tracking-tighter bg-gradient-to-r from-[#9B4DFF] to-cyan-300 bg-clip-text text-transparent">
                   LIVE
                 </span>
               </div>
@@ -361,7 +361,7 @@ export default function PreLiveTitleCategoryScreen() {
                 onClick={() => setFilterActive((prev) => !prev)}
                 title="Beauty Filter"
                 className={`w-8 h-8 rounded-full backdrop-blur-md border border-white/10 flex items-center justify-center active:scale-90 transition-all shadow-md ${
-                  filterActive ? 'bg-pink-600/60 text-white' : 'bg-black/40 text-white/70 hover:text-white'
+                  filterActive ? 'bg-primaryDeep/60 text-white' : 'bg-black/40 text-white/70 hover:text-white'
                 }`}
               >
                 <Sparkles className="w-4 h-4" />
@@ -446,8 +446,8 @@ export default function PreLiveTitleCategoryScreen() {
             className="w-full p-4 rounded-[22px] bg-[#141630]/90 border border-white/[0.08] hover:border-white/20 transition-all cursor-pointer shadow-[0_4px_20px_rgba(0,0,0,0.25)] flex flex-col gap-2.5 active:scale-[0.99]"
           >
             {/* Top row: Category icon + "Category" label */}
-            <div className="flex items-center gap-2.5 text-pink-400">
-              <div className="w-5 h-5 rounded-md bg-pink-500/20 flex items-center justify-center text-pink-400">
+            <div className="flex items-center gap-2.5 text-[#9B4DFF]">
+              <div className="w-5 h-5 rounded-md bg-primary/20 flex items-center justify-center text-[#9B4DFF]">
                 <Radio className="w-3.5 h-3.5" />
               </div>
               <span className="text-[15px] font-bold text-white tracking-tight">
@@ -458,7 +458,7 @@ export default function PreLiveTitleCategoryScreen() {
             {/* Bottom row: Selected category icon + Category name + Right Chevron */}
             <div className="flex items-center justify-between pt-0.5">
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400 flex-shrink-0">
+                <div className="w-7 h-7 rounded-xl bg-primary/15 border border-primary/30 flex items-center justify-center text-[#9B4DFF] flex-shrink-0">
                   {renderCategoryIcon(selectedCategory?.iconName || 'message-circle', 'w-4 h-4')}
                 </div>
                 <span className="text-[15px] font-semibold text-white tracking-tight">
@@ -506,7 +506,7 @@ export default function PreLiveTitleCategoryScreen() {
             {/* Header */}
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-xl bg-pink-500/20 flex items-center justify-center text-pink-400">
+                <div className="w-7 h-7 rounded-xl bg-primary/20 flex items-center justify-center text-[#9B4DFF]">
                   <Radio className="w-4 h-4" />
                 </div>
                 <h3 className="text-base font-bold text-white tracking-tight">
@@ -547,20 +547,20 @@ export default function PreLiveTitleCategoryScreen() {
                     tabIndex={0}
                     className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                       isSelected
-                        ? 'bg-pink-500/15 border-pink-500/50 shadow-[0_0_15px_rgba(255,46,116,0.2)]'
+                        ? 'bg-primary/15 border-primary/50 shadow-[0_0_15px_rgba(255,46,116,0.2)]'
                         : 'bg-white/5 border-white/5 hover:bg-white/10 hover:border-white/10'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div
                         className={`w-9 h-9 rounded-xl flex items-center justify-center ${
-                          isSelected ? 'bg-pink-500 text-white' : 'bg-white/10 text-pink-400'
+                          isSelected ? 'bg-primary text-white' : 'bg-white/10 text-[#9B4DFF]'
                         }`}
                       >
                         {renderCategoryIcon(cat.iconName, 'w-4 h-4')}
                       </div>
                       <div className="flex flex-col text-left">
-                        <span className={`text-sm font-bold ${isSelected ? 'text-pink-300' : 'text-white'}`}>
+                        <span className={`text-sm font-bold ${isSelected ? 'text-purple-300' : 'text-white'}`}>
                           {cat.name}
                         </span>
                         <span className="text-[11px] text-zinc-400 mt-0.5">
@@ -570,7 +570,7 @@ export default function PreLiveTitleCategoryScreen() {
                     </div>
 
                     {isSelected && (
-                      <div className="w-6 h-6 rounded-full bg-pink-500 flex items-center justify-center text-white">
+                      <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white">
                         <Check className="w-3.5 h-3.5 stroke-[3]" />
                       </div>
                     )}
@@ -602,7 +602,7 @@ export default function PreLiveTitleCategoryScreen() {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="w-12 h-12 rounded-2xl bg-pink-600/20 border border-pink-500/30 flex items-center justify-center mb-3 text-pink-400">
+            <div className="w-12 h-12 rounded-2xl bg-primaryDeep/20 border border-primary/30 flex items-center justify-center mb-3 text-[#9B4DFF]">
               <Camera className="w-6 h-6" />
             </div>
 
@@ -636,7 +636,7 @@ export default function PreLiveTitleCategoryScreen() {
               <div className="w-full my-2">
                 <div className="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="bg-gradient-to-r from-pink-500 to-purple-500 h-full transition-all duration-200"
+                    className="bg-gradient-to-r from-[#9B4DFF] to-purple-500 h-full transition-all duration-200"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -673,7 +673,7 @@ export default function PreLiveTitleCategoryScreen() {
       {/* ========================================================= */}
       {showStudioModal && (
         <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="w-full max-w-sm bg-[#121326] border border-pink-500/30 rounded-[28px] p-6 flex flex-col items-center text-center relative shadow-[0_0_50px_rgba(255,45,85,0.25)]">
+          <div className="w-full max-w-sm bg-[#121326] border border-primary/30 rounded-[28px] p-6 flex flex-col items-center text-center relative shadow-[0_0_50px_rgba(255,45,85,0.25)]">
             <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-[#e91e63] to-[#ff2d55] flex items-center justify-center mb-4 text-white shadow-lg shadow-pink-500/50 animate-pulse">
               <Radio className="w-8 h-8" />
             </div>
@@ -692,7 +692,7 @@ export default function PreLiveTitleCategoryScreen() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-zinc-400">Category:</span>
-                <span className="text-pink-400 font-bold">{selectedCategory.name}</span>
+                <span className="text-[#9B4DFF] font-bold">{selectedCategory.name}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-zinc-400">Gating Status:</span>
@@ -720,9 +720,9 @@ export default function PreLiveTitleCategoryScreen() {
                   setShowStudioModal(false);
                   setShowRulesModal(true);
                 }}
-                className="w-full py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-pink-300 hover:text-pink-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-purple-300 hover:text-purple-200 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
               >
-                <ShieldAlert className="w-3.5 h-3.5 text-pink-400" /> Review Host Rules (Module 4.10)
+                <ShieldAlert className="w-3.5 h-3.5 text-[#9B4DFF]" /> Review Host Rules (Module 4.10)
               </button>
 
               <button

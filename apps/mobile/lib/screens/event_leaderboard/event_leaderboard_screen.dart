@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../api/api.dart';
 import '../profile/public_profile_screen.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — Phase 4 Module 8: Event Leaderboard Screen
 /// Live Campaign Rankings, Status Filtering (Active/Upcoming/Completed), and Participant Milestones.
@@ -119,7 +120,7 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(e.toString().replaceFirst('Exception: ', '')),
-          backgroundColor: const Color(0xFFFF1A6C),
+          backgroundColor: PopoTheme.primary,
         ),
       );
     } finally {
@@ -149,7 +150,7 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _fetchEvents,
-        color: const Color(0xFFFF1A6C),
+        color: PopoTheme.primary,
         backgroundColor: const Color(0xFF160830),
         child: Column(
           children: [
@@ -196,10 +197,10 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 6),
           decoration: BoxDecoration(
-            color: active ? const Color(0xFFFF1A6C) : const Color(0xFF1C0D36),
+            color: active ? PopoTheme.primary : const Color(0xFF1C0D36),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: active ? const Color(0xFFFF1A6C) : const Color(0x33A855F7),
+              color: active ? PopoTheme.primary : const Color(0x33A855F7),
             ),
           ),
           child: Center(
@@ -220,7 +221,7 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
   Widget _buildBody() {
     if (_isLoadingEvents) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFFFF1A6C)),
+        child: CircularProgressIndicator(color: PopoTheme.primary),
       );
     }
 
@@ -231,7 +232,7 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.error_outline_rounded, color: Color(0xFFFF1A6C), size: 48),
+              const Icon(Icons.error_outline_rounded, color: PopoTheme.primary, size: 48),
               const SizedBox(height: 12),
               Text(
                 _errorMessage!,
@@ -241,7 +242,7 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
               const SizedBox(height: 16),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFF1A6C),
+                  backgroundColor: PopoTheme.primary,
                   foregroundColor: Colors.white,
                   shape: const StadiumBorder(),
                 ),
@@ -299,7 +300,7 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
                 return ChoiceChip(
                   label: Text(item['title'] ?? 'Event'),
                   selected: isSelected,
-                  selectedColor: const Color(0xFFFF1A6C),
+                  selectedColor: PopoTheme.primary,
                   backgroundColor: const Color(0xFF180A31),
                   labelStyle: TextStyle(
                     color: isSelected ? Colors.white : const Color(0xFFBBA9D6),
@@ -354,7 +355,7 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
                   if (status == 'ACTIVE' && !isParticipating)
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFFF1A6C),
+                        backgroundColor: PopoTheme.primary,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                         shape: const StadiumBorder(),
@@ -384,7 +385,7 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
                 const SizedBox(height: 2),
                 Text(
                   titleUrdu,
-                  style: const TextStyle(color: Color(0xFFFF85B3), fontSize: 13),
+                  style: const TextStyle(color: const Color(0xFFB56CFF), fontSize: 13),
                 ),
               ],
               const SizedBox(height: 8),
@@ -427,7 +428,7 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
               const SizedBox(
                 width: 16,
                 height: 16,
-                child: CircularProgressIndicator(strokeWidth: 2, color: Color(0xFFFF1A6C)),
+                child: CircularProgressIndicator(strokeWidth: 2, color: PopoTheme.primary),
               ),
           ],
         ),
@@ -532,7 +533,7 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       decoration: BoxDecoration(
         color: const Color(0xFF1E0C3E),
-        border: const Border(top: BorderSide(color: Color(0xFFFF1A6C), width: 1.5)),
+        border: const Border(top: BorderSide(color: PopoTheme.primary, width: 1.5)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.4),
@@ -549,7 +550,7 @@ class _EventLeaderboardScreenState extends State<EventLeaderboardScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: isPart ? const Color(0xFFFF1A6C) : const Color(0xFF2E174A),
+                  color: isPart ? PopoTheme.primary : const Color(0xFF2E174A),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(

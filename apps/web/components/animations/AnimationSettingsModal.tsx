@@ -94,7 +94,7 @@ export default function AnimationSettingsModal({
           <label className="flex items-center justify-between gap-3 rounded-2xl bg-[#220c47] border border-[#3e1a76] p-3 cursor-pointer">
             <div>
               <p className="font-bold flex items-center gap-1.5">
-                <Volume2 className="w-3.5 h-3.5 text-pink-300" />
+                <Volume2 className="w-3.5 h-3.5 text-purple-300" />
                 {isUrdu ? 'ساؤنڈ ایفیکٹس فعال کریں' : 'Enable Sound Effects'}
               </p>
               <p className="text-[11px] text-purple-300 mt-0.5">

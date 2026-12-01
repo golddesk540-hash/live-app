@@ -40,7 +40,7 @@ export const FanBadgePreviewModal: React.FC<FanBadgePreviewModalProps> = ({
           </div>
 
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400/25 to-pink-500/20 border border-amber-300/50 text-xs font-black text-amber-200">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400/25 to-[#6A1BFF]/20 border border-amber-300/50 text-xs font-black text-amber-200">
               <Sparkles className="w-3.5 h-3.5 text-amber-300" />
               <span>{club.badgeLabel}</span>
               <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-black/40 text-white">
@@ -56,11 +56,11 @@ export const FanBadgePreviewModal: React.FC<FanBadgePreviewModalProps> = ({
         {/* Profile Display Simulation Card */}
         <div className="rounded-2xl bg-[#190B32] border border-white/10 p-3.5 space-y-2.5">
           <div className="text-[10px] font-extrabold uppercase tracking-wider text-purple-200/55">
-            Display Preview on Your Popo Live Profile
+            Display Preview on Your Kigio Live Profile
           </div>
 
           <div className="flex items-center gap-3 p-2.5 rounded-2xl bg-[#100521] border border-purple-400/20">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#FF1A6C] to-[#7928CA] flex items-center justify-center text-xs font-black text-white shrink-0 border-2 border-amber-300/60">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#9B4DFF] to-[#7928CA] flex items-center justify-center text-xs font-black text-white shrink-0 border-2 border-amber-300/60">
               ME
             </div>
 

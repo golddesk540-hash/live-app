@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — NEARBY LIVE HOSTS DISCOVERY SERVICE
+ * KIGIO LIVE — NEARBY LIVE HOSTS DISCOVERY SERVICE
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Phase F1 Prompt 2)
  *
  * Core Capabilities:

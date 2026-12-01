@@ -5,7 +5,7 @@ import { canAccessPrivateWallet, WalletActorContext } from '@/lib/walletAuth';
 import { generateReceiptPdfBuffer } from '@/lib/pdfGenerator';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.10 — Unified Receipts & Transaction History Engine
+// Kigio Live Phase 7 Module 7.10 — Unified Receipts & Transaction History Engine
 // Strictly separates Cash Payment Amounts, Coins, Bonus Coins, Host Points
 // (70% non-cash), and Platform Share (30%).
 // Never creates successful receipts for pending, failed, or cancelled transactions.
@@ -644,7 +644,7 @@ export async function ensureReceiptsSynced(targetUserId?: string | null): Promis
 }
 
 /**
- * Shared non-overlapping SQL CTE returning all Popo Live financial transactions across
+ * Shared non-overlapping SQL CTE returning all Kigio Live financial transactions across
  * all Phase 7 modules while keeping Coins, Points, Platform Share, and Cash Amounts separate.
  */
 export function getUnifiedLedgerCteSql(): string {
@@ -1361,7 +1361,7 @@ export async function generateReceiptPdfDownload(params: {
   const safeNumber = receipt.receiptNumber.replace(/[^A-Za-z0-9_-]/g, '_');
   return {
     buffer,
-    fileName: `PopoLive_${safeNumber}.pdf`,
+    fileName: `KigioLive_${safeNumber}.pdf`,
     receipt,
   };
 }

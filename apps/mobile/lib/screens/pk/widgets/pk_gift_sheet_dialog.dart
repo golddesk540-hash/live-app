@@ -114,7 +114,7 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
     PkGiftItem(
       id: 'gift_dragon_06',
       name: 'Popo Dragon',
-      nameUr: 'پوپو ڈریگن',
+      nameUr: 'کیگیو ڈریگن',
       coinPrice: 3000,
       currencyIcon: '🪙',
       imageUrl: '',
@@ -162,7 +162,7 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
                 ? 'سکے ناکافی ہیں! براہ کرم اپنا والیٹ ریچارج کریں۔'
                 : 'Insufficient coins! Please recharge your wallet.',
           ),
-          backgroundColor: const Color(0xFFFF1768),
+          backgroundColor: PopoTheme.primary,
         ),
       );
       return;
@@ -205,7 +205,7 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
                   ? 'تحفہ بھیجنے میں ناکامی'
                   : 'Failed to send gift. Battle may have ended.',
             ),
-            backgroundColor: const Color(0xFFFF1768),
+            backgroundColor: PopoTheme.primary,
           ),
         );
       }
@@ -252,7 +252,7 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
                         _buildRecipientButton(
                           side: 'host_a',
                           label: hostA.nickname,
-                          accentColor: const Color(0xFFFF1768),
+                          accentColor: PopoTheme.primary,
                           avatarUrl: hostA.avatar,
                         ),
                         const SizedBox(width: 8),
@@ -466,7 +466,7 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _selectedSide == 'host_a'
-                      ? const Color(0xFFFF1768)
+                      ? PopoTheme.primary
                       : const Color(0xFF0091EA),
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
@@ -570,7 +570,7 @@ class _PkGiftSheetDialogState extends State<PkGiftSheetDialog> {
       return const Icon(Icons.rocket_launch,
           color: Color(0xFF00E5FF), size: 36);
     } else if (giftName.contains('Rose')) {
-      return const Icon(Icons.favorite, color: Color(0xFFFF1768), size: 36);
+      return const Icon(Icons.favorite, color: PopoTheme.primary, size: 36);
     } else if (giftName.contains('Ring')) {
       return const Icon(Icons.diamond_rounded,
           color: Color(0xFF90CAF9), size: 36);

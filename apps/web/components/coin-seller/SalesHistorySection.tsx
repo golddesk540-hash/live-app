@@ -108,7 +108,7 @@ export const SalesHistorySection: React.FC<SalesHistorySectionProps> = ({
             onClick={() => setDateFilter(item.id)}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition cursor-pointer ${
               dateFilter === item.id
-                ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-pink-400 text-white shadow'
+                ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-primary/50 text-white shadow'
                 : 'bg-[#1A0E33] hover:bg-[#241445] border-purple-500/25 text-purple-200'
             }`}
           >
@@ -154,7 +154,7 @@ export const SalesHistorySection: React.FC<SalesHistorySectionProps> = ({
             onChange={(e) => setSearchQuery(e.target.value)}
             data-testid="sales-history-search-input"
             placeholder="Search Sales ID, Order ID, buyer username, or transaction ref..."
-            className="w-full rounded-2xl bg-[#1A0E33] border border-purple-500/30 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-purple-300/50 focus:outline-none focus:border-pink-400"
+            className="w-full rounded-2xl bg-[#1A0E33] border border-purple-500/30 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-purple-300/50 focus:outline-none focus:border-primary/50"
           />
         </div>
 
@@ -163,7 +163,7 @@ export const SalesHistorySection: React.FC<SalesHistorySectionProps> = ({
           onChange={(e) => setStatusFilter(e.target.value as 'All' | SalesRecordStatus)}
           data-testid="sales-history-status-select"
           aria-label="Filter sales records by status"
-          className="rounded-2xl bg-[#1A0E33] border border-purple-500/30 px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-pink-400 cursor-pointer"
+          className="rounded-2xl bg-[#1A0E33] border border-purple-500/30 px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-primary/50 cursor-pointer"
         >
           <option value="All">All Statuses</option>
           <option value="Completed">Completed</option>
@@ -254,7 +254,7 @@ export const SalesHistorySection: React.FC<SalesHistorySectionProps> = ({
                     <button
                       type="button"
                       onClick={() => openLinkedOrder(rec.orderId)}
-                      className="text-[11px] font-bold text-pink-300 hover:text-pink-200 underline cursor-pointer mt-0.5"
+                      className="text-[11px] font-bold text-purple-300 hover:text-purple-200 underline cursor-pointer mt-0.5"
                     >
                       Inspect Order
                     </button>
@@ -318,7 +318,7 @@ export const SalesHistorySection: React.FC<SalesHistorySectionProps> = ({
                           onClick={() => openLinkedOrder(rec.orderId)}
                           className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-purple-400/30 text-xs font-bold text-white cursor-pointer"
                         >
-                          <Eye className="w-3 h-3 text-pink-300" />
+                          <Eye className="w-3 h-3 text-purple-300" />
                           View
                         </button>
                       </td>

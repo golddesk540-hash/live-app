@@ -103,10 +103,9 @@ class _SplashScreenState extends State<SplashScreen>
                     children: [
                       // Branded Glowing Logo Emblem
                       Container(
-                        width: 90,
-                        height: 90,
+                        width: 96,
+                        height: 96,
                         decoration: BoxDecoration(
-                          gradient: PopoTheme.ctaGradient,
                           borderRadius: BorderRadius.circular(26),
                           boxShadow: [
                             BoxShadow(
@@ -117,14 +116,29 @@ class _SplashScreenState extends State<SplashScreen>
                             ),
                           ],
                         ),
-                        alignment: Alignment.center,
-                        child: const Text(
-                          'PL',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 38,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: 1.5,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(26),
+                          child: Image.asset(
+                            'assets/brand/kigio_logo.png',
+                            width: 96,
+                            height: 96,
+                            fit: BoxFit.contain,
+                            errorBuilder: (_, __, ___) => Container(
+                              decoration: BoxDecoration(
+                                gradient: PopoTheme.ctaGradient,
+                                borderRadius: BorderRadius.circular(26),
+                              ),
+                              alignment: Alignment.center,
+                              child: const Text(
+                                'KL',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 38,
+                                  fontWeight: FontWeight.w900,
+                                  letterSpacing: 1.5,
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),

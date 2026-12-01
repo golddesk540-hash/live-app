@@ -277,7 +277,7 @@ export const HostManagementSection: React.FC<HostManagementSectionProps> = ({
                           type="button"
                           onClick={() => onSelectHost(host.hostId)}
                           data-testid={`view-host-btn-${host.hostId}`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FF2E93]/15 hover:bg-[#FF2E93] border border-[#FF2E93]/40 text-[11px] font-bold text-pink-200 hover:text-white transition whitespace-nowrap"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FF2E93]/15 hover:bg-[#FF2E93] border border-[#FF2E93]/40 text-[11px] font-bold text-purple-200 hover:text-white transition whitespace-nowrap"
                         >
                           Details
                           <ChevronRight className="w-3 h-3" />

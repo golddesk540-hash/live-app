@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../models/video_call/video_call_models.dart';
 import '../../services/video_call/video_call_api_service.dart';
 import 'active_video_call_screen.dart';
+import '../../theme/popo_theme.dart';
 
 /// POPO LIVE — CALL REQUEST & OUTGOING RINGING SCREEN
 class CallRequestScreen extends StatefulWidget {
@@ -81,7 +82,7 @@ class _CallRequestScreenState extends State<CallRequestScreen> with SingleTicker
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('$code: $error'),
-          backgroundColor: const Color(0xFFFF1A6C),
+          backgroundColor: PopoTheme.primary,
         ),
       );
       Navigator.pop(context);
@@ -159,7 +160,7 @@ class _CallRequestScreenState extends State<CallRequestScreen> with SingleTicker
                 decoration: BoxDecoration(
                   color: const Color(0xFF1E0C3E),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xFFFF1A6C).withOpacity(0.4)),
+                  border: Border.all(color: PopoTheme.primary.withOpacity(0.4)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -192,7 +193,7 @@ class _CallRequestScreenState extends State<CallRequestScreen> with SingleTicker
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: const Color(0xFFFF1A6C).withOpacity(0.5 - (_pulseController.value * 0.3)),
+                              color: PopoTheme.primary.withOpacity(0.5 - (_pulseController.value * 0.3)),
                               width: 3,
                             ),
                           ),
@@ -233,7 +234,7 @@ class _CallRequestScreenState extends State<CallRequestScreen> with SingleTicker
                   FloatingActionButton(
                     heroTag: 'cancel_call_fab',
                     onPressed: _onCancel,
-                    backgroundColor: const Color(0xFFFF1A6C),
+                    backgroundColor: PopoTheme.primary,
                     child: const Icon(Icons.call_end, color: Colors.white, size: 28),
                   ),
                   const SizedBox(height: 8),

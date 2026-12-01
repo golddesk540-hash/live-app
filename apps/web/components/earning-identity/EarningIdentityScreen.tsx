@@ -256,12 +256,12 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
             </button>
 
             <Link href="/live" className="flex items-center gap-2 shrink-0">
-              <div className="w-8 h-8 rounded-full bg-[#1F0B3B] border-2 border-[#FF1A6C] flex items-center justify-center shadow-glow-pink">
+              <div className="w-8 h-8 rounded-full bg-[#1F0B3B] border-2 border-primary flex items-center justify-center shadow-glow-purple">
                 <div className="w-2.5 h-2.5 rounded-full bg-white" />
               </div>
               <div className="leading-tight">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-black text-sm tracking-tight text-white">Popo Live</span>
+                  <span className="font-black text-sm tracking-tight text-white">Kigio Live</span>
                   <span className="hidden xs:inline-block px-1.5 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/35 text-[9px] font-extrabold text-amber-300 uppercase tracking-wider">
                     Phase 9.1
                   </span>
@@ -285,7 +285,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
                 href={item.href}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
                   item.active
-                    ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                    ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                     : 'text-purple-200/75 hover:text-white hover:bg-[#1E0E3D]'
                 }`}
               >
@@ -303,7 +303,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
             >
               <Bell className="w-4 h-4 text-[#FF6BA3]" />
               {unreadNotifications > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#FF1A6C] text-white text-[9px] font-black flex items-center justify-center border border-[#120624]">
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-primary text-white text-[9px] font-black flex items-center justify-center border border-[#120624]">
                   {unreadNotifications}
                 </span>
               )}
@@ -354,7 +354,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
                       onClick={() => handleSelectStatusPreset(st)}
                       className={`w-full text-left px-3 py-2 rounded-xl font-bold transition-colors flex items-center justify-between ${
                         identityState.status === st
-                          ? 'bg-[#FF1A6C]/20 text-[#FF6BA3]'
+                          ? 'bg-primary/20 text-[#FF6BA3]'
                           : 'text-purple-100/85 hover:bg-white/10'
                       }`}
                     >
@@ -410,7 +410,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
                 onClick={() => setViewMode(tab.id)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition-all ${
                   viewMode === tab.id
-                    ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                    ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                     : 'bg-[#190B33] text-purple-200/75 border border-purple-400/20 hover:text-white'
                 }`}
               >
@@ -432,7 +432,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
               >
                 <div className="flex items-center gap-4">
                   <div className="relative shrink-0">
-                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-[3px] bg-gradient-to-tr from-[#FF1A6C] to-[#EC4899] shadow-glow-pink">
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-[3px] bg-gradient-to-tr from-[#9B4DFF] to-[#EC4899] shadow-glow-purple">
                       <div className="w-full h-full rounded-full overflow-hidden bg-[#14072A]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
@@ -475,7 +475,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
                   </div>
                   <div className="w-full h-2 rounded-full bg-[#110424] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#FF1A6C] to-amber-400 transition-all duration-300"
+                      className="h-full rounded-full bg-gradient-to-r from-[#9B4DFF] to-amber-400 transition-all duration-300"
                       style={{ width: `${statusMeta.progressPercent}%` }}
                     />
                   </div>
@@ -505,7 +505,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
                       type="button"
                       data-testid="dashboard-edit-info-btn"
                       onClick={() => setViewMode('personal')}
-                      className="text-xs font-bold text-[#FF4D8D] hover:underline inline-flex items-center gap-1"
+                      className="text-xs font-bold text-[#9B4DFF] hover:underline inline-flex items-center gap-1"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                       <span>Edit Information</span>
@@ -605,7 +605,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
                       type="button"
                       data-testid="identity-continue-btn"
                       onClick={handleContinueVerification}
-                      className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] hover:brightness-110 active:scale-[0.99] text-white text-sm sm:text-base font-black shadow-glow-pink transition-all"
+                      className="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] hover:brightness-110 active:scale-[0.99] text-white text-sm sm:text-base font-black shadow-glow-purple transition-all"
                     >
                       {statusMeta.nextActionLabel}
                     </button>
@@ -683,7 +683,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => setViewMode('personal')}
-                      className="text-xs font-bold text-[#FF4D8D] hover:underline"
+                      className="text-xs font-bold text-[#9B4DFF] hover:underline"
                     >
                       Edit Personal Info
                     </button>
@@ -731,7 +731,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => setViewMode('documents')}
-                      className="text-xs font-bold text-[#FF4D8D] hover:underline"
+                      className="text-xs font-bold text-[#9B4DFF] hover:underline"
                     >
                       Edit Documents
                     </button>
@@ -778,7 +778,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
                       setReviewConfirmed(e.target.checked);
                       setReviewError(null);
                     }}
-                    className="mt-0.5 accent-[#FF1A6C]"
+                    className="mt-0.5 accent-[#7B2BFF]"
                   />
                   <span>
                     I understand this is a <strong>frontend-only demo submission</strong>. No documents
@@ -859,7 +859,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
                 <div className="flex items-center justify-between">
                   <span className="text-purple-200/60">Storage Mode</span>
                   <span className="text-purple-100 font-bold inline-flex items-center gap-1">
-                    <Lock className="w-3 h-3 text-[#FF4D8D]" /> Memory Only
+                    <Lock className="w-3 h-3 text-[#9B4DFF]" /> Memory Only
                   </span>
                 </div>
               </div>
@@ -884,7 +884,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
           data-testid="identity-submission-confirmation"
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-md rounded-3xl bg-[#15072E] border border-[#FF1A6C]/45 p-6 text-center space-y-4 shadow-2xl">
+          <div className="w-full max-w-md rounded-3xl bg-[#15072E] border border-primary/45 p-6 text-center space-y-4 shadow-2xl">
             <div className="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 mx-auto">
               <Sparkles className="w-8 h-8" />
             </div>
@@ -897,7 +897,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
               type="button"
               data-testid="identity-confirmation-done-btn"
               onClick={() => setSubmissionModalOpen(false)}
-              className="w-full py-3 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white text-sm font-black shadow-glow-pink"
+              className="w-full py-3 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white text-sm font-black shadow-glow-purple"
             >
               View Verification Status
             </button>
@@ -909,7 +909,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
       {toast && (
         <div
           data-testid="identity-toast"
-          className="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#240F4A] border border-[#FF1A6C]/50 text-xs font-bold text-white shadow-2xl"
+          className="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#240F4A] border border-primary/50 text-xs font-bold text-white shadow-2xl"
         >
           {toast}
         </div>
@@ -928,7 +928,7 @@ export const EarningIdentityScreen: React.FC<EarningIdentityScreenProps> = ({
           <Coins className="w-4 h-4" />
           <span>Earnings</span>
         </Link>
-        <Link href="/earning-identity" className="flex flex-col items-center gap-1 text-[#FF4D8D]">
+        <Link href="/earning-identity" className="flex flex-col items-center gap-1 text-[#9B4DFF]">
           <ShieldCheck className="w-4 h-4" />
           <span>Identity</span>
         </Link>

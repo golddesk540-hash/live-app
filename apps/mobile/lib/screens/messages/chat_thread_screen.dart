@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../api/api_config.dart';
 import '../../api/services/ws_service.dart';
 import '../../theme/popo_theme.dart';
+import '../../widgets/popo_error_state.dart';
+import '../../widgets/popo_loading_indicator.dart';
 import '../video_call/video_call_rate_card_sheet.dart';
 import 'message_state.dart';
 
@@ -311,7 +313,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
             IconButton(
               key: const Key('chat_thread_video_call_button'),
               icon:
-                  const Icon(Icons.videocam_rounded, color: Color(0xFFFF1A6C)),
+                  const Icon(Icons.videocam_rounded, color: PopoTheme.primary),
               tooltip: 'Start Video Call',
               onPressed: () {
                 VideoCallRateCardSheet.show(
@@ -349,7 +351,7 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                   ),
                   SizedBox(width: 6),
                   Text(
-                    'Popo Live Shield: End-to-end moderated chat environment',
+                    'Kigio Live Shield: End-to-end moderated chat environment',
                     style: TextStyle(
                       color: PopoTheme.textSecondary,
                       fontSize: 11,
@@ -361,8 +363,34 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
 
             // Message List
             Expanded(
-              child: thread.messages.isEmpty
-                  ? Center(
+              child: Builder(
+                builder: (context) {
+                  final isLoadingMessages = MessageStateManager.instance
+                      .isLoadingMessagesFor(widget.threadId);
+                  final messagesError = MessageStateManager.instance
+                      .messagesErrorFor(widget.threadId);
+
+                  if (isLoadingMessages && thread.messages.isEmpty) {
+                    return const Center(
+                      child: PopoLoadingIndicator(
+                        key: Key('chat_thread_loading_state'),
+                        color: PopoTheme.primary,
+                      ),
+                    );
+                  }
+
+                  if (messagesError != null && thread.messages.isEmpty) {
+                    return PopoErrorState(
+                      key: const Key('chat_thread_error_state'),
+                      title: 'Failed to load chat',
+                      message: messagesError,
+                      onRetry: () => MessageStateManager.instance
+                          .fetchLiveMessages(widget.threadId),
+                    );
+                  }
+
+                  if (thread.messages.isEmpty) {
+                    return Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -381,20 +409,24 @@ class _ChatThreadScreenState extends State<ChatThreadScreen> {
                           ),
                         ],
                       ),
-                    )
-                  : ListView.builder(
-                      key: const Key('chat_thread_message_list'),
-                      controller: _scrollController,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 12,
-                      ),
-                      itemCount: thread.messages.length,
-                      itemBuilder: (context, index) {
-                        final msg = thread.messages[index];
-                        return _buildMessageItem(msg);
-                      },
+                    );
+                  }
+
+                  return ListView.builder(
+                    key: const Key('chat_thread_message_list'),
+                    controller: _scrollController,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
                     ),
+                    itemCount: thread.messages.length,
+                    itemBuilder: (context, index) {
+                      final msg = thread.messages[index];
+                      return _buildMessageItem(msg);
+                    },
+                  );
+                },
+              ),
             ),
 
             // Peer Typing Indicator

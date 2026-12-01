@@ -133,7 +133,7 @@ class _ReceiptsFinanceScreenState extends State<ReceiptsFinanceScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'POPO LIVE • ${_isUrdu ? 'مستند رسید' : 'OFFICIAL RECEIPT'}',
+                            'KIGIO LIVE • ${_isUrdu ? 'مستند رسید' : 'OFFICIAL RECEIPT'}',
                             style: const TextStyle(color: _neonPink, fontWeight: FontWeight.w900, fontSize: 13),
                           ),
                           const SizedBox(height: 2),

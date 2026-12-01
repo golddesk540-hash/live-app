@@ -46,7 +46,7 @@ export const FutureVideoCallPreview: React.FC = () => {
         {/* Top Connection & Duration Placeholders */}
         <div className="flex items-center justify-between gap-2 z-10">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/45 border border-white/10 text-[11px] font-bold text-purple-100/80">
-            <ShieldOff className="w-3.5 h-3.5 text-[#FF4D8D]" />
+            <ShieldOff className="w-3.5 h-3.5 text-[#9B4DFF]" />
             <span>Connection: Disconnected (OFF)</span>
           </div>
 
@@ -67,7 +67,7 @@ export const FutureVideoCallPreview: React.FC = () => {
               Remote Video Stream Placeholder
             </p>
           </div>
-          <span className="px-3 py-1 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-[11px] font-extrabold text-[#FF6BA3]">
+          <span className="px-3 py-1 rounded-full bg-primary/20 border border-primary/45 text-[11px] font-extrabold text-[#FF6BA3]">
             Inactive — Client Approval Required
           </span>
         </div>

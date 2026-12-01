@@ -219,7 +219,7 @@ export default function RoomLimitsScreen({
             </div>
           </div>
 
-          {/* App Header: Back button, Popo Live logo, Cast icon */}
+          {/* App Header: Back button, Kigio Live logo, Cast icon */}
           <header className="px-4 py-2 flex items-center justify-between z-20">
             <button
               onClick={() => {
@@ -234,7 +234,7 @@ export default function RoomLimitsScreen({
               <ChevronLeft className="w-5 h-5 text-zinc-200" />
             </button>
 
-            {/* Popo Live Logo with Purple 'P' */}
+            {/* Kigio Live Logo with Purple 'P' */}
             <div className="flex items-center gap-0.5 tracking-tight font-extrabold text-[17px]">
               <span className="text-purple-400 drop-shadow-[0_0_8px_rgba(168,85,247,0.7)] text-[18px]">
                 P
@@ -252,7 +252,7 @@ export default function RoomLimitsScreen({
             </div>
           </header>
 
-          {/* Subheader Back Arrow (as seen below Popo Live in 05_09) */}
+          {/* Subheader Back Arrow (as seen below Kigio Live in 05_09) */}
           <div className="px-4 pt-0 pb-1 z-20">
             <button
               onClick={() => {
@@ -528,7 +528,7 @@ export default function RoomLimitsScreen({
                 {saving ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <Sparkles className="w-3.5 h-3.5 text-pink-300" />
+                  <Sparkles className="w-3.5 h-3.5 text-purple-300" />
                 )}
                 <span>Save Limits</span>
               </button>

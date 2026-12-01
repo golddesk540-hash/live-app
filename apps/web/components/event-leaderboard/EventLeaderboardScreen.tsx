@@ -229,7 +229,7 @@ export const EventLeaderboardScreen: React.FC = () => {
     }
     if (p.movement === 'new') {
       return (
-        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-[10px] font-extrabold text-pink-200 uppercase">
+        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-[10px] font-extrabold text-purple-200 uppercase">
           New
         </span>
       );
@@ -270,11 +270,11 @@ export const EventLeaderboardScreen: React.FC = () => {
             </button>
 
             <Link href="/live" className="flex items-center gap-2 shrink-0">
-              <div className="w-8 h-8 rounded-full bg-[#1F0B3B] border-2 border-[#FF1A6C] flex items-center justify-center shadow-glow-pink">
+              <div className="w-8 h-8 rounded-full bg-[#1F0B3B] border-2 border-primary flex items-center justify-center shadow-glow-purple">
                 <div className="w-2.5 h-2.5 rounded-full bg-white" />
               </div>
               <div className="leading-tight flex items-center gap-1.5">
-                <span className="font-black text-sm tracking-tight text-white">Popo Live</span>
+                <span className="font-black text-sm tracking-tight text-white">Kigio Live</span>
                 <span className="hidden xs:inline-block px-1.5 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/35 text-[9px] font-extrabold text-amber-300 uppercase tracking-wider">
                   Phase 9.6
                 </span>
@@ -297,7 +297,7 @@ export const EventLeaderboardScreen: React.FC = () => {
                 href={item.href}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
                   item.active
-                    ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                    ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                     : 'text-purple-200/75 hover:text-white hover:bg-[#1E0E3D]'
                 }`}
               >
@@ -315,7 +315,7 @@ export const EventLeaderboardScreen: React.FC = () => {
             >
               <Bell className="w-4 h-4 text-[#FF6BA3]" />
               {unreadNotifications > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#FF1A6C] text-white text-[9px] font-black flex items-center justify-center border border-[#120624]">
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-primary text-white text-[9px] font-black flex items-center justify-center border border-[#120624]">
                   {unreadNotifications}
                 </span>
               )}
@@ -482,7 +482,7 @@ export const EventLeaderboardScreen: React.FC = () => {
                   data-testid={`event-status-tab-${tab.id}`}
                   className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-black transition-all whitespace-nowrap ${
                     active
-                      ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                      ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                       : 'text-purple-200/75 hover:text-white hover:bg-[#220F42]'
                   }`}
                 >
@@ -581,7 +581,7 @@ export const EventLeaderboardScreen: React.FC = () => {
                               data-testid={`select-event-btn-${ev.id}`}
                               className={`text-xs font-extrabold px-3 py-1.5 rounded-xl border transition-colors ${
                                 isSelected
-                                  ? 'bg-[#FF1A6C] border-[#FF1A6C] text-white'
+                                  ? 'bg-primary border-primary text-white'
                                   : 'bg-[#1C0D38] border-purple-400/30 text-purple-100 hover:bg-[#27114D]'
                               }`}
                             >
@@ -592,7 +592,7 @@ export const EventLeaderboardScreen: React.FC = () => {
                               type="button"
                               onClick={() => handleOpenEventDetails(ev)}
                               data-testid={`event-card-details-${ev.id}`}
-                              className="text-xs font-bold text-[#FF6BA3] hover:text-pink-200"
+                              className="text-xs font-bold text-[#FF6BA3] hover:text-purple-200"
                             >
                               Details →
                             </button>
@@ -663,7 +663,7 @@ export const EventLeaderboardScreen: React.FC = () => {
                                   data-testid={`leaderboard-tab-${tab.id}`}
                                   className={`px-3.5 py-1 rounded-full text-xs font-black transition-all whitespace-nowrap ${
                                     active
-                                      ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                                      ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                                       : 'text-purple-200/75 hover:text-white'
                                   }`}
                                 >
@@ -785,7 +785,7 @@ export const EventLeaderboardScreen: React.FC = () => {
                                           />
                                         )}
                                         {p.isCurrentUser && (
-                                          <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-full bg-[#FF1A6C]/25 border border-[#FF1A6C]/45 text-[9px] font-black text-pink-200 shrink-0">
+                                          <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-full bg-primary/25 border border-primary/45 text-[9px] font-black text-purple-200 shrink-0">
                                             YOU
                                           </span>
                                         )}
@@ -827,7 +827,7 @@ export const EventLeaderboardScreen: React.FC = () => {
                                   >
                                     <div className="w-full h-1.5 rounded-full bg-[#110623] overflow-hidden">
                                       <div
-                                        className="h-full rounded-full bg-gradient-to-r from-[#FF1A6C] via-[#F43F5E] to-[#FCD34D]"
+                                        className="h-full rounded-full bg-gradient-to-r from-[#9B4DFF] via-[#F43F5E] to-[#FCD34D]"
                                         style={{ width: `${sharePct}%` }}
                                       />
                                     </div>

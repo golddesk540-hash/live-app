@@ -81,7 +81,7 @@ export const LevelCardList: React.FC<LevelCardListProps> = ({
               data-testid={`level-filter-${mode.id.toLowerCase()}`}
               className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all ${
                 filterMode === mode.id
-                  ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                   : 'bg-[#190B32] border border-purple-400/20 text-purple-200/75 hover:text-white'
               }`}
             >

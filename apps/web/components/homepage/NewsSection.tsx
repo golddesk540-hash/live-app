@@ -17,8 +17,8 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ lang }) => {
       id: '1',
       date: 'November 6, 2026',
       title: isUr
-        ? 'پوپو لائیو گلوبل کری ایٹر سمٹ: ٹاپ براڈکاسٹرز کو شاندار انعامات'
-        : 'Popo Live Global Creator Summit: Rewarding Top Broadcasters Worldwide',
+        ? 'کیگیو لائیو گلوبل کری ایٹر سمٹ: ٹاپ براڈکاسٹرز کو شاندار انعامات'
+        : 'Kigio Live Global Creator Summit: Rewarding Top Broadcasters Worldwide',
       description: isUr
         ? 'اس سال کے سب سے بڑے لائیو اسٹریمنگ فیسٹیول میں نمایاں ہوسٹس اور ایجنسیوں کے لیے خصوصی کیش پول اور ایوارڈز کا اعلان۔'
         : 'Highlighting our highest-earning hosts and agency leaders with tournament bonuses, custom avatar frames, and exclusive VIP badges.',

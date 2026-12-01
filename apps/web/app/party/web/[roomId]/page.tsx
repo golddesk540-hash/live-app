@@ -2,8 +2,8 @@ import React from 'react';
 import WebPartyRoomScreen from '@/components/party/WebPartyRoomScreen';
 
 export const metadata = {
-  title: 'Web Party Room — Popo Live',
-  description: 'Nine-Seat Web Voice Chat and Video Party on Popo Live',
+  title: 'Web Party Room — Kigio Live',
+  description: 'Nine-Seat Web Voice Chat and Video Party on Kigio Live',
 };
 
 export default function WebPartyRoomPage({

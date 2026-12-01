@@ -59,7 +59,7 @@ export const SquareCommentsModal: React.FC<SquareCommentsModalProps> = ({
         {/* Post Preview Summary */}
         <div className="rounded-2xl bg-[#1A0D35] border border-white/10 p-3.5 space-y-2">
           <div className="flex items-center justify-between gap-2 text-[11px]">
-            <span className="font-extrabold text-[#FF4D8D] uppercase tracking-wider">Post Preview</span>
+            <span className="font-extrabold text-[#9B4DFF] uppercase tracking-wider">Post Preview</span>
             <div className="flex items-center gap-2">
               {onReportPost && (
                 <button
@@ -93,7 +93,7 @@ export const SquareCommentsModal: React.FC<SquareCommentsModalProps> = ({
               data-testid="comments-empty-state"
               className="py-10 text-center text-xs text-purple-200/65 flex flex-col items-center gap-2 rounded-2xl bg-[#16092D]/60 border border-white/5"
             >
-              <MessageCircle className="w-7 h-7 text-[#FF4D8D]" />
+              <MessageCircle className="w-7 h-7 text-[#9B4DFF]" />
               <div className="font-bold text-white">No comments yet</div>
               <span className="max-w-xs text-[11px] text-purple-200/55">
                 Start the conversation respectfully in Popo Square!

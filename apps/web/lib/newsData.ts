@@ -35,18 +35,18 @@ export const allNewsArticles: Article[] = [
     featured: true,
     image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=800&auto=format&fit=crop&q=80',
     description:
-      'Join Poppo Live’s grand World Cup celebration! Unlock limited-edition football jerseys, national flag live room effects, and share in a 10,000,000 coin prize pool.',
+      'Join Kigio Live’s grand World Cup celebration! Unlock limited-edition football jerseys, national flag live room effects, and share in a 10,000,000 coin prize pool.',
     descriptionUr:
-      'پوپو لائیو کے شاندار ورلڈ کپ جشن میں شریک ہوں۔ خصوصی فٹبال اینیمیشنز، ملکی پرچم کے گفٹس اور ایک کروڑ کوائنز کا پول حاصل کریں۔',
+      'کیگیو لائیو کے شاندار ورلڈ کپ جشن میں شریک ہوں۔ خصوصی فٹبال اینیمیشنز، ملکی پرچم کے گفٹس اور ایک کروڑ کوائنز کا پول حاصل کریں۔',
     content: [
-      'The biggest sporting event on earth has arrived on Poppo Live! From June 10th through July 15th, experience the electric atmosphere of the World Cup Carnival across all party rooms and live broadcasts.',
+      'The biggest sporting event on earth has arrived on Kigio Live! From June 10th through July 15th, experience the electric atmosphere of the World Cup Carnival across all party rooms and live broadcasts.',
       'Event Highlights:',
       '• National Flag Virtual Gifts: Send your country’s animated jersey or trophy to boost your team on the Global Fan Board.',
       '• Prediction Arena: Join live broadcasters during match intervals to forecast winners and win bonus coin bags.',
       '• Exclusive Host Badges: Top streamers representing qualifying nations will receive commemorative 2026 Golden Cup badges.',
     ],
     contentUr: [
-      'دنیا کا سب سے بڑا فٹبال میلہ اب پوپو لائیو پر! ۱۰ جون سے ۱۵ جولائی تک لائیو سٹریمز میں ورلڈ کپ کارنیول کے سنسنی خیز لمحات کا حصہ بنیں۔',
+      'دنیا کا سب سے بڑا فٹبال میلہ اب کیگیو لائیو پر! ۱۰ جون سے ۱۵ جولائی تک لائیو سٹریمز میں ورلڈ کپ کارنیول کے سنسنی خیز لمحات کا حصہ بنیں۔',
       'اہم خصوصیات:',
       '• ملکی پرچم والے ورچوئل تحائف اور جرسیاں۔',
       '• لائیو پیشین گوئی اور مفت کوائن انعامات۔',
@@ -68,14 +68,14 @@ export const allNewsArticles: Article[] = [
     descriptionUr:
       'مقامی ثقافتی احترام، ۱۸ سال کی لازمی تصدیق، جاز کیش و ایزی پیسہ سے محفوظ ادائیگیوں اور سخت سیکیورٹی اقدامات کا اعلان۔',
     content: [
-      'Poppo Live is committed to fostering a respectful, legally compliant, and empowering ecosystem for all creators across Pakistan and South Asia.',
+      'Kigio Live is committed to fostering a respectful, legally compliant, and empowering ecosystem for all creators across Pakistan and South Asia.',
       'Key Compliance Directives:',
       '• Mandatory Biometric & CNIC 18+ Verification: All prospective broadcasters must submit valid government-issued ID.',
       '• Cultural & Moral Code of Conduct: Strict prohibition of vulgarity, harassment, hate speech, or political extremism.',
       '• Direct Local Settlement: Smooth agency settlements integrated with verified banking and digital wallets.',
     ],
     contentUr: [
-      'پوپو لائیو پاکستان اور جنوبی ایشیا میں تمام تخلیق کاروں کے لیے ایک محفوظ، قانونی اور معزز ماحول فراہم کرنے کے لیے پرعزم ہے۔',
+      'کیگیو لائیو پاکستان اور جنوبی ایشیا میں تمام تخلیق کاروں کے لیے ایک محفوظ، قانونی اور معزز ماحول فراہم کرنے کے لیے پرعزم ہے۔',
       'اہم ہدایات:',
       '• شناختی کارڈ اور بائیومیٹرک ۱۸+ تصدیق لازمی ہے۔',
       '• اخلاقی قواعد کی پابندی اور بدزبانی کی سخت ممانعت۔',
@@ -84,8 +84,8 @@ export const allNewsArticles: Article[] = [
   },
   {
     slug: 'fan-club-3-upgrade',
-    title: 'Poppo Live Fan Club 3.0: Exclusive Badges and Custom Sound Effects',
-    titleUr: 'پوپو لائیو فین کلب ۳.۰: خصوصی بیجز، اینیمیٹڈ انٹری اور کسٹم ساؤنڈ ایفیکٹس',
+    title: 'Kigio Live Fan Club 3.0: Exclusive Badges and Custom Sound Effects',
+    titleUr: 'کیگیو لائیو فین کلب ۳.۰: خصوصی بیجز، اینیمیٹڈ انٹری اور کسٹم ساؤنڈ ایفیکٹس',
     category: 'Product News',
     categoryUr: 'پروڈکٹ نیوز',
     date: 'May 15, 2026',
@@ -120,11 +120,11 @@ export const allNewsArticles: Article[] = [
     readTime: '4 min read',
     image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80',
     description:
-      'The monthly power ladder is now active! Top 10 supporters and broadcasters will be featured on Poppo Live’s global billboard in Times Square.',
+      'The monthly power ladder is now active! Top 10 supporters and broadcasters will be featured on Kigio Live’s global billboard in Times Square.',
     descriptionUr:
       'ماہانہ پاور رینکنگ مقابلہ شروع ہو گیا! ٹاپ ۱۰ سپورٹرز اور براڈکاسٹرز کو عالمی بل بورڈ پر نمایاں کیا جائے گا۔',
     content: [
-      'Every coin and heart contributed in May counts towards the Global Fan Power Leaderboard. Support your beloved host and write your name in Poppo Live history.',
+      'Every coin and heart contributed in May counts towards the Global Fan Power Leaderboard. Support your beloved host and write your name in Kigio Live history.',
       'Prizes and Privileges:',
       '• No. 1 Supporter: 30-Day Exclusive Emperor Car Entrance & 1-on-1 Agency VIP Concierge.',
       '• No. 1 Broadcaster: Global Homepage Banner Feature & Custom Virtual Gift Design.',
@@ -138,8 +138,8 @@ export const allNewsArticles: Article[] = [
   },
   {
     slug: 'web-desktop-experience-launch',
-    title: 'Poppo Live Web Desktop Experience Launched for High-Res Viewing',
-    titleUr: 'پوپو لائیو ویب ڈیسک ٹاپ کا باقاعدہ اجرا: بڑی سکرین پر ہائی ڈیفینیشن لائیو سٹریمنگ',
+    title: 'Kigio Live Web Desktop Experience Launched for High-Res Viewing',
+    titleUr: 'کیگیو لائیو ویب ڈیسک ٹاپ کا باقاعدہ اجرا: بڑی سکرین پر ہائی ڈیفینیشن لائیو سٹریمنگ',
     category: 'Product News',
     categoryUr: 'پروڈکٹ نیوز',
     date: 'Apr 18, 2026',
@@ -150,14 +150,14 @@ export const allNewsArticles: Article[] = [
     descriptionUr:
       'اپنے کمپیوٹر اور میک براؤزر پر بغیر کسی ڈاؤن لوڈ کے فوری اور فل ایچ ڈی لائیو سٹریمز سے لطف اندوز ہوں۔',
     content: [
-      'By popular community demand, Poppo Live Web Desktop is now officially open to all international users. Watch live streams, browse multi-country feeds, and top up coins directly from your computer.',
+      'By popular community demand, Kigio Live Web Desktop is now officially open to all international users. Watch live streams, browse multi-country feeds, and top up coins directly from your computer.',
       'Web Desktop Advantages:',
       '• 1080p Full HD Broadcaster View: Crystal clear video quality on large monitors.',
       '• Quick Web Recharge: Multiple secure payment methods with instant coin crediting.',
       '• Low Hardware Requirement: Optimized for Chrome, Edge, Safari, and Firefox.',
     ],
     contentUr: [
-      'صارفین کی پرزور فرمائش پر پوپو لائیو ویب ڈیسک ٹاپ کا باقاعدہ آغاز ہو گیا ہے۔ اب اپنے کمپیوٹر براؤزر پر فل ایچ ڈی میں لائیو دیکھیں۔',
+      'صارفین کی پرزور فرمائش پر کیگیو لائیو ویب ڈیسک ٹاپ کا باقاعدہ آغاز ہو گیا ہے۔ اب اپنے کمپیوٹر براؤزر پر فل ایچ ڈی میں لائیو دیکھیں۔',
       'اہم فوائد:',
       '• 1080p فل ایچ ڈی کوالٹی۔',
       '• براؤزر سے براہ راست کوائنز کی فوری خریداری۔',
@@ -174,18 +174,18 @@ export const allNewsArticles: Article[] = [
     readTime: '4 min read',
     image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&auto=format&fit=crop&q=80',
     description:
-      'Detailed overview of Poppo Live’s upgraded biometric age estimation, human-in-the-loop review, and proactive minor protection safeguards.',
+      'Detailed overview of Kigio Live’s upgraded biometric age estimation, human-in-the-loop review, and proactive minor protection safeguards.',
     descriptionUr:
-      'پوپو لائیو کے خودکار بائیومیٹرک معائنے، ۲۴ گھنٹے لائیو مانیٹرنگ اور نابالغوں کے مکمل تحفظ کے اقدامات کی تفصیل۔',
+      'کیگیو لائیو کے خودکار بائیومیٹرک معائنے، ۲۴ گھنٹے لائیو مانیٹرنگ اور نابالغوں کے مکمل تحفظ کے اقدامات کی تفصیل۔',
     content: [
-      'Safety is our utmost operating priority. In Q1 2026, Poppo Live invested significantly into our proactive minor protection architecture.',
+      'Safety is our utmost operating priority. In Q1 2026, Kigio Live invested significantly into our proactive minor protection architecture.',
       'Security Milestones Achieved:',
       '• 100% Biometric Verification: Streamers undergo facial age estimation before broadcast permissions are unlocked.',
       '• Proactive AI Scanner: Evaluates live audio and video streams every 1.5 seconds for prohibited content.',
       '• Immediate Hardware Blacklisting: Any account found violating child protection rules is permanently banned across device IDs.',
     ],
     contentUr: [
-      'صارفین کا تحفظ ہماری اولین ترجیح ہے۔ پوپو لائیو نے ۲۰۲۶ میں بچوں کے مکمل تحفظ کے لیے انقلابی اقدامات کیے ہیں۔',
+      'صارفین کا تحفظ ہماری اولین ترجیح ہے۔ کیگیو لائیو نے ۲۰۲۶ میں بچوں کے مکمل تحفظ کے لیے انقلابی اقدامات کیے ہیں۔',
       'اہم کامیابیاں:',
       '• ۱۰۰ فیصد بائیومیٹرک فیشل ویریفکیشن۔',
       '• ہر ڈیڑھ سیکنڈ بعد اے آئی سکریننگ۔',

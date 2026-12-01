@@ -4,6 +4,7 @@ import '../../services/host/host_task_service.dart';
 import '../../design/design_fixtures.dart';
 import '../../api/api_config.dart';
 import '../../api/services/community_api_service.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — Module 9.2 Daily Host Tasks Screen
 /// Authoritative host task tracking, completion status, and diamond points reward claiming.
@@ -251,13 +252,13 @@ class _DailyHostTasksScreenState extends State<DailyHostTasksScreen> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh, color: Color(0xFFFF1A6C)),
+            icon: const Icon(Icons.refresh, color: PopoTheme.primary),
             onPressed: _loadBackendTasks,
           ),
         ],
       ),
       body: RefreshIndicator(
-        color: const Color(0xFFFF1A6C),
+        color: PopoTheme.primary,
         backgroundColor: const Color(0xFF160830),
         onRefresh: _loadBackendTasks,
         child: ListView(
@@ -331,7 +332,7 @@ class _DailyHostTasksScreenState extends State<DailyHostTasksScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFF1A6C),
+                            color: PopoTheme.primary,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
@@ -362,7 +363,7 @@ class _DailyHostTasksScreenState extends State<DailyHostTasksScreen> {
                       minHeight: 12,
                       backgroundColor: const Color(0xFF2B174A),
                       valueColor:
-                          const AlwaysStoppedAnimation(Color(0xFFFF1A6C)),
+                          const AlwaysStoppedAnimation(PopoTheme.primary),
                     ),
                   ),
                 ],
@@ -373,7 +374,7 @@ class _DailyHostTasksScreenState extends State<DailyHostTasksScreen> {
               const Center(
                 child: Padding(
                   padding: EdgeInsets.all(32),
-                  child: CircularProgressIndicator(color: Color(0xFFFF1A6C)),
+                  child: CircularProgressIndicator(color: PopoTheme.primary),
                 ),
               )
             else
@@ -407,7 +408,7 @@ class _DailyHostTasksScreenState extends State<DailyHostTasksScreen> {
                                   child: Text(
                                     task.category,
                                     style: const TextStyle(
-                                      color: Color(0xFFFF85B3),
+                                      color: const Color(0xFFB56CFF),
                                       fontSize: 11,
                                       fontWeight: FontWeight.w700,
                                     ),

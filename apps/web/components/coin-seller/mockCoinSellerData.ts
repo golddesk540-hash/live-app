@@ -27,7 +27,7 @@ export function createInitialSellerProfile(): SellerProfileData {
   return {
     sellerId: 'CS-10582',
     sellerName: 'Popo Coin Hub',
-    username: '@popocoin_cs10582',
+    username: '@kigiocoin_cs10582',
     avatar:
       'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&auto=format&fit=crop&q=80',
     status: 'Active',

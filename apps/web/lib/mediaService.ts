@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — REAL LIVE STREAMING MEDIA SERVICE (WEB RUNTIME)
+ * KIGIO LIVE — REAL LIVE STREAMING MEDIA SERVICE (WEB RUNTIME)
  * 
  * Provides unified media handling for:
  * - Starting RTMP streams (Host)
@@ -104,8 +104,8 @@ export class WebMediaService {
   private streamStartAttempts: Map<string, number[]> = new Map();
 
   constructor() {
-    this.ingestBaseUrl = process.env.MEDIA_INGEST_URL || 'rtmps://live.popolive.com:443/live';
-    this.playbackBaseUrl = process.env.MEDIA_PLAYBACK_URL || 'https://stream.popolive.com/live';
+    this.ingestBaseUrl = process.env.MEDIA_INGEST_URL || 'rtmps://live.kigolive.com:443/live';
+    this.playbackBaseUrl = process.env.MEDIA_PLAYBACK_URL || 'https://stream.kigolive.com/live';
   }
 
   public isRealMediaEnabled(): boolean {
@@ -155,7 +155,7 @@ export class WebMediaService {
       viewerCount,
       presets: Object.values(VIDEO_QUALITY_PRESETS),
       lowLatencySupported: true,
-      watermark: 'POPO LIVE',
+      watermark: 'KIGIO LIVE',
     };
   }
 

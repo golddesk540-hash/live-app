@@ -78,13 +78,13 @@ export function createFallbackCardPoster(creatorName: string, subtitle: string):
       <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#280D4F"/>
         <stop offset="55%" stop-color="#6B21A8"/>
-        <stop offset="100%" stop-color="#FF1A6C"/>
+        <stop offset="100%" stop-color="#7B2BFF"/>
       </linearGradient>
     </defs>
     <rect width="800" height="450" fill="url(#g)"/>
-    <circle cx="650" cy="110" r="95" fill="#FF1A6C" fill-opacity="0.28"/>
+    <circle cx="650" cy="110" r="95" fill="#7B2BFF" fill-opacity="0.28"/>
     <circle cx="170" cy="360" r="120" fill="#9333EA" fill-opacity="0.32"/>
-    <text x="52" y="210" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="34" font-weight="bold">Popo Live Square</text>
+    <text x="52" y="210" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="34" font-weight="bold">Kigio Live Square</text>
     <text x="52" y="258" fill="#F9A8D4" font-family="Arial,sans-serif" font-size="22">${safeSub || 'Community Highlight'}</text>
     <text x="52" y="305" fill="#E9D5FF" font-family="Arial,sans-serif" font-size="16">Created locally by ${safeCreator}</text>
   </svg>`;

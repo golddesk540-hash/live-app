@@ -60,7 +60,7 @@ export const LevelProgressHeroCard: React.FC<LevelProgressHeroCardProps> = ({
         <div className="text-left sm:text-right space-y-1">
           <span
             data-testid="task-level-progress-percent"
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-xs font-black text-[#FF85B3]"
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary/20 border border-primary/45 text-xs font-black text-[#B56CFF]"
           >
             <TrendingUp className="w-3.5 h-3.5" />
             <span>{overallPercent}% Progress</span>
@@ -78,7 +78,7 @@ export const LevelProgressHeroCard: React.FC<LevelProgressHeroCardProps> = ({
         <div className="h-3.5 w-full rounded-full bg-[#2B174A] border border-purple-300/15 overflow-hidden p-0.5">
           <div
             data-testid="task-level-main-progress-bar"
-            className="h-full rounded-full bg-gradient-to-r from-[#FF1A6C] via-[#EC4899] to-amber-300 transition-all duration-300 shadow-glow-pink"
+            className="h-full rounded-full bg-gradient-to-r from-[#9B4DFF] via-[#EC4899] to-amber-300 transition-all duration-300 shadow-glow-purple"
             style={{ width: `${overallPercent}%` }}
           />
         </div>
@@ -149,7 +149,7 @@ export const LevelProgressHeroCard: React.FC<LevelProgressHeroCardProps> = ({
           type="button"
           onClick={onInspectCurrentLevel}
           data-testid="inspect-current-level-btn"
-          className="text-xs font-bold text-[#FF85B3] hover:underline"
+          className="text-xs font-bold text-[#B56CFF] hover:underline"
         >
           Inspect {currentLevel.levelCode} Details →
         </button>

@@ -355,11 +355,11 @@ export const InboxScreen: React.FC = () => {
             </Link>
 
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-pink group-hover:scale-105 transition-transform">
+              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-purple group-hover:scale-105 transition-transform">
                 <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm" />
               </div>
               <span className="text-base sm:text-lg font-black tracking-tight text-white">
-                Popo <span className="text-[#FF1A6C]">Live</span>
+                Kigio <span className="text-primary">Live</span>
               </span>
             </Link>
           </div>
@@ -371,7 +371,7 @@ export const InboxScreen: React.FC = () => {
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-white/10 text-xs font-bold text-purple-100 transition-colors"
               title="Open Square Community"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span>Square</span>
             </Link>
 
@@ -392,7 +392,7 @@ export const InboxScreen: React.FC = () => {
               aria-label="Toggle inbox search"
               className={`p-2 rounded-full border transition-colors ${
                 showMobileSearch || chatSearchQuery || contactSearchQuery
-                  ? 'bg-[#FF1A6C]/20 border-[#FF1A6C] text-[#FF4D8D]'
+                  ? 'bg-primary/20 border-primary text-[#9B4DFF]'
                   : 'bg-[#1C0D38] hover:bg-[#28154D] border-white/10 text-purple-100/85'
               }`}
             >
@@ -410,13 +410,13 @@ export const InboxScreen: React.FC = () => {
               aria-label="Filter unread conversations"
               className={`p-2 rounded-full border transition-colors relative ${
                 unreadOnlyFilter
-                  ? 'bg-[#FF1A6C] border-[#FF1A6C] text-white shadow-glow-pink'
+                  ? 'bg-primary border-primary text-white shadow-glow-purple'
                   : 'bg-[#1C0D38] hover:bg-[#28154D] border-white/10 text-purple-100/85'
               }`}
             >
               <Heart className={`w-4 h-4 ${unreadOnlyFilter ? 'fill-white' : ''}`} />
               {totalUnreadChats > 0 && !unreadOnlyFilter && (
-                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#FF1A6C] ring-2 ring-[#120624]" />
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-primary ring-2 ring-[#120624]" />
               )}
             </button>
 
@@ -441,7 +441,7 @@ export const InboxScreen: React.FC = () => {
                     }}
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <CheckCheck className="w-3.5 h-3.5 text-[#FF4D8D]" /> Mark All as Read
+                    <CheckCheck className="w-3.5 h-3.5 text-[#9B4DFF]" /> Mark All as Read
                   </button>
                   <button
                     type="button"
@@ -470,7 +470,7 @@ export const InboxScreen: React.FC = () => {
                     onClick={() => setShowHeaderMenu(false)}
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-pink-400" /> Square Posts Feed
+                    <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" /> Square Posts Feed
                   </Link>
                   <Link
                     href="/notifications"
@@ -478,7 +478,7 @@ export const InboxScreen: React.FC = () => {
                     data-testid="inbox-menu-notifications-link"
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Heart className="w-3.5 h-3.5 text-[#FF4D8D]" /> Activity Notifications
+                    <Heart className="w-3.5 h-3.5 text-[#9B4DFF]" /> Activity Notifications
                   </Link>
                   <Link
                     href="/invites"
@@ -486,7 +486,7 @@ export const InboxScreen: React.FC = () => {
                     data-testid="inbox-menu-invites-link"
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <UserPlus className="w-3.5 h-3.5 text-pink-300" /> Invite Friends
+                    <UserPlus className="w-3.5 h-3.5 text-purple-300" /> Invite Friends
                   </Link>
                   <Link
                     href="/system-notices"
@@ -524,7 +524,7 @@ export const InboxScreen: React.FC = () => {
               </div>
 
               {totalUnreadChats > 0 && (
-                <span className="px-2.5 py-1 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-[#FF4D8D] text-[11px] font-extrabold shrink-0">
+                <span className="px-2.5 py-1 rounded-full bg-primary/20 border border-primary/40 text-[#9B4DFF] text-[11px] font-extrabold shrink-0">
                   {totalUnreadChats} Unread
                 </span>
               )}
@@ -554,7 +554,7 @@ export const InboxScreen: React.FC = () => {
                     onClick={() => setActiveTab(tab.id)}
                     className={`py-2 px-3 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center justify-center gap-1.5 ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                        ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                         : 'bg-[#211042] hover:bg-[#2B1754] text-purple-100/80 border border-white/5'
                     }`}
                   >
@@ -562,7 +562,7 @@ export const InboxScreen: React.FC = () => {
                     {tab.id === 'requests' && tab.count > 0 && (
                       <span
                         className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${
-                          isActive ? 'bg-white text-[#FF1A6C]' : 'bg-[#FF1A6C] text-white'
+                          isActive ? 'bg-white text-primary' : 'bg-primary text-white'
                         }`}
                       >
                         {tab.count}
@@ -575,12 +575,12 @@ export const InboxScreen: React.FC = () => {
 
             {/* Active Unread Filter Banner */}
             {unreadOnlyFilter && activeTab === 'chats' && (
-              <div className="mt-3 px-3 py-1.5 rounded-full bg-[#FF1A6C]/15 border border-[#FF1A6C]/35 flex items-center justify-between text-xs">
-                <span className="text-pink-200 font-semibold">Showing unread conversations only</span>
+              <div className="mt-3 px-3 py-1.5 rounded-full bg-primary/15 border border-primary/35 flex items-center justify-between text-xs">
+                <span className="text-purple-200 font-semibold">Showing unread conversations only</span>
                 <button
                   type="button"
                   onClick={() => setUnreadOnlyFilter(false)}
-                  className="text-white hover:text-pink-200 font-bold inline-flex items-center gap-1"
+                  className="text-white hover:text-purple-200 font-bold inline-flex items-center gap-1"
                 >
                   <X className="w-3.5 h-3.5" /> Clear
                 </button>
@@ -595,7 +595,7 @@ export const InboxScreen: React.FC = () => {
                   onChange={(e) => setChatSearchQuery(e.target.value)}
                   onClear={() => setChatSearchQuery('')}
                   data-testid="inbox-chats-search"
-                  placeholder="Search conversations or Popo ID..."
+                  placeholder="Search conversations or Kigio ID..."
                   className="bg-[#180C32] border-purple-400/20 text-xs py-2"
                 />
               </div>
@@ -639,7 +639,7 @@ export const InboxScreen: React.FC = () => {
                           <span className="text-xs font-bold text-white truncate">
                             {c.name} <span className="text-purple-200/50">({c.handle})</span>
                           </span>
-                          <span className="text-[11px] font-bold text-[#FF4D8D]">Message →</span>
+                          <span className="text-[11px] font-bold text-[#9B4DFF]">Message →</span>
                         </button>
                       ))}
                     </div>
@@ -714,7 +714,7 @@ export const InboxScreen: React.FC = () => {
           <Link
             href="/live/setup"
             aria-label="Go Live"
-            className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] to-[#9333EA] flex items-center justify-center text-white shadow-glow-pink active:scale-95 transition-transform"
+            className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#9B4DFF] to-[#9333EA] flex items-center justify-center text-white shadow-glow-purple active:scale-95 transition-transform"
           >
             <Camera className="w-5 h-5" />
           </Link>
@@ -722,7 +722,7 @@ export const InboxScreen: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('chats')}
-            className="flex flex-col items-center gap-1 text-[#FF1A6C]"
+            className="flex flex-col items-center gap-1 text-primary"
           >
             <MessageCircle className="w-5 h-5" />
             <span className="text-[10px] font-extrabold">Inbox</span>
@@ -742,7 +742,7 @@ export const InboxScreen: React.FC = () => {
       {toast && (
         <div
           data-testid="inbox-toast"
-          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-[#FF1A6C]/50 text-white text-xs font-bold shadow-glow-pink backdrop-blur-md whitespace-nowrap"
+          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-primary/50 text-white text-xs font-bold shadow-glow-purple backdrop-blur-md whitespace-nowrap"
         >
           {toast}
         </div>

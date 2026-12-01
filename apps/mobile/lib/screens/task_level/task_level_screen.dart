@@ -4,6 +4,7 @@ import '../../widgets/popo_error_state.dart';
 import '../../widgets/popo_empty_state.dart';
 import '../../api/api_config.dart';
 import '../../api/services/community_api_service.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — Phase 4 Module 8: Host Task Level Screen
 /// Dynamic task level tracking, points progress, tier benefits and milestone roadmap.
@@ -90,7 +91,7 @@ class _TaskLevelScreenState extends State<TaskLevelScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _loadTaskLevel,
-        color: const Color(0xFFFF1A6C),
+        color: PopoTheme.primary,
         backgroundColor: const Color(0xFF160830),
         child: _buildBody(),
       ),
@@ -100,7 +101,7 @@ class _TaskLevelScreenState extends State<TaskLevelScreen> {
   Widget _buildBody() {
     if (_isLoading) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFFFF1A6C)),
+        child: CircularProgressIndicator(color: PopoTheme.primary),
       );
     }
 
@@ -164,7 +165,7 @@ class _TaskLevelScreenState extends State<TaskLevelScreen> {
             border: Border.all(color: Colors.purple.withOpacity(0.35)),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFFFF1A6C).withOpacity(0.12),
+                color: PopoTheme.primary.withOpacity(0.12),
                 blurRadius: 18,
                 offset: const Offset(0, 6),
               ),
@@ -235,7 +236,7 @@ class _TaskLevelScreenState extends State<TaskLevelScreen> {
                   value: ratio,
                   minHeight: 12,
                   backgroundColor: const Color(0xFF2B174A),
-                  valueColor: const AlwaysStoppedAnimation(Color(0xFFFF1A6C)),
+                  valueColor: const AlwaysStoppedAnimation(PopoTheme.primary),
                 ),
               ),
               const SizedBox(height: 8),
@@ -251,7 +252,7 @@ class _TaskLevelScreenState extends State<TaskLevelScreen> {
                   Text(
                     '${(ratio * 100).round()}%',
                     style: const TextStyle(
-                      color: Color(0xFFFF85B3),
+                      color: const Color(0xFFB56CFF),
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
                     ),
@@ -332,7 +333,7 @@ class _TaskLevelScreenState extends State<TaskLevelScreen> {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: isCurrent
-                    ? const Color(0xFFFF1A6C)
+                    ? PopoTheme.primary
                     : (isAchieved
                         ? const Color(0xFF34D399).withOpacity(0.5)
                         : Colors.purple.withOpacity(0.22)),
@@ -383,7 +384,7 @@ class _TaskLevelScreenState extends State<TaskLevelScreen> {
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFFF1A6C),
+                                  color: PopoTheme.primary,
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: const Text(

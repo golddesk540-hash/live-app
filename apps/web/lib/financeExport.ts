@@ -14,7 +14,7 @@ import { generateFinanceReportPdfBuffer } from '@/lib/pdfGenerator';
 import { buildXlsxWorkbook, XlsxSheetInput } from '@/lib/xlsxGenerator';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.10 — Finance Admin Reporting & Private Export Engine
+// Kigio Live Phase 7 Module 7.10 — Finance Admin Reporting & Private Export Engine
 // Strictly enforces finance_admin RBAC, formula-safe CSV/XLSX, PDF generation,
 // private non-public storage, SHA-256 verification, expiring HMAC links & audits.
 // =============================================================================
@@ -696,7 +696,7 @@ export async function createFinanceExportJob(params: {
           [
             'Host User ID',
             'Host Nickname',
-            'Poppo ID',
+            'Kigio ID',
             'Shares Count',
             'Reversed Count',
             'Original Gift Coins',
@@ -821,7 +821,7 @@ export async function createFinanceExportJob(params: {
         [
           'Host User ID',
           'Host Nickname',
-          'Poppo ID',
+          'Kigio ID',
           'Gift Coins Volume',
           'Gross Host Points (70%)',
           'Reversed Points',
@@ -945,7 +945,7 @@ export async function createFinanceExportJob(params: {
             ]);
 
       fileBuffer = generateFinanceReportPdfBuffer({
-        reportTitle: `Popo Live Finance Report (${reportType.replace(/_/g, ' ').toUpperCase()})`,
+        reportTitle: `Kigio Live Finance Report (${reportType.replace(/_/g, ' ').toUpperCase()})`,
         generatedAt: new Date().toISOString(),
         exportedBy: `${params.actor.user?.nickname || params.actor.actorId} (${params.actor.actorRole})`,
         periodLabel: bounds.label,
@@ -955,7 +955,7 @@ export async function createFinanceExportJob(params: {
         headers: pdfHeaders,
         rows: pdfRows,
         disclaimer:
-          'Popo Live Financial Separation Policy: Verified Cash Payments, Coins, Non-Cash Host Points (70%), and Platform Share (30%) are never merged.',
+          'Kigio Live Financial Separation Policy: Verified Cash Payments, Coins, Non-Cash Host Points (70%), and Platform Share (30%) are never merged.',
       });
     }
 

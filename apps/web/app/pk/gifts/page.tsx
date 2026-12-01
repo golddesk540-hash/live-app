@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import PKRealGiftsScreen from '@/components/pk/PKRealGiftsScreen';
 
 export const metadata: Metadata = {
-  title: 'PK Battle Real Gifts | Popo Live',
+  title: 'PK Battle Real Gifts | Kigio Live',
   description: 'Send real virtual gifts during active PK Battles. Real wallet deduction, 70% host earnings points, and live score updates.',
 };
 

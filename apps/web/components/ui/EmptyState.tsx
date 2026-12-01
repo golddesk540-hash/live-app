@@ -27,7 +27,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         className
       )}
     >
-      <div className="w-16 h-16 rounded-2xl bg-popo-dark-800 border border-white/10 flex items-center justify-center text-popo-pink shadow-glow-pink mb-4">
+      <div className="w-16 h-16 rounded-2xl bg-popo-dark-800 border border-white/10 flex items-center justify-center text-popo-pink shadow-glow-purple mb-4">
         {icon || <VideoOff className="w-8 h-8" />}
       </div>
       <h3 className="text-lg font-bold text-white mb-1.5">{title}</h3>

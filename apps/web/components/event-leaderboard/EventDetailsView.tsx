@@ -153,7 +153,7 @@ export const EventDetailsView: React.FC<EventDetailsViewProps> = ({
               leftIcon={<Trophy className="w-4 h-4" />}
               onClick={onOpenLeaderboard}
               data-testid="event-details-open-leaderboard-btn"
-              className="bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] shadow-glow-pink"
+              className="bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] shadow-glow-purple"
             >
               Open Event Leaderboard
             </Button>

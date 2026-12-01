@@ -87,7 +87,7 @@ export const content = {
     },
     download: {
       tag: 'Join Anywhere, Anytime',
-      title: 'Get Popo Live on Android & iOS',
+      title: 'Get Kigio Live on Android & iOS',
       subtitle:
         'Experience seamless video streaming, real-time voice parties, and vibrant creator interactions on your smartphone.',
       scanQR: 'Scan QR code to install directly from verified app stores',
@@ -97,7 +97,7 @@ export const content = {
     },
     news: {
       tag: 'Community News & Updates',
-      title: 'Latest From the Popo Live World',
+      title: 'Latest From the Kigio Live World',
       subtitle: 'Platform updates, upcoming tournaments, and creator milestone stories.',
       readMore: 'Read Full Story',
     },
@@ -107,7 +107,7 @@ export const content = {
       creators: 'Creators & Agencies',
       legal: 'Legal & Policies',
       safety: 'Safety & Trust',
-      copyright: '© 2026 Popo Live Global Inc. All rights reserved.',
+      copyright: '© 2026 Kigio Live Global Inc. All rights reserved.',
       disclaimer: 'Must be 18+ to use. Streaming and gifting are subject to community terms.',
     },
   },
@@ -199,7 +199,7 @@ export const content = {
     },
     download: {
       tag: 'کہیں بھی، کبھی بھی',
-      title: 'پوپو لائیو اینڈرائڈ اور آئی او ایس پر حاصل کریں',
+      title: 'کیگیو لائیو اینڈرائڈ اور آئی او ایس پر حاصل کریں',
       subtitle:
         'اپنے اسمارٹ فون پر تیز رفتار ویڈیو، وائس پارٹیز اور سماجی تفریح کا حقیقی تجربہ حاصل کریں۔',
       scanQR: 'آفیشل ایپ اسٹور سے انسٹال کرنے کے لیے کیو آر کوڈ اسکین کریں',
@@ -209,7 +209,7 @@ export const content = {
     },
     news: {
       tag: 'کمیونٹی خبریں اور اعلانات',
-      title: 'پوپو لائیو کی تازہ ترین پیش رفت',
+      title: 'کیگیو لائیو کی تازہ ترین پیش رفت',
       subtitle: 'نئے فیچرز، ٹورنامنٹس، اور نمایاں ہوسٹس کی کامیابیاں۔',
       readMore: 'مزید پڑھیں',
     },
@@ -219,7 +219,7 @@ export const content = {
       creators: 'کری ایٹرز اور ایجنسیاں',
       legal: 'قانونی پالیسیاں',
       safety: 'حفاظت اور اعتماد',
-      copyright: '© ۲۰۲۶ پوپو لائیو گلوبل۔ جملہ حقوق محفوظ ہیں۔',
+      copyright: '© ۲۰۲۶ کیگیو لائیو گلوبل۔ جملہ حقوق محفوظ ہیں۔',
       disclaimer: 'استعمال کے لیے عمر ۱۸ سال ہونی چاہیے۔ اسٹریمنگ کمیونٹی اصولوں کے تابع ہے۔',
     },
   },

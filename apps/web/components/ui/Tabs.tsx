@@ -59,7 +59,7 @@ export const Tabs: React.FC<TabsProps> = ({
                 </span>
               )}
               {isActive && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-popo-pink to-[#FF5E3A] rounded-full shadow-glow-pink" />
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-popo-pink to-[#FF5E3A] rounded-full shadow-glow-purple" />
               )}
             </button>
           );
@@ -91,7 +91,7 @@ export const Tabs: React.FC<TabsProps> = ({
             className={cn(
               'px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap select-none active:scale-95',
               isActive
-                ? 'bg-gradient-to-r from-popo-pink to-[#FF5E3A] text-white shadow-glow-pink'
+                ? 'bg-gradient-to-r from-popo-pink to-[#FF5E3A] text-white shadow-glow-purple'
                 : 'bg-popo-dark-850 hover:bg-popo-dark-800 text-popo-text-secondary hover:text-white border border-white/5'
             )}
           >

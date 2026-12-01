@@ -61,7 +61,7 @@ const WING_PALETTES: Record<
     leftGradTo: '#DB2777',
     rightGradFrom: '#E879F9',
     rightGradTo: '#9333EA',
-    ringClass: 'from-pink-400 via-[#EC248F] to-fuchsia-500',
+    ringClass: 'from-[#9B4DFF] via-[#EC248F] to-fuchsia-500',
     pillClass: 'from-[#FF2E74] to-[#C026D3] text-white',
     glowRgba: 'rgba(236, 36, 143, 0.5)',
   },
@@ -340,7 +340,7 @@ export function CategoryPillBadge({
     category === 'wealth'
       ? 'from-amber-500/25 to-yellow-500/20 border-amber-400/45 text-amber-200'
       : category === 'shining'
-      ? 'from-pink-500/25 to-fuchsia-500/20 border-pink-400/45 text-pink-200'
+      ? 'from-[#9B4DFF]/25 to-fuchsia-500/20 border-primary/50/45 text-purple-200'
       : 'from-emerald-500/25 to-cyan-500/20 border-emerald-400/45 text-emerald-200';
 
   return (

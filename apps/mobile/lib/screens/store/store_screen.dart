@@ -760,7 +760,7 @@ class _StoreScreenState extends State<StoreScreen> {
                     color: Colors.white, size: 19),
               ),
               Text(
-                _isUrdu ? 'پوپو لائیو اسٹور' : 'Store',
+                _isUrdu ? 'کیگیو لائیو اسٹور' : 'Store',
                 style: const TextStyle(
                     color: Colors.white,
                     fontSize: 21,

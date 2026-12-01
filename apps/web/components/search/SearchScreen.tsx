@@ -170,7 +170,7 @@ export default function SearchScreen() {
           <ArrowLeft className="w-5 h-5" />
         </button>
 
-        {/* Center: Popo Live branding */}
+        {/* Center: Kigio Live branding */}
         <Link href="/" className="flex items-center gap-2 group">
           <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#FF2E74] via-[#A855F7] to-[#3B82F6] p-[2px] shadow-lg shadow-pink-500/20 group-hover:scale-105 transition-transform">
             <div className="w-full h-full bg-[#120B24] rounded-full flex items-center justify-center font-black text-xs text-transparent bg-clip-text bg-gradient-to-tr from-[#FF2E74] to-yellow-300">
@@ -178,7 +178,7 @@ export default function SearchScreen() {
             </div>
           </div>
           <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center gap-1">
-            Popo <span className="text-white">Live</span>
+            Kigio <span className="text-white">Live</span>
           </span>
         </Link>
 
@@ -203,7 +203,7 @@ export default function SearchScreen() {
           
           {/* SEARCH INPUT BAR */}
           <form onSubmit={handleSubmit} className="relative">
-            <div className="relative flex items-center w-full rounded-full bg-[#1b203e] border border-white/10 hover:border-white/20 focus-within:border-pink-500/70 focus-within:bg-[#1f2548] transition-all px-4 py-3 shadow-inner">
+            <div className="relative flex items-center w-full rounded-full bg-[#1b203e] border border-white/10 hover:border-white/20 focus-within:border-primary/70 focus-within:bg-[#1f2548] transition-all px-4 py-3 shadow-inner">
               <Search className="w-4 h-4 text-white/40 shrink-0 mr-3" />
               <input
                 ref={inputRef}
@@ -326,7 +326,7 @@ export default function SearchScreen() {
                       onClick={() => setActiveFilter(tab.id as any)}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all ${
                         isSelected
-                          ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md shadow-pink-500/20'
+                          ? 'bg-gradient-to-r from-[#9B4DFF] to-purple-600 text-white shadow-md shadow-pink-500/20'
                           : 'bg-white/5 text-zinc-400 hover:text-white hover:bg-white/10'
                       }`}
                     >
@@ -337,7 +337,7 @@ export default function SearchScreen() {
               </div>
 
               {loading && (
-                <div className="flex items-center gap-1.5 text-xs text-pink-400">
+                <div className="flex items-center gap-1.5 text-xs text-[#9B4DFF]">
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   <span>Searching...</span>
                 </div>
@@ -387,7 +387,7 @@ export default function SearchScreen() {
                   <div className="rounded-3xl bg-[#14172f] border border-white/5 p-4 space-y-3">
                     <div className="flex items-center justify-between border-b border-white/5 pb-2">
                       <div className="flex items-center gap-2">
-                        <User className="w-4 h-4 text-pink-400" />
+                        <User className="w-4 h-4 text-[#9B4DFF]" />
                         <h3 className="text-xs font-extrabold text-white uppercase tracking-wider">
                           Users ({results.users.length})
                         </h3>
@@ -401,7 +401,7 @@ export default function SearchScreen() {
                           className="py-3 flex items-center justify-between gap-3 hover:bg-white/[0.02] rounded-xl px-1 transition-colors"
                         >
                           <Link href={u.profileUrl} className="flex items-center gap-3 min-w-0 flex-1 group">
-                            <div className="relative w-12 h-12 rounded-full overflow-hidden bg-zinc-800 shrink-0 ring-2 ring-pink-500/40 group-hover:ring-pink-500 transition-all">
+                            <div className="relative w-12 h-12 rounded-full overflow-hidden bg-zinc-800 shrink-0 ring-2 ring-primary/40 group-hover:ring-primary transition-all">
                               <img src={u.avatarUrl} alt={u.nickname} className="w-full h-full object-cover" />
                               {u.isLive && (
                                 <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-[#14172f]" />
@@ -410,7 +410,7 @@ export default function SearchScreen() {
 
                             <div className="min-w-0 space-y-0.5">
                               <div className="flex items-center gap-1.5">
-                                <span className="text-sm font-bold text-white truncate group-hover:text-pink-300 transition-colors">
+                                <span className="text-sm font-bold text-white truncate group-hover:text-purple-300 transition-colors">
                                   {u.nickname}
                                 </span>
                                 <ShieldCheck className="w-3.5 h-3.5 text-blue-400 shrink-0" />
@@ -433,7 +433,7 @@ export default function SearchScreen() {
                             {u.isLive && u.liveRoomId && (
                               <Link
                                 href={`/live/room/${u.liveRoomId}`}
-                                className="px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 hover:brightness-110 text-white text-xs font-bold shadow-md shadow-pink-500/20 flex items-center gap-1"
+                                className="px-3 py-1.5 rounded-full bg-gradient-to-r from-rose-500 to-[#5B1FD6] hover:brightness-110 text-white text-xs font-bold shadow-md shadow-pink-500/20 flex items-center gap-1"
                               >
                                 <Radio className="w-3 h-3 animate-pulse" />
                                 <span>Watch</span>

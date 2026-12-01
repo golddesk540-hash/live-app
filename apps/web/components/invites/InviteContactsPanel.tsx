@@ -65,11 +65,11 @@ export const InviteContactsPanel: React.FC<InviteContactsPanelProps> = ({
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h2 className="text-base sm:text-lg font-black text-white flex items-center gap-2">
-            <Users className="w-4 h-4 text-[#FF4D8D]" />
+            <Users className="w-4 h-4 text-[#9B4DFF]" />
             <span>Demo Contacts</span>
           </h2>
           <p className="text-[11px] text-purple-200/65 mt-0.5">
-            Local mock directory only — Popo Live does not read private device contacts without permission.
+            Local mock directory only — Kigio Live does not read private device contacts without permission.
           </p>
         </div>
 
@@ -134,14 +134,14 @@ export const InviteContactsPanel: React.FC<InviteContactsPanelProps> = ({
                 onClick={() => toggleContact(contact.id)}
                 className={`w-full text-left rounded-2xl p-3 border flex items-center justify-between gap-3 transition-all ${
                   isSelected
-                    ? 'bg-[#28124F] border-[#FF1A6C]/65 shadow-sm'
+                    ? 'bg-[#28124F] border-primary/65 shadow-sm'
                     : 'bg-[#110523]/90 border-purple-400/15 hover:border-purple-400/35'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div
                     className={`w-10 h-10 rounded-full overflow-hidden bg-gradient-to-tr ${contact.avatarColor} flex items-center justify-center text-xs font-black text-white shrink-0 border-2 ${
-                      isSelected ? 'border-[#FF4D8D]' : 'border-white/15'
+                      isSelected ? 'border-[#9B4DFF]' : 'border-white/15'
                     }`}
                   >
                     {contact.avatarUrl ? (
@@ -178,7 +178,7 @@ export const InviteContactsPanel: React.FC<InviteContactsPanelProps> = ({
                   aria-hidden="true"
                   className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                     isSelected
-                      ? 'bg-[#FF1A6C] border-[#FF1A6C] text-white'
+                      ? 'bg-primary border-primary text-white'
                       : 'bg-[#1D0D39] border-purple-400/30 text-transparent'
                   }`}
                 >

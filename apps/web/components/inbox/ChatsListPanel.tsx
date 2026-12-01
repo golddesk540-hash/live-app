@@ -90,7 +90,7 @@ export const ChatsListPanel: React.FC<ChatsListPanelProps> = ({
             data-testid={`conversation-row-${conv.id}`}
             className={`relative group flex items-center gap-3.5 py-3.5 px-2.5 rounded-2xl transition-all cursor-pointer ${
               isActive
-                ? 'bg-gradient-to-r from-[#FF1A6C]/20 via-[#7928CA]/20 to-transparent border border-[#FF1A6C]/35'
+                ? 'bg-gradient-to-r from-[#9B4DFF]/20 via-[#7928CA]/20 to-transparent border border-primary/35'
                 : 'hover:bg-[#1C0D36]/80 border border-transparent'
             }`}
             onClick={() => onSelectConversation(conv.id)}
@@ -114,7 +114,7 @@ export const ChatsListPanel: React.FC<ChatsListPanelProps> = ({
                     <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                   )}
                   {conv.isPinned && (
-                    <Pin className="w-3 h-3 text-[#FF4D8D] shrink-0" />
+                    <Pin className="w-3 h-3 text-[#9B4DFF] shrink-0" />
                   )}
                   {conv.isMuted && (
                     <BellOff className="w-3 h-3 text-purple-200/45 shrink-0" />
@@ -139,7 +139,7 @@ export const ChatsListPanel: React.FC<ChatsListPanelProps> = ({
                   {conv.unreadCount > 0 && (
                     <span
                       data-testid={`unread-badge-${conv.id}`}
-                      className="min-w-[20px] h-5 px-1.5 rounded-full bg-[#FF1A6C] text-white text-[11px] font-black flex items-center justify-center shadow-glow-pink"
+                      className="min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-white text-[11px] font-black flex items-center justify-center shadow-glow-purple"
                     >
                       {conv.unreadCount}
                     </span>
@@ -169,7 +169,7 @@ export const ChatsListPanel: React.FC<ChatsListPanelProps> = ({
                           }}
                           className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                         >
-                          <User className="w-3.5 h-3.5 text-[#FF4D8D]" /> View Profile
+                          <User className="w-3.5 h-3.5 text-[#9B4DFF]" /> View Profile
                         </button>
                         <button
                           type="button"

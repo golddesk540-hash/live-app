@@ -36,13 +36,13 @@ export const Avatar: React.FC<AvatarProps> = ({
 
   const ringStyles = {
     none: '',
-    live: 'p-[2.5px] bg-gradient-to-tr from-popo-live via-popo-pink to-amber-500 animate-live-pulse rounded-full shadow-glow-pink',
+    live: 'p-[2.5px] bg-gradient-to-tr from-popo-live via-popo-pink to-amber-500 animate-live-pulse rounded-full shadow-glow-purple',
     vip: 'p-[2.5px] bg-gradient-to-tr from-[#FFD700] via-[#FFA500] to-[#FF8C00] rounded-full shadow-glow-gold',
     seat: 'p-[2.5px] bg-gradient-to-tr from-popo-cyan via-blue-500 to-indigo-500 rounded-full shadow-glow-cyan',
     pink: 'p-[2px] bg-popo-pink rounded-full',
   };
 
-  const initials = fallback || (alt ? alt.slice(0, 2).toUpperCase() : 'PL');
+  const initials = fallback || (alt ? alt.slice(0, 2).toUpperCase() : 'KL');
 
   return (
     <div className={cn('relative inline-flex shrink-0 select-none items-center justify-center', className)}>

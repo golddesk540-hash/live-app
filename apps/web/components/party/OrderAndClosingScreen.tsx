@@ -317,7 +317,7 @@ export default function OrderAndClosingScreen({
             </div>
           </div>
 
-          {/* App Header: Back button, Popo Live logo, Cast icon */}
+          {/* App Header: Back button, Kigio Live logo, Cast icon */}
           <header className="px-4 py-2.5 flex items-center justify-between z-20">
             <button
               onClick={() => {
@@ -337,7 +337,7 @@ export default function OrderAndClosingScreen({
               <ChevronLeft className="w-5 h-5 text-zinc-200" />
             </button>
 
-            {/* Popo Live Logo with Purple 'P' */}
+            {/* Kigio Live Logo with Purple 'P' */}
             <div className="flex items-center gap-0.5 tracking-tight font-extrabold text-[17px]">
               <span className="text-purple-400 drop-shadow-[0_0_8px_rgba(168,85,247,0.7)] text-[18px]">
                 P
@@ -427,8 +427,8 @@ export default function OrderAndClosingScreen({
                   >
                     <div className="flex items-center gap-3.5">
                       {/* Neon Pink/Gold Crown Icon */}
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500/25 to-purple-600/35 border border-pink-400/40 flex items-center justify-center shadow-[0_0_12px_rgba(236,72,153,0.35)]">
-                        <Crown className="w-5 h-5 text-pink-300 group-hover:scale-110 transition-transform" />
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#9B4DFF]/25 to-purple-600/35 border border-primary/50/40 flex items-center justify-center shadow-[0_0_12px_rgba(236,72,153,0.35)]">
+                        <Crown className="w-5 h-5 text-purple-300 group-hover:scale-110 transition-transform" />
                       </div>
                       <span className="text-[15px] font-semibold text-white tracking-tight">
                         Transfer Host
@@ -526,7 +526,7 @@ export default function OrderAndClosingScreen({
                             : isFromSelected
                             ? 'bg-indigo-600/40 border-indigo-400 ring-2 ring-indigo-400/50 shadow-lg'
                             : isToSelected
-                            ? 'bg-pink-600/40 border-pink-400 ring-2 ring-pink-400/50 shadow-lg'
+                            ? 'bg-primaryDeep/40 border-primary/50 ring-2 ring-primary/50/50 shadow-lg'
                             : 'bg-white/5 hover:bg-white/10 border-white/5'
                         }`}
                       >
@@ -583,7 +583,7 @@ export default function OrderAndClosingScreen({
                               From
                             </span>
                           ) : isToSelected ? (
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-pink-500 text-white font-bold">
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-primary text-white font-bold">
                               To
                             </span>
                           ) : isOccupied ? (
@@ -647,7 +647,7 @@ export default function OrderAndClosingScreen({
                     </button>
                     <h3 className="font-bold text-[16px] text-white">Transfer Host</h3>
                   </div>
-                  <Crown className="w-4 h-4 text-pink-400" />
+                  <Crown className="w-4 h-4 text-[#9B4DFF]" />
                 </div>
 
                 <p className="text-[11px] text-zinc-300 mb-2 leading-relaxed">
@@ -670,7 +670,7 @@ export default function OrderAndClosingScreen({
                           data-testid={`transfer-candidate-${seat.seatNumber}`}
                           className={`p-2.5 rounded-xl flex items-center justify-between border cursor-pointer transition-all ${
                             isSelected
-                              ? 'bg-pink-600/40 border-pink-400 ring-2 ring-pink-400/40 shadow-lg'
+                              ? 'bg-primaryDeep/40 border-primary/50 ring-2 ring-primary/50/40 shadow-lg'
                               : 'bg-white/5 hover:bg-white/10 border-white/5'
                           }`}
                         >
@@ -700,7 +700,7 @@ export default function OrderAndClosingScreen({
                           <span
                             className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                               isSelected
-                                ? 'bg-pink-500 text-white'
+                                ? 'bg-primary text-white'
                                 : 'bg-white/10 text-zinc-400'
                             }`}
                           >
@@ -723,7 +723,7 @@ export default function OrderAndClosingScreen({
                     onClick={handleTransferHostConfirm}
                     disabled={!selectedTargetSeat || loading}
                     data-testid="btn-confirm-transfer-host"
-                    className="flex-1 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 disabled:opacity-50 text-xs font-bold text-white shadow-lg flex items-center justify-center gap-1.5"
+                    className="flex-1 py-2 rounded-xl bg-gradient-to-r from-[#9B4DFF] to-purple-600 hover:from-[#7B2BFF] hover:to-purple-700 disabled:opacity-50 text-xs font-bold text-white shadow-lg flex items-center justify-center gap-1.5"
                   >
                     {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Crown className="w-3.5 h-3.5" />}
                     Confirm Transfer
@@ -813,7 +813,7 @@ export default function OrderAndClosingScreen({
                   </div>
                   <div className="flex flex-col border-x border-white/10">
                     <span className="text-[10px] text-zinc-400 font-medium">Peak</span>
-                    <span className="text-xs font-bold text-pink-300 mt-0.5">
+                    <span className="text-xs font-bold text-purple-300 mt-0.5">
                       {closeSummary.peakAudience}
                     </span>
                   </div>

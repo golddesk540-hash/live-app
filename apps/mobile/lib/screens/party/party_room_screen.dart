@@ -108,12 +108,16 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
       ),
     ];
 
-    try {
-      if (!DesignFixtures.isError && !DesignFixtures.isEmpty) {
+    if (!ApiConfig.usePartyApi &&
+        !DesignFixtures.isError &&
+        !DesignFixtures.isEmpty) {
+      try {
         sampleMessages
             .addAll(DesignFixtures.liveViewer.recentChatMessages.take(2));
+      } catch (e) {
+        debugPrint('[Party] Failed to load fixture chat messages: $e');
       }
-    } catch (_) {}
+    }
 
     _chatMessages.addAll(sampleMessages);
 

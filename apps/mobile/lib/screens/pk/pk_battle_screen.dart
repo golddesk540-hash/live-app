@@ -8,11 +8,12 @@ import 'widgets/pk_gift_animation_overlay.dart';
 import 'pk_result_screen.dart';
 import '../../design/design_fixtures.dart';
 import '../gifts/widgets/gift_animation_banner.dart';
+import '../../theme/popo_theme.dart';
 
 /// 1v1 PK Battle Screen
 /// Implements Section 10 of Phase 3 Prompt 02/08
 /// Features:
-/// - Exact 1v1 two-host split-screen layout (Pink #FF1768 vs Cyan #00E5FF)
+/// - Exact 1v1 two-host split-screen layout (Pink #7B2BFF vs Cyan #00E5FF)
 /// - Server-authoritative live countdown timer with warning states
 /// - Real-time score synchronization & dynamic 15%-85% progress bar
 /// - Live Agora video streams & connection/reconnection recovery
@@ -152,7 +153,7 @@ class _PkBattleScreenState extends State<PkBattleScreen>
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF1768),
+              backgroundColor: PopoTheme.primary,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             ),
@@ -221,7 +222,7 @@ class _PkBattleScreenState extends State<PkBattleScreen>
                       ? [const Color(0xFF9E9EB2), const Color(0xFF6B6B80)]
                       : isWinner
                           ? [const Color(0xFFFFB800), const Color(0xFFFF8C00)]
-                          : [const Color(0xFFFF1768), const Color(0xFFB00020)],
+                          : [PopoTheme.primary, PopoTheme.primaryDeep],
                 ),
               ),
               child: Icon(
@@ -270,7 +271,7 @@ class _PkBattleScreenState extends State<PkBattleScreen>
                       Text(
                         result.hostANickname,
                         style: const TextStyle(
-                          color: Color(0xFFFF1768),
+                          color: PopoTheme.primary,
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
@@ -400,7 +401,7 @@ class _PkBattleScreenState extends State<PkBattleScreen>
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFF1768),
+                  backgroundColor: PopoTheme.primary,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),
@@ -461,7 +462,7 @@ class _PkBattleScreenState extends State<PkBattleScreen>
                   child: _buildHostViewport(
                     participant: hostA,
                     isLocal: isHostA,
-                    accentColor: const Color(0xFFFF1768),
+                    accentColor: PopoTheme.primary,
                     sideLabel: 'HOST A',
                     score: scoreA,
                     videoWidget: hostAWidget,
@@ -538,12 +539,12 @@ class _PkBattleScreenState extends State<PkBattleScreen>
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFFF1768), Color(0xFF00E5FF)],
+                      colors: [PopoTheme.primary, Color(0xFF00E5FF)],
                     ),
                     border: Border.all(color: Colors.white, width: 2),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFFFF1768).withOpacity(0.6),
+                        color: PopoTheme.primary.withOpacity(0.6),
                         blurRadius: 16,
                         spreadRadius: 2,
                       ),
@@ -582,14 +583,14 @@ class _PkBattleScreenState extends State<PkBattleScreen>
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFF1768).withOpacity(0.2),
+                            color: PopoTheme.primary.withOpacity(0.2),
                             borderRadius: BorderRadius.circular(6),
-                            border: Border.all(color: const Color(0xFFFF1768), width: 0.8),
+                            border: Border.all(color: PopoTheme.primary, width: 0.8),
                           ),
                           child: const Text(
                             '1v1 PK',
                             style: TextStyle(
-                              color: Color(0xFFFF1768),
+                              color: PopoTheme.primary,
                               fontSize: 11,
                               fontWeight: FontWeight.w900,
                             ),
@@ -651,7 +652,7 @@ class _PkBattleScreenState extends State<PkBattleScreen>
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
                       decoration: BoxDecoration(
                         color: isWarning
-                            ? (timerStatus == 'warning_10s' ? const Color(0xFFFF1768) : const Color(0xFFFFB800))
+                            ? (timerStatus == 'warning_10s' ? PopoTheme.dangerBadge : const Color(0xFFFFB800))
                             : Colors.black.withOpacity(0.7),
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
@@ -698,7 +699,7 @@ class _PkBattleScreenState extends State<PkBattleScreen>
                             Expanded(
                               flex: ratioA.toInt(),
                               child: Container(
-                                color: const Color(0xFFFF1768),
+                                color: PopoTheme.primary,
                                 padding: const EdgeInsets.symmetric(horizontal: 8),
                                 alignment: Alignment.centerLeft,
                                 child: Text(
@@ -760,7 +761,7 @@ class _PkBattleScreenState extends State<PkBattleScreen>
                     _buildRoundButton(
                       icon: _isMicMuted ? Icons.mic_off_rounded : Icons.mic_rounded,
                       label: _isMicMuted ? 'Muted' : 'Mic',
-                      color: _isMicMuted ? const Color(0xFFFF1768) : const Color(0xFF00E5FF),
+                      color: _isMicMuted ? PopoTheme.dangerBadge : const Color(0xFF00E5FF),
                       onTap: _toggleMic,
                     ),
 
@@ -768,7 +769,7 @@ class _PkBattleScreenState extends State<PkBattleScreen>
                     _buildRoundButton(
                       icon: _isCameraMuted ? Icons.videocam_off_rounded : Icons.videocam_rounded,
                       label: _isCameraMuted ? 'Cam Off' : 'Cam',
-                      color: _isCameraMuted ? const Color(0xFFFF1768) : const Color(0xFF00E5FF),
+                      color: _isCameraMuted ? PopoTheme.dangerBadge : const Color(0xFF00E5FF),
                       onTap: _toggleCamera,
                     ),
 
@@ -799,7 +800,7 @@ class _PkBattleScreenState extends State<PkBattleScreen>
                     _buildRoundButton(
                       icon: Icons.flag_rounded,
                       label: _isUrdu ? 'ہتھیار' : 'Surrender',
-                      color: const Color(0xFFFF1768),
+                      color: PopoTheme.primary,
                       onTap: _confirmSurrender,
                     ),
                   ],

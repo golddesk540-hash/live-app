@@ -531,7 +531,7 @@ export default function PKDiscoveryTabScreen({
 
       {/* BOTTOM WATERMARK (Exact match to 06_06_pk_discovery_tab.png) */}
       <div className="relative z-30 py-4 px-4 flex justify-center bg-gradient-to-t from-[#090514] via-[#090514]/90 to-transparent">
-        <div className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#831843] via-[#9d174d] to-[#be185d] text-white font-bold text-sm tracking-wide shadow-[0_4px_20px_rgba(190,24,93,0.4)] border border-pink-500/30">
+        <div className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#831843] via-[#9d174d] to-[#be185d] text-white font-bold text-sm tracking-wide shadow-[0_4px_20px_rgba(190,24,93,0.4)] border border-primary/30">
           {isRtl ? '6.6 پی کے ڈسکوری ٹیب' : '6.6 PK Discovery Tab'}
         </div>
       </div>

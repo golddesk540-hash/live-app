@@ -2228,7 +2228,7 @@ class DesignFixtures {
         rarity: 'Exclusive',
         iconEmoji: '✨',
         description:
-            'Identity verified and certified by Popo Live Trust & Safety',
+            'Identity verified and certified by Kigio Live Trust & Safety',
         isUnlocked: true,
         unlockedDate: '2026-08-01',
       ),
@@ -2647,7 +2647,7 @@ class DesignFixtures {
   // 13. SUCCESSFUL AND INVALID REDEEM CODES
   // --------------------------------------------------------------------------
   static FixtureRedeemCode get successfulRedeemCode => const FixtureRedeemCode(
-        code: 'POPO-WELCOME-2026',
+        code: 'KIGIO-WELCOME-2026',
         isValid: true,
         coinReward: 5000,
         bonusItem: '1-Day VIP Trial Pass + Karachi Nights Avatar Frame',
@@ -3065,7 +3065,7 @@ class DesignFixtures {
     if (isEmpty) {
       return const FixtureInvitationInfo(
         inviteCode: 'POPO883901',
-        inviteUrl: 'https://popolive.app/invite/POPO883901',
+        inviteUrl: 'https://kigolive.com/invite/KIGIO883901',
         totalInvited: 0,
         totalCoinsEarned: 0,
         joinedUsers: [],
@@ -3073,7 +3073,7 @@ class DesignFixtures {
     }
     return const FixtureInvitationInfo(
       inviteCode: 'POPO883901',
-      inviteUrl: 'https://popolive.app/invite/POPO883901',
+      inviteUrl: 'https://kigolive.com/invite/KIGIO883901',
       totalInvited: 4,
       totalCoinsEarned: 20000,
       joinedUsers: [
@@ -3343,7 +3343,7 @@ class DesignFixtures {
     }
     if (isEmpty) return FixtureStarterPack.empty();
     return FixtureStarterPack(
-      title: 'Popo Live Host Starter Pack',
+      title: 'Kigio Live Host Starter Pack',
       description: 'Welcome bonus for new streaming creators',
       rewardPoints: 200,
       rewardCoins: 50,
@@ -3468,7 +3468,7 @@ class DesignFixtures {
         id: 'help_04',
         category: 'Security',
         question:
-            'How can I protect my Popo Live account from unauthorized access?',
+            'How can I protect my Kigio Live account from unauthorized access?',
         answer:
             'Bind your phone number and email in Settings > Account Security. Always enable two-factor OTP verification for new device logins.',
       ),

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../api/api_client.dart';
 import '../../screens/square/square_posts_screen.dart';
+import '../../theme/popo_theme.dart';
 
 /// Centralized service for Popo Live Square Social Community & Fan Club
 class SquareService {
@@ -266,8 +267,8 @@ class SquareService {
   /// Maps backend post JSON to SquarePostModel
   SquarePostModel _mapJsonToSquarePostModel(Map<String, dynamic> p) {
     final creator = p['creator'] as Map<String, dynamic>? ?? {};
-    final ringHex = creator['ringColor'] as String? ?? '#FF1768';
-    Color ringColor = const Color(0xFFFF1768);
+    final ringHex = creator['ringColor'] as String? ?? '#7B2BFF';
+    Color ringColor = PopoTheme.primary;
     try {
       final clean = ringHex.replaceAll('#', '');
       ringColor = Color(int.parse('FF$clean', radix: 16));
@@ -277,7 +278,7 @@ class SquareService {
     return SquarePostModel(
       id: p['id']?.toString() ?? '',
       creatorId: creator['id']?.toString() ?? '',
-      creatorName: creator['name']?.toString() ?? 'Popo User',
+      creatorName: creator['name']?.toString() ?? 'Kigio User',
       creatorHandle: creator['handle']?.toString() ?? '@user',
       isVerified: creator['isVerified'] == true,
       isVip: creator['isVip'] == true,

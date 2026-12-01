@@ -359,7 +359,7 @@ class _FaceVerificationScreenState extends State<FaceVerificationScreen>
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(25),
                         gradient: const LinearGradient(
-                          colors: [Color(0xFFFF1768), Color(0xFFFF5252)],
+                          colors: [PopoTheme.primary, Color(0xFFFF5252)],
                         ),
                         boxShadow: [
                           BoxShadow(

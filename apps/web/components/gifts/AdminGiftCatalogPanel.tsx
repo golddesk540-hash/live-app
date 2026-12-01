@@ -39,7 +39,7 @@ interface SessionUser {
 export default function AdminGiftCatalogPanel() {
   const [authUser, setAuthUser] = useState<SessionUser | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
-  const [loginEmail, setLoginEmail] = useState('ordinaryadmin@popolive.com');
+  const [loginEmail, setLoginEmail] = useState('ordinaryadmin@kigolive.com');
   const [loginPassword, setLoginPassword] = useState('AdminPass123!');
   const [loginBusy, setLoginBusy] = useState(false);
 
@@ -368,7 +368,7 @@ export default function AdminGiftCatalogPanel() {
             </div>
             <div>
               <h1 className="text-lg sm:text-xl font-extrabold">
-                Popo Live — Gift Catalog Admin
+                Kigio Live — Gift Catalog Admin
               </h1>
               <p className="text-xs text-purple-300">
                 Manage official virtual gifts, categories, animations & prices
@@ -379,14 +379,14 @@ export default function AdminGiftCatalogPanel() {
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <Link
               href="/gifts?preview=demo"
-              className="inline-flex items-center gap-1.5 rounded-full bg-pink-600/20 border border-pink-400/50 px-3 py-1.5 font-semibold text-pink-200 hover:bg-pink-600 hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-primaryDeep/20 border border-primary/50/50 px-3 py-1.5 font-semibold text-purple-200 hover:bg-primaryDeep hover:text-white transition-colors"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>View Public Catalog</span>
             </Link>
             <Link
               href="/admin/wallet"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#241046] border border-[#42207a] px-3 py-1.5 font-semibold text-purple-200 hover:border-pink-400"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#241046] border border-[#42207a] px-3 py-1.5 font-semibold text-purple-200 hover:border-primary/50"
             >
               <Wallet className="w-3.5 h-3.5 text-amber-300" />
               <span>Admin Finance</span>
@@ -394,7 +394,7 @@ export default function AdminGiftCatalogPanel() {
             <button
               type="button"
               onClick={loadAdminData}
-              className="inline-flex items-center gap-1 rounded-full bg-[#241046] border border-[#42207a] px-3 py-1.5 font-semibold text-purple-200 hover:border-pink-400"
+              className="inline-flex items-center gap-1 rounded-full bg-[#241046] border border-[#42207a] px-3 py-1.5 font-semibold text-purple-200 hover:border-primary/50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -407,9 +407,9 @@ export default function AdminGiftCatalogPanel() {
           <form
             onSubmit={handleLogin}
             data-testid="admin-gift-login-form"
-            className="mx-auto max-w-md rounded-3xl bg-[#160830] border border-pink-500/40 p-6 space-y-4 shadow-[0_0_30px_rgba(236,72,153,0.18)]"
+            className="mx-auto max-w-md rounded-3xl bg-[#160830] border border-primary/40 p-6 space-y-4 shadow-[0_0_30px_rgba(236,72,153,0.18)]"
           >
-            <div className="flex items-center gap-2 text-pink-300">
+            <div className="flex items-center gap-2 text-purple-300">
               <LogIn className="w-5 h-5" />
               <h2 className="text-base font-bold text-white">
                 Admin Sign In Required
@@ -528,7 +528,7 @@ export default function AdminGiftCatalogPanel() {
                 >
                   <div className="flex items-center justify-between">
                     <h2 className="text-sm font-extrabold flex items-center gap-1.5">
-                      <PlusCircle className="w-4 h-4 text-pink-400" />
+                      <PlusCircle className="w-4 h-4 text-[#9B4DFF]" />
                       <span>
                         {editingGiftId
                           ? `Edit Gift (${editingGiftId})`
@@ -539,7 +539,7 @@ export default function AdminGiftCatalogPanel() {
                       <button
                         type="button"
                         onClick={resetGiftForm}
-                        className="text-[11px] text-pink-300 hover:underline"
+                        className="text-[11px] text-purple-300 hover:underline"
                       >
                         Cancel Edit
                       </button>
@@ -571,10 +571,10 @@ export default function AdminGiftCatalogPanel() {
                   </div>
 
                   {/* Asset Upload */}
-                  <div className="rounded-2xl bg-[#1b0b3c] border border-dashed border-pink-400/50 p-3">
+                  <div className="rounded-2xl bg-[#1b0b3c] border border-dashed border-primary/50/50 p-3">
                     <label className="flex items-center justify-between gap-2 text-xs cursor-pointer">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-pink-200">
-                        <Upload className="w-4 h-4 text-pink-400" />
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-purple-200">
+                        <Upload className="w-4 h-4 text-[#9B4DFF]" />
                         <span>
                           {uploadingAsset
                             ? 'Uploading & validating...'
@@ -796,7 +796,7 @@ export default function AdminGiftCatalogPanel() {
                           <button
                             type="button"
                             onClick={() => startEditGift(item)}
-                            className="inline-flex items-center gap-1 rounded-xl bg-[#27104e] px-2.5 py-1.5 text-xs font-semibold text-purple-100 hover:bg-pink-600 hover:text-white"
+                            className="inline-flex items-center gap-1 rounded-xl bg-[#27104e] px-2.5 py-1.5 text-xs font-semibold text-purple-100 hover:bg-primaryDeep hover:text-white"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                             <span>Edit</span>
@@ -930,7 +930,7 @@ export default function AdminGiftCatalogPanel() {
                     className="rounded-2xl bg-[#1b0a3b] border border-[#38186c] p-3 text-xs flex flex-wrap items-center justify-between gap-2"
                   >
                     <div>
-                      <span className="font-bold text-pink-300">{log.actionType}</span>{' '}
+                      <span className="font-bold text-purple-300">{log.actionType}</span>{' '}
                       <span className="text-purple-200">
                         on {log.targetType} <code>{log.targetId}</code>
                       </span>

@@ -177,7 +177,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
               onChange={(e) => onChangeDraft({ ...draft, amountInput: e.target.value })}
               data-testid="withdrawal-amount-input"
               placeholder="Enter amount (e.g. 1000)"
-              className="w-full rounded-2xl bg-[#120826] border border-purple-500/35 pl-10 pr-16 py-3 text-base font-bold text-white placeholder:text-purple-300/45 focus:outline-none focus:border-pink-400"
+              className="w-full rounded-2xl bg-[#120826] border border-purple-500/35 pl-10 pr-16 py-3 text-base font-bold text-white placeholder:text-purple-300/45 focus:outline-none focus:border-primary/50"
             />
             <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-300">
               pts (Demo)
@@ -212,7 +212,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
                 onChange={(e) => onChangeDraft({ ...draft, accountHolderName: e.target.value })}
                 data-testid="form-holder-name-input"
                 placeholder="e.g. Zara Creator (Demo)"
-                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
+                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
               />
             </label>
 
@@ -224,7 +224,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
                 onChange={(e) => onChangeDraft({ ...draft, accountIdentifier: e.target.value })}
                 data-testid="form-identifier-input"
                 placeholder={selectedMethod?.identifierPlaceholder ?? 'e.g. DEMO-004821'}
-                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
+                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
               />
             </label>
 
@@ -236,7 +236,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
                 onChange={(e) => onChangeDraft({ ...draft, extraField: e.target.value })}
                 data-testid="form-extra-field-input"
                 placeholder={selectedMethod?.extraFieldPlaceholder ?? 'e.g. Sample Demo Provider'}
-                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
+                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
               />
             </label>
 
@@ -248,7 +248,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
                 onChange={(e) => onChangeDraft({ ...draft, additionalNote: e.target.value })}
                 data-testid="form-note-input"
                 placeholder="Optional note for local history entry"
-                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
+                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
               />
             </label>
           </div>
@@ -312,7 +312,7 @@ export const WithdrawalReviewView: React.FC<WithdrawalReviewProps> = ({
           onClick={onEditRequest}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A0E33] hover:bg-[#26164A] border border-purple-500/30 text-xs font-bold text-white cursor-pointer"
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-pink-400" />
+          <ArrowLeft className="w-3.5 h-3.5 text-[#9B4DFF]" />
           Edit Request
         </button>
 

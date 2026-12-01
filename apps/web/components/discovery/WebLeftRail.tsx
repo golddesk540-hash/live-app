@@ -68,7 +68,7 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
     return 'live';
   }, [activeNav, pathname, searchParams]);
 
-  // Six Canonical Left Rail Destinations as required by Popo Live v1.1
+  // Six Canonical Left Rail Destinations as required by Kigio Live v1.1
   const railItems = [
     {
       id: 'app' as NavRailId,

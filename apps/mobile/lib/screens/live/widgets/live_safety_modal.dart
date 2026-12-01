@@ -519,7 +519,7 @@ class _LiveSafetySheetState extends State<_LiveSafetySheet> {
                 ),
               ),
               subtitle: const Text(
-                'Review Popo Live streaming terms and policies',
+                'Review Kigio Live streaming terms and policies',
                 style: TextStyle(color: PopoTheme.textSecondary, fontSize: 11),
               ),
               trailing: const Icon(

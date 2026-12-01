@@ -11,9 +11,9 @@ interface InboxAvatarProps {
 }
 
 const RING_GRADIENTS: Record<InboxUserProfile['ringColor'], string> = {
-  pink: 'from-[#FF1A6C] via-[#EC4899] to-[#D946EF]',
+  pink: 'from-[#9B4DFF] via-[#EC4899] to-[#D946EF]',
   blue: 'from-[#3B82F6] via-[#00E5FF] to-[#6366F1]',
-  purple: 'from-[#9333EA] via-[#A855F7] to-[#FF1A6C]',
+  purple: 'from-[#9333EA] via-[#A855F7] to-[#6A1BFF]',
   gold: 'from-[#FFB800] via-[#FFD700] to-[#F59E0B]',
   emerald: 'from-[#10B981] via-[#34D399] to-[#06B6D4]',
 };
@@ -78,7 +78,7 @@ export const InboxAvatar: React.FC<InboxAvatarProps> = ({ user, size = 'md', onC
           user.status === 'online'
             ? 'bg-emerald-400'
             : user.status === 'live'
-            ? 'bg-[#FF1A6C] animate-pulse'
+            ? 'bg-primary animate-pulse'
             : 'bg-zinc-500'
         }`}
       />

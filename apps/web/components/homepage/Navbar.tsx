@@ -41,7 +41,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-popo-pink via-purple-600 to-popo-cyan p-[2px] shadow-glow-pink transition-transform duration-300 group-hover:scale-105">
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-popo-pink via-purple-600 to-popo-cyan p-[2px] shadow-glow-purple transition-transform duration-300 group-hover:scale-105">
             <div className="w-full h-full bg-popo-dark-950 rounded-[14px] flex items-center justify-center font-black text-xl text-transparent bg-clip-text bg-gradient-to-r from-popo-pink to-amber-400">
               P
             </div>
@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span>{link.label}</span>
                 <span
                   className={`absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-popo-pink to-popo-cyan rounded-full transition-all duration-300 ${
-                    isActive ? 'w-full shadow-glow-pink' : 'w-0 group-hover:w-full'
+                    isActive ? 'w-full shadow-glow-purple' : 'w-0 group-hover:w-full'
                   }`}
                 />
               </Link>
@@ -123,13 +123,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </Link>
         </div>
 
-        {/* Mobile Header Actions (Prompt 04: Popo Live logo, Download button, Mobile menu icon) */}
+        {/* Mobile Header Actions (Prompt 04: Kigio Live logo, Download button, Mobile menu icon) */}
         <div className="flex sm:hidden items-center gap-2">
           <Link href="/download">
             <Button
               variant="primary"
               size="xs"
-              className="text-xs px-3 h-8 font-bold shadow-glow-pink"
+              className="text-xs px-3 h-8 font-bold shadow-glow-purple"
             >
               {t.download}
             </Button>
@@ -205,7 +205,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Button
                 variant="primary"
                 size="md"
-                className="w-full h-11 shadow-glow-pink"
+                className="w-full h-11 shadow-glow-purple"
                 leftIcon={<Download className="w-4 h-4" />}
               >
                 {t.download}

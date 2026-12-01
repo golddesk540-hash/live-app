@@ -157,8 +157,8 @@ function FeedbackContent() {
 
         {submittedFeedback ? (
           /* SUCCESS STATE */
-          <div className="p-6 sm:p-8 rounded-3xl bg-[#140f2b] border border-pink-500/40 shadow-2xl text-center space-y-4 animate-in fade-in zoom-in-95">
-            <div className="w-16 h-16 rounded-full bg-pink-500/20 border border-pink-500/30 text-pink-400 mx-auto flex items-center justify-center shadow-lg shadow-pink-500/20">
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#140f2b] border border-primary/40 shadow-2xl text-center space-y-4 animate-in fade-in zoom-in-95">
+            <div className="w-16 h-16 rounded-full bg-primary/20 border border-primary/30 text-[#9B4DFF] mx-auto flex items-center justify-center shadow-lg shadow-pink-500/20">
               <Sparkles className="w-8 h-8" />
             </div>
 
@@ -168,13 +168,13 @@ function FeedbackContent() {
 
             <p className="text-xs text-white/70 leading-relaxed max-w-sm mx-auto">
               {isUr
-                ? 'ہم آپ کی تجاویز اور آراء کو بہت قدر کی نگاہ سے دیکھتے ہیں تاکہ پوپو لائیو کے تجربے کو مزید بہتر بنا سکیں۔'
+                ? 'ہم آپ کی تجاویز اور آراء کو بہت قدر کی نگاہ سے دیکھتے ہیں تاکہ کیگیو لائیو کے تجربے کو مزید بہتر بنا سکیں۔'
                 : 'Your suggestions help our product and engineering team build a better platform for everyone.'}
             </p>
 
             <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
               <span className="text-xs text-white/60">{isUr ? 'ریفرنس نمبر:' : 'Reference Number:'}</span>
-              <span className="text-sm font-mono font-bold text-pink-400 tracking-wider">
+              <span className="text-sm font-mono font-bold text-[#9B4DFF] tracking-wider">
                 {submittedFeedback.feedbackNumber}
               </span>
             </div>
@@ -182,7 +182,7 @@ function FeedbackContent() {
             <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
               <Link
                 href="/help"
-                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-xs font-bold text-white shadow-lg shadow-pink-600/30 transition-all text-center"
+                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-purple-600 hover:from-[#9B4DFF] hover:to-purple-500 text-xs font-bold text-white shadow-lg shadow-pink-600/30 transition-all text-center"
               >
                 {isUr ? 'ہیلپ سینٹر پر واپس جائیں' : 'Return to Help Center'}
               </Link>
@@ -249,12 +249,12 @@ function FeedbackContent() {
             {/* Feedback Type */}
             <div>
               <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                {isUr ? 'تاثرات کی قسم' : 'Feedback Type'} <span className="text-pink-400">*</span>
+                {isUr ? 'تاثرات کی قسم' : 'Feedback Type'} <span className="text-[#9B4DFF]">*</span>
               </label>
               <select
                 value={form.feedbackType}
                 onChange={(e) => setForm({ ...form, feedbackType: e.target.value })}
-                className="w-full py-2.5 px-3.5 rounded-xl bg-[#1d163d] border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-[#1d163d] border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white"
               >
                 {feedbackTypes.map((t) => (
                   <option key={t.id} value={t.id} className="bg-[#181135]">
@@ -267,7 +267,7 @@ function FeedbackContent() {
             {/* Subject */}
             <div>
               <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                {isUr ? 'عنوان' : 'Subject'} <span className="text-pink-400">*</span>
+                {isUr ? 'عنوان' : 'Subject'} <span className="text-[#9B4DFF]">*</span>
               </label>
               <input
                 type="text"
@@ -275,14 +275,14 @@ function FeedbackContent() {
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
                 placeholder={isUr ? 'اپنی رائے یا تجویز کا عنوان' : 'Title of your feedback or suggestion'}
-                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
               />
             </div>
 
             {/* Message */}
             <div>
               <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                {isUr ? 'آپ کی تجویز یا پیغام' : 'Your Thoughts or Suggestions'} <span className="text-pink-400">*</span>
+                {isUr ? 'آپ کی تجویز یا پیغام' : 'Your Thoughts or Suggestions'} <span className="text-[#9B4DFF]">*</span>
               </label>
               <textarea
                 required
@@ -294,7 +294,7 @@ function FeedbackContent() {
                     ? 'ہمیں بتائیں کہ ہم اپنے پلیٹ فارم کو آپ کے لیے کس طرح مزید بہتر بنا سکتے ہیں...'
                     : 'Tell us what you like or what we can improve across live streaming, UI, or wallet features...'
                 }
-                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30 resize-y"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30 resize-y"
               />
             </div>
 
@@ -315,7 +315,7 @@ function FeedbackContent() {
                   type="checkbox"
                   checked={form.isAnonymous}
                   onChange={(e) => setForm({ ...form, isAnonymous: e.target.checked })}
-                  className="w-4 h-4 rounded text-pink-600 focus:ring-0 accent-pink-500 cursor-pointer"
+                  className="w-4 h-4 rounded text-primary focus:ring-0 accent-pink-500 cursor-pointer"
                 />
               </label>
 
@@ -329,7 +329,7 @@ function FeedbackContent() {
                     value={form.contactEmail}
                     onChange={(e) => setForm({ ...form, contactEmail: e.target.value })}
                     placeholder="name@example.com"
-                    className="w-full py-2 px-3 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs text-white placeholder:text-white/30"
+                    className="w-full py-2 px-3 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs text-white placeholder:text-white/30"
                   />
                 </div>
               )}
@@ -340,7 +340,7 @@ function FeedbackContent() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-xs sm:text-sm font-bold text-white shadow-lg shadow-pink-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-purple-600 hover:from-[#9B4DFF] hover:to-purple-500 text-xs sm:text-sm font-bold text-white shadow-lg shadow-pink-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>
@@ -369,7 +369,7 @@ export default function FeedbackPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-pink-500" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

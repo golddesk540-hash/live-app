@@ -33,7 +33,7 @@ export async function resolveUserByIdentifier(identifier: string): Promise<PopoU
     return (rows[0] as PopoUserRecord) || null;
   }
 
-  // 2. Poppo ID check
+  // 2. Kigio ID check
   const poppoRows = await query('SELECT * FROM popolive.users WHERE poppo_id = $1 LIMIT 1', [trimmed]);
   if (poppoRows.length > 0) {
     return (poppoRows[0] as PopoUserRecord);

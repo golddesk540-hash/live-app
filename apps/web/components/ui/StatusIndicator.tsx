@@ -18,7 +18,7 @@ export const StatusIndicator: React.FC<StatusIndicatorProps> = ({
     return (
       <span className={cn('relative flex items-center justify-center shrink-0', className)}>
         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-popo-live opacity-75" />
-        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-popo-live shadow-glow-pink" />
+        <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-popo-live shadow-glow-purple" />
       </span>
     );
   }

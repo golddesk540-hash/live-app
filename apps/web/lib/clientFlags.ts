@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — CLIENT FEATURE FLAGS
+ * KIGIO LIVE — CLIENT FEATURE FLAGS
  * Pure client-side constants with zero Node.js/database dependencies.
  * 
  * Master Plan Reference: POPO-LIVE-BACKEND-REALTIME-PLAN.pdf (Phase B0)

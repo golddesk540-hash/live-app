@@ -62,7 +62,7 @@ export const OrderDetailView: React.FC<OrderDetailViewProps> = ({
           data-testid="order-detail-back-btn"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1B1033] hover:bg-[#26164A] border border-purple-500/30 text-sm font-semibold text-white transition cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 text-pink-400" />
+          <ArrowLeft className="w-4 h-4 text-[#9B4DFF]" />
           Back to Orders
         </button>
 
@@ -142,8 +142,8 @@ export const OrderDetailView: React.FC<OrderDetailViewProps> = ({
                 Sample tier display only · No fiat conversion
               </p>
             </div>
-            <div className="w-11 h-11 rounded-2xl bg-pink-500/15 border border-pink-400/35 flex items-center justify-center">
-              <Package className="w-5 h-5 text-pink-300" />
+            <div className="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/50/35 flex items-center justify-center">
+              <Package className="w-5 h-5 text-purple-300" />
             </div>
           </div>
         </div>
@@ -152,7 +152,7 @@ export const OrderDetailView: React.FC<OrderDetailViewProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
             <div className="flex items-center gap-2 text-xs text-purple-300/80 mb-1">
-              <User className="w-3.5 h-3.5 text-pink-400" />
+              <User className="w-3.5 h-3.5 text-[#9B4DFF]" />
               Buyer Username & Mock ID
             </div>
             <p className="text-sm font-bold text-white">

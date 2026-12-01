@@ -154,7 +154,7 @@ function MyTicketsContent() {
 
           <Link
             href="/help/contact"
-            className="w-8 h-8 rounded-full bg-pink-600 hover:bg-pink-500 flex items-center justify-center text-white transition-colors shadow-md shadow-pink-600/30"
+            className="w-8 h-8 rounded-full bg-primaryDeep hover:bg-primary flex items-center justify-center text-white transition-colors shadow-md shadow-pink-600/30"
             title="Create New Ticket"
           >
             <Plus className="w-4 h-4" />
@@ -167,7 +167,7 @@ function MyTicketsContent() {
         {/* UNAUTHORIZED STATE */}
         {unauthorized ? (
           <div className="p-8 rounded-3xl bg-[#140f2b] border border-white/10 text-center space-y-4">
-            <div className="w-14 h-14 rounded-full bg-pink-500/20 text-pink-400 mx-auto flex items-center justify-center">
+            <div className="w-14 h-14 rounded-full bg-primary/20 text-[#9B4DFF] mx-auto flex items-center justify-center">
               <LogIn className="w-6 h-6" />
             </div>
             <h2 className="text-base sm:text-lg font-bold text-white">
@@ -176,12 +176,12 @@ function MyTicketsContent() {
             <p className="text-xs text-white/60 max-w-sm mx-auto">
               {isUr
                 ? 'اپنی جمع کرائی گئی سپورٹ ٹکٹس اور جوابات دیکھنے کے لیے اپنے اکاؤنٹ میں لاگ ان کریں۔'
-                : 'Please sign in to your Popo Live account to view your past support inquiries and official staff replies.'}
+                : 'Please sign in to your Kigio Live account to view your past support inquiries and official staff replies.'}
             </p>
             <div className="pt-2 flex justify-center gap-3">
               <Link
                 href="/login?redirect=/help/my-tickets"
-                className="px-6 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white shadow-lg shadow-pink-600/30 transition-transform active:scale-95"
+                className="px-6 py-2.5 rounded-xl bg-primaryDeep hover:bg-primary text-xs font-bold text-white shadow-lg shadow-pink-600/30 transition-transform active:scale-95"
               >
                 {isUr ? 'لاگ ان کریں' : 'Log In Now'}
               </Link>
@@ -195,7 +195,7 @@ function MyTicketsContent() {
           </div>
         ) : loading ? (
           <div className="py-20 text-center text-white/50 space-y-2">
-            <Loader2 className="w-8 h-8 animate-spin mx-auto text-pink-500" />
+            <Loader2 className="w-8 h-8 animate-spin mx-auto text-primary" />
             <p className="text-xs">{isUr ? 'ٹکٹس لوڈ ہو رہی ہیں...' : 'Loading your tickets...'}</p>
           </div>
         ) : (
@@ -215,7 +215,7 @@ function MyTicketsContent() {
                   onClick={() => setStatusFilter(tab.id)}
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                     statusFilter === tab.id
-                      ? 'bg-pink-600 text-white shadow-md shadow-pink-600/20'
+                      ? 'bg-primaryDeep text-white shadow-md shadow-pink-600/20'
                       : 'bg-white/5 hover:bg-white/10 text-white/70 border border-white/10'
                   }`}
                 >
@@ -245,7 +245,7 @@ function MyTicketsContent() {
                 <div className="pt-2">
                   <Link
                     href="/help/contact"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white shadow-md shadow-pink-600/30 transition-transform active:scale-95"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primaryDeep hover:bg-primary text-xs font-bold text-white shadow-md shadow-pink-600/30 transition-transform active:scale-95"
                   >
                     <Plus className="w-4 h-4" />
                     <span>{isUr ? 'نئی سپورٹ ٹکٹ بنائیں' : 'Create New Ticket'}</span>
@@ -266,12 +266,12 @@ function MyTicketsContent() {
                     <Link
                       key={t.id}
                       href={`/help/ticket/${t.id}`}
-                      className="block p-4 sm:p-5 rounded-2xl bg-[#140f2b]/90 border border-white/10 hover:border-pink-500/40 transition-all shadow-lg shadow-purple-950/30 group active:scale-[0.99]"
+                      className="block p-4 sm:p-5 rounded-2xl bg-[#140f2b]/90 border border-white/10 hover:border-primary/40 transition-all shadow-lg shadow-purple-950/30 group active:scale-[0.99]"
                     >
                       <div className="flex items-start justify-between gap-3 mb-2">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-mono text-xs font-bold text-pink-400">
+                            <span className="font-mono text-xs font-bold text-[#9B4DFF]">
                               {t.ticket_number}
                             </span>
                             <span className="text-[11px] text-white/40">•</span>
@@ -279,7 +279,7 @@ function MyTicketsContent() {
                               {catName}
                             </span>
                           </div>
-                          <h3 className="text-sm font-bold text-white group-hover:text-pink-300 transition-colors">
+                          <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">
                             {t.subject}
                           </h3>
                         </div>
@@ -301,7 +301,7 @@ function MyTicketsContent() {
 
                         <div className="flex items-center gap-3">
                           <span className="flex items-center gap-1 text-white/70">
-                            <MessageSquare className="w-3.5 h-3.5 text-pink-400" />
+                            <MessageSquare className="w-3.5 h-3.5 text-[#9B4DFF]" />
                             <span>{t.reply_count || 1} {isUr ? 'پیغامات' : 'messages'}</span>
                           </span>
                           <ChevronRight className={`w-3.5 h-3.5 text-white/40 group-hover:text-white transition-colors ${isUr ? 'rotate-180' : ''}`} />
@@ -325,7 +325,7 @@ export default function MyTicketsPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-pink-500" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

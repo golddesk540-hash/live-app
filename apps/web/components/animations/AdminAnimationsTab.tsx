@@ -267,7 +267,7 @@ export default function AdminAnimationsTab() {
         <div className="flex items-center gap-2">
           <Link
             href="/animations?preview=demo"
-            className="px-3 py-1 rounded-full bg-pink-600/25 border border-pink-400/50 text-pink-200 font-bold flex items-center gap-1"
+            className="px-3 py-1 rounded-full bg-primaryDeep/25 border border-primary/50/50 text-purple-200 font-bold flex items-center gap-1"
           >
             <Eye className="w-3.5 h-3.5" /> Live Stage Preview
           </Link>
@@ -288,7 +288,7 @@ export default function AdminAnimationsTab() {
           className="lg:col-span-5 rounded-3xl bg-[#15072e] border border-[#38186c] p-5 space-y-3 text-xs"
         >
           <h3 className="text-sm font-extrabold flex items-center gap-1.5">
-            <Play className="w-4 h-4 text-pink-400" />
+            <Play className="w-4 h-4 text-[#9B4DFF]" />
             Configure Gift Animation & Audio
           </h3>
 
@@ -385,7 +385,7 @@ export default function AdminAnimationsTab() {
           <div className="grid grid-cols-1 gap-2">
             <label className="flex items-center justify-between rounded-xl bg-[#1b0a3a] border border-[#3e1a76] px-3 py-2 cursor-pointer">
               <span className="flex items-center gap-1.5 text-purple-200">
-                <Upload className="w-3.5 h-3.5 text-pink-400" />
+                <Upload className="w-3.5 h-3.5 text-[#9B4DFF]" />
                 {uploading ? 'Uploading...' : 'Upload Animation (PNG/WebP/GIF/Lottie/MP4)'}
               </span>
               <input
@@ -468,7 +468,7 @@ export default function AdminAnimationsTab() {
                 className={`cursor-pointer rounded-2xl border p-3 flex items-center gap-2.5 transition ${
                   selectedGiftId === item.giftId
                     ? 'bg-[#280f52] border-[#ff007f]'
-                    : 'bg-[#1b0a3a] border-[#3c1b70] hover:border-pink-400/50'
+                    : 'bg-[#1b0a3a] border-[#3c1b70] hover:border-primary/50/50'
                 }`}
               >
                 <img
@@ -585,7 +585,7 @@ export default function AdminAnimationsTab() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full rounded-2xl bg-gradient-to-r from-amber-500 to-pink-600 py-2.5 font-extrabold text-white"
+            className="w-full rounded-2xl bg-gradient-to-r from-amber-500 to-[#5B1FD6] py-2.5 font-extrabold text-white"
           >
             Update Entrance Effect
           </button>
@@ -593,7 +593,7 @@ export default function AdminAnimationsTab() {
 
         <div className="lg:col-span-6 rounded-3xl bg-[#15072e] border border-[#38186c] p-5 space-y-2.5">
           <h3 className="text-sm font-extrabold flex items-center gap-1.5">
-            <Sliders className="w-4 h-4 text-pink-400" />
+            <Sliders className="w-4 h-4 text-[#9B4DFF]" />
             Backend Queue Priority & Concurrency Limits
           </h3>
           {priorityConfigs.map((cfg) => (
@@ -634,7 +634,7 @@ export default function AdminAnimationsTab() {
             className="rounded-2xl bg-[#1b0a3b] border border-[#38186c] p-3 flex flex-wrap items-center justify-between gap-2"
           >
             <div>
-              <span className="font-bold text-pink-300">{log.actionType}</span>{' '}
+              <span className="font-bold text-purple-300">{log.actionType}</span>{' '}
               <span className="text-purple-200">
                 on {log.targetType} <code>{log.targetId}</code>
               </span>

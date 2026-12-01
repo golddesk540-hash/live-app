@@ -3,12 +3,12 @@ import { query, withTransaction } from '@/lib/db';
 import { redisDel, redisGet, redisSetWithTtl } from '@/lib/redis';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.1 — Central Coins & Points Management Engine
+// Kigio Live Phase 7 Module 7.1 — Central Coins & Points Management Engine
 // Single source of truth for Flutter Android, Flutter iOS, Next.js Web, Admin
 // =============================================================================
 
 export const DEFAULT_DEMO_WALLET_USER_ID = 'user_wallet_demo_701';
-export const DEFAULT_HOST_SHARE_PERCENT = 70; // Approved Popo Live build plan rule
+export const DEFAULT_HOST_SHARE_PERCENT = 70; // Approved Kigio Live build plan rule
 
 export type TransactionStatus = 'pending' | 'completed' | 'failed' | 'reversed';
 export type BalanceType = 'coins' | 'points';

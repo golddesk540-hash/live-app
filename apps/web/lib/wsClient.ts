@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — CLIENT WEBSOCKET & REALTIME SERVICE (WEB)
+ * KIGIO LIVE — CLIENT WEBSOCKET & REALTIME SERVICE (WEB)
  * 
  * Supports:
  * - Feature flag gating (USE_REAL_WEBSOCKET)
@@ -130,7 +130,13 @@ export class PopoWsClient {
           if (payload && payload.event) {
             this.emitLocalEvent(payload.event, payload.data);
           }
-        } catch (_) {}
+        } catch (err) {
+          console.error('[WebSocket] Failed to parse incoming message payload', err);
+          this.emitLocalEvent('error', {
+            category: 'parse_error',
+            message: 'Malformed WebSocket payload',
+          });
+        }
       };
 
       socket.onclose = (event: any) => {
@@ -264,7 +270,9 @@ export class PopoWsClient {
       handlers.forEach((h) => {
         try {
           h(data);
-        } catch (_) {}
+        } catch (err) {
+          console.error(`[WebSocket] Handler error for event "${event}"`, err);
+        }
       });
     }
   }
@@ -275,7 +283,9 @@ export class PopoWsClient {
     if (this.ws) {
       try {
         this.ws.close();
-      } catch (_) {}
+      } catch (err) {
+        console.warn('[WebSocket] Error closing socket during disconnect', err);
+      }
       this.ws = null;
     }
     this.activeSubscriptions.clear();

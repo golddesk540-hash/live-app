@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — WEB RUNTIME PUSH NOTIFICATION SERVICE
+ * KIGIO LIVE — WEB RUNTIME PUSH NOTIFICATION SERVICE
  * 
  * Bridges Next.js API routes with Phase 8 Push Notification Service
  * Adheres to PHASE8_FLAGS.useRealPush feature flag.

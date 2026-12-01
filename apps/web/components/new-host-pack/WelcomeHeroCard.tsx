@@ -30,15 +30,15 @@ export const WelcomeHeroCard: React.FC<WelcomeHeroCardProps> = ({
 
         <div className="space-y-1.5">
           <h2 className="text-lg sm:text-xl font-black uppercase tracking-[0.06em] text-white">
-            WELCOME TO POPO LIVE
+            WELCOME TO KIGIO LIVE
           </h2>
-          <p className="text-xs sm:text-sm font-bold text-[#FF85B3]">
+          <p className="text-xs sm:text-sm font-bold text-[#B56CFF]">
             Your creator starter pack
           </p>
         </div>
 
         <p className="text-xs sm:text-sm text-purple-100/80 max-w-xl mx-auto leading-relaxed">
-          Welcome to Popo Live! Your creator journey starts here. Explore the tools, learn the basics and get ready to connect with your community.
+          Welcome to Kigio Live! Your creator journey starts here. Explore the tools, learn the basics and get ready to connect with your community.
         </p>
       </div>
 
@@ -46,7 +46,7 @@ export const WelcomeHeroCard: React.FC<WelcomeHeroCardProps> = ({
       <div className="rounded-2xl bg-[#16082E] border border-purple-400/20 p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-[#FF1A6C] to-amber-300 shrink-0">
+            <div className="w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-[#9B4DFF] to-amber-300 shrink-0">
               <div className="w-full h-full rounded-full overflow-hidden bg-[#14072A]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -70,7 +70,7 @@ export const WelcomeHeroCard: React.FC<WelcomeHeroCardProps> = ({
             type="button"
             onClick={onOpenProgress}
             data-testid="welcome-progress-pill-btn"
-            className="px-3 py-1 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-xs font-black text-[#FF85B3] hover:bg-[#FF1A6C]/30 transition-colors"
+            className="px-3 py-1 rounded-full bg-primary/20 border border-primary/45 text-xs font-black text-[#B56CFF] hover:bg-primary/30 transition-colors"
           >
             {progress.overallPercent}% Complete ({progress.completedCount}/{progress.totalSteps})
           </button>
@@ -79,7 +79,7 @@ export const WelcomeHeroCard: React.FC<WelcomeHeroCardProps> = ({
         <div className="h-2.5 w-full rounded-full bg-[#2B174A] overflow-hidden">
           <div
             data-testid="welcome-progress-bar"
-            className="h-full rounded-full bg-gradient-to-r from-[#FF1A6C] via-[#EC4899] to-amber-300 transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#9B4DFF] via-[#EC4899] to-amber-300 transition-all duration-300"
             style={{ width: `${progress.overallPercent}%` }}
           />
         </div>

@@ -65,7 +65,7 @@ export const MainFeaturesSection: React.FC<MainFeaturesSectionProps> = ({ lang }
               href={f.link}
               className="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#131A2B]/80 border border-white/5 hover:border-popo-pink/40 active:scale-95 transition-all text-center"
             >
-              <div className="w-11 h-11 rounded-xl bg-popo-pink/15 border border-popo-pink/20 flex items-center justify-center mb-1.5 text-popo-pink shadow-glow-pink/10">
+              <div className="w-11 h-11 rounded-xl bg-popo-pink/15 border border-popo-pink/20 flex items-center justify-center mb-1.5 text-popo-pink shadow-glow-purple/10">
                 {React.cloneElement(f.icon as React.ReactElement, { className: 'w-5 h-5 text-popo-pink' })}
               </div>
               <span className="text-[11px] font-bold text-white truncate w-full">
@@ -82,7 +82,7 @@ export const MainFeaturesSection: React.FC<MainFeaturesSectionProps> = ({ lang }
               key={f.id}
               href={f.link}
               className={cn(
-                'group flex flex-col items-center text-center p-6 rounded-2xl bg-[#131A2B]/60 hover:bg-[#131A2B] border border-white/5 hover:border-popo-pink/40 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-glow-pink/20',
+                'group flex flex-col items-center text-center p-6 rounded-2xl bg-[#131A2B]/60 hover:bg-[#131A2B] border border-white/5 hover:border-popo-pink/40 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-glow-purple/20',
                 isUr && 'font-urdu'
               )}
             >

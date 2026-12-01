@@ -158,7 +158,7 @@ export const PolicyLayout: React.FC<PolicyLayoutProps> = ({
             </span>
             <p className="leading-relaxed">
               {isUr
-                ? 'یہ دستاویز پوپو لائیو کے انتظامی، حفاظتی اور کمیونٹی کے طے شدہ فریم ورک کی عکاسی کرتی ہے۔ کم از کم عمر کا تقاضا ۱۸ سال ہے۔ باضابطہ قانونی اصطلاحات اور علاقائی دائرہ اختیار کے حتمی نکات قانونی مشیر کی جانچ کے بعد منظور کیے جائیں گے۔'
+                ? 'یہ دستاویز کیگیو لائیو کے انتظامی، حفاظتی اور کمیونٹی کے طے شدہ فریم ورک کی عکاسی کرتی ہے۔ کم از کم عمر کا تقاضا ۱۸ سال ہے۔ باضابطہ قانونی اصطلاحات اور علاقائی دائرہ اختیار کے حتمی نکات قانونی مشیر کی جانچ کے بعد منظور کیے جائیں گے۔'
                 : 'This document specifies platform operational, safety, and community guidelines according to the approved product blueprint. The platform minimum user age is strictly eighteen (18) years. Final legal wording and jurisdiction clauses remain subject to formal counsel review.'}
             </p>
           </div>
@@ -319,7 +319,7 @@ export const PolicyLayout: React.FC<PolicyLayoutProps> = ({
               <p className="text-xs text-gray-400 max-w-md leading-relaxed">
                 {isUr
                   ? 'اگر آپ کو اس پالیسی کے بارے میں کوئی سوال ہے تو ہماری قانونی و تعمیلی ٹیم سے رابطہ کریں۔'
-                  : 'If you have questions or inquiries regarding Popo Live platform policies or compliance requirements, reach out to our team.'}
+                  : 'If you have questions or inquiries regarding Kigio Live platform policies or compliance requirements, reach out to our team.'}
               </p>
               <Link
                 href="/contact"

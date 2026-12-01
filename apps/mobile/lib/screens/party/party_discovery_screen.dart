@@ -492,7 +492,12 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
 
   Widget _buildPartyTab() {
     if (ApiConfig.usePartyApi && _isLoadingApi) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(
+        child: PopoLoadingIndicator(
+          key: Key('party_loading_state'),
+          color: PopoTheme.primary,
+        ),
+      );
     }
     final rooms = _getFilteredPartyRooms();
 

@@ -37,7 +37,7 @@ export const TopThreePodium: React.FC<TopThreePodiumProps> = ({ entries, onSelec
     }
     if (entry.movement === 'new') {
       return (
-        <span className="text-[10px] font-extrabold uppercase tracking-wider text-pink-300">
+        <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">
           NEW
         </span>
       );

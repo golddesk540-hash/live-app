@@ -36,7 +36,7 @@ const SENDERS: Record<string, InboxUserProfile> = {
     poppoId: '10489210',
     avatarUrl:
       'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=180&auto=format&fit=crop&q=80',
-    avatarColor: 'from-pink-500 to-rose-600',
+    avatarColor: 'from-[#9B4DFF] to-rose-600',
     ringColor: 'pink',
     status: 'live',
     lastSeenText: 'Streaming Acoustic Live',
@@ -136,7 +136,7 @@ const SENDERS: Record<string, InboxUserProfile> = {
     poppoId: '77120934',
     avatarUrl:
       'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=180&auto=format&fit=crop&q=80',
-    avatarColor: 'from-pink-500 to-purple-600',
+    avatarColor: 'from-[#9B4DFF] to-purple-600',
     ringColor: 'pink',
     status: 'online',
     lastSeenText: 'Online now',
@@ -160,7 +160,7 @@ const SENDERS: Record<string, InboxUserProfile> = {
     ringColor: 'blue',
     status: 'offline',
     lastSeenText: '2h ago',
-    bio: 'Gift collector & Popo Live super fan.',
+    bio: 'Gift collector & Kigio Live super fan.',
     countryFlag: '🇵🇰',
     countryName: 'Pakistan',
     level: 28,
@@ -179,7 +179,7 @@ export const INITIAL_ACTIVITY_NOTIFICATIONS: ActivityNotificationItem[] = [
     title: 'Ayesha Khan started following you',
     description: 'started following you',
     fullMessage: [
-      'Ayesha Khan (@ayesha.live) started following your Popo Live profile after catching your recent Square moments.',
+      'Ayesha Khan (@ayesha.live) started following your Kigio Live profile after catching your recent Square moments.',
       'Follow back to exchange updates, spot when each other goes live, and unlock quick messaging in Inbox.',
     ],
     sender: SENDERS.ayesha,
@@ -210,7 +210,7 @@ export const INITIAL_ACTIVITY_NOTIFICATIONS: ActivityNotificationItem[] = [
     publicationTime: '09:41 AM',
     isRead: false,
     postId: 'post_1',
-    postPreviewText: 'Backstage setup before tonight’s 9 PM Popo Live acoustic spotlight! Drop your favorite song below.',
+    postPreviewText: 'Backstage setup before tonight’s 9 PM Kigio Live acoustic spotlight! Drop your favorite song below.',
     postThumbnailUrl:
       'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&auto=format&fit=crop&q=80',
     action: {
@@ -227,7 +227,7 @@ export const INITIAL_ACTIVITY_NOTIFICATIONS: ActivityNotificationItem[] = [
     description: 'commented: Great post!',
     fullMessage: [
       'Mina Noor left a new comment on your Square post: “Great post! That lighting & acoustic set sounded unreal tonight ✨”',
-      'Tap below to jump into the conversation thread in Popo Live Square.',
+      'Tap below to jump into the conversation thread in Kigio Live Square.',
     ],
     sender: SENDERS.mina,
     ringColor: 'purple',
@@ -237,7 +237,7 @@ export const INITIAL_ACTIVITY_NOTIFICATIONS: ActivityNotificationItem[] = [
     isRead: false,
     postId: 'post_1',
     commentPreview: 'Great post! That lighting & acoustic set sounded unreal tonight ✨',
-    postPreviewText: 'Backstage setup before tonight’s 9 PM Popo Live acoustic spotlight!',
+    postPreviewText: 'Backstage setup before tonight’s 9 PM Kigio Live acoustic spotlight!',
     postThumbnailUrl:
       'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&auto=format&fit=crop&q=80',
     action: {
@@ -253,7 +253,7 @@ export const INITIAL_ACTIVITY_NOTIFICATIONS: ActivityNotificationItem[] = [
     title: 'Zaid Star started a live stream',
     description: 'started streaming: Late Night PK Arena',
     fullMessage: [
-      'Zaid Star just went live on Popo Live with “Late Night PK Arena & Fan Requests”.',
+      'Zaid Star just went live on Kigio Live with “Late Night PK Arena & Fan Requests”.',
       'Open the interactive mock stream preview below or browse live discovery rooms.',
     ],
     sender: SENDERS.zaid,

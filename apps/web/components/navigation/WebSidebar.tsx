@@ -75,7 +75,7 @@ export const WebSidebar: React.FC<WebSidebarProps> = ({
               className={cn(
                 'flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150',
                 isActive
-                  ? 'bg-popo-pink text-white shadow-glow-pink'
+                  ? 'bg-popo-pink text-white shadow-glow-purple'
                   : 'text-popo-text-secondary hover:text-white hover:bg-popo-dark-800'
               )}
             >

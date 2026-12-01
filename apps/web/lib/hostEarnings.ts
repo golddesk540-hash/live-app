@@ -9,7 +9,7 @@ import {
 import type { WalletActorContext } from '@/lib/walletAuth';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.5 — Host Gift Share into Points Engine
+// Kigio Live Phase 7 Module 7.5 — Host Gift Share into Points Engine
 // Single authoritative backend calculator & ledger:
 // - 70% of eligible gift coins -> Host Points (non-cash earning points)
 // - 30% of eligible gift coins -> Platform Share

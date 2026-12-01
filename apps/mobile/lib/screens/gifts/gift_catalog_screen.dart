@@ -4,9 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'gift_detail_sheet.dart';
 import 'live_gift_demo_screen.dart';
+import '../../theme/popo_theme.dart';
 
 /// ============================================================================
-/// Popo Live — Phase 7 Module 7.2: Complete Virtual Gift Catalog Screen
+/// Kigio Live — Phase 7 Module 7.2: Complete Virtual Gift Catalog Screen
 /// Matches design reference 07_02_gift_catalog.png with live backend APIs.
 /// Strict rule: No coin deduction occurs during catalog browsing or selection.
 /// ============================================================================
@@ -316,7 +317,7 @@ class _GiftCatalogScreenState extends State<GiftCatalogScreen> {
             onRefresh: _loadInitialData,
             child: Column(
               children: [
-                // Top Header Bar (Popo Live + Coins + Language)
+                // Top Header Bar (Kigio Live + Coins + Language)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
                   child: Row(
@@ -334,7 +335,7 @@ class _GiftCatalogScreenState extends State<GiftCatalogScreen> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        ur ? 'پوپو لائیو' : 'Popo Live',
+                        ur ? 'کیگیو لائیو' : 'Kigio Live',
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 18,
@@ -431,7 +432,7 @@ class _GiftCatalogScreenState extends State<GiftCatalogScreen> {
                           prefixIcon: Icon(Icons.search_rounded, color: Colors.purple.shade200, size: 20),
                           suffixIcon: _searchQuery.isNotEmpty
                               ? IconButton(
-                                  icon: const Icon(Icons.close_rounded, color: Colors.pinkAccent, size: 18),
+                                  icon: const Icon(Icons.close_rounded, color: PopoTheme.primary, size: 18),
                                   onPressed: () {
                                     _searchController.clear();
                                     setState(() => _searchQuery = '');
@@ -563,7 +564,7 @@ class _GiftCatalogScreenState extends State<GiftCatalogScreen> {
                                 ? null
                                 : () => _fetchCatalog(page: _page + 1, append: true),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: Colors.pink.shade200,
+                              foregroundColor: const Color(0xFFB56CFF),
                               side: BorderSide(color: _neonPink.withOpacity(0.6)),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(20),

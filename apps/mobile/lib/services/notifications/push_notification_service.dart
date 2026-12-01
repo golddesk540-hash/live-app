@@ -10,6 +10,7 @@ import '../../l10n/strings.dart';
 import '../../screens/inbox/inbox_screen.dart';
 import '../../screens/live/viewer_room_screen.dart';
 import '../../screens/notices/system_notices_screen.dart';
+import '../../theme/popo_theme.dart';
 
 /// Push notification payload model
 class PopoPushPayload {
@@ -32,7 +33,7 @@ class PopoPushPayload {
 
     return PopoPushPayload(
       type: map['type']?.toString() ?? dataMap['type']?.toString() ?? 'general',
-      title: map['title']?.toString() ?? map['notification']?['title']?.toString() ?? 'Popo Live',
+      title: map['title']?.toString() ?? map['notification']?['title']?.toString() ?? 'Kigio Live',
       body: map['body']?.toString() ?? map['notification']?['body']?.toString() ?? '',
       data: dataMap,
     );
@@ -131,7 +132,7 @@ class PushNotificationService {
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: Color(0xFFFF1768), width: 1.2),
+          side: const BorderSide(color: PopoTheme.primary, width: 1.2),
         ),
         margin: const EdgeInsets.only(top: 16, left: 16, right: 16, bottom: 24),
         content: Row(
@@ -139,7 +140,7 @@ class PushNotificationService {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: const BoxDecoration(
-                color: Color(0xFFFF1768),
+                color: PopoTheme.primary,
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.notifications_active_rounded, color: Colors.white, size: 18),

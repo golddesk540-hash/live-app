@@ -23,7 +23,7 @@ import {
 import { FALLBACK_GIFT_IMAGE_URL, FALLBACK_GIFT_THUMBNAIL_URL } from '@/lib/giftAssets';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.3 — Real-Time Gift Sending Engine
+// Kigio Live Phase 7 Module 7.3 — Real-Time Gift Sending Engine
 // Connects Module 7.1 Wallet + Module 7.2 Gift Catalog + Live Rooms + PK Battles
 // =============================================================================
 

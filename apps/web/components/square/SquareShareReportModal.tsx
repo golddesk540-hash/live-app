@@ -49,7 +49,7 @@ export const SquareShareModal: React.FC<SquareShareModalProps> = ({
           <button
             type="button"
             onClick={handleCopy}
-            className="px-3 py-1 rounded-full bg-[#FF1A6C] text-white text-xs font-bold shrink-0 inline-flex items-center gap-1"
+            className="px-3 py-1 rounded-full bg-primary text-white text-xs font-bold shrink-0 inline-flex items-center gap-1"
           >
             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -62,7 +62,7 @@ export const SquareShareModal: React.FC<SquareShareModalProps> = ({
             onClick={() => onCompleteShare(post.id, 'Popo Inbox')}
             className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-[#1E0F3D] hover:bg-[#2A1655] border border-white/10 text-xs font-bold text-white transition-colors"
           >
-            <MessageCircle className="w-4 h-4 text-[#FF4D8D]" />
+            <MessageCircle className="w-4 h-4 text-[#9B4DFF]" />
             <span>Send via Inbox</span>
           </Link>
 

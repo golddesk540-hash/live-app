@@ -303,7 +303,7 @@ export default function WalletScreen({
       <div className="pointer-events-none absolute top-1/3 -right-24 w-64 h-64 rounded-full bg-[#ff2d78]/15 blur-3xl" />
 
       <div className="relative z-10 px-4 pt-4 pb-6 flex-1 flex flex-col">
-        {/* 1. TOP BRAND BAR ("Popo Live" + Notifications + Refresh + Language Toggle) */}
+        {/* 1. TOP BRAND BAR ("Kigio Live" + Notifications + Refresh + Language Toggle) */}
         <header className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#ff2d78] via-[#d946ef] to-[#f59e0b] p-[1.5px] shadow-[0_0_14px_rgba(255,45,120,0.4)]">
@@ -311,7 +311,7 @@ export default function WalletScreen({
                 P
               </div>
             </div>
-            <span className="text-lg font-black italic tracking-tight text-white">Popo Live</span>
+            <span className="text-lg font-black italic tracking-tight text-white">Kigio Live</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -328,7 +328,7 @@ export default function WalletScreen({
             <Link
               href={isPreviewDemo ? '/gifts?preview=demo' : '/gifts'}
               data-testid="wallet-gift-catalog-link"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-pink-400 transition"
+              className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-[#9B4DFF] transition"
               title={isRtl ? 'گفٹ کیٹلاگ دیکھیں' : 'Open Gift Catalog'}
             >
               <Gift className="w-4 h-4" />
@@ -463,7 +463,7 @@ export default function WalletScreen({
             <div>
               <div className="flex items-center gap-3.5">
                 {/* Golden/Pink Star Icon */}
-                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300/20 to-pink-500/20 border border-amber-400/30 flex items-center justify-center shadow-[0_0_16px_rgba(251,191,36,0.25)] flex-shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-300/20 to-[#6A1BFF]/20 border border-amber-400/30 flex items-center justify-center shadow-[0_0_16px_rgba(251,191,36,0.25)] flex-shrink-0">
                   <svg className="w-7 h-7 drop-shadow-[0_2px_6px_rgba(251,191,36,0.6)]" viewBox="0 0 24 24" fill="url(#starGrad)">
                     <defs>
                       <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
@@ -696,7 +696,7 @@ export default function WalletScreen({
                         className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${
                           tx.direction === 'credit'
                             ? 'bg-emerald-500/15 text-emerald-400'
-                            : 'bg-pink-500/15 text-pink-400'
+                            : 'bg-primary/15 text-[#9B4DFF]'
                         }`}
                       >
                         {tx.direction === 'credit' ? (
@@ -722,7 +722,7 @@ export default function WalletScreen({
                             ? 'text-white/40 line-through'
                             : tx.direction === 'credit'
                             ? 'text-emerald-400'
-                            : 'text-pink-400'
+                            : 'text-[#9B4DFF]'
                         }`}
                       >
                         {tx.direction === 'credit' ? '+' : '-'}

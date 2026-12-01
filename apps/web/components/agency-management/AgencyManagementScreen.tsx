@@ -193,7 +193,7 @@ export const AgencyManagementScreen: React.FC = () => {
           <div className="flex items-center gap-3">
             <Link
               href="/live"
-              aria-label="Back to Popo Live"
+              aria-label="Back to Kigio Live"
               className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/80 hover:text-white transition"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -204,7 +204,7 @@ export const AgencyManagementScreen: React.FC = () => {
                 <span className="w-2.5 h-2.5 rounded-full bg-white" />
               </div>
               <span className="text-base sm:text-lg font-black tracking-tight text-white">
-                Popo Live
+                Kigio Live
               </span>
             </Link>
           </div>
@@ -482,7 +482,7 @@ export const AgencyManagementScreen: React.FC = () => {
                             type="button"
                             onClick={() => navigateTab('profile', { editProfile: true })}
                             data-testid="dashboard-edit-info-btn"
-                            className="px-3.5 py-2 rounded-full bg-[#FF2E93]/20 hover:bg-[#FF2E93] border border-[#FF2E93]/40 text-xs font-bold text-pink-100 hover:text-white transition"
+                            className="px-3.5 py-2 rounded-full bg-[#FF2E93]/20 hover:bg-[#FF2E93] border border-[#FF2E93]/40 text-xs font-bold text-purple-100 hover:text-white transition"
                           >
                             Edit Info
                           </button>

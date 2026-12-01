@@ -68,7 +68,7 @@ export const SellerActivitySection: React.FC<SellerActivitySectionProps> = ({
             onClick={() => setKindFilter(tab.id)}
             className={`px-3.5 py-2 rounded-full text-xs font-bold border transition cursor-pointer ${
               kindFilter === tab.id
-                ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-pink-400 text-white'
+                ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-primary/50 text-white'
                 : 'bg-[#1A0E33] hover:bg-[#241445] border-purple-500/25 text-purple-200'
             }`}
           >
@@ -126,7 +126,7 @@ export const SellerActivitySection: React.FC<SellerActivitySectionProps> = ({
                   onClick={() => openLinkedOrder(item.orderId)}
                   className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-purple-400/30 text-[11px] font-bold text-white cursor-pointer"
                 >
-                  <Activity className="w-3 h-3 text-pink-300" />
+                  <Activity className="w-3 h-3 text-purple-300" />
                   View {item.orderId}
                 </button>
               </div>

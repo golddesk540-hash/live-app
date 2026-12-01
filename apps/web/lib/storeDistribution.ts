@@ -1,6 +1,6 @@
 /**
  * =============================================================================
- * POPO LIVE — FULL PARITY PHASE F6: STORE DISTRIBUTION & APK DECISIONS (PROMPT 1)
+ * KIGIO LIVE — FULL PARITY PHASE F6: STORE DISTRIBUTION & APK DECISIONS (PROMPT 1)
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Page 3–4 — F6)
  *
  * Responsibilities:

@@ -270,7 +270,7 @@ export const WithdrawalsScreen: React.FC = () => {
               <span className="w-5 h-5 rounded-full border-2 border-white flex items-center justify-center">
                 <span className="w-2.5 h-2.5 rounded-full bg-white" />
               </span>
-              <span className="text-base font-extrabold tracking-tight text-white">Popo Live</span>
+              <span className="text-base font-extrabold tracking-tight text-white">Kigio Live</span>
             </div>
           </div>
 
@@ -282,7 +282,7 @@ export const WithdrawalsScreen: React.FC = () => {
             >
               <Bell className="w-4 h-4" />
               {unreadNotifications > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-pink-500" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" />
               )}
             </Link>
 
@@ -432,7 +432,7 @@ export const WithdrawalsScreen: React.FC = () => {
                 onClick={() => navigateTab(tab.id)}
                 className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition cursor-pointer ${
                   active
-                    ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-pink-400 text-white shadow-lg shadow-pink-500/20'
+                    ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-primary/50 text-white shadow-lg shadow-pink-500/20'
                     : 'bg-[#190D30] hover:bg-[#241445] border-purple-500/25 text-purple-200'
                 }`}
               >
@@ -588,7 +588,7 @@ export const WithdrawalsScreen: React.FC = () => {
                     onClick={() => navigateTab('request_form')}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-xs font-bold text-white cursor-pointer"
                   >
-                    <PlusCircle className="w-3.5 h-3.5 text-pink-300" />
+                    <PlusCircle className="w-3.5 h-3.5 text-purple-300" />
                     Withdraw Now
                   </button>
                   <button
@@ -610,7 +610,7 @@ export const WithdrawalsScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigateTab('request_form')}
-                    className="text-xs font-bold text-pink-300 hover:text-pink-200 cursor-pointer"
+                    className="text-xs font-bold text-purple-300 hover:text-purple-200 cursor-pointer"
                   >
                     Full Request Form →
                   </button>
@@ -626,7 +626,7 @@ export const WithdrawalsScreen: React.FC = () => {
                 )}
 
                 <div className="space-y-2.5">
-                  <label className="block rounded-2xl bg-[#1B0E36] border border-purple-500/25 px-4 py-3.5 focus-within:border-pink-400 transition">
+                  <label className="block rounded-2xl bg-[#1B0E36] border border-purple-500/25 px-4 py-3.5 focus-within:border-primary/50 transition">
                     <span className="block text-sm font-bold text-white">Withdrawal amount</span>
                     <input
                       type="number"
@@ -690,7 +690,7 @@ export const WithdrawalsScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigateTab('history', 'All')}
-                    className="text-xs font-bold text-pink-300 hover:text-pink-200 cursor-pointer"
+                    className="text-xs font-bold text-purple-300 hover:text-purple-200 cursor-pointer"
                   >
                     See All ({records.length})
                   </button>
@@ -753,7 +753,7 @@ export const WithdrawalsScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigateTab('account_details')}
-                    className="text-xs font-bold text-pink-300 hover:text-pink-200 cursor-pointer"
+                    className="text-xs font-bold text-purple-300 hover:text-purple-200 cursor-pointer"
                   >
                     Edit Masked Details
                   </button>

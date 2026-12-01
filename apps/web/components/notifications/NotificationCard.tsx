@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 
 const RING_CLASSES: Record<ActivityNotificationItem['ringColor'], string> = {
-  pink: 'from-[#FF1A6C] via-[#EC4899] to-[#9333EA]',
+  pink: 'from-[#9B4DFF] via-[#EC4899] to-[#9333EA]',
   blue: 'from-[#3B82F6] via-[#00E5FF] to-[#6366F1]',
   purple: 'from-[#9333EA] via-[#A855F7] to-[#D946EF]',
   gold: 'from-[#FFB800] via-[#FFD700] to-[#F59E0B]',
@@ -33,8 +33,8 @@ export function getNotificationCategoryIconMeta(type: NotificationType) {
     case 'likes':
       return {
         Icon: Heart,
-        iconColor: 'text-[#FF4D8D]',
-        boxBg: 'bg-[#281247] border-pink-400/30',
+        iconColor: 'text-[#9B4DFF]',
+        boxBg: 'bg-[#281247] border-primary/50/30',
         pillLabel: 'Like',
       };
     case 'comments':
@@ -47,8 +47,8 @@ export function getNotificationCategoryIconMeta(type: NotificationType) {
     case 'followers':
       return {
         Icon: UserPlus,
-        iconColor: 'text-[#FF1A6C]',
-        boxBg: 'bg-[#281247] border-[#FF1A6C]/35',
+        iconColor: 'text-primary',
+        boxBg: 'bg-[#281247] border-primary/35',
         pillLabel: 'Follower',
       };
     case 'mentions':
@@ -119,9 +119,9 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
       onClick={() => onOpen(item)}
       className={`group relative rounded-2xl border p-3.5 transition-all cursor-pointer ${
         isSelected
-          ? 'bg-[#251049] border-[#FF1A6C]/70 shadow-glow-pink'
+          ? 'bg-[#251049] border-primary/70 shadow-glow-purple'
           : !item.isRead
-          ? 'bg-[#1B0C36]/95 border-[#FF1A6C]/35 hover:border-[#FF1A6C]/60 shadow-lg'
+          ? 'bg-[#1B0C36]/95 border-primary/35 hover:border-primary/60 shadow-lg'
           : 'bg-[#120624]/85 border-purple-400/15 hover:border-purple-400/35 opacity-85 hover:opacity-100'
       }`}
     >
@@ -147,7 +147,7 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
           {!item.isRead && (
             <span
               data-testid={`notification-unread-dot-${item.id}`}
-              className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#FF1A6C] border-2 border-[#16092D] shadow-glow-pink"
+              className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-primary border-2 border-[#16092D] shadow-glow-purple"
             />
           )}
         </button>
@@ -164,7 +164,7 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
               </span>
             )}
             {!item.isRead && (
-              <span className="px-1.5 py-0.5 rounded-full bg-[#FF1A6C]/20 text-[9px] font-bold text-[#FF6BA3]">
+              <span className="px-1.5 py-0.5 rounded-full bg-primary/20 text-[9px] font-bold text-[#FF6BA3]">
                 New
               </span>
             )}
@@ -190,7 +190,7 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
                 className={`px-3 py-1 rounded-full text-[11px] font-extrabold inline-flex items-center gap-1 transition-all ${
                   isFollowedBack
                     ? 'bg-emerald-500/20 border border-emerald-400/45 text-emerald-200'
-                    : 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-sm hover:brightness-110'
+                    : 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-sm hover:brightness-110'
                 }`}
               >
                 {isFollowedBack ? (
@@ -311,7 +311,7 @@ export const NotificationCard: React.FC<NotificationCardProps> = ({
                 >
                   {item.isRead ? (
                     <>
-                      <MailOpen className="w-3.5 h-3.5 text-[#FF4D8D]" /> Mark as Unread
+                      <MailOpen className="w-3.5 h-3.5 text-[#9B4DFF]" /> Mark as Unread
                     </>
                   ) : (
                     <>

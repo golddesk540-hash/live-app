@@ -1,10 +1,10 @@
 import { DemoInviteContact, InviteHistoryRecord } from './types';
 
 export const DEMO_INVITE_CODE = 'AB82K';
-export const DEMO_INVITE_SHORT_URL = 'popolive.app/invite/AB82K';
-export const DEMO_INVITE_FULL_URL = 'https://popolive.app/invite/AB82K';
+export const DEMO_INVITE_SHORT_URL = 'kigolive.com/invite/AB82K';
+export const DEMO_INVITE_FULL_URL = 'https://kigolive.com/invite/AB82K';
 
-export const DEFAULT_INVITE_MESSAGE = `Join me on Popo Live!
+export const DEFAULT_INVITE_MESSAGE = `Join me on Kigio Live!
 
 Watch live streams, meet new people, enjoy party rooms and connect with friends.
 
@@ -20,7 +20,7 @@ export const INITIAL_INVITE_CONTACTS: DemoInviteContact[] = [
     phoneNumber: '+92 300 4189201',
     avatarUrl:
       'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=180&auto=format&fit=crop&q=80',
-    avatarColor: 'from-pink-500 to-rose-600',
+    avatarColor: 'from-[#9B4DFF] to-rose-600',
     statusTag: 'Music lover',
   },
   {

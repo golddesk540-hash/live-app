@@ -27,7 +27,7 @@ export const GUIDE_CATEGORIES: GuideCategoryMeta[] = [
     cardSubtitle: 'Add a photo and creator bio',
     sectionTitle: 'Profile Setup Guide',
     sectionDescription:
-      'Prepare a recognizable host profile using existing Popo Live profile screens.',
+      'Prepare a recognizable host profile using existing Kigio Live profile screens.',
     iconKey: 'user_check',
     primaryRouteLabel: 'Open Profile Editor',
     primaryRouteHref: '/profile/edit',
@@ -76,7 +76,7 @@ export function createInitialLearningSteps(): LearningStepItem[] {
       categoryLabel: 'Profile Setup Guide',
       orderIndex: 1,
       title: 'Add profile picture',
-      shortDescription: 'Choose a clear, friendly portrait photo for your Popo Live host card.',
+      shortDescription: 'Choose a clear, friendly portrait photo for your Kigio Live host card.',
       instructionContent: [
         'Use a well-lit photo so viewers recognize your host card in the Live lobby.',
         'Open the existing Edit Profile screen whenever you are ready to update your avatar.',
@@ -96,7 +96,7 @@ export function createInitialLearningSteps(): LearningStepItem[] {
       instructionContent: [
         'Keep your display name readable across mobile room overlays and search results.',
         'Avoid misleading impersonation titles or restricted characters.',
-        'Review changes anytime from your existing Popo Live profile settings.',
+        'Review changes anytime from your existing Kigio Live profile settings.',
       ],
       iconKey: 'user_check',
       relatedRouteLabel: 'Open Profile Editor',
@@ -159,7 +159,7 @@ export function createInitialLearningSteps(): LearningStepItem[] {
       title: 'Introduction to live streaming',
       shortDescription: 'Learn how solo live rooms and Discovery feeds connect hosts with viewers.',
       instructionContent: [
-        'Popo Live rooms appear across Explore, Following, New, and Party discovery feeds.',
+        'Kigio Live rooms appear across Explore, Following, New, and Party discovery feeds.',
         'Hosts welcome guests through interactive room chat and friendly audio/video broadcasts.',
         'This starter guide is informational only and never launches a live broadcast automatically.',
       ],
@@ -253,7 +253,7 @@ export function createInitialLearningSteps(): LearningStepItem[] {
       categoryLabel: 'Community & Safety Guide',
       orderIndex: 12,
       title: 'Community guidelines',
-      shortDescription: 'Review Popo Live safety standards for welcoming, age-appropriate broadcasts.',
+      shortDescription: 'Review Kigio Live safety standards for welcoming, age-appropriate broadcasts.',
       instructionContent: [
         'Maintain welcoming rooms free from harassment, hate speech, or prohibited content.',
         'Read the official Community Guidelines summary inside the Policies module.',
@@ -316,7 +316,7 @@ export function createInitialLearningSteps(): LearningStepItem[] {
       shortDescription: 'Understand how personal details and documents stay protected.',
       instructionContent: [
         'Keep off-platform phone numbers, addresses, and ID documents strictly private during live broadcasts.',
-        'Consult Popo Live Privacy Policy for official data handling standards.',
+        'Consult Kigio Live Privacy Policy for official data handling standards.',
       ],
       iconKey: 'lock',
       relatedRouteLabel: 'View Privacy Policy',
@@ -394,7 +394,7 @@ export function createInitialLearningSteps(): LearningStepItem[] {
       shortDescription: 'Build consistent schedules, greet returning viewers, and reach out if you need help.',
       instructionContent: [
         'Consistent session timing helps regular fans find your live room easily.',
-        'Visit Popo Live Help Center whenever you have questions about creator tools.',
+        'Visit Kigio Live Help Center whenever you have questions about creator tools.',
       ],
       iconKey: 'help',
       relatedRouteLabel: 'Open Help Center',

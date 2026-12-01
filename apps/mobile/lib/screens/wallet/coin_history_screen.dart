@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../api/api_config.dart';
+import '../../theme/popo_theme.dart';
 
 /// ============================================================================
 /// Popo Live — Phase 7 Module 7.1: Coin Transaction History (Flutter Mobile)
@@ -234,7 +235,7 @@ class _CoinHistoryScreenState extends State<CoinHistoryScreen> {
                                       style: TextStyle(
                                         color: status == 'failed'
                                             ? Colors.redAccent
-                                            : (amt >= 0 ? const Color(0xFF4ADE80) : Colors.pinkAccent),
+                                            : (amt >= 0 ? const Color(0xFF4ADE80) : PopoTheme.dangerBadge),
                                         fontWeight: FontWeight.w800,
                                         fontSize: 14,
                                       ),

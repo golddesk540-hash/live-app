@@ -4,8 +4,8 @@ import CreatePartyScreen from '@/components/party/CreatePartyScreen';
 import { Loader2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Create a Party | Popo Live',
-  description: 'Popo Live Module 5.1 Create a Party - 9-Seat Voice Chat & Entertainment Rooms',
+  title: 'Create a Party | Kigio Live',
+  description: 'Kigio Live Module 5.1 Create a Party - 9-Seat Voice Chat & Entertainment Rooms',
 };
 
 export default function CreatePartyPage() {

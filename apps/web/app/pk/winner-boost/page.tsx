@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import PKWinnerBoostScreen from '@/components/pk/PKWinnerBoostScreen';
 
 export const metadata = {
-  title: '6.5 Winner Boost System - Popo Live',
+  title: '6.5 Winner Boost System - Kigio Live',
   description: 'Official server-authoritative PK winner boost screen with 30-minute point multiplier countdown and rocket highlight.',
 };
 

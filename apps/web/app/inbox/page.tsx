@@ -4,8 +4,8 @@ import { Loader2 } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Messages & Chat Inbox | Popo Live',
-  description: 'Popo Live Messages: direct chats, system notices, and follower notifications.',
+  title: 'Messages & Chat Inbox | Kigio Live',
+  description: 'Kigio Live Messages: direct chats, system notices, and follower notifications.',
 };
 
 export default function InboxPage() {
@@ -13,7 +13,7 @@ export default function InboxPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center text-gray-900">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF1A6C]" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

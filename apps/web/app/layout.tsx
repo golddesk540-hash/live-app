@@ -4,9 +4,9 @@ import { LanguageProvider } from '@/lib/languageContext';
 import PoppoTermsGate from '@/components/poppo/PoppoTermsGate';
 
 export const metadata: Metadata = {
-  title: 'Poppo Live — Live Streaming & Social Entertainment Hub',
+  title: 'Kigio Live — Live Streaming & Social Entertainment Hub',
   description:
-    'Poppo Live official platform: Live broadcasting, 9-seat party audio lounges, PK battles, and global creator community.',
+    'Kigio Live official platform: Live broadcasting, 9-seat party audio lounges, PK battles, and global creator community.',
 };
 
 export default function RootLayout({

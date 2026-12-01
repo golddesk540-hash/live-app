@@ -15,10 +15,10 @@ export default function RefundsAndVirtualItemsPage() {
             <strong>DRAFT FOR APPROVAL:</strong> All virtual economy terms represent operational guidelines subject to client financial approval and authorized payment gateway agreements.
           </div>
           <p>
-            Virtual Coins are digital entertainment items acquired exclusively for social engagement, animated gifting, and participation within the Popo Live platform.
+            Virtual Coins are digital entertainment items acquired exclusively for social engagement, animated gifting, and participation within the Kigio Live platform.
           </p>
           <p>
-            Virtual Coins do not constitute real currency, legal tender, or investment instruments. They cannot be redeemed, exchanged, or converted into fiat currency by viewers. Virtual Coins represent a limited, non-exclusive, revocable license to utilize specific interactive features within Popo Live.
+            Virtual Coins do not constitute real currency, legal tender, or investment instruments. They cannot be redeemed, exchanged, or converted into fiat currency by viewers. Virtual Coins represent a limited, non-exclusive, revocable license to utilize specific interactive features within Kigio Live.
           </p>
         </>
       ),
@@ -77,7 +77,7 @@ export default function RefundsAndVirtualItemsPage() {
           <ul className="list-disc pl-5 space-y-1 mt-2">
             <li><strong>Google Play In-App Billing:</strong> Processed and governed by Google Play Store terms and regional currency settings.</li>
             <li><strong>Apple In-App Purchase (IAP):</strong> Processed under Apple App Store digital content guidelines and security requirements.</li>
-            <li><strong>Authorized Resellers:</strong> Only verified coin distribution agents officially published in the Popo Live directory.</li>
+            <li><strong>Authorized Resellers:</strong> Only verified coin distribution agents officially published in the Kigio Live directory.</li>
           </ul>
           <p className="mt-2 text-xs text-gray-400">
             Never attempt to purchase coins from unauthorized third parties or unverified websites claiming discounted rates.
@@ -92,7 +92,7 @@ export default function RefundsAndVirtualItemsPage() {
           <ul className="list-disc pr-5 space-y-1 mt-2">
             <li><strong>گوگل پلے اسٹور (Google Play):</strong> گوگل کے آفیشل ان ایپ بلنگ چینلز کے ذریعے۔</li>
             <li><strong>ایپل ایپ اسٹور (Apple IAP):</strong> ایپل کے محفوظ بلنگ پروٹوکولز کے ذریعے۔</li>
-            <li><strong>مجاز کوائن سیلرز:</strong> صرف وہی ایجنٹس جو پوپو لائیو کی آفیشل لسٹ میں تصدیق شدہ ہوں۔</li>
+            <li><strong>مجاز کوائن سیلرز:</strong> صرف وہی ایجنٹس جو کیگیو لائیو کی آفیشل لسٹ میں تصدیق شدہ ہوں۔</li>
           </ul>
           <p className="mt-2 text-xs text-gray-400">
             کسی بھی غیر مجاز ویب سائٹ یا نامعلوم افراد سے سستے کوائنز خریدنے کی کوشش نہ کریں۔
@@ -107,7 +107,7 @@ export default function RefundsAndVirtualItemsPage() {
       contentEn: (
         <>
           <p>
-            Popo Live maintains a centralized, immutable transaction ledger. Users can view complete purchase receipts, coin expenditures, and gift history directly within the mobile app:
+            Kigio Live maintains a centralized, immutable transaction ledger. Users can view complete purchase receipts, coin expenditures, and gift history directly within the mobile app:
           </p>
           <p>
             Navigate to <strong>Me</strong> &rarr; <strong>Wallet</strong> &rarr; <strong>Transaction History</strong> to inspect detailed timestamps, order reference numbers, and digital store receipt IDs.
@@ -117,7 +117,7 @@ export default function RefundsAndVirtualItemsPage() {
       contentUr: (
         <>
           <p>
-            پوپو لائیو تمام لین دین کا مکمل اور محفوظ ریکارڈ برقرار رکھتا ہے۔ صارفین اپنے موبائل ایپ میں کسی بھی وقت رسیدیں دیکھ سکتے ہیں:
+            کیگیو لائیو تمام لین دین کا مکمل اور محفوظ ریکارڈ برقرار رکھتا ہے۔ صارفین اپنے موبائل ایپ میں کسی بھی وقت رسیدیں دیکھ سکتے ہیں:
           </p>
           <p>
             ایپ میں <strong>Me</strong> &rarr; <strong>Wallet</strong> &rarr; <strong>Transaction History</strong> پر جا کر تمام آرڈر نمبرز اور وقت کے ریکارڈز ملاحظہ کیے جا سکتے ہیں۔
@@ -135,10 +135,10 @@ export default function RefundsAndVirtualItemsPage() {
             Because virtual coins are digital consumable goods delivered instantaneously, purchases are generally non-refundable once credited to your account.
           </p>
           <p>
-            If you encounter an exceptional issue where payment was successfully deducted by your app store provider but coins failed to credit to your Popo Live wallet, submit an inquiry to our billing desk with:
+            If you encounter an exceptional issue where payment was successfully deducted by your app store provider but coins failed to credit to your Kigio Live wallet, submit an inquiry to our billing desk with:
           </p>
           <ul className="list-disc pl-5 space-y-1 mt-2">
-            <li>Your numerical Popo Live User ID.</li>
+            <li>Your numerical Kigio Live User ID.</li>
             <li>Official store order receipt number (Google Play GPA number or Apple order ID).</li>
             <li>Transaction timestamp and exact purchased coin package.</li>
           </ul>
@@ -153,7 +153,7 @@ export default function RefundsAndVirtualItemsPage() {
             اگر رقم کاٹ لی گئی ہو لیکن کوائنز اکاؤنٹ میں شامل نہ ہوئے ہوں، تو درج ذیل تفصیلات کے ساتھ انکوائری جمع کروائیں:
           </p>
           <ul className="list-disc pr-5 space-y-1 mt-2">
-            <li>آپ کی پوپو لائیو یوزر آئی ڈی۔</li>
+            <li>آپ کی کیگیو لائیو یوزر آئی ڈی۔</li>
             <li>آفیشل اسٹور آرڈر رسید نمبر (Google Play GPA یا Apple Order ID)۔</li>
             <li>ادائیگی کا وقت اور پیکج کی تفصیل۔</li>
           </ul>
@@ -220,8 +220,8 @@ export default function RefundsAndVirtualItemsPage() {
             For inquiries regarding digital transactions, coin balances, or billing verification, reach out to our dedicated support channels:
           </p>
           <ul className="list-disc pl-5 space-y-1 mt-2">
-            <li><strong>Billing & Inquiries:</strong> <code>support@popolive.com</code></li>
-            <li><strong>General Inquiries:</strong> <a href="/contact" className="text-popo-pink hover:underline">popolive.com/contact</a></li>
+            <li><strong>Billing & Inquiries:</strong> <code>support@kigolive.com</code></li>
+            <li><strong>General Inquiries:</strong> <a href="/contact" className="text-popo-pink hover:underline">kigolive.com/contact</a></li>
             <li><strong>Operating Hours:</strong> Global Staging Support Desk (Online 24/7)</li>
           </ul>
         </>
@@ -232,8 +232,8 @@ export default function RefundsAndVirtualItemsPage() {
             کسی بھی مالیاتی یا کوائنز سے متعلق انکوائری کے لیے ہمارے بلنگ ڈیسک سے رابطہ کریں:
           </p>
           <ul className="list-disc pr-5 space-y-1 mt-2">
-            <li><strong>بلنگ سپورٹ:</strong> <code>support@popolive.com</code></li>
-            <li><strong>آن لائن پورٹل:</strong> <a href="/contact" className="text-popo-pink hover:underline">popolive.com/contact</a></li>
+            <li><strong>بلنگ سپورٹ:</strong> <code>support@kigolive.com</code></li>
+            <li><strong>آن لائن پورٹل:</strong> <a href="/contact" className="text-popo-pink hover:underline">kigolive.com/contact</a></li>
             <li><strong>اوقاتِ کار:</strong> گلوبل سپورٹ ڈیسک (۲۴/۷ دستیاب)</li>
           </ul>
         </>

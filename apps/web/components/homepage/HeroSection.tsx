@@ -72,7 +72,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
                   variant="primary"
                   size="lg"
                   leftIcon={<Download className="w-5 h-5" />}
-                  className="w-full sm:w-auto text-base px-8 h-12 shadow-glow-pink font-bold"
+                  className="w-full sm:w-auto text-base px-8 h-12 shadow-glow-purple font-bold"
                 >
                   {t.ctaPrimary}
                 </Button>
@@ -134,8 +134,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
                 />
                 <defs>
                   <linearGradient id="heart-gradient" x1="40" y1="50" x2="360" y2="340" gradientUnits="userSpaceOnUse">
-                    <stop stopColor="#FF1A6C" />
-                    <stop offset="0.5" stopColor="#FF4D8D" />
+                    <stop stopColor="#7B2BFF" />
+                    <stop offset="0.5" stopColor="#9B4DFF" />
                     <stop offset="1" stopColor="#7928CA" />
                   </linearGradient>
                 </defs>
@@ -147,14 +147,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&auto=format&fit=crop&q=80"
-                alt="Popo Live featured broadcaster"
+                alt="Kigio Live featured broadcaster"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
 
               {/* In-Frame Live Badges */}
               <div className="absolute top-4 inset-x-4 flex items-center justify-between z-10">
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-popo-pink text-white text-xs font-black shadow-glow-pink">
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-popo-pink text-white text-xs font-black shadow-glow-purple">
                   <Radio className="w-3.5 h-3.5 animate-pulse" />
                   LIVE
                 </span>

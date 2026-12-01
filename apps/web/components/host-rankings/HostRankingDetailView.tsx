@@ -169,7 +169,7 @@ export const HostRankingDetailView: React.FC<HostRankingDetailViewProps> = ({
                 <span className="text-purple-200/80">No Change</span>
               )}
               {entry.movement === 'new' && (
-                <span className="text-pink-300">New on Leaderboard</span>
+                <span className="text-purple-300">New on Leaderboard</span>
               )}
             </div>
           </div>
@@ -179,18 +179,18 @@ export const HostRankingDetailView: React.FC<HostRankingDetailViewProps> = ({
           <Info className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
           <p>
             Sample ranking values are frontend preview data only and do not represent official
-            Popo Live earning calculations, gift counts, or reward payouts.
+            Kigio Live earning calculations, gift counts, or reward payouts.
           </p>
         </div>
 
-        {/* Navigation actions reusing existing Popo Live screens */}
+        {/* Navigation actions reusing existing Kigio Live screens */}
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <Link href={profileHref} data-testid="ranking-detail-open-profile-link">
             <Button
               type="button"
               size="md"
               rightIcon={<ExternalLink className="w-4 h-4" />}
-              className="bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] hover:opacity-95 shadow-glow-pink"
+              className="bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] hover:opacity-95 shadow-glow-purple"
             >
               {entry.isCurrentUser ? 'Open My Profile' : 'Find Host Profile'}
             </Button>

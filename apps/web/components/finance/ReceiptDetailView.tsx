@@ -73,11 +73,11 @@ export function ReceiptDetailView({
 
   const handleShare = async () => {
     if (!receipt) return;
-    const summaryText = `Popo Live Receipt ${receipt.receiptNumber} (${receipt.title}) — Status: ${receipt.status.toUpperCase()} — Tx: ${receipt.transactionId}`;
+    const summaryText = `Kigio Live Receipt ${receipt.receiptNumber} (${receipt.title}) — Status: ${receipt.status.toUpperCase()} — Tx: ${receipt.transactionId}`;
     try {
       if (typeof navigator !== 'undefined' && navigator.share) {
         await navigator.share({
-          title: `Popo Live Receipt ${receipt.receiptNumber}`,
+          title: `Kigio Live Receipt ${receipt.receiptNumber}`,
           text: summaryText,
           url: window.location.href,
         });
@@ -96,7 +96,7 @@ export function ReceiptDetailView({
   if (loading) {
     return (
       <div className="p-8 text-center text-sm text-white/60">
-        {isUrdu ? 'رسید لوڈ ہو رہی ہے...' : 'Loading official Popo Live receipt...'}
+        {isUrdu ? 'رسید لوڈ ہو رہی ہے...' : 'Loading official Kigio Live receipt...'}
       </div>
     );
   }
@@ -145,7 +145,7 @@ export function ReceiptDetailView({
       data-testid="receipt-detail-card"
       className="max-w-2xl mx-auto rounded-3xl bg-[#140a2a] border border-purple-500/35 shadow-2xl overflow-hidden print:bg-white print:text-black print:border-gray-300"
     >
-      {/* Top Popo Live Brand Header */}
+      {/* Top Kigio Live Brand Header */}
       <div className="bg-gradient-to-r from-[#1f0d42] via-[#2b1056] to-[#1a0b36] p-5 border-b border-[#ff2d78]/40 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           {!onClose && (
@@ -158,8 +158,8 @@ export function ReceiptDetailView({
           )}
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-lg font-black tracking-tight text-white">POPO LIVE</span>
-              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#ff2d78]/20 text-[#ff85b3] border border-[#ff2d78]/40">
+              <span className="text-lg font-black tracking-tight text-white">KIGIO LIVE</span>
+              <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#ff2d78]/20 text-[#B56CFF] border border-[#ff2d78]/40">
                 {isUrdu ? 'مستند رسید' : 'OFFICIAL RECEIPT'}
               </span>
             </div>
@@ -199,12 +199,12 @@ export function ReceiptDetailView({
           </div>
         </div>
 
-        <div className="rounded-2xl bg-pink-500/10 border border-pink-400/25 p-3">
-          <div className="text-[10px] text-pink-200/80 font-bold uppercase flex items-center gap-1">
-            <Star className="w-3 h-3 text-pink-400" />
+        <div className="rounded-2xl bg-primary/10 border border-primary/50/25 p-3">
+          <div className="text-[10px] text-purple-200/80 font-bold uppercase flex items-center gap-1">
+            <Star className="w-3 h-3 text-[#9B4DFF]" />
             <span>{isUrdu ? 'ہوسٹ پوائنٹس' : 'Host Points'}</span>
           </div>
-          <div className="text-sm font-black text-pink-300 mt-0.5">
+          <div className="text-sm font-black text-purple-300 mt-0.5">
             {receipt.pointsQuantity.toLocaleString()} Pts
           </div>
         </div>
@@ -234,10 +234,10 @@ export function ReceiptDetailView({
           ],
           [isUrdu ? 'تفصیل' : 'Description', receipt.description],
           [isUrdu ? 'آئٹم / پیکج تفصیل' : 'Item / Plan Summary', receipt.itemDetailSummary],
-          [isUrdu ? 'ادائیگی کا طریقہ' : 'Payment Method', receipt.paymentMethod || 'Popo Live Wallet'],
+          [isUrdu ? 'ادائیگی کا طریقہ' : 'Payment Method', receipt.paymentMethod || 'Kigio Live Wallet'],
           [
             isUrdu ? 'پرووائیڈر حوالہ' : 'Provider Reference',
-            receipt.providerReferenceMasked || 'Internal Popo Live Reference',
+            receipt.providerReferenceMasked || 'Internal Kigio Live Reference',
           ],
           [isUrdu ? 'تاریخ اور وقت' : 'Issued At (UTC)', new Date(receipt.issuedAt).toUTCString()],
         ].map(([label, value]) => (

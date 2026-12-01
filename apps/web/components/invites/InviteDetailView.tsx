@@ -48,8 +48,8 @@ export const InviteDetailView: React.FC<InviteDetailViewProps> = ({
   if (!record) {
     return (
       <div className="hidden lg:flex flex-col items-center justify-center min-h-[300px] rounded-3xl bg-[#130728]/85 border border-purple-400/15 p-8 text-center">
-        <div className="w-14 h-14 rounded-2xl bg-[#FF1A6C]/20 border border-[#FF1A6C]/35 flex items-center justify-center mb-3 shadow-glow-pink">
-          <Link2 className="w-6 h-6 text-[#FF4D8D]" />
+        <div className="w-14 h-14 rounded-2xl bg-primary/20 border border-primary/35 flex items-center justify-center mb-3 shadow-glow-purple">
+          <Link2 className="w-6 h-6 text-[#9B4DFF]" />
         </div>
         <h3 className="text-base font-extrabold text-white">Select an Invitation Record</h3>
         <p className="text-xs text-purple-200/65 max-w-xs mt-1">
@@ -108,7 +108,7 @@ export const InviteDetailView: React.FC<InviteDetailViewProps> = ({
       <div className="rounded-2xl bg-[#110523] border border-purple-400/20 p-4 space-y-3 text-xs">
         <div className="flex items-center justify-between gap-3">
           <span className="text-purple-200/60 inline-flex items-center gap-1.5">
-            <User className="w-3.5 h-3.5 text-[#FF4D8D]" /> Contact Name
+            <User className="w-3.5 h-3.5 text-[#9B4DFF]" /> Contact Name
           </span>
           <span data-testid="invite-detail-contact" className="font-extrabold text-white">
             {record.contactName}
@@ -138,14 +138,14 @@ export const InviteDetailView: React.FC<InviteDetailViewProps> = ({
 
         <div className="pt-2 border-t border-white/10 space-y-1.5">
           <span className="text-purple-200/60 block">Invitation Link</span>
-          <p className="font-mono text-[11px] text-pink-200 break-all bg-[#1B0B36] rounded-xl px-3 py-2 border border-purple-400/20">
+          <p className="font-mono text-[11px] text-purple-200 break-all bg-[#1B0B36] rounded-xl px-3 py-2 border border-purple-400/20">
             {record.inviteLink}
           </p>
         </div>
       </div>
 
       <p className="text-[11px] text-purple-200/55">
-        Demo status shown for preview only — Popo Live does not claim server-verified invitation delivery or signup attribution in this frontend module.
+        Demo status shown for preview only — Kigio Live does not claim server-verified invitation delivery or signup attribution in this frontend module.
       </p>
 
       <div className="flex items-center justify-between gap-2 flex-wrap">

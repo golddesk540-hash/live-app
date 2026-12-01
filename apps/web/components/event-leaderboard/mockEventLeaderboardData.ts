@@ -468,11 +468,11 @@ export function createInitialEventLeaderboardRecords(): EventRecord[] {
       shortDescription:
         'Sample live creator event spotlighting community rooms and interactive host showcases.',
       fullDescription:
-        'Star Creator Challenge is a sample Popo Live creator showcase used to preview event information cards, participant standings, and leaderboard filtering in frontend state.',
+        'Star Creator Challenge is a sample Kigio Live creator showcase used to preview event information cards, participant standings, and leaderboard filtering in frontend state.',
       bannerImageUrl: makeBannerSvg(
         'Star Creator Challenge',
         'Featured Live Creator Event Preview',
-        '#FF1A6C',
+        '#7B2BFF',
         '#F59E0B'
       ),
       startDate: 'Nov 10, 2026',
@@ -485,7 +485,7 @@ export function createInitialEventLeaderboardRecords(): EventRecord[] {
       rules: [
         'Placeholder Rule 1: Event listings and participant scores shown here are sample frontend preview values.',
         'Placeholder Rule 2: Participants appear ordered by sample event points without invoking real live tracking.',
-        'Placeholder Rule 3: Official Popo Live event policies and eligibility terms are managed outside this preview.',
+        'Placeholder Rule 3: Official Kigio Live event policies and eligibility terms are managed outside this preview.',
       ],
       participants: starParticipants,
     },
@@ -523,7 +523,7 @@ export function createInitialEventLeaderboardRecords(): EventRecord[] {
       shortDescription:
         'Upcoming seasonal community event preview with pre-registered host participants.',
       fullDescription:
-        'Winter Community Gala illustrates the Upcoming event status in Popo Live with placeholder schedule details and registered sample participants.',
+        'Winter Community Gala illustrates the Upcoming event status in Kigio Live with placeholder schedule details and registered sample participants.',
       bannerImageUrl: makeBannerSvg(
         'Winter Community Gala',
         'Upcoming Seasonal Event Preview',

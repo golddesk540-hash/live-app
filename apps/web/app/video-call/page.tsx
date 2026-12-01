@@ -4,9 +4,9 @@ import { VideoCallDisabledScreen } from '@/components/video-call/VideoCallDisabl
 import { WebVideoCallDashboard } from '@/components/video-call/WebVideoCallDashboard';
 
 export const metadata: Metadata = {
-  title: '1-to-1 Video Calls | Popo Live',
+  title: '1-to-1 Video Calls | Kigio Live',
   description:
-    'Private 1-to-1 video calls with Agora media, wallet billing and call history on Popo Live.',
+    'Private 1-to-1 video calls with Agora media, wallet billing and call history on Kigio Live.',
 };
 
 export default function VideoCallPage() {

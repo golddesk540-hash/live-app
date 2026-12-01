@@ -150,7 +150,7 @@ export function FinanceCenterScreen({
         };
       case 'gift_sent':
         return {
-          icon: <Gift className="w-5 h-5 text-pink-300" />,
+          icon: <Gift className="w-5 h-5 text-purple-300" />,
           bg: 'bg-[#ff2d78]/20 border-[#ff2d78]/40',
         };
       case 'host_earning':
@@ -255,7 +255,7 @@ export function FinanceCenterScreen({
               <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#ff2d78] to-purple-500 flex items-center justify-center font-black text-sm shadow-[0_0_16px_rgba(255,45,120,0.5)]">
                 P
               </div>
-              <span className="text-lg font-black tracking-tight">Popo Live</span>
+              <span className="text-lg font-black tracking-tight">Kigio Live</span>
             </div>
           </div>
 
@@ -348,7 +348,7 @@ export function FinanceCenterScreen({
               <div className="text-[10px] font-bold text-white/50 uppercase">
                 {isUrdu ? 'تحائف کے سکے' : 'Gift Coins Sent'}
               </div>
-              <div className="text-base font-black text-pink-300 mt-0.5">
+              <div className="text-base font-black text-purple-300 mt-0.5">
                 {Number(summary.totalGiftCoinsSent || 0).toLocaleString()}
               </div>
             </div>
@@ -589,7 +589,7 @@ export function FinanceCenterScreen({
             <div className="rounded-3xl bg-[#160a2e] border border-purple-500/30 p-4 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-[#ff2d78]/20 border border-[#ff2d78]/40 flex items-center justify-center flex-shrink-0">
-                  <ShieldCheck className="w-5 h-5 text-[#ff85b3]" />
+                  <ShieldCheck className="w-5 h-5 text-[#B56CFF]" />
                 </div>
                 <div>
                   <h2 className="text-sm font-extrabold text-white">

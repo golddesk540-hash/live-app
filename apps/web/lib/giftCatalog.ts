@@ -5,7 +5,7 @@ import type { SupportedGiftAssetType } from '@/lib/giftAssets';
 import { FALLBACK_GIFT_IMAGE_URL, FALLBACK_GIFT_THUMBNAIL_URL } from '@/lib/giftAssets';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.2 — Central Virtual Gift Catalog Engine
+// Kigio Live Phase 7 Module 7.2 — Central Virtual Gift Catalog Engine
 // PostgreSQL + Redis versioned cache + Admin Audit Logs + SSE Realtime Events
 // =============================================================================
 

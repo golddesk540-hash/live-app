@@ -36,7 +36,7 @@ class _WithdrawalsScreenState extends State<WithdrawalsScreen> {
       backgroundColor: const Color(0xFF110623),
       appBar: AppBar(
         backgroundColor: const Color(0xFF17092E),
-        title: const Text('Popo Live · Withdrawals'),
+        title: const Text('Kigio Live · Withdrawals'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

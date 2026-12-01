@@ -19,8 +19,8 @@ export default function RechargeAgreementPolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'پوپو لائیو کوائنز ایک ورچوئل ڈیجیٹل کرنسی ہیں جو خصوصی طور پر پوپو لائیو ایپلی کیشن اور باضابطہ ویب سائٹ کے ریچارج پورٹل سے خریدی جا سکتی ہیں۔ غیر باضابطہ، غیر مجاز تیسرے فریق، یا پرائیویٹ ایجنٹس سے سستے کوائنز خریدنا سخت ممنوع ہے اور ایسے کوائنز فوری ضبط کر لیے جائیں گے۔'
-            : 'Poppo Live Coins are dedicated virtual tokens purchasable strictly through authorized app store platforms and the official Poppo Live Web Recharge Portal. Purchasing coins from unverified third-party sellers, gray-market dealers, or private brokers is strictly prohibited.'}
+            ? 'کیگیو لائیو کوائنز ایک ورچوئل ڈیجیٹل کرنسی ہیں جو خصوصی طور پر کیگیو لائیو ایپلی کیشن اور باضابطہ ویب سائٹ کے ریچارج پورٹل سے خریدی جا سکتی ہیں۔ غیر باضابطہ، غیر مجاز تیسرے فریق، یا پرائیویٹ ایجنٹس سے سستے کوائنز خریدنا سخت ممنوع ہے اور ایسے کوائنز فوری ضبط کر لیے جائیں گے۔'
+            : 'Kigio Live Coins are dedicated virtual tokens purchasable strictly through authorized app store platforms and the official Kigio Live Web Recharge Portal. Purchasing coins from unverified third-party sellers, gray-market dealers, or private brokers is strictly prohibited.'}
         </p>
       </section>
 
@@ -31,7 +31,7 @@ export default function RechargeAgreementPolicyPage() {
         <p>
           {isUr
             ? 'صحیح یوزر آئی ڈی (User ID) فراہم کرنے اور ادائیگی کی کامیاب توثیق کے بعد کوائنز چند سیکنڈز میں صارف کے اکاؤنٹ میں منتقل کر دیے جاتے ہیں۔ براہ کرم ریچارج کرنے سے پہلے اپنی یوزر آئی ڈی کی دوہری تصدیق کریں۔'
-            : 'Upon successful authorization by your banking institution or digital wallet, coins are credited to your specified User ID automatically. Users must carefully verify their target Poppo Live ID prior to clicking purchase.'}
+            : 'Upon successful authorization by your banking institution or digital wallet, coins are credited to your specified User ID automatically. Users must carefully verify their target Kigio Live ID prior to clicking purchase.'}
         </p>
       </section>
 
@@ -57,8 +57,8 @@ export default function RechargeAgreementPolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'والدین اور سرپرستوں کو مطلع کیا جاتا ہے کہ وہ اپنے کریڈٹ کارڈز اور ادائیگی کے پاس ورڈز نابالغوں کی پہنچ سے دور رکھیں۔ پوپو لائیو کم عمر افراد کے ذریعے کی جانے والی غیر مجاز خریداریوں کے لیے ذمہ دار نہیں ہے۔'
-            : 'Guardians must maintain rigorous control over payment methods. Underage minors are strictly barred from buying virtual items on Poppo Live.'}
+            ? 'والدین اور سرپرستوں کو مطلع کیا جاتا ہے کہ وہ اپنے کریڈٹ کارڈز اور ادائیگی کے پاس ورڈز نابالغوں کی پہنچ سے دور رکھیں۔ کیگیو لائیو کم عمر افراد کے ذریعے کی جانے والی غیر مجاز خریداریوں کے لیے ذمہ دار نہیں ہے۔'
+            : 'Guardians must maintain rigorous control over payment methods. Underage minors are strictly barred from buying virtual items on Kigio Live.'}
         </p>
       </section>
     </PoppoPolicyLayout>

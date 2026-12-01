@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — REAL STORAGE & MEDIA SERVICE (WEB RUNTIME)
+ * KIGIO LIVE — REAL STORAGE & MEDIA SERVICE (WEB RUNTIME)
  * 
  * Provides unified media handling for:
  * - User avatars (auto-delete previous file upon replacement)
@@ -50,7 +50,7 @@ export class StorageService {
 
   constructor() {
     this.secretKey = process.env.AUTH_SECRET || 'poppo-live-storage-signing-salt-2026';
-    this.publicCdnUrl = process.env.NEXT_PUBLIC_MEDIA_URL || process.env.R2_PUBLIC_DOMAIN || 'https://media.popolive.com';
+    this.publicCdnUrl = process.env.NEXT_PUBLIC_MEDIA_URL || process.env.R2_PUBLIC_DOMAIN || 'https://media.kigolive.com';
   }
 
   public isRealStorageEnabled(): boolean {

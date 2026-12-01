@@ -20,14 +20,14 @@ export default function TermsOfServicePolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'پوپو لائیو پلیٹ فارم (ویب سائٹ، موبائل ایپس اور تمام متعلقہ سروسز) پر اکاؤنٹ بنا کر یا اس کا استعمال کر کے، آپ تسلیم کرتے ہیں کہ آپ کم از کم ۱۸ سال کی عمر کے ہیں اور ان تمام شرائط و ضوابط کے پابند رہنے پر رضامند ہیں۔'
-            : 'By creating an account, browsing, or utilizing Poppo Live, you explicitly affirm that you are at least 18 years of age, legally capable of entering into binding contracts, and agree to strictly adhere to these Terms of Service.'}
+            ? 'کیگیو لائیو پلیٹ فارم (ویب سائٹ، موبائل ایپس اور تمام متعلقہ سروسز) پر اکاؤنٹ بنا کر یا اس کا استعمال کر کے، آپ تسلیم کرتے ہیں کہ آپ کم از کم ۱۸ سال کی عمر کے ہیں اور ان تمام شرائط و ضوابط کے پابند رہنے پر رضامند ہیں۔'
+            : 'By creating an account, browsing, or utilizing Kigio Live, you explicitly affirm that you are at least 18 years of age, legally capable of entering into binding contracts, and agree to strictly adhere to these Terms of Service.'}
         </p>
         <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm">
           <strong>{isUr ? 'اہم انتباہ: ' : 'IMPORTANT NOTICE: '}</strong>
           {isUr
-            ? 'اگر آپ کی عمر ۱۸ سال سے کم ہے تو آپ کو پوپو لائیو استعمال کرنے یا کوئی بھی سروس دیکھنے کی قانونی اجازت نہیں ہے۔'
-            : 'If you are under 18 years old, you are strictly prohibited from using, registering, or accessing any part of Poppo Live.'}
+            ? 'اگر آپ کی عمر ۱۸ سال سے کم ہے تو آپ کو کیگیو لائیو استعمال کرنے یا کوئی بھی سروس دیکھنے کی قانونی اجازت نہیں ہے۔'
+            : 'If you are under 18 years old, you are strictly prohibited from using, registering, or accessing any part of Kigio Live.'}
         </div>
       </section>
 
@@ -39,7 +39,7 @@ export default function TermsOfServicePolicyPage() {
         <p>
           {isUr
             ? 'صارف اپنے اکاؤنٹ کے لاگ ان کریڈینشلز (پاس ورڈ یا تصدیقی کوڈ) کو خفیہ رکھنے کا خود ذمہ دار ہے۔ اکاؤنٹ کسی دوسرے شخص کو بیچنا، کرایہ پر دینا یا منتقل کرنا سختی سے ممنوع ہے۔'
-            : 'You are solely responsible for maintaining the confidentiality of your login credentials. You may not sell, trade, lease, or transfer your Poppo Live account or virtual coin balance to any third party.'}
+            : 'You are solely responsible for maintaining the confidentiality of your login credentials. You may not sell, trade, lease, or transfer your Kigio Live account or virtual coin balance to any third party.'}
         </p>
       </section>
 
@@ -50,7 +50,7 @@ export default function TermsOfServicePolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'پوپو لائیو پر درج ذیل تمام حرکات سختی سے ممنوع ہیں اور ان کے ارتکاب پر فوری مستقل پابندی عائد کی جائے گی:'
+            ? 'کیگیو لائیو پر درج ذیل تمام حرکات سختی سے ممنوع ہیں اور ان کے ارتکاب پر فوری مستقل پابندی عائد کی جائے گی:'
             : 'Users agree strictly never to engage in any of the following prohibited behaviors:'}
         </p>
         <ul className="list-disc list-inside space-y-2 pl-2">
@@ -68,8 +68,8 @@ export default function TermsOfServicePolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'پوپو لائیو کوائنز ایک ڈیجیٹل سروس آئٹم ہیں جو صرف باضابطہ چینلز سے خریدے جا سکتے ہیں۔ کوائنز حقیقی نقد رقم نہیں ہیں اور ناقابل واپسی (Non-refundable) ہیں۔ ہوسٹس کو موصول ہونے والے گفٹس پلیٹ فارم کے رولز کے مطابق پوائنٹس میں تبدیل ہوتے ہیں۔'
-            : 'Poppo Live coins and gifts are digital entertainment tokens with no cash value outside our ecosystem. Once top-ups are completed, coins are non-refundable and non-exchangeable except as specified in our User Recharge Agreement.'}
+            ? 'کیگیو لائیو کوائنز ایک ڈیجیٹل سروس آئٹم ہیں جو صرف باضابطہ چینلز سے خریدے جا سکتے ہیں۔ کوائنز حقیقی نقد رقم نہیں ہیں اور ناقابل واپسی (Non-refundable) ہیں۔ ہوسٹس کو موصول ہونے والے گفٹس پلیٹ فارم کے رولز کے مطابق پوائنٹس میں تبدیل ہوتے ہیں۔'
+            : 'Kigio Live coins and gifts are digital entertainment tokens with no cash value outside our ecosystem. Once top-ups are completed, coins are non-refundable and non-exchangeable except as specified in our User Recharge Agreement.'}
         </p>
       </section>
 
@@ -80,8 +80,8 @@ export default function TermsOfServicePolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'پوپو لائیو کسی بھی ایسے اکاؤنٹ کو معطل یا مستقل بند کرنے کا حق محفوظ رکھتا ہے جو قواعد کی خلاف ورزی کرے، غیر قانونی سرگرمیوں میں ملوث ہو، یا کمیونٹی کی حفاظت کو نقصان پہنچائے۔'
-            : 'Poppo Live reserves the exclusive right to immediately terminate, ban, or forfeit virtual assets associated with accounts that breach these Terms or compromise community integrity.'}
+            ? 'کیگیو لائیو کسی بھی ایسے اکاؤنٹ کو معطل یا مستقل بند کرنے کا حق محفوظ رکھتا ہے جو قواعد کی خلاف ورزی کرے، غیر قانونی سرگرمیوں میں ملوث ہو، یا کمیونٹی کی حفاظت کو نقصان پہنچائے۔'
+            : 'Kigio Live reserves the exclusive right to immediately terminate, ban, or forfeit virtual assets associated with accounts that breach these Terms or compromise community integrity.'}
         </p>
       </section>
     </PoppoPolicyLayout>

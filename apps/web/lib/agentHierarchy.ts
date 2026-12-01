@@ -1,6 +1,6 @@
 /**
  * =============================================================================
- * POPO LIVE — FULL PARITY PHASE F5: SECOND-LEVEL AGENT COMMISSION (PROMPT 1)
+ * KIGIO LIVE — FULL PARITY PHASE F5: SECOND-LEVEL AGENT COMMISSION (PROMPT 1)
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Page 3 — F5)
  *
  * Responsibilities:
@@ -146,7 +146,7 @@ export async function updateAgentCommissionFinanceRules(params: {
            rule_value = EXCLUDED.rule_value,
            updated_by = EXCLUDED.updated_by,
            updated_at = NOW();`,
-        [key, val.toFixed(4), `Popo Live F5 rule: ${key}`, params.actorUserId]
+        [key, val.toFixed(4), `Kigio Live F5 rule: ${key}`, params.actorUserId]
       );
 
       await client.query(

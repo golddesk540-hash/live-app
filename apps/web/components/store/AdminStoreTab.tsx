@@ -294,7 +294,7 @@ export function AdminStoreTab({ canManage, onStatusMessage }: AdminStoreTabProps
               onClick={() => setSubTab(t.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border ${
                 subTab === t.id
-                  ? 'bg-[#ff2e74] border-pink-400 text-white'
+                  ? 'bg-[#ff2e74] border-primary/50 text-white'
                   : 'bg-white/5 border-white/10 text-white/70 hover:text-white'
               }`}
             >
@@ -336,7 +336,7 @@ export function AdminStoreTab({ canManage, onStatusMessage }: AdminStoreTabProps
                   <button
                     type="button"
                     onClick={() => setItemId('')}
-                    className="text-xs text-pink-300 underline font-bold"
+                    className="text-xs text-purple-300 underline font-bold"
                   >
                     + New Item Mode
                   </button>
@@ -650,7 +650,7 @@ export function AdminStoreTab({ canManage, onStatusMessage }: AdminStoreTabProps
                             <button
                               type="button"
                               onClick={() => handleToggleItem(it)}
-                              className="px-2 py-1 rounded-lg bg-pink-500/20 hover:bg-pink-500/35 text-pink-200 text-[10px] font-bold inline-flex items-center gap-1"
+                              className="px-2 py-1 rounded-lg bg-primary/20 hover:bg-primary/35 text-purple-200 text-[10px] font-bold inline-flex items-center gap-1"
                             >
                               <Power className="w-3 h-3" /> {it.isActive ? 'Disable' : 'Enable'}
                             </button>
@@ -739,7 +739,7 @@ export function AdminStoreTab({ canManage, onStatusMessage }: AdminStoreTabProps
               <div key={cat.categoryId} className="rounded-2xl bg-[#160a2d] border border-purple-500/20 p-3 text-xs flex items-center justify-between">
                 <div>
                   <div className="font-extrabold text-white flex items-center gap-1.5">
-                    <Tag className="w-3.5 h-3.5 text-pink-400" />
+                    <Tag className="w-3.5 h-3.5 text-[#9B4DFF]" />
                     <span>{cat.name}</span>
                   </div>
                   <div className="text-[10px] text-white/50 font-mono mt-0.5">
@@ -853,7 +853,7 @@ export function AdminStoreTab({ canManage, onStatusMessage }: AdminStoreTabProps
             <div key={a.audit_id} className="rounded-xl bg-[#160a2d] border border-purple-500/20 p-3 text-xs flex items-center justify-between">
               <div>
                 <div className="font-bold text-white">
-                  <span className="text-pink-300 font-mono">{a.action_type}</span> → {a.target_id}
+                  <span className="text-purple-300 font-mono">{a.action_type}</span> → {a.target_id}
                 </div>
                 <div className="text-[11px] text-white/60">{a.reason}</div>
               </div>
@@ -869,9 +869,9 @@ export function AdminStoreTab({ canManage, onStatusMessage }: AdminStoreTabProps
       {/* Preview Modal */}
       {previewItem && (
         <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-          <div className="w-full max-w-sm rounded-3xl bg-[#170933] border border-pink-500/40 p-5 text-center space-y-3">
+          <div className="w-full max-w-sm rounded-3xl bg-[#170933] border border-primary/40 p-5 text-center space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold text-pink-300">Admin Store Preview</span>
+              <span className="text-xs font-extrabold text-purple-300">Admin Store Preview</span>
               <button
                 type="button"
                 onClick={() => setPreviewItem(null)}

@@ -861,7 +861,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
         </div>
       </div>
 
-      {/* TOP HEADER: < Back, Popo Live Branding, Audio Cast Icon, View Mode Switch */}
+      {/* TOP HEADER: < Back, Kigio Live Branding, Audio Cast Icon, View Mode Switch */}
       <header className="px-4 py-2 flex items-center justify-between z-20" data-testid="seat-grid-header">
         {/* Back Button */}
         <Link
@@ -872,13 +872,13 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
           <ChevronLeft className="w-5 h-5" />
         </Link>
 
-        {/* Popo Live Branding matching 05_05 */}
+        {/* Kigio Live Branding matching 05_05 */}
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-purple-600 via-pink-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-purple-600/40">
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-purple-600 via-[#7B2BFF] to-indigo-500 flex items-center justify-center shadow-lg shadow-purple-600/40">
             <span className="font-extrabold text-white text-sm tracking-tighter">P</span>
           </div>
           <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-purple-100 to-purple-200 bg-clip-text text-transparent">
-            Popo Live
+            Kigio Live
           </span>
         </div>
 
@@ -891,7 +891,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
             className="px-2 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-purple-500/30 text-[11px] font-bold text-purple-200 flex items-center gap-1 transition-all active:scale-95"
             title="Party Themes"
           >
-            <Palette className="w-3.5 h-3.5 text-pink-400" />
+            <Palette className="w-3.5 h-3.5 text-[#9B4DFF]" />
             <span className="hidden xs:inline">Theme</span>
           </button>
 
@@ -936,10 +936,10 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
             onClick={() => setIsPKBattleOpen(true)}
             data-action="open-pk-battle"
             data-testid="header-pk-battle-button"
-            className="px-2 py-1 rounded-full bg-gradient-to-r from-pink-600/40 to-rose-600/40 hover:from-pink-600/60 hover:to-rose-600/60 border border-pink-500/40 text-[11px] font-bold text-pink-200 flex items-center gap-1 transition-all active:scale-95 shadow-md shadow-pink-900/20"
+            className="px-2 py-1 rounded-full bg-gradient-to-r from-[#7B2BFF]/40 to-rose-600/40 hover:from-[#7B2BFF]/60 hover:to-rose-600/60 border border-primary/40 text-[11px] font-bold text-purple-200 flex items-center gap-1 transition-all active:scale-95 shadow-md shadow-pink-900/20"
             title="PK Battle Types (Module 6.1)"
           >
-            <Swords className="w-3.5 h-3.5 text-pink-400" />
+            <Swords className="w-3.5 h-3.5 text-[#9B4DFF]" />
             <span className="hidden xs:inline">PK</span>
           </button>
 
@@ -963,12 +963,12 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
           >
             {viewMode === 'chat' ? (
               <>
-                <Grid className="w-3.5 h-3.5 text-pink-400" />
+                <Grid className="w-3.5 h-3.5 text-[#9B4DFF]" />
                 <span>Seats</span>
               </>
             ) : (
               <>
-                <MessageSquare className="w-3.5 h-3.5 text-pink-400" />
+                <MessageSquare className="w-3.5 h-3.5 text-[#9B4DFF]" />
                 <span>Chat</span>
               </>
             )}
@@ -992,7 +992,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
           {/* Host Info */}
           <div className="flex items-center gap-2.5">
             <div className="relative">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500 via-pink-500 to-amber-400 p-[2px] shadow-md shadow-purple-500/30">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500 via-[#7B2BFF] to-amber-400 p-[2px] shadow-md shadow-purple-500/30">
                 <div className="w-full h-full rounded-full overflow-hidden bg-purple-950 flex items-center justify-center">
                   <Image
                     src={room?.hostAvatar || '/assets/party/seat_avatar_1.png'}
@@ -1019,7 +1019,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
                 <Crown className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
               </div>
               <div className="flex items-center gap-1.5 text-xs text-purple-300/80">
-                <span className="text-pink-400 font-semibold">🎉 Party Room</span>
+                <span className="text-[#9B4DFF] font-semibold">🎉 Party Room</span>
                 <span className="text-zinc-500">•</span>
                 <span className="text-zinc-400 text-[11px] font-mono">#{room?.roomNumber || roomId}</span>
               </div>
@@ -1152,7 +1152,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
             >
               <div className="flex items-center justify-between text-xs text-purple-300/80 pb-1 border-b border-purple-900/30">
                 <span>Active Audience Members</span>
-                <span className="font-semibold text-pink-400">{audienceCount} Online</span>
+                <span className="font-semibold text-[#9B4DFF]">{audienceCount} Online</span>
               </div>
 
               {audienceMembers.map((aud) => (
@@ -1243,7 +1243,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
                 onClick={() => showToast('🎁 Gift Shop active in Phase 6!')}
                 data-testid="btn-gift"
                 data-action="open-gift"
-                className="w-11 h-11 rounded-full bg-gradient-to-tr from-fuchsia-600 to-pink-500 hover:from-fuchsia-500 hover:to-pink-400 active:scale-95 text-white flex items-center justify-center shrink-0 shadow-lg shadow-fuchsia-600/40 transition-all border border-pink-300/30"
+                className="w-11 h-11 rounded-full bg-gradient-to-tr from-fuchsia-600 to-[#6A1BFF] hover:from-fuchsia-500 hover:to-[#7B2BFF] active:scale-95 text-white flex items-center justify-center shrink-0 shadow-lg shadow-fuchsia-600/40 transition-all border border-purple-300/30"
                 title="Send Gift"
               >
                 <Gift className="w-5 h-5 text-white" />
@@ -1474,7 +1474,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
                 title="Audience & Guests"
               >
                 <Users className="w-5 h-5 text-zinc-200" />
-                <span className="absolute -top-1 -right-1 px-1 py-0.2 rounded-full bg-pink-500 text-[9px] font-bold text-white">
+                <span className="absolute -top-1 -right-1 px-1 py-0.2 rounded-full bg-primary text-[9px] font-bold text-white">
                   {audienceCount}
                 </span>
               </button>
@@ -1533,7 +1533,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
             </button>
 
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-pink-500 p-[2px] flex items-center justify-center overflow-hidden">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-[#6A1BFF] p-[2px] flex items-center justify-center overflow-hidden">
                 {selectedSeat.status === 'occupied' && selectedSeat.participantAvatar ? (
                   <Image
                     src={selectedSeat.participantAvatar}
@@ -1616,7 +1616,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
                   data-action="flip-seat-camera"
                   className="w-full py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 active:scale-98 text-xs font-semibold text-purple-200 flex items-center justify-center gap-2 transition-all"
                 >
-                  <SwitchCamera className="w-3.5 h-3.5 text-pink-400" />
+                  <SwitchCamera className="w-3.5 h-3.5 text-[#9B4DFF]" />
                   <span>
                     Flip Camera ({selectedSeat.cameraFacing === 'user' ? 'Front' : 'Back'})
                   </span>
@@ -1625,7 +1625,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
                 {selectedSeat.seatNumber > 1 && (
                   <div className="pt-2 border-t border-purple-900/40 space-y-1.5">
                     <p className="text-[11px] font-bold text-purple-300/90 flex items-center gap-1">
-                      <ShieldCheck className="w-3.5 h-3.5 text-pink-400" /> Host Moderation
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#9B4DFF]" /> Host Moderation
                     </p>
 
                     <div className="grid grid-cols-2 gap-2">
@@ -1635,7 +1635,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
                         data-action="host-mute"
                         className="py-2 px-2.5 rounded-xl bg-purple-900/50 hover:bg-purple-800/60 border border-purple-500/30 text-[11px] font-semibold text-white transition-all disabled:opacity-40 flex items-center justify-center gap-1"
                       >
-                        <MicOff className="w-3 h-3 text-pink-400" /> Host Mute
+                        <MicOff className="w-3 h-3 text-[#9B4DFF]" /> Host Mute
                       </button>
 
                       <button
@@ -1644,7 +1644,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
                         data-action="disable-video"
                         className="py-2 px-2.5 rounded-xl bg-purple-900/50 hover:bg-purple-800/60 border border-purple-500/30 text-[11px] font-semibold text-white transition-all disabled:opacity-40 flex items-center justify-center gap-1"
                       >
-                        <VideoOff className="w-3 h-3 text-pink-400" /> Disable Video
+                        <VideoOff className="w-3 h-3 text-[#9B4DFF]" /> Disable Video
                       </button>
                     </div>
 
@@ -1665,7 +1665,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
                   onClick={() => handleRequestSeat(selectedSeat.seatNumber)}
                   disabled={actionLoading}
                   data-action="request-seat"
-                  className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 hover:from-purple-500 hover:to-pink-500 active:scale-98 text-white font-bold text-sm shadow-lg shadow-purple-600/40 flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+                  className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-purple-600 -purple- to-purple-600 hover:from-purple-500 hover:to-[#6A1BFF] active:scale-98 text-white font-bold text-sm shadow-lg shadow-purple-600/40 flex items-center justify-center gap-2 transition-all disabled:opacity-50"
                 >
                   {actionLoading ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -1841,7 +1841,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex flex-col justify-end sm:justify-center animate-fade-in"
           data-testid="pk-modal-overlay"
         >
-          <div className="w-full max-w-md mx-auto max-h-[92vh] bg-[#0c0822] rounded-t-3xl sm:rounded-3xl border border-pink-500/30 overflow-y-auto shadow-2xl relative">
+          <div className="w-full max-w-md mx-auto max-h-[92vh] bg-[#0c0822] rounded-t-3xl sm:rounded-3xl border border-primary/30 overflow-y-auto shadow-2xl relative">
             <button
               onClick={() => setIsPKBattleOpen(false)}
               className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80 transition-colors"
@@ -1882,7 +1882,7 @@ export default function SeatGridScreen({ roomId, initialRoom }: SeatGridScreenPr
           data-testid="seat-grid-toast"
           className="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-purple-950/90 border border-purple-400/50 text-white text-xs font-semibold px-4 py-2 rounded-full shadow-2xl backdrop-blur-md animate-in fade-in zoom-in duration-150 flex items-center gap-2"
         >
-          <Sparkles className="w-3.5 h-3.5 text-pink-400" />
+          <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" />
           <span>{toastMessage}</span>
         </div>
       )}

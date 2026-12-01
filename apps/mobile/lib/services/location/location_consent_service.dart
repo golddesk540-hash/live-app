@@ -5,6 +5,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../api/api_client.dart';
 import '../../api/token_storage.dart';
+import '../../theme/popo_theme.dart';
 
 /// Permission status enumeration for Near location discovery
 enum NearLocationPermissionStatus {
@@ -250,7 +251,7 @@ class LocationConsentService {
     }
   }
 
-  /// Pre-prompt Rationale Dialog styled to Popo Live Theme
+  /// Pre-prompt Rationale Dialog styled to Kigio Live Theme
   Future<bool> showRationaleDialog(BuildContext context) async {
     final result = await showDialog<bool>(
       context: context,
@@ -263,7 +264,7 @@ class LocationConsentService {
         ),
         title: Row(
           children: const [
-            Icon(Icons.location_on_rounded, color: Color(0xFFFF1768), size: 24),
+            Icon(Icons.location_on_rounded, color: PopoTheme.primary, size: 24),
             SizedBox(width: 10),
             Text(
               'Near Streamers',
@@ -280,7 +281,7 @@ class LocationConsentService {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: const [
             Text(
-              'Popo Live uses your approximate location to show live streams and creators near you when you use the Near feature.',
+              'Kigio Live uses your approximate location to show live streams and creators near you when you use the Near feature.',
               style: TextStyle(color: Color(0xFF9E9EA7), fontSize: 14, height: 1.4),
             ),
             SizedBox(height: 12),
@@ -300,7 +301,7 @@ class LocationConsentService {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF1768),
+              backgroundColor: PopoTheme.primary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -346,7 +347,7 @@ class LocationConsentService {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF1768),
+              backgroundColor: PopoTheme.primary,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
             onPressed: () {
@@ -383,7 +384,7 @@ class LocationConsentService {
         actions: [
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF1768),
+              backgroundColor: PopoTheme.primary,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ),
             onPressed: () => Navigator.of(ctx).pop(),

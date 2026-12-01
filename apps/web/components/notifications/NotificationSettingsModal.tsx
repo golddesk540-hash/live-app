@@ -30,7 +30,7 @@ const SETTING_ROWS: NotificationSettingRow[] = [
     label: 'Likes notifications',
     description: 'When someone likes your Square photo, video, or status post.',
     Icon: Heart,
-    iconColor: 'text-[#FF4D8D]',
+    iconColor: 'text-[#9B4DFF]',
   },
   {
     key: 'comments',
@@ -42,9 +42,9 @@ const SETTING_ROWS: NotificationSettingRow[] = [
   {
     key: 'followers',
     label: 'New followers notifications',
-    description: 'Alerts when someone starts following your Popo Live profile.',
+    description: 'Alerts when someone starts following your Kigio Live profile.',
     Icon: UserPlus,
-    iconColor: 'text-pink-400',
+    iconColor: 'text-[#9B4DFF]',
   },
   {
     key: 'mentions',
@@ -97,8 +97,8 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
     <Modal isOpen={isOpen} onClose={onClose} title="Notification Settings" maxWidth="lg">
       <div data-testid="notification-settings-view" className="space-y-3">
         <div className="rounded-2xl bg-[#1E0F3B]/90 border border-purple-400/20 p-3 flex items-start gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-[#FF1A6C]/20 border border-[#FF1A6C]/35 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-4 h-4 text-[#FF4D8D]" />
+          <div className="w-8 h-8 rounded-xl bg-primary/20 border border-primary/35 flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-4 h-4 text-[#9B4DFF]" />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-bold text-white">
@@ -143,7 +143,7 @@ export const NotificationSettingsModal: React.FC<NotificationSettingsModalProps>
                   onClick={() => onTogglePreference(row.key)}
                   className={`relative w-12 h-7 rounded-full transition-colors shrink-0 border ${
                     enabled
-                      ? 'bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] border-[#FF6BA3]/50 shadow-glow-pink'
+                      ? 'bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] border-[#FF6BA3]/50 shadow-glow-purple'
                       : 'bg-[#261647] border-purple-300/20'
                   }`}
                 >

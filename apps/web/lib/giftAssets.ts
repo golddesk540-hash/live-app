@@ -3,7 +3,7 @@ import path from 'path';
 import crypto from 'crypto';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.2 / 7.4 — Gift & Animation Asset Validation & Storage
+// Kigio Live Phase 7 Module 7.2 / 7.4 — Gift & Animation Asset Validation & Storage
 // Supports PNG, WebP, GIF, Lottie JSON, MP4/WebM animations, and WAV/MP3/OGG SFX
 // =============================================================================
 

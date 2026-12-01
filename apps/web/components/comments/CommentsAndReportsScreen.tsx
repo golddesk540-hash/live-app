@@ -246,11 +246,11 @@ export const CommentsAndReportsScreen: React.FC = () => {
             </Link>
 
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-pink group-hover:scale-105 transition-transform">
+              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-purple group-hover:scale-105 transition-transform">
                 <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm" />
               </div>
               <span className="text-base sm:text-lg font-black tracking-tight text-white">
-                Popo <span className="text-[#FF1A6C]">Live</span>
+                Kigio <span className="text-primary">Live</span>
               </span>
             </Link>
           </div>
@@ -277,11 +277,11 @@ export const CommentsAndReportsScreen: React.FC = () => {
                   aria-label="Like post"
                   className={`p-2 rounded-full border transition-colors ${
                     selectedPost.isLiked
-                      ? 'bg-[#FF1A6C]/20 border-[#FF1A6C] text-[#FF4D8D]'
+                      ? 'bg-primary/20 border-primary text-[#9B4DFF]'
                       : 'bg-[#1C0D38] hover:bg-[#28154D] border-white/10 text-purple-100/80'
                   }`}
                 >
-                  <Heart className={`w-4 h-4 ${selectedPost.isLiked ? 'fill-[#FF4D8D]' : ''}`} />
+                  <Heart className={`w-4 h-4 ${selectedPost.isLiked ? 'fill-[#9B4DFF]' : ''}`} />
                 </button>
               </>
             )}
@@ -323,7 +323,7 @@ export const CommentsAndReportsScreen: React.FC = () => {
                     onClick={() => setHeaderMenuOpen(false)}
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D]" /> Create Post Studio
+                    <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" /> Create Post Studio
                   </Link>
                 </div>
               )}
@@ -356,7 +356,7 @@ export const CommentsAndReportsScreen: React.FC = () => {
                   onClick={() => setSelectedPostId(p.id)}
                   className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all border ${
                     active
-                      ? 'bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] border-transparent text-white shadow-glow-pink'
+                      ? 'bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] border-transparent text-white shadow-glow-purple'
                       : 'bg-[#170A2F] border-white/10 text-purple-200/75 hover:text-white'
                   }`}
                 >
@@ -389,7 +389,7 @@ export const CommentsAndReportsScreen: React.FC = () => {
                       return next;
                     })
                   }
-                  className="px-4 py-2 rounded-full bg-[#FF1A6C] text-white text-xs font-bold shadow-glow-pink"
+                  className="px-4 py-2 rounded-full bg-primary text-white text-xs font-bold shadow-glow-purple"
                 >
                   Unhide Post
                 </button>
@@ -403,7 +403,7 @@ export const CommentsAndReportsScreen: React.FC = () => {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-[#FF1A6C]/50 bg-[#251348] shrink-0">
+                      <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-primary/50 bg-[#251348] shrink-0">
                         {selectedPost.creator.avatarUrl ? (
                           // eslint-disable-next-line @next/next/no-img-element
                           <img
@@ -418,7 +418,7 @@ export const CommentsAndReportsScreen: React.FC = () => {
                         )}
                       </div>
                       <div className="min-w-0">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-[#FF4D8D] block">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-[#9B4DFF] block">
                           POST
                         </span>
                         <div className="flex items-center gap-1.5 flex-wrap">
@@ -472,7 +472,7 @@ export const CommentsAndReportsScreen: React.FC = () => {
                             }}
                             className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                           >
-                            <Bookmark className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                            <Bookmark className="w-3.5 h-3.5 text-[#9B4DFF]" />
                             {selectedPost.isSaved ? 'Unsave Post' : 'Save Post'}
                           </button>
                           <button
@@ -511,10 +511,10 @@ export const CommentsAndReportsScreen: React.FC = () => {
                         type="button"
                         onClick={() => handleTogglePostLike(selectedPost.id)}
                         className={`inline-flex items-center gap-1.5 font-bold ${
-                          selectedPost.isLiked ? 'text-[#FF1A6C]' : 'text-purple-200/75 hover:text-white'
+                          selectedPost.isLiked ? 'text-primary' : 'text-purple-200/75 hover:text-white'
                         }`}
                       >
-                        <Heart className={`w-4 h-4 ${selectedPost.isLiked ? 'fill-[#FF1A6C]' : ''}`} />
+                        <Heart className={`w-4 h-4 ${selectedPost.isLiked ? 'fill-primary' : ''}`} />
                         <span>Like ({selectedPost.likesCount})</span>
                       </button>
 
@@ -572,7 +572,7 @@ export const CommentsAndReportsScreen: React.FC = () => {
                       data-testid="screen-no-comments-empty"
                       className="rounded-3xl bg-[#16092D]/85 border border-purple-400/20 py-10 px-4 text-center space-y-2"
                     >
-                      <MessageCircle className="w-8 h-8 text-[#FF4D8D] mx-auto" />
+                      <MessageCircle className="w-8 h-8 text-[#9B4DFF] mx-auto" />
                       <div className="text-sm font-black text-white">No comments yet</div>
                       <p className="text-xs text-purple-200/60 max-w-xs mx-auto">
                         Be the first to share kind thoughts on {selectedPost.creator.name}&apos;s post!
@@ -764,7 +764,7 @@ export const CommentsAndReportsScreen: React.FC = () => {
       {toast && (
         <div
           data-testid="comments-toast"
-          className="fixed bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-[#FF1A6C]/50 text-white text-xs font-bold shadow-glow-pink backdrop-blur-md whitespace-nowrap pointer-events-none"
+          className="fixed bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-primary/50 text-white text-xs font-bold shadow-glow-purple backdrop-blur-md whitespace-nowrap pointer-events-none"
         >
           {toast}
         </div>

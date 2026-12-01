@@ -424,7 +424,7 @@ function SettingsContent() {
               }}
               className="flex items-center gap-3.5 flex-1 text-left"
             >
-              <div className="w-9 h-9 rounded-xl bg-pink-500/10 flex items-center justify-center text-[#FF2E74]">
+              <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-[#FF2E74]">
                 <Lock className="w-5 h-5" />
               </div>
               <div>
@@ -504,7 +504,7 @@ function SettingsContent() {
             className="w-full p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 flex items-center justify-between text-left transition-all group"
           >
             <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-xl bg-pink-500/10 flex items-center justify-center text-[#FF2E74] group-hover:scale-105 transition-transform">
+              <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-[#FF2E74] group-hover:scale-105 transition-transform">
                 <Edit3 className="w-5 h-5" />
               </div>
               <span className="text-xs font-bold text-white">
@@ -593,7 +593,7 @@ function SettingsContent() {
             className="w-full p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 flex items-center justify-between text-left transition-all group"
           >
             <div className="flex items-center gap-3.5">
-              <div className="w-9 h-9 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 group-hover:scale-105 transition-transform">
+              <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-[#9B4DFF] group-hover:scale-105 transition-transform">
                 <HelpCircle className="w-5 h-5" />
               </div>
               <span className="text-xs font-bold text-white">
@@ -613,7 +613,7 @@ function SettingsContent() {
                 <Info className="w-5 h-5" />
               </div>
               <span className="text-xs font-bold text-white">
-                {isUr ? 'پوپو لائیو کے بارے میں' : 'About'}
+                {isUr ? 'کیگیو لائیو کے بارے میں' : 'About'}
               </span>
             </div>
             <div className="flex items-center gap-1.5 text-xs text-white/50">
@@ -1294,7 +1294,7 @@ function SettingsContent() {
           <div className="relative w-full max-w-sm rounded-3xl bg-[#181135] border border-white/15 p-6 shadow-2xl text-center">
             <LogOut className="w-10 h-10 text-red-400 mx-auto mb-2" />
             <h3 className="text-base font-bold text-white mb-1">
-              {isUr ? 'لاگ آؤٹ کی تصدیق کریں' : 'Log Out of Popo Live?'}
+              {isUr ? 'لاگ آؤٹ کی تصدیق کریں' : 'Log Out of Kigio Live?'}
             </h3>
             <p className="text-xs text-white/60 mb-5 leading-relaxed">
               {isUr

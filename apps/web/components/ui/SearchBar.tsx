@@ -75,7 +75,7 @@ export const SearchBar = React.forwardRef<HTMLInputElement, SearchBarProps>(
                   className={cn(
                     'text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap transition-all duration-150',
                     isActive
-                      ? 'bg-popo-pink text-white shadow-glow-pink'
+                      ? 'bg-popo-pink text-white shadow-glow-purple'
                       : 'bg-popo-dark-850 text-popo-text-secondary hover:text-white hover:bg-popo-dark-800 border border-white/5'
                   )}
                 >

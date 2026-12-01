@@ -31,7 +31,7 @@ export default function AdminFinancePanel() {
   const [authChecked, setAuthChecked] = useState<boolean>(false);
 
   // Quick Auth Sign-In for Admin / Finance Testing
-  const [loginEmail, setLoginEmail] = useState<string>('finance@popolive.com');
+  const [loginEmail, setLoginEmail] = useState<string>('finance@kigolive.com');
   const [loginPassword, setLoginPassword] = useState<string>('FinancePass123!');
   const [loginLoading, setLoginLoading] = useState<boolean>(false);
   const [loginError, setLoginError] = useState<string | null>(null);
@@ -343,7 +343,7 @@ export default function AdminFinancePanel() {
           )}
           <Link
             href="/admin/gifts"
-            className="px-3.5 py-2 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/30 text-xs font-bold text-pink-200 inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl bg-primary/15 hover:bg-primary/25 border border-primary/50/30 text-xs font-bold text-purple-200 inline-flex items-center gap-1.5"
           >
             <Gift className="w-3.5 h-3.5" />
             <span>Gift Catalog Admin</span>
@@ -523,9 +523,9 @@ export default function AdminFinancePanel() {
                             <Coins className="w-3.5 h-3.5" /> {w.coins.toLocaleString()}
                           </span>
                         </td>
-                        <td className="p-4 font-black text-pink-400">
+                        <td className="p-4 font-black text-[#9B4DFF]">
                           <span className="inline-flex items-center gap-1">
-                            <Star className="w-3.5 h-3.5 fill-pink-400" /> {w.points.toLocaleString()}
+                            <Star className="w-3.5 h-3.5 -purple-" /> {w.points.toLocaleString()}
                           </span>
                         </td>
                         <td className="p-4 text-white/60">{w.hostSharePercentage}%</td>
@@ -570,7 +570,7 @@ export default function AdminFinancePanel() {
                         <td className="p-4 font-mono text-white/80">{tx.userId || tx.hostUserId}</td>
                         <td className="p-4 uppercase text-[10px] font-bold text-white/70">{tx.transactionType}</td>
                         <td className="p-4 font-black">
-                          <span className={tx.direction === 'credit' ? 'text-emerald-400' : 'text-pink-400'}>
+                          <span className={tx.direction === 'credit' ? 'text-emerald-400' : 'text-[#9B4DFF]'}>
                             {tx.direction === 'credit' ? '+' : '-'}
                             {(tx.coinAmount ?? tx.pointsAmount ?? 0).toLocaleString()}
                           </span>
@@ -637,8 +637,8 @@ export default function AdminFinancePanel() {
                             {g.pkBattleId ? `PK ${g.pkBattleId.slice(0, 8)} (${g.pkHostSide || ''})` : `Room ${g.liveRoomId || '-'}`}
                           </div>
                         </td>
-                        <td className="p-4 font-bold text-pink-200">
-                          {g.giftNameSnapshot} <span className="text-pink-400">x{g.quantity}</span>
+                        <td className="p-4 font-bold text-purple-200">
+                          {g.giftNameSnapshot} <span className="text-[#9B4DFF]">x{g.quantity}</span>
                         </td>
                         <td className="p-4 font-black text-amber-300">
                           {Number(g.totalCoinAmount || 0).toLocaleString()}
@@ -753,9 +753,9 @@ export default function AdminFinancePanel() {
                             {(earningSummary?.totalHostPointsCredited ?? 0).toLocaleString()}
                           </div>
                         </div>
-                        <div className="rounded-2xl bg-[#1b0b38] border border-pink-400/25 p-3">
+                        <div className="rounded-2xl bg-[#1b0b38] border border-primary/50/25 p-3">
                           <div className="text-[10px] font-bold uppercase text-purple-200/70">Platform Share (30%)</div>
-                          <div className="text-lg font-black text-pink-300 tabular-nums">
+                          <div className="text-lg font-black text-purple-300 tabular-nums">
                             {(earningSummary?.totalPlatformShare ?? 0).toLocaleString()}
                           </div>
                         </div>
@@ -808,7 +808,7 @@ export default function AdminFinancePanel() {
                               </td>
                               <td className="p-3 font-black text-amber-300 tabular-nums">{row.originalCoinAmount}</td>
                               <td className="p-3 font-black text-emerald-300 tabular-nums">+{row.pointsCredited}</td>
-                              <td className="p-3 font-bold text-pink-300 tabular-nums">{row.platformShareAmount}</td>
+                              <td className="p-3 font-bold text-purple-300 tabular-nums">{row.platformShareAmount}</td>
                               <td className="p-3">
                                 <span
                                   className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -862,9 +862,9 @@ export default function AdminFinancePanel() {
                             {(topupSummary.totalCoinsCredited || 0).toLocaleString()}
                           </div>
                         </div>
-                        <div className="rounded-2xl bg-[#16082f] border border-pink-500/25 p-3.5">
-                          <div className="text-[10px] uppercase font-bold text-pink-300/80">Successful / Refunded</div>
-                          <div className="text-xl font-black text-pink-300 mt-1 tabular-nums">
+                        <div className="rounded-2xl bg-[#16082f] border border-primary/25 p-3.5">
+                          <div className="text-[10px] uppercase font-bold text-purple-300/80">Successful / Refunded</div>
+                          <div className="text-xl font-black text-purple-300 mt-1 tabular-nums">
                             {topupSummary.successfulOrders} / {topupSummary.refundedOrders}
                           </div>
                         </div>
@@ -899,7 +899,7 @@ export default function AdminFinancePanel() {
                                 <td className="p-3 text-white">{p.baseCoins.toLocaleString()}</td>
                                 <td className="p-3 text-amber-300">+{p.bonusCoins.toLocaleString()}</td>
                                 <td className="p-3 font-bold text-emerald-300">{p.totalCoins.toLocaleString()}</td>
-                                <td className="p-3 font-bold text-pink-300">${Number(p.priceAmount).toFixed(2)}</td>
+                                <td className="p-3 font-bold text-purple-300">${Number(p.priceAmount).toFixed(2)}</td>
                                 <td className="p-3">
                                   <span
                                     className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -958,7 +958,7 @@ export default function AdminFinancePanel() {
                               <td className="p-3 font-bold text-white">{ord.packageName}</td>
                               <td className="p-3 text-purple-200">{ord.providerKey}</td>
                               <td className="p-3 font-black text-amber-300">+{ord.totalCoins.toLocaleString()}</td>
-                              <td className="p-3 font-bold text-pink-300">${Number(ord.amount).toFixed(2)}</td>
+                              <td className="p-3 font-bold text-purple-300">${Number(ord.amount).toFixed(2)}</td>
                               <td className="p-3">
                                 <span
                                   className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
@@ -1065,7 +1065,7 @@ export default function AdminFinancePanel() {
                   onClick={() => setAdjustBalanceType('points')}
                   className={`py-2 rounded-xl text-xs font-bold border ${
                     adjustBalanceType === 'points'
-                      ? 'bg-pink-500/20 border-pink-400 text-pink-300'
+                      ? 'bg-primary/20 border-primary/50 text-purple-300'
                       : 'bg-white/5 border-white/10 text-white/60'
                   }`}
                 >

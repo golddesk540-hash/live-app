@@ -51,7 +51,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Should be back at Home tab
-      expect(find.text('Popo Live'), findsOneWidget);
+      expect(find.text('Kigio Live'), findsOneWidget);
     });
 
     testWidgets('Language switcher toggles English and Urdu', (

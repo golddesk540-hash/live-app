@@ -259,8 +259,8 @@ export const LEVEL_STATUS_STYLES: Record<
   },
   Current: {
     badgeClasses: 'bg-amber-400/15 border-amber-400/50 text-amber-300',
-    cardBorderClasses: 'border-[#FF1A6C]/50 bg-[#1B0939] shadow-glow-pink',
-    progressBarClasses: 'bg-gradient-to-r from-[#FF1A6C] via-[#EC4899] to-amber-300',
+    cardBorderClasses: 'border-primary/50 bg-[#1B0939] shadow-glow-purple',
+    progressBarClasses: 'bg-gradient-to-r from-[#9B4DFF] via-[#EC4899] to-amber-300',
   },
   Upcoming: {
     badgeClasses: 'bg-purple-500/20 border-purple-400/35 text-purple-200',

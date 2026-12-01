@@ -18,7 +18,7 @@ export const VALID_EQUIP_SLOTS = [
 export type ValidEquipSlot = (typeof VALID_EQUIP_SLOTS)[number];
 
 /**
- * POPO LIVE — PHASE 7 (P7-P9)
+ * KIGIO LIVE — PHASE 7 (P7-P9)
  * STORE, BAG & REDEEM MODULE CENTRAL SERVICE & LOCKED RULES ENGINE
  * 
  * Authoritative single service enforcing:

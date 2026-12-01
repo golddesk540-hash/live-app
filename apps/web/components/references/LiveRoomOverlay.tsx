@@ -86,7 +86,7 @@ export const LiveRoomOverlay: React.FC<LiveRoomOverlayProps> = ({
       </div>
 
       {/* PK Battle Banner Reference */}
-      <div className="relative z-10 self-center bg-gradient-to-r from-red-600 via-purple-600 to-blue-600 px-3 py-1 rounded-full text-[11px] font-black tracking-wider text-white shadow-glow-pink flex items-center gap-1.5">
+      <div className="relative z-10 self-center bg-gradient-to-r from-red-600 via-purple-600 to-blue-600 px-3 py-1 rounded-full text-[11px] font-black tracking-wider text-white shadow-glow-purple flex items-center gap-1.5">
         <Swords className="w-3.5 h-3.5" />
         <span>PK BATTLE ACTIVE — 02:45</span>
       </div>
@@ -139,7 +139,7 @@ export const LiveRoomOverlay: React.FC<LiveRoomOverlayProps> = ({
           {/* Gift Box (Primary action) */}
           <button
             type="button"
-            className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-400 via-popo-pink to-[#FF5E3A] flex items-center justify-center text-white shadow-glow-pink active:scale-95 transition-transform"
+            className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-400 via-popo-pink to-[#FF5E3A] flex items-center justify-center text-white shadow-glow-purple active:scale-95 transition-transform"
             aria-label="Send Gift"
           >
             <Gift className="w-5 h-5 fill-white animate-bounce" />

@@ -18,7 +18,7 @@ export const Badge: React.FC<BadgeProps> = ({
 }) => {
   // Determine level color gradient dynamically based on wealth scale
   const getLevelGradient = (lvl: number) => {
-    if (lvl >= 70) return 'from-[#FF1A6C] via-[#7928CA] to-[#00E5FF] text-white'; // God / Royal Tier
+    if (lvl >= 70) return 'from-[#9B4DFF] via-[#7928CA] to-[#00E5FF] text-white'; // God / Royal Tier
     if (lvl >= 40) return 'from-[#9333EA] to-[#3B82F6] text-white';              // Diamond Tier
     if (lvl >= 20) return 'from-[#FFB800] to-[#FF8C00] text-black font-extrabold'; // Gold Tier
     if (lvl >= 10) return 'from-[#94A3B8] to-[#475569] text-white';              // Silver Tier
@@ -68,7 +68,7 @@ export const Badge: React.FC<BadgeProps> = ({
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-1.5 bg-gradient-to-r from-popo-live to-[#FF1A6C] text-white font-extrabold uppercase tracking-wider shadow-glow-pink select-none',
+          'inline-flex items-center gap-1.5 bg-gradient-to-r from-popo-live to-[#6A1BFF] text-white font-extrabold uppercase tracking-wider shadow-glow-purple select-none',
           sizes[size],
           className
         )}

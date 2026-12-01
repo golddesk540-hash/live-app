@@ -47,7 +47,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         className={cn(
           'px-3 py-1 rounded-full transition-all duration-200 flex items-center gap-1.5',
           lang === 'en'
-            ? 'bg-popo-pink text-white font-bold shadow-glow-pink'
+            ? 'bg-popo-pink text-white font-bold shadow-glow-purple'
             : 'text-popo-text-secondary hover:text-white'
         )}
       >
@@ -58,7 +58,7 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
         className={cn(
           'px-3 py-1 rounded-full transition-all duration-200 font-urdu',
           lang === 'ur'
-            ? 'bg-popo-pink text-white font-bold shadow-glow-pink'
+            ? 'bg-popo-pink text-white font-bold shadow-glow-purple'
             : 'text-popo-text-secondary hover:text-white'
         )}
       >

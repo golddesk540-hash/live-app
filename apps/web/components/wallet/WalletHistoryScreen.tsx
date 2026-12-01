@@ -319,7 +319,7 @@ export default function WalletHistoryScreen({
                           ? 'text-white/40 line-through'
                           : tx.direction === 'credit'
                           ? 'text-emerald-400'
-                          : 'text-pink-400'
+                          : 'text-[#9B4DFF]'
                       }`}
                     >
                       {tx.direction === 'credit' ? '+' : '-'}

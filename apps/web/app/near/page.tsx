@@ -4,8 +4,8 @@ import { DiscoveryShell } from '@/components/discovery/DiscoveryShell';
 import { Loader2 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Near (Location) | Popo Live',
-  description: 'Near location-based discovery feature for Popo Live. This feature is currently turned OFF by default.',
+  title: 'Near (Location) | Kigio Live',
+  description: 'Near location-based discovery feature for Kigio Live. This feature is currently turned OFF by default.',
 };
 
 export default function NearPage() {

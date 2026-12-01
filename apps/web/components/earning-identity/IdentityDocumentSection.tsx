@@ -130,7 +130,7 @@ export const IdentityDocumentSection: React.FC<IdentityDocumentSectionProps> = (
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <FileImage className="w-4 h-4 text-[#FF4D8D] shrink-0" />
+          <FileImage className="w-4 h-4 text-[#9B4DFF] shrink-0" />
           <span className="text-sm font-extrabold text-white truncate">{title}</span>
         </div>
         <span
@@ -156,7 +156,7 @@ export const IdentityDocumentSection: React.FC<IdentityDocumentSectionProps> = (
 
       {!docFile ? (
         <div className="rounded-2xl border-2 border-dashed border-purple-400/30 bg-[#120624]/80 p-5 text-center space-y-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#FF1A6C]/15 border border-[#FF1A6C]/35 flex items-center justify-center text-[#FF4D8D] mx-auto">
+          <div className="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/35 flex items-center justify-center text-[#9B4DFF] mx-auto">
             <UploadCloud className="w-5 h-5" />
           </div>
           <div>
@@ -170,7 +170,7 @@ export const IdentityDocumentSection: React.FC<IdentityDocumentSectionProps> = (
               type="button"
               data-testid={`document-choose-${side}-btn`}
               onClick={() => inputRef.current?.click()}
-              className="px-4 py-2 rounded-full bg-[#FF1A6C] hover:brightness-110 text-white text-xs font-extrabold shadow-glow-pink transition-all"
+              className="px-4 py-2 rounded-full bg-primary hover:brightness-110 text-white text-xs font-extrabold shadow-glow-purple transition-all"
             >
               Choose Local File
             </button>
@@ -213,7 +213,7 @@ export const IdentityDocumentSection: React.FC<IdentityDocumentSectionProps> = (
               onClick={() => inputRef.current?.click()}
               className="flex-1 py-2 px-3 rounded-full bg-[#25124A] hover:bg-[#331966] border border-purple-400/25 text-xs font-bold text-white inline-flex items-center justify-center gap-1.5 transition-colors"
             >
-              <RefreshCw className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <RefreshCw className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span>Replace</span>
             </button>
             <button
@@ -285,7 +285,7 @@ export const IdentityDocumentSection: React.FC<IdentityDocumentSectionProps> = (
                 }}
                 className={`p-3 rounded-2xl border text-left transition-all ${
                   active
-                    ? 'bg-[#280F50] border-[#FF1A6C] shadow-glow-pink'
+                    ? 'bg-[#280F50] border-primary shadow-glow-purple'
                     : 'bg-[#180A33] border-white/10 hover:border-purple-400/35'
                 }`}
               >

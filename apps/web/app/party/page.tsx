@@ -4,8 +4,8 @@ import { Loader2 } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Party Rooms & 9-Seat Voice Chat | Popo Live',
-  description: 'Discover trending 9-seat party rooms, join voice chats, and hang out with friends on Popo Live.',
+  title: 'Party Rooms & 9-Seat Voice Chat | Kigio Live',
+  description: 'Discover trending 9-seat party rooms, join voice chats, and hang out with friends on Kigio Live.',
 };
 
 export default function PartyPage() {
@@ -13,7 +13,7 @@ export default function PartyPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center text-gray-900">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF1A6C]" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

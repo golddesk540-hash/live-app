@@ -238,7 +238,7 @@ class _PkScoreScreenState extends State<PkScoreScreen> {
                     child: Container(
                       decoration: const BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [Color(0xFFFF1768), Color(0xFFFF5252)],
+                          colors: [PopoTheme.primary, Color(0xFFFF5252)],
                         ),
                       ),
                     ),
@@ -289,7 +289,7 @@ class _PkScoreScreenState extends State<PkScoreScreen> {
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               gradient: const LinearGradient(
-                                colors: [Color(0xFFFF1768), Color(0xFF00E5FF)],
+                                colors: [PopoTheme.primary, Color(0xFF00E5FF)],
                               ),
                               border: Border.all(color: Colors.white, width: 2),
                               boxShadow: [

@@ -24,8 +24,8 @@ export default function ChildProtectionPolicyPage() {
             </h3>
             <p className="text-xs sm:text-sm mt-1 text-rose-800">
               {isUr
-                ? 'پوپو لائیو نابالغوں (۱۸ سال سے کم عمر افراد) کے کسی بھی قسم کے استحصال، بدسلوکی، یا لائیو سٹریمنگ میں شمولیت کو سختی سے روکنے کا پابند ہے۔'
-                : 'Poppo Live enforces an uncompromising zero-tolerance stance against any form of child sexual abuse material (CSAM), minor exploitation, underage streaming, or child endangerment.'}
+                ? 'کیگیو لائیو نابالغوں (۱۸ سال سے کم عمر افراد) کے کسی بھی قسم کے استحصال، بدسلوکی، یا لائیو سٹریمنگ میں شمولیت کو سختی سے روکنے کا پابند ہے۔'
+                : 'Kigio Live enforces an uncompromising zero-tolerance stance against any form of child sexual abuse material (CSAM), minor exploitation, underage streaming, or child endangerment.'}
             </p>
           </div>
         </div>
@@ -37,8 +37,8 @@ export default function ChildProtectionPolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'پوپو لائیو صرف اور صرف ۱۸ سال یا اس سے زائد عمر کے بالغ افراد کے لیے تیار کیا گیا ہے۔ ۱۸ سال سے کم عمر افراد کا اکاؤنٹ بنانا، لائیو نشریات کرنا، پارٹی روم میں اسپیکر بننا، یا گفٹس بھیجنا سختی سے ممنوع ہے۔'
-            : 'Poppo Live is exclusively designed and operated for adults aged 18 and older. Minors under 18 are legally forbidden from registering accounts, hosting video or audio broadcasts, participating as voice guests in party rooms, or performing recharge transactions.'}
+            ? 'کیگیو لائیو صرف اور صرف ۱۸ سال یا اس سے زائد عمر کے بالغ افراد کے لیے تیار کیا گیا ہے۔ ۱۸ سال سے کم عمر افراد کا اکاؤنٹ بنانا، لائیو نشریات کرنا، پارٹی روم میں اسپیکر بننا، یا گفٹس بھیجنا سختی سے ممنوع ہے۔'
+            : 'Kigio Live is exclusively designed and operated for adults aged 18 and older. Minors under 18 are legally forbidden from registering accounts, hosting video or audio broadcasts, participating as voice guests in party rooms, or performing recharge transactions.'}
         </p>
       </section>
 
@@ -59,8 +59,8 @@ export default function ChildProtectionPolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'بچوں کے تحفظ سے متعلق کسی بھی سنگین خلاف ورزی کی صورت میں، پوپو لائیو فوری طور پر انٹرپول (Interpol)، نیشنل سینٹر فار مسنگ اینڈ ایکسپلائیٹڈ چلڈرن (NCMEC)، اور متعلقہ مقامی پولیس کو تمام لاگز اور ڈیجیٹل ثبوت فراہم کرتا ہے۔'
-            : 'Poppo Live cooperates proactively with the National Center for Missing & Exploited Children (NCMEC), Interpol, and domestic law enforcement authorities. Any identified illicit child material is preserved and reported immediately alongside digital identifiers.'}
+            ? 'بچوں کے تحفظ سے متعلق کسی بھی سنگین خلاف ورزی کی صورت میں، کیگیو لائیو فوری طور پر انٹرپول (Interpol)، نیشنل سینٹر فار مسنگ اینڈ ایکسپلائیٹڈ چلڈرن (NCMEC)، اور متعلقہ مقامی پولیس کو تمام لاگز اور ڈیجیٹل ثبوت فراہم کرتا ہے۔'
+            : 'Kigio Live cooperates proactively with the National Center for Missing & Exploited Children (NCMEC), Interpol, and domestic law enforcement authorities. Any identified illicit child material is preserved and reported immediately alongside digital identifiers.'}
         </p>
       </section>
 
@@ -75,7 +75,7 @@ export default function ChildProtectionPolicyPage() {
         </p>
         <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 text-xs sm:text-sm">
           <strong>Direct Emergency Email: </strong>
-          <span className="text-[#5653FE] font-bold">safety@poppolive.com</span>
+          <span className="text-[#5653FE] font-bold">safety@kigolive.com</span>
         </div>
       </section>
     </PoppoPolicyLayout>

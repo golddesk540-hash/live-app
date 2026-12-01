@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — WEB RUNTIME PAYMENT SERVICE
+ * KIGIO LIVE — WEB RUNTIME PAYMENT SERVICE
  * 
  * Bridges Next.js API routes with Phase 8 Payment Service
  * Adheres to PHASE8_FLAGS.useRealPayments feature flag.

@@ -367,32 +367,32 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
   );
 
   return (
-    <div className="min-h-screen bg-[#070817] text-white flex flex-col font-sans selection:bg-pink-500 selection:text-white">
+    <div className="min-h-screen bg-[#070817] text-white flex flex-col font-sans selection:bg-primary selection:text-white">
       {/* ======================================================== */}
       {/* 1. TOP HEADER & GLOBAL NAVIGATION                        */}
       {/* ======================================================== */}
-      <header className="h-14 px-4 sm:px-6 bg-[#0a0c24]/90 backdrop-blur-md border-b border-white/10 flex items-center justify-between sticky top-0 z-40">
-        {/* Left: Popo Live Branding */}
-        <div className="flex items-center gap-6">
-          <Link href="/live/explore" className="flex items-center gap-1.5 group">
-            <span className="font-extrabold text-xl tracking-tight text-white font-sans">
-              poppo <span className="text-[#a855f7] font-semibold text-lg">Live</span>
+      <header className="h-14 px-3 sm:px-6 bg-[#0a0c24]/90 backdrop-blur-md border-b border-white/10 flex items-center justify-between gap-2 sticky top-0 z-40">
+        {/* Left: Kigio Live Branding */}
+        <div className="flex items-center gap-4 min-w-0">
+          <Link href="/live/explore" className="flex items-center gap-1.5 group shrink-0">
+            <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white font-sans">
+              Kigio <span className="text-[#a855f7] font-semibold text-base sm:text-lg">Live</span>
             </span>
           </Link>
 
           {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-5 text-xs sm:text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-5 text-xs sm:text-sm font-medium">
             <Link href="/live/explore" className="text-white/60 hover:text-white transition">Explore</Link>
             <Link href="/live/following" className="text-white/60 hover:text-white transition">Following</Link>
             <button
               onClick={() => setActiveMode('watch')}
-              className={`transition font-semibold ${activeMode === 'watch' ? 'text-pink-400 border-b-2 border-pink-500 pb-0.5' : 'text-white/60 hover:text-white'}`}
+              className={`transition font-semibold ${activeMode === 'watch' ? 'text-[#9B4DFF] border-b-2 border-primary pb-0.5' : 'text-white/60 hover:text-white'}`}
             >
               Web Watch
             </button>
             <button
               onClick={() => setActiveMode('studio')}
-              className={`transition font-semibold ${activeMode === 'studio' ? 'text-pink-400 border-b-2 border-pink-500 pb-0.5' : 'text-white/60 hover:text-white'}`}
+              className={`transition font-semibold ${activeMode === 'studio' ? 'text-[#9B4DFF] border-b-2 border-primary pb-0.5' : 'text-white/60 hover:text-white'}`}
             >
               Web Studio
             </button>
@@ -407,7 +407,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
             onClick={() => setActiveMode('watch')}
             className={`px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
               activeMode === 'watch'
-                ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/25'
+                ? 'bg-gradient-to-r from-[#9B4DFF] to-rose-500 text-white shadow-md shadow-pink-500/25'
                 : 'text-white/60 hover:text-white'
             }`}
           >
@@ -419,7 +419,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
             onClick={() => setActiveMode('studio')}
             className={`px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
               activeMode === 'studio'
-                ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md shadow-pink-500/25'
+                ? 'bg-gradient-to-r from-[#9B4DFF] to-rose-500 text-white shadow-md shadow-pink-500/25'
                 : 'text-white/60 hover:text-white'
             }`}
           >
@@ -446,7 +446,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold text-xs rounded-full shadow-xl shadow-pink-500/30 animate-bounce">
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-gradient-to-r from-[#9B4DFF] to-purple-600 text-white font-bold text-xs rounded-full shadow-xl shadow-pink-500/30 animate-bounce">
           {toastMessage}
         </div>
       )}
@@ -468,7 +468,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
               <img
                 src={hostData.avatarUrl || '/assets/studio/default_host_avatar.png'}
                 alt={hostData.nickname}
-                className="w-8 h-8 rounded-full object-cover border border-pink-500"
+                className="w-8 h-8 rounded-full object-cover border border-primary"
               />
               <div className="leading-tight">
                 <div className="flex items-center gap-1.5">
@@ -486,7 +486,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
                     triggerToast(isFollowing ? 'Unfollowed' : `Following ${hostData.nickname}`);
                   }}
                   className={`ml-1 px-3 py-1 rounded-full text-xs font-bold transition ${
-                    isFollowing ? 'bg-white/20 text-white' : 'bg-pink-500 hover:bg-pink-600 text-white shadow-sm'
+                    isFollowing ? 'bg-white/20 text-white' : 'bg-primary hover:bg-primaryDeep text-white shadow-sm'
                   }`}
                 >
                   {isFollowing ? '✓ Followed' : '+ Follow'}
@@ -496,7 +496,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
 
             {/* Live Indicator & Viewers */}
             <div className="flex items-center gap-2">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 text-white text-xs font-extrabold shadow-lg shadow-pink-500/40">
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-[#5B1FD6] text-white text-xs font-extrabold shadow-lg shadow-pink-500/40">
                 <span className="w-2 h-2 rounded-full bg-white animate-ping" />
                 <span>{activeMode === 'studio' ? (isBroadcasting ? 'LIVE BROADCAST' : 'STUDIO PREVIEW') : 'LIVE'}</span>
               </div>
@@ -564,7 +564,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
                 )}
 
                 {/* Studio On-Air Badge */}
-                <div className="absolute top-16 left-4 px-3 py-1 bg-black/60 backdrop-blur rounded-full text-xs font-mono font-bold text-pink-400 border border-pink-500/30">
+                <div className="absolute top-16 left-4 px-3 py-1 bg-black/60 backdrop-blur rounded-full text-xs font-mono font-bold text-[#9B4DFF] border border-primary/30">
                   ⏱️ {formatDuration(streamDuration)}
                 </div>
               </div>
@@ -714,12 +714,12 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
                       router.push(`/live/web-watch?roomId=${r.roomNumber}`);
                       setShowRoomPicker(false);
                     }}
-                    className="p-2 rounded-xl bg-[#1b1e42] hover:bg-pink-500/20 border border-white/5 hover:border-pink-500/30 text-left transition flex items-center gap-2"
+                    className="p-2 rounded-xl bg-[#1b1e42] hover:bg-primary/20 border border-white/5 hover:border-primary/30 text-left transition flex items-center gap-2"
                   >
                     <img src={r.host.avatarUrl} alt={r.host.nickname} className="w-7 h-7 rounded-full object-cover" />
                     <div className="truncate text-xs">
                       <span className="font-bold text-white block truncate">{r.host.nickname}</span>
-                      <span className="text-[10px] text-pink-400">{r.viewerDisplay} viewers</span>
+                      <span className="text-[10px] text-[#9B4DFF]">{r.viewerDisplay} viewers</span>
                     </div>
                   </button>
                 ))}
@@ -741,7 +741,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
                 onClick={() => setActiveTab('chat')}
                 className={`flex-1 py-1 rounded-full text-xs font-semibold transition text-center ${
                   activeTab === 'chat'
-                    ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md'
+                    ? 'bg-gradient-to-r from-[#9B4DFF] to-rose-500 text-white shadow-md'
                     : 'text-white/60 hover:text-white'
                 }`}
               >
@@ -752,7 +752,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
                 onClick={() => setActiveTab('audience')}
                 className={`flex-1 py-1 rounded-full text-xs font-semibold transition text-center ${
                   activeTab === 'audience'
-                    ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md'
+                    ? 'bg-gradient-to-r from-[#9B4DFF] to-rose-500 text-white shadow-md'
                     : 'text-white/60 hover:text-white'
                 }`}
               >
@@ -763,7 +763,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
                 onClick={() => setActiveTab('top_fans')}
                 className={`flex-1 py-1 rounded-full text-xs font-semibold transition text-center ${
                   activeTab === 'top_fans'
-                    ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md'
+                    ? 'bg-gradient-to-r from-[#9B4DFF] to-rose-500 text-white shadow-md'
                     : 'text-white/60 hover:text-white'
                 }`}
               >
@@ -818,7 +818,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
               {/* Bottom Chat Input Form */}
               <div className="p-3 bg-[#0d0f2b] border-t border-white/10">
                 <form onSubmit={handleSendChat} className="flex items-center gap-2">
-                  <div className="flex-1 flex items-center bg-[#171938] border border-white/10 rounded-full px-3.5 py-2 focus-within:border-pink-500/50 transition">
+                  <div className="flex-1 flex items-center bg-[#171938] border border-white/10 rounded-full px-3.5 py-2 focus-within:border-primary/50 transition">
                     <input
                       type="text"
                       value={chatInput}
@@ -839,7 +839,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
                   {chatInput.trim().length > 0 ? (
                     <button
                       type="submit"
-                      className="w-9 h-9 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 flex items-center justify-center text-white text-xs font-bold hover:scale-105 active:scale-95 transition flex-shrink-0"
+                      className="w-9 h-9 rounded-full bg-gradient-to-r from-[#9B4DFF] to-rose-500 flex items-center justify-center text-white text-xs font-bold hover:scale-105 active:scale-95 transition flex-shrink-0"
                     >
                       ➤
                     </button>
@@ -861,13 +861,13 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
           {activeTab === 'audience' && (
             <div className="flex-1 overflow-y-auto p-3 space-y-2 custom-scrollbar">
               <div className="text-xs text-white/60 pb-2 border-b border-white/5 flex items-center justify-between">
-                <span>Viewers Online: <strong className="text-pink-400">7.6K</strong></span>
+                <span>Viewers Online: <strong className="text-[#9B4DFF]">7.6K</strong></span>
                 <span>Active Status</span>
               </div>
               {['FanSupporter 🇵🇰 (Lv.15)', 'Rizwan Ahmad 🇦🇪 (Lv.12)', 'Mehak Noor 🇹🇷 (Lv.9)', 'Khan G 🇵🇰 (Lv.18)', 'Ayesha Malik 🇸🇦 (Lv.7)', 'Bilal Tariq 🇬🇧 (Lv.11)'].map((u, i) => (
                 <div key={i} className="flex items-center justify-between p-2 rounded-xl bg-[#141635] border border-white/5">
                   <span className="text-xs font-semibold text-white">{u}</span>
-                  <button className="px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[10px] font-bold">
+                  <button className="px-2.5 py-0.5 rounded-full bg-primary/20 text-purple-300 text-[10px] font-bold">
                     Viewer
                   </button>
                 </div>
@@ -892,7 +892,7 @@ export default function WebWatchStudioScreen({ defaultMode }: WebWatchStudioProp
                     <span className="text-sm font-bold">{f.rank}</span>
                     <span className="text-xs font-semibold text-white">{f.name}</span>
                   </div>
-                  <span className="text-xs font-bold text-pink-400 font-mono">💎 {f.coins}</span>
+                  <span className="text-xs font-bold text-[#9B4DFF] font-mono">💎 {f.coins}</span>
                 </div>
               ))}
             </div>

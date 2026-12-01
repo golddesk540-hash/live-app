@@ -84,7 +84,7 @@ export const CommentCard: React.FC<CommentCardProps> = ({
     >
       <div className="flex items-start gap-3">
         {/* Ringed Profile Avatar (Matches 08_05_comments_and_reports.png) */}
-        <div className="p-[2px] rounded-full bg-gradient-to-tr from-[#9333EA] to-[#FF1A6C] shrink-0">
+        <div className="p-[2px] rounded-full bg-gradient-to-tr from-[#9333EA] to-[#6A1BFF] shrink-0">
           <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-[#120624] bg-[#251348] flex items-center justify-center">
             {comment.authorAvatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -112,7 +112,7 @@ export const CommentCard: React.FC<CommentCardProps> = ({
                   {comment.authorName}
                 </span>
                 {comment.isOwn && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-[9px] font-bold text-[#FF6BA3]">
+                  <span className="px-1.5 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-[9px] font-bold text-[#FF6BA3]">
                     You
                   </span>
                 )}
@@ -154,7 +154,7 @@ export const CommentCard: React.FC<CommentCardProps> = ({
                     onClick={handleOpenReply}
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Reply className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                    <Reply className="w-3.5 h-3.5 text-[#9B4DFF]" />
                     <span>Reply</span>
                   </button>
 
@@ -223,10 +223,10 @@ export const CommentCard: React.FC<CommentCardProps> = ({
               onClick={() => onToggleLike(comment.id)}
               data-testid={`comment-like-btn-${comment.id}`}
               className={`inline-flex items-center gap-1.5 font-bold transition-all active:scale-90 ${
-                comment.isLiked ? 'text-[#FF1A6C]' : 'text-purple-200/70 hover:text-white'
+                comment.isLiked ? 'text-primary' : 'text-purple-200/70 hover:text-white'
               }`}
             >
-              <Heart className={`w-3.5 h-3.5 ${comment.isLiked ? 'fill-[#FF1A6C]' : ''}`} />
+              <Heart className={`w-3.5 h-3.5 ${comment.isLiked ? 'fill-primary' : ''}`} />
               <span data-testid={`comment-like-count-${comment.id}`}>{comment.likes}</span>
             </button>
 
@@ -234,7 +234,7 @@ export const CommentCard: React.FC<CommentCardProps> = ({
               type="button"
               onClick={handleOpenReply}
               data-testid={`comment-reply-btn-${comment.id}`}
-              className="inline-flex items-center gap-1 font-bold text-[#FF4D8D] hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 font-bold text-[#9B4DFF] hover:text-white transition-colors"
             >
               <Reply className="w-3.5 h-3.5" />
               <span>Reply</span>
@@ -303,14 +303,14 @@ export const CommentCard: React.FC<CommentCardProps> = ({
           {repliesMode !== 'collapsed' && (
             <div
               data-testid={`comment-replies-list-${comment.id}`}
-              className="mt-3 pl-3 ml-1 sm:ml-2 border-l-2 border-[#FF1A6C]/35 space-y-2"
+              className="mt-3 pl-3 ml-1 sm:ml-2 border-l-2 border-primary/35 space-y-2"
             >
               {replies.length === 0 ? (
                 <div
                   data-testid={`comment-no-replies-${comment.id}`}
                   className="py-2 px-3 rounded-xl bg-[#110624]/80 border border-white/5 text-[11px] text-purple-200/55 flex items-center gap-2"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-[#FF4D8D] shrink-0" />
+                  <MessageSquare className="w-3.5 h-3.5 text-[#9B4DFF] shrink-0" />
                   <span>No replies yet. Add a friendly reply above!</span>
                 </div>
               ) : (
@@ -346,7 +346,7 @@ export const CommentCard: React.FC<CommentCardProps> = ({
                               {reply.authorName}
                             </span>
                             {reply.isOwn && (
-                              <span className="px-1.5 py-0.5 rounded-full bg-[#FF1A6C]/20 text-[9px] font-bold text-[#FF6BA3]">
+                              <span className="px-1.5 py-0.5 rounded-full bg-primary/20 text-[9px] font-bold text-[#FF6BA3]">
                                 You
                               </span>
                             )}
@@ -360,10 +360,10 @@ export const CommentCard: React.FC<CommentCardProps> = ({
                               type="button"
                               onClick={() => onToggleReplyLike(comment.id, reply.id)}
                               className={`inline-flex items-center gap-1 text-[11px] font-bold ${
-                                reply.isLiked ? 'text-[#FF1A6C]' : 'text-purple-200/60 hover:text-white'
+                                reply.isLiked ? 'text-primary' : 'text-purple-200/60 hover:text-white'
                               }`}
                             >
-                              <Heart className={`w-3 h-3 ${reply.isLiked ? 'fill-[#FF1A6C]' : ''}`} />
+                              <Heart className={`w-3 h-3 ${reply.isLiked ? 'fill-primary' : ''}`} />
                               <span>{reply.likes}</span>
                             </button>
 

@@ -4,7 +4,7 @@ import { redisDel, redisGet, redisSetWithTtl } from '@/lib/redis';
 import { DEFAULT_DEMO_WALLET_USER_ID, isAuthorizedFinanceAdmin } from '@/lib/wallet';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.8 — Wealth, Shining & Honor Recognition Engine
+// Kigio Live Phase 7 Module 7.8 — Wealth, Shining & Honor Recognition Engine
 // Three strictly separate, backend-authoritative recognition systems:
 //   1. Wealth  (verified paid coin spending activity)
 //   2. Shining (verified successful gift sending activity)
@@ -1427,7 +1427,7 @@ export async function getRecognitionLeaderboard(params: {
          l.wing_style,
          l.border_color,
          COALESCE(u.poppo_id, p.user_id) AS poppo_id,
-         COALESCE(u.nickname, CASE WHEN p.user_id = 'user_wallet_demo_701' THEN 'Demo Viewer' ELSE 'Popo User' END) AS nickname,
+         COALESCE(u.nickname, CASE WHEN p.user_id = 'user_wallet_demo_701' THEN 'Demo Viewer' ELSE 'Kigio User' END) AS nickname,
          COALESCE(u.avatar_url, '/avatars/default.png') AS avatar_url
        FROM popolive.user_recognition_progress p
        JOIN popolive.recognition_levels l ON l.level_id = p.current_level_id

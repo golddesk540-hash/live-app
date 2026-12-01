@@ -93,7 +93,7 @@ export const VerificationStatusPanel: React.FC<VerificationStatusPanelProps> = (
         {/* Progress Bar */}
         <div className="w-full h-2.5 rounded-full bg-[#241046] overflow-hidden">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#FF1A6C] via-[#EC4899] to-amber-400 transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#9B4DFF] via-[#EC4899] to-amber-400 transition-all duration-300"
             style={{ width: `${meta.progressPercent}%` }}
           />
         </div>
@@ -133,7 +133,7 @@ export const VerificationStatusPanel: React.FC<VerificationStatusPanelProps> = (
 
           <div className="rounded-2xl bg-[#180A33] border border-white/10 p-3.5 space-y-1">
             <div className="text-[11px] text-purple-200/55 flex items-center gap-1">
-              <CalendarClock className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <CalendarClock className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span>Submission Date (Sample)</span>
             </div>
             <div className="font-bold text-white">
@@ -220,7 +220,7 @@ export const VerificationStatusPanel: React.FC<VerificationStatusPanelProps> = (
                 onClick={() => onSelectStatusPreset(st)}
                 className={`px-3 py-2 rounded-2xl text-xs font-extrabold border transition-all text-center ${
                   active
-                    ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] border-[#FF4D8D] text-white shadow-glow-pink'
+                    ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] border-[#9B4DFF] text-white shadow-glow-purple'
                     : 'bg-[#1A0B35] border-white/10 text-purple-100/80 hover:border-purple-400/40'
                 }`}
               >

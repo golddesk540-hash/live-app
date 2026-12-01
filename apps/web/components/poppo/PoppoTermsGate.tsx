@@ -184,19 +184,19 @@ export default function PoppoTermsGate() {
       dir={isUr ? 'rtl' : 'ltr'}
     >
       {/* Ambient background glows */}
-      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-gradient-to-tr from-purple-700/25 via-pink-600/20 to-transparent rounded-full blur-[100px] pointer-events-none" />
-      <div className="fixed bottom-10 right-1/4 w-[280px] h-[280px] bg-pink-500/15 rounded-full blur-[90px] pointer-events-none" />
+      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-gradient-to-tr from-purple-700/25 -purple-/20 to-transparent rounded-full blur-[100px] pointer-events-none" />
+      <div className="fixed bottom-10 right-1/4 w-[280px] h-[280px] bg-primary/15 rounded-full blur-[90px] pointer-events-none" />
 
       {/* Main Container Card: Faithfully matches 02_01_first_open_terms_gate.png */}
       <div className="relative w-full max-w-[420px] sm:max-w-[450px] my-auto bg-gradient-to-b from-[#140C29] via-[#0E091E] to-[#0A0614] border border-[#2D1B4E]/80 rounded-[32px] sm:rounded-[36px] p-6 sm:p-8 shadow-[0_20px_70px_rgba(0,0,0,0.8),0_0_35px_rgba(168,85,247,0.18)] text-white overflow-hidden animate-in fade-in zoom-in-95 duration-300">
         {/* Subtle decorative top glow line */}
-        <div className="absolute top-0 left-12 right-12 h-[2px] bg-gradient-to-r from-transparent via-[#FF1A6C] to-transparent opacity-80" />
+        <div className="absolute top-0 left-12 right-12 h-[2px] bg-gradient-to-r from-transparent via-[#7B2BFF] to-transparent opacity-80" />
 
         {/* Top bar with Language Switcher */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-medium text-purple-200">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>{isUr ? 'پوپو سیکیورٹی و قانونی گیٹ' : 'Official Compliance Gate'}</span>
+            <span>{isUr ? 'کیگیو سیکیورٹی و قانونی گیٹ' : 'Official Compliance Gate'}</span>
           </div>
 
           {/* Working Language selector */}
@@ -206,7 +206,7 @@ export default function PoppoTermsGate() {
               onClick={() => setLang('en')}
               className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
                 !isUr
-                  ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-sm'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-sm'
                   : 'text-gray-300 hover:text-white'
               }`}
             >
@@ -217,7 +217,7 @@ export default function PoppoTermsGate() {
               onClick={() => setLang('ur')}
               className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${
                 isUr
-                  ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-sm'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-sm'
                   : 'text-gray-300 hover:text-white'
               }`}
             >
@@ -230,9 +230,9 @@ export default function PoppoTermsGate() {
         <div className="flex flex-col items-center mb-5">
           {/* Authentic Poppo Heart-Ribbon Icon */}
           <div className="relative mb-2">
-            <div className="absolute inset-0 bg-[#FF1A6C] blur-md opacity-60 rounded-full" />
+            <div className="absolute inset-0 bg-primary blur-md opacity-60 rounded-full" />
             <svg
-              className="relative w-12 h-12 text-[#FF1A6C] transform hover:scale-105 transition-transform"
+              className="relative w-12 h-12 text-primary transform hover:scale-105 transition-transform"
               viewBox="0 0 100 100"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -253,13 +253,13 @@ export default function PoppoTermsGate() {
               <defs>
                 <linearGradient id="gateLogoGrad" x1="18" y1="16" x2="82" y2="82" gradientUnits="userSpaceOnUse">
                   <stop stopColor="#FF2E93" />
-                  <stop offset="1" stopColor="#E0125C" />
+                  <stop offset="1" stopColor="#5B1FD6" />
                 </linearGradient>
               </defs>
             </svg>
           </div>
           <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center gap-1.5">
-            <span>Popo Live</span>
+            <span>Kigio Live</span>
           </h2>
         </div>
 
@@ -348,7 +348,7 @@ export default function PoppoTermsGate() {
                     <stop offset="1" stopColor="#E11D48" />
                   </linearGradient>
                   <filter id="glowFilter" x="84" y="82" width="44" height="44" filterUnits="userSpaceOnUse">
-                    <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#FF1A6C" floodOpacity="0.6" />
+                    <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#7B2BFF" floodOpacity="0.6" />
                   </filter>
                 </defs>
               </svg>
@@ -364,8 +364,8 @@ export default function PoppoTermsGate() {
               </h1>
               <p className="text-xs sm:text-sm text-[#B3A8C7] leading-relaxed max-w-[340px] mx-auto">
                 {isUr
-                  ? 'پوپو لائیو استعمال کرنے کے لیے براہ کرم ہماری سروس کی شرائط اور رازداری کی پالیسی پڑھیں اور قبول کریں۔'
-                  : 'Please read and accept our Terms of Service and Privacy Policy to use Popo Live.'}
+                  ? 'کیگیو لائیو استعمال کرنے کے لیے براہ کرم ہماری سروس کی شرائط اور رازداری کی پالیسی پڑھیں اور قبول کریں۔'
+                  : 'Please read and accept our Terms of Service and Privacy Policy to use Kigio Live.'}
               </p>
             </div>
 
@@ -392,7 +392,7 @@ export default function PoppoTermsGate() {
               <label
                 className={`flex items-start gap-3 p-3 rounded-2xl bg-white/[0.04] border transition-all cursor-pointer ${
                   termsAccepted
-                    ? 'border-[#FF1A6C]/60 bg-[#FF1A6C]/[0.06]'
+                    ? 'border-primary/60 bg-primary/[0.06]'
                     : 'border-white/10 hover:border-purple-400/40'
                 }`}
               >
@@ -405,7 +405,7 @@ export default function PoppoTermsGate() {
                 <div
                   className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 border transition-all ${
                     termsAccepted
-                      ? 'bg-gradient-to-tr from-[#FF1A6C] to-[#C026D3] border-transparent shadow-[0_0_10px_rgba(255,26,108,0.5)]'
+                      ? 'bg-gradient-to-tr from-[#9B4DFF] to-[#C026D3] border-transparent shadow-[0_0_10px_rgba(255,26,108,0.5)]'
                       : 'border-purple-400/50 bg-[#160D2E]'
                   }`}
                 >
@@ -429,7 +429,7 @@ export default function PoppoTermsGate() {
                           e.preventDefault();
                           setPreviewPolicy('terms');
                         }}
-                        className="text-[#FF4A8B] font-semibold underline underline-offset-2 hover:text-pink-300"
+                        className="text-[#FF4A8B] font-semibold underline underline-offset-2 hover:text-purple-300"
                       >
                         سروس کی شرائط
                       </button>{' '}
@@ -444,7 +444,7 @@ export default function PoppoTermsGate() {
                           e.preventDefault();
                           setPreviewPolicy('terms');
                         }}
-                        className="text-[#FF4A8B] font-semibold underline underline-offset-2 hover:text-pink-300"
+                        className="text-[#FF4A8B] font-semibold underline underline-offset-2 hover:text-purple-300"
                       >
                         Terms of Service
                       </button>
@@ -457,7 +457,7 @@ export default function PoppoTermsGate() {
               <label
                 className={`flex items-start gap-3 p-3 rounded-2xl bg-white/[0.04] border transition-all cursor-pointer ${
                   privacyAccepted
-                    ? 'border-[#FF1A6C]/60 bg-[#FF1A6C]/[0.06]'
+                    ? 'border-primary/60 bg-primary/[0.06]'
                     : 'border-white/10 hover:border-purple-400/40'
                 }`}
               >
@@ -470,7 +470,7 @@ export default function PoppoTermsGate() {
                 <div
                   className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 border transition-all ${
                     privacyAccepted
-                      ? 'bg-gradient-to-tr from-[#FF1A6C] to-[#C026D3] border-transparent shadow-[0_0_10px_rgba(255,26,108,0.5)]'
+                      ? 'bg-gradient-to-tr from-[#9B4DFF] to-[#C026D3] border-transparent shadow-[0_0_10px_rgba(255,26,108,0.5)]'
                       : 'border-purple-400/50 bg-[#160D2E]'
                   }`}
                 >
@@ -494,7 +494,7 @@ export default function PoppoTermsGate() {
                           e.preventDefault();
                           setPreviewPolicy('privacy');
                         }}
-                        className="text-[#FF4A8B] font-semibold underline underline-offset-2 hover:text-pink-300"
+                        className="text-[#FF4A8B] font-semibold underline underline-offset-2 hover:text-purple-300"
                       >
                         پرائیویسی پالیسی
                       </button>{' '}
@@ -509,7 +509,7 @@ export default function PoppoTermsGate() {
                           e.preventDefault();
                           setPreviewPolicy('privacy');
                         }}
-                        className="text-[#FF4A8B] font-semibold underline underline-offset-2 hover:text-pink-300"
+                        className="text-[#FF4A8B] font-semibold underline underline-offset-2 hover:text-purple-300"
                       >
                         Privacy Policy
                       </button>
@@ -557,7 +557,7 @@ export default function PoppoTermsGate() {
                   <span>
                     {isUr
                       ? 'میں تصدیق کرتا ہوں کہ میری عمر 18 سال یا اس سے زیادہ ہے۔'
-                      : 'I confirm that I am at least 18 years old to use Popo Live.'}
+                      : 'I confirm that I am at least 18 years old to use Kigio Live.'}
                   </span>
                 </div>
               </label>
@@ -572,8 +572,8 @@ export default function PoppoTermsGate() {
                 disabled={isSubmitting}
                 className={`w-full py-3.5 px-6 rounded-full font-bold text-sm sm:text-base tracking-wide text-white transition-all transform active:scale-[0.98] ${
                   isSubmitting
-                    ? 'opacity-70 cursor-not-allowed bg-gradient-to-r from-[#FF1A6C] to-[#E0125C]'
-                    : 'bg-gradient-to-r from-[#FF1A6C] via-[#FF2E80] to-[#E0125C] shadow-[0_8px_25px_rgba(255,26,108,0.45)] hover:shadow-[0_12px_32px_rgba(255,26,108,0.65)] hover:brightness-105'
+                    ? 'opacity-70 cursor-not-allowed bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6]'
+                    : 'bg-gradient-to-r from-[#9B4DFF] via-[#FF2E80] to-[#5B1FD6] shadow-[0_8px_25px_rgba(255,26,108,0.45)] hover:shadow-[0_12px_32px_rgba(255,26,108,0.65)] hover:brightness-105'
                 }`}
               >
                 {isSubmitting ? (
@@ -615,7 +615,7 @@ export default function PoppoTermsGate() {
 
             {/* Footer version label */}
             <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[10px] text-gray-500">
-              <span>Popo Live Platform v4.2</span>
+              <span>Kigio Live Platform v4.2</span>
               <span>Terms & Privacy {CURRENT_TERMS_VERSION}</span>
             </div>
           </div>
@@ -640,15 +640,15 @@ export default function PoppoTermsGate() {
 
             <p className="text-xs sm:text-sm text-gray-300 leading-relaxed mb-6 max-w-[340px] mx-auto">
               {isUr
-                ? 'پوپو لائیو کے لائیو سٹریمنگ، پارٹی آڈیو رومز، سکے ریچارج اور کمیونٹی فیچرز استعمال کرنے کے لیے سروس کی شرائط اور رازداری کی پالیسی کو قبول کرنا اور 18 سال یا زائد عمر کا ہونا لازمی ہے۔'
-                : 'To protect our community and satisfy legal safety standards, access to Popo Live live-streams, party audio rooms, coin recharge, and creator interactions requires accepting our Terms of Service and Privacy Policy. You must also be at least 18 years of age.'}
+                ? 'کیگیو لائیو کے لائیو سٹریمنگ، پارٹی آڈیو رومز، سکے ریچارج اور کمیونٹی فیچرز استعمال کرنے کے لیے سروس کی شرائط اور رازداری کی پالیسی کو قبول کرنا اور 18 سال یا زائد عمر کا ہونا لازمی ہے۔'
+                : 'To protect our community and satisfy legal safety standards, access to Kigio Live live-streams, party audio rooms, coin recharge, and creator interactions requires accepting our Terms of Service and Privacy Policy. You must also be at least 18 years of age.'}
             </p>
 
             <div className="space-y-3">
               <button
                 type="button"
                 onClick={() => setIsDeclinedView(false)}
-                className="w-full py-3.5 px-6 rounded-full font-bold text-sm sm:text-base text-white bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] shadow-lg shadow-pink-500/30 hover:brightness-110 transition-all"
+                className="w-full py-3.5 px-6 rounded-full font-bold text-sm sm:text-base text-white bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] shadow-lg shadow-pink-500/30 hover:brightness-110 transition-all"
               >
                 {isUr ? 'شرائط کا دوبارہ جائزہ لیں' : 'Review & Accept Terms'}
               </button>
@@ -680,15 +680,15 @@ export default function PoppoTermsGate() {
             {/* Drawer Header */}
             <div className="flex items-center justify-between p-4 sm:p-5 border-b border-white/10 bg-[#160D2E]">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FF1A6C]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-primary" />
                 <h3 className="font-bold text-base sm:text-lg">
                   {previewPolicy === 'terms'
                     ? isUr
-                      ? 'سروس کی شرائط — پوپو لائیو'
-                      : 'Terms of Service — Popo Live'
+                      ? 'سروس کی شرائط — کیگیو لائیو'
+                      : 'Terms of Service — Kigio Live'
                     : isUr
-                    ? 'پرائیویسی پالیسی — پوپو لائیو'
-                    : 'Privacy Policy — Popo Live'}
+                    ? 'پرائیویسی پالیسی — کیگیو لائیو'
+                    : 'Privacy Policy — Kigio Live'}
                 </h3>
               </div>
               <button
@@ -706,14 +706,14 @@ export default function PoppoTermsGate() {
             <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-gray-300 leading-relaxed">
               {previewPolicy === 'terms' ? (
                 <>
-                  <div className="p-3 rounded-lg bg-pink-500/10 border border-pink-500/20 text-[#FF4A8B] text-xs">
+                  <div className="p-3 rounded-lg bg-primary/10 border border-primary/20 text-[#FF4A8B] text-xs">
                     {isUr
                       ? 'آخری اپ ڈیٹ: نومبر 2026 | ورژن 4.2.0 | قانونی پابندی نافذ العمل ہے'
                       : 'Last Updated: November 2026 | Version 4.2.0 | Legally Binding Agreement'}
                   </div>
                   <h4 className="font-bold text-white text-sm sm:text-base">1. User Eligibility (18+ Requirement)</h4>
                   <p>
-                    You must be at least 18 years of age to access or use the Popo Live platform, broadcast live video or audio, participate in party rooms, send virtual gifts, or recharge coins. Individuals under 18 years old are strictly prohibited.
+                    You must be at least 18 years of age to access or use the Kigio Live platform, broadcast live video or audio, participate in party rooms, send virtual gifts, or recharge coins. Individuals under 18 years old are strictly prohibited.
                   </p>
                   <h4 className="font-bold text-white text-sm sm:text-base">2. Community Standards & Conduct</h4>
                   <p>
@@ -721,12 +721,12 @@ export default function PoppoTermsGate() {
                   </p>
                   <h4 className="font-bold text-white text-sm sm:text-base">3. Virtual Items & Payments</h4>
                   <p>
-                    All coin recharges and virtual gifts are final and non-refundable except where required by applicable consumer law. Virtual coins have no monetary value outside the Popo Live platform.
+                    All coin recharges and virtual gifts are final and non-refundable except where required by applicable consumer law. Virtual coins have no monetary value outside the Kigio Live platform.
                   </p>
                 </>
               ) : (
                 <>
-                  <div className="p-3 rounded-lg bg-pink-500/10 border border-pink-500/20 text-[#FF4A8B] text-xs">
+                  <div className="p-3 rounded-lg bg-primary/10 border border-primary/20 text-[#FF4A8B] text-xs">
                     {isUr
                       ? 'آخری اپ ڈیٹ: نومبر 2026 | ورژن 4.2.0 | ڈیٹا کے تحفظ کی پالیسی'
                       : 'Last Updated: November 2026 | Version 4.2.0 | Privacy & Data Protection Policy'}
@@ -752,7 +752,7 @@ export default function PoppoTermsGate() {
               <button
                 type="button"
                 onClick={() => setPreviewPolicy(null)}
-                className="py-2 px-5 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white font-semibold text-xs sm:text-sm shadow-md"
+                className="py-2 px-5 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white font-semibold text-xs sm:text-sm shadow-md"
               >
                 {isUr ? 'واپس جائیں اور قبول کریں' : 'Close & Return to Gate'}
               </button>

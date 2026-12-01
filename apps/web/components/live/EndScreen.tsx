@@ -125,10 +125,10 @@ export default function EndScreen({ initialRoomId, onOpenLiveCenter }: EndScreen
   };
 
   return (
-    <div className="min-h-screen bg-[#070817] text-white flex flex-col items-center justify-between relative overflow-x-hidden selection:bg-pink-500 selection:text-white">
+    <div className="min-h-screen bg-[#070817] text-white flex flex-col items-center justify-between relative overflow-x-hidden selection:bg-primary selection:text-white">
       {/* Background Gradient & Glow Effects */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#090a23] via-[#070817] to-[#04040d] pointer-events-none" />
-      <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-pink-600/15 via-purple-600/10 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-[#7B2BFF]/15 via-purple-600/10 to-transparent blur-3xl pointer-events-none" />
       <div className="absolute top-1/4 left-0 w-72 h-72 bg-gradient-to-tr from-purple-800/15 to-transparent blur-3xl pointer-events-none" />
 
       {/* Main Content Wrapper (Fixed mobile aspect ratio strictly matching 04_08) */}
@@ -136,7 +136,7 @@ export default function EndScreen({ initialRoomId, onOpenLiveCenter }: EndScreen
         
         {/* Top Section: Logo Branding */}
         <div className="flex flex-col items-center">
-          {/* Poppo Live Logo */}
+          {/* Kigio Live Logo */}
           <div className="flex items-center gap-2 mb-4">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#ff007f] via-[#7928ca] to-[#0070f3] p-0.5 flex items-center justify-center shadow-lg shadow-purple-500/20">
               <div className="w-full h-full bg-[#12082b] rounded-[10px] flex items-center justify-center text-[11px] font-black tracking-tight text-white">

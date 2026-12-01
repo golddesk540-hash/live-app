@@ -8,6 +8,7 @@ import '../../api/api_client.dart';
 import '../../api/api_config.dart';
 import '../../api/token_storage.dart';
 import '../../screens/inbox/inbox_screen.dart';
+import '../../theme/popo_theme.dart';
 
 /// Models used for Inbox conversations, users and messages
 class InboxUserModel {
@@ -25,7 +26,7 @@ class InboxUserModel {
     this.poppoId = '',
     this.status = 'offline',
     this.lastSeen = 'Offline',
-    this.ringColor = const Color(0xFFFF1A6C),
+    this.ringColor = PopoTheme.primary,
     this.isOfficial = false,
   });
 }
@@ -103,8 +104,8 @@ class InboxService {
 
     return convList.map((c) {
       final opp = c['opponent'] as Map<String, dynamic>? ?? {};
-      final ringHex = opp['ringColorHex'] as String? ?? '#FF1A6C';
-      Color ringColor = const Color(0xFFFF1A6C);
+      final ringHex = opp['ringColorHex'] as String? ?? '#7B2BFF';
+      Color ringColor = PopoTheme.primary;
       try {
         final clean = ringHex.replaceAll('#', '');
         ringColor = Color(int.parse('FF$clean', radix: 16));
@@ -112,7 +113,7 @@ class InboxService {
 
       final user = InboxUserModel(
         id: opp['id']?.toString() ?? '',
-        name: opp['name']?.toString() ?? 'Popo User',
+        name: opp['name']?.toString() ?? 'Kigio User',
         poppoId: opp['poppoId']?.toString() ?? '',
         status: opp['status']?.toString() ?? 'offline',
         lastSeen: opp['lastSeen']?.toString() ?? 'Offline',

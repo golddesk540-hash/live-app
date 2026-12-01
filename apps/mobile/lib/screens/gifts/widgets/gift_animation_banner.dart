@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../models/gifts/gift_models.dart';
 import '../../../services/gifts/gift_session_manager.dart';
+import '../../../theme/popo_theme.dart';
 
 /// Real-Time Floating Universal Gift Animation Banner
 /// Displays high-fidelity visual cards for gifts sent in Solo Live, Party Rooms, and PK
@@ -84,7 +85,7 @@ class _GiftAnimationBannerState extends State<GiftAnimationBanner>
     if (_currentEvent == null) return const SizedBox.shrink();
 
     final event = _currentEvent!;
-    const accentPink = Color(0xFFFF1768);
+    const accentPink = PopoTheme.primary;
     const accentGold = Color(0xFFFFB800);
 
     return IgnorePointer(
@@ -244,7 +245,7 @@ class _GiftAnimationBannerState extends State<GiftAnimationBanner>
     } else if (lower.contains('rocket') || lower.contains('car')) {
       return const Icon(Icons.rocket_launch, color: Color(0xFF00E5FF), size: 24);
     } else if (lower.contains('rose') || lower.contains('heart')) {
-      return const Icon(Icons.favorite, color: Color(0xFFFF1768), size: 24);
+      return const Icon(Icons.favorite, color: PopoTheme.primary, size: 24);
     }
     return const Icon(Icons.card_giftcard, color: Color(0xFFFFB800), size: 24);
   }

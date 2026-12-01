@@ -32,7 +32,7 @@ function GiftSendPageInner() {
           </Link>
           <Link
             href="/gifts/send?pkBattleId=00000000-0000-0000-0000-000000000603&preview=demo"
-            className="px-2.5 py-1 rounded-full bg-pink-500/20 border border-pink-400/40 hover:bg-pink-500/30 text-[11px] font-semibold text-pink-200 flex items-center gap-1"
+            className="px-2.5 py-1 rounded-full bg-primary/20 border border-primary/50/40 hover:bg-primary/30 text-[11px] font-semibold text-purple-200 flex items-center gap-1"
           >
             <Gift className="w-3 h-3" />
             <span>PK Gift Stage</span>
@@ -56,7 +56,7 @@ export default function GiftSendPage() {
     <Suspense
       fallback={
         <div className="min-h-screen w-full bg-[#080312] flex items-center justify-center text-purple-200 text-sm">
-          Loading Popo Live Gift Stage...
+          Loading Kigio Live Gift Stage...
         </div>
       }
     >

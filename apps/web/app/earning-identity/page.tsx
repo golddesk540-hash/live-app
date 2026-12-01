@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { EarningIdentityScreen } from '@/components/earning-identity/EarningIdentityScreen';
 
 export const metadata: Metadata = {
-  title: 'Earning Identity | Popo Live',
+  title: 'Earning Identity | Kigio Live',
   description:
     'Manage host earning identity information, temporary local document previews, and verification display states.',
 };

@@ -141,7 +141,7 @@ function ContactSupportContent() {
     }
 
     if (form.poppoId.trim() && !/^\d{4,12}$/.test(form.poppoId.trim())) {
-      setErrorMsg(isUr ? 'پوپو لائیو یوزر آئی ڈی عددی ہونی چاہیے۔' : 'Popo Live User ID must be a numeric ID.');
+      setErrorMsg(isUr ? 'کیگیو لائیو یوزر آئی ڈی عددی ہونی چاہیے۔' : 'Kigio Live User ID must be a numeric ID.');
       return;
     }
 
@@ -221,7 +221,7 @@ function ContactSupportContent() {
 
           <Link
             href="/help/my-tickets"
-            className="text-xs font-semibold text-pink-400 hover:text-pink-300 transition-colors"
+            className="text-xs font-semibold text-[#9B4DFF] hover:text-purple-300 transition-colors"
           >
             {isUr ? 'میری ٹکٹس' : 'My Tickets'}
           </Link>
@@ -232,7 +232,7 @@ function ContactSupportContent() {
 
         {/* SUCCESS CONFIRMATION MODAL / SCREEN */}
         {createdTicket ? (
-          <div className="p-6 sm:p-8 rounded-3xl bg-[#140f2b] border border-pink-500/40 shadow-2xl text-center space-y-4 animate-in fade-in zoom-in-95">
+          <div className="p-6 sm:p-8 rounded-3xl bg-[#140f2b] border border-primary/40 shadow-2xl text-center space-y-4 animate-in fade-in zoom-in-95">
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 mx-auto flex items-center justify-center shadow-lg shadow-emerald-500/20">
               <CheckCircle2 className="w-8 h-8" />
             </div>
@@ -249,7 +249,7 @@ function ContactSupportContent() {
 
             <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between">
               <span className="text-xs text-white/60">{isUr ? 'ٹکٹ نمبر:' : 'Ticket Number:'}</span>
-              <span className="text-sm font-mono font-bold text-pink-400 tracking-wider">
+              <span className="text-sm font-mono font-bold text-[#9B4DFF] tracking-wider">
                 {createdTicket.ticketNumber}
               </span>
             </div>
@@ -257,7 +257,7 @@ function ContactSupportContent() {
             <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
               <Link
                 href={`/help/ticket/${createdTicket.ticketId}`}
-                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-xs font-bold text-white shadow-lg shadow-pink-600/30 transition-all text-center"
+                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-purple-600 hover:from-[#9B4DFF] hover:to-purple-500 text-xs font-bold text-white shadow-lg shadow-pink-600/30 transition-all text-center"
               >
                 {isUr ? 'ٹکٹ کی تفصیلات دیکھیں' : 'View Ticket Details'}
               </Link>
@@ -288,7 +288,7 @@ function ContactSupportContent() {
 
             {/* Banner note */}
             <div className="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-start gap-2.5 text-xs text-white/70">
-              <Info className="w-4 h-4 text-pink-400 shrink-0 mt-0.5" />
+              <Info className="w-4 h-4 text-[#9B4DFF] shrink-0 mt-0.5" />
               <span>
                 {isUr
                   ? 'براہ کرم درست معلومات فراہم کریں تاکہ ہم آپ کے مسئلے کو تیزی سے حل کر سکیں۔'
@@ -306,7 +306,7 @@ function ContactSupportContent() {
             {/* Full Name */}
             <div>
               <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                {isUr ? 'پورا نام' : 'Full Name'} <span className="text-pink-400">*</span>
+                {isUr ? 'پورا نام' : 'Full Name'} <span className="text-[#9B4DFF]">*</span>
               </label>
               <input
                 type="text"
@@ -314,7 +314,7 @@ function ContactSupportContent() {
                 value={form.fullName}
                 onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                 placeholder={isUr ? 'اپنا نام درج کریں' : 'Enter your name'}
-                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
               />
             </div>
 
@@ -322,7 +322,7 @@ function ContactSupportContent() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                  {isUr ? 'ای میل ایڈریس' : 'Email Address'} <span className="text-pink-400">*</span>
+                  {isUr ? 'ای میل ایڈریس' : 'Email Address'} <span className="text-[#9B4DFF]">*</span>
                 </label>
                 <input
                   type="email"
@@ -330,20 +330,20 @@ function ContactSupportContent() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="name@example.com"
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
                 />
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                  {isUr ? 'پوپو یوزر آئی ڈی (اختیاری)' : 'Popo User ID (Optional)'}
+                  {isUr ? 'کیگیو یوزر آئی ڈی (اختیاری)' : 'Kigio User ID (Optional)'}
                 </label>
                 <input
                   type="text"
                   value={form.poppoId}
                   onChange={(e) => setForm({ ...form, poppoId: e.target.value })}
                   placeholder="e.g. 10001234"
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
                 />
               </div>
             </div>
@@ -351,12 +351,12 @@ function ContactSupportContent() {
             {/* Inquiry Category */}
             <div>
               <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                {isUr ? 'انکوائری کی قسم' : 'Inquiry Category'} <span className="text-pink-400">*</span>
+                {isUr ? 'انکوائری کی قسم' : 'Inquiry Category'} <span className="text-[#9B4DFF]">*</span>
               </label>
               <select
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
-                className="w-full py-2.5 px-3.5 rounded-xl bg-[#1d163d] border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-[#1d163d] border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white"
               >
                 {categoryOptions.map((opt) => (
                   <option key={opt.id} value={opt.id} className="bg-[#181135]">
@@ -369,7 +369,7 @@ function ContactSupportContent() {
             {/* Subject */}
             <div>
               <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                {isUr ? 'موضوع / مسئلہ کا عنوان' : 'Subject'} <span className="text-pink-400">*</span>
+                {isUr ? 'موضوع / مسئلہ کا عنوان' : 'Subject'} <span className="text-[#9B4DFF]">*</span>
               </label>
               <input
                 type="text"
@@ -377,14 +377,14 @@ function ContactSupportContent() {
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
                 placeholder={isUr ? 'مسئلے کا مختصر خلاصہ' : 'Brief summary of the issue'}
-                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30"
               />
             </div>
 
             {/* Detailed Description */}
             <div>
               <label className="block text-xs font-semibold text-white/80 mb-1.5">
-                {isUr ? 'تفصیلی وضاحت' : 'Detailed Description'} <span className="text-pink-400">*</span>
+                {isUr ? 'تفصیلی وضاحت' : 'Detailed Description'} <span className="text-[#9B4DFF]">*</span>
               </label>
               <textarea
                 required
@@ -396,7 +396,7 @@ function ContactSupportContent() {
                     ? 'براہ کرم اپنے مسئلے کی مکمل تفصیلات بیان کریں، بشمول تاریخ، وقت اور ٹرانزیکشن نمبر (اگر قابل اطلاق ہو)...'
                     : 'Describe what happened in detail, including steps to reproduce, timestamps, or transaction IDs...'
                 }
-                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30 resize-y"
+                className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30 resize-y"
               />
             </div>
 
@@ -415,9 +415,9 @@ function ContactSupportContent() {
               />
 
               {form.attachmentUrl ? (
-                <div className="p-3 rounded-xl bg-white/5 border border-pink-500/30 flex items-center justify-between">
+                <div className="p-3 rounded-xl bg-white/5 border border-primary/30 flex items-center justify-between">
                   <div className="flex items-center gap-2 overflow-hidden">
-                    <FileText className="w-4 h-4 text-pink-400 shrink-0" />
+                    <FileText className="w-4 h-4 text-[#9B4DFF] shrink-0" />
                     <span className="text-xs text-white/90 truncate max-w-[200px]">
                       {attachmentName || 'Attachment Uploaded'}
                     </span>
@@ -434,9 +434,9 @@ function ContactSupportContent() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full py-3 px-4 rounded-xl border border-dashed border-white/20 hover:border-pink-500/50 bg-white/5 flex items-center justify-center gap-2 text-xs text-white/70 hover:text-white transition-colors"
+                  className="w-full py-3 px-4 rounded-xl border border-dashed border-white/20 hover:border-primary/50 bg-white/5 flex items-center justify-center gap-2 text-xs text-white/70 hover:text-white transition-colors"
                 >
-                  <Upload className="w-4 h-4 text-pink-400" />
+                  <Upload className="w-4 h-4 text-[#9B4DFF]" />
                   <span>{isUr ? 'اسکرین شاٹ یا PDF منتخب کریں (زیادہ سے زیادہ 5MB)' : 'Upload screenshot or PDF (Max 5MB)'}</span>
                 </button>
               )}
@@ -444,7 +444,7 @@ function ContactSupportContent() {
               {uploadProgress !== null && (
                 <div className="mt-2 w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="bg-gradient-to-r from-pink-500 to-purple-600 h-1.5 transition-all duration-300"
+                    className="bg-gradient-to-r from-[#9B4DFF] to-purple-600 h-1.5 transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -456,7 +456,7 @@ function ContactSupportContent() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-xs sm:text-sm font-bold text-white shadow-lg shadow-pink-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-purple-600 hover:from-[#9B4DFF] hover:to-purple-500 text-xs sm:text-sm font-bold text-white shadow-lg shadow-pink-600/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isSubmitting ? (
                   <>
@@ -485,7 +485,7 @@ export default function ContactSupportPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-pink-500" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

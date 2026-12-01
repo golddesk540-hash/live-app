@@ -95,7 +95,7 @@ export const PhotoAttachmentEditor: React.FC<PhotoAttachmentEditorProps> = ({
             data-testid="create-add-photos-btn"
             disabled={photos.length >= MAX_PHOTOS}
             onClick={() => inputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white text-xs font-extrabold shadow-glow-pink hover:brightness-110 disabled:opacity-45 transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white text-xs font-extrabold shadow-glow-purple hover:brightness-110 disabled:opacity-45 transition-all"
           >
             <ImagePlus className="w-3.5 h-3.5" />
             <span>Add Photos ({photos.length}/{MAX_PHOTOS})</span>
@@ -129,7 +129,7 @@ export const PhotoAttachmentEditor: React.FC<PhotoAttachmentEditorProps> = ({
           data-testid="create-photo-empty"
           className="rounded-2xl border-2 border-dashed border-purple-400/25 bg-[#0D041E]/75 p-6 text-center space-y-3"
         >
-          <div className="w-12 h-12 rounded-2xl bg-[#271149] text-[#FF4D8D] mx-auto flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-[#271149] text-[#9B4DFF] mx-auto flex items-center justify-center">
             <ImagePlus className="w-6 h-6" />
           </div>
           <div>
@@ -142,7 +142,7 @@ export const PhotoAttachmentEditor: React.FC<PhotoAttachmentEditorProps> = ({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="px-4 py-1.5 rounded-full bg-[#FF1A6C] text-white text-xs font-bold hover:brightness-110 transition-all"
+              className="px-4 py-1.5 rounded-full bg-primary text-white text-xs font-bold hover:brightness-110 transition-all"
             >
               Choose Device Photos
             </button>
@@ -152,7 +152,7 @@ export const PhotoAttachmentEditor: React.FC<PhotoAttachmentEditorProps> = ({
               onClick={() => onAddSamplePhotos(2)}
               className="px-4 py-1.5 rounded-full bg-[#211042] hover:bg-[#2E175A] border border-purple-400/25 text-purple-100 text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span>Try Sample Gallery ({SAMPLE_CREATE_PHOTOS.length} available)</span>
             </button>
           </div>
@@ -186,7 +186,7 @@ export const PhotoAttachmentEditor: React.FC<PhotoAttachmentEditorProps> = ({
                 data-testid={`create-remove-photo-${index}`}
                 onClick={() => onRemovePhoto(photo.id)}
                 aria-label={`Remove ${photo.name}`}
-                className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/80 hover:bg-[#FF1A6C] text-white flex items-center justify-center border border-white/20 transition-colors"
+                className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/80 hover:bg-primary text-white flex items-center justify-center border border-white/20 transition-colors"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -279,7 +279,7 @@ export const VideoAttachmentEditor: React.FC<VideoAttachmentEditorProps> = ({
             type="button"
             data-testid="create-select-video-btn"
             onClick={() => inputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white text-xs font-extrabold shadow-glow-pink hover:brightness-110 transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white text-xs font-extrabold shadow-glow-purple hover:brightness-110 transition-all"
           >
             <Video className="w-3.5 h-3.5" />
             <span>{video ? 'Replace Video' : 'Select Video'}</span>
@@ -314,7 +314,7 @@ export const VideoAttachmentEditor: React.FC<VideoAttachmentEditorProps> = ({
           data-testid="create-video-empty"
           className="rounded-2xl border-2 border-dashed border-purple-400/25 bg-[#0D041E]/75 p-6 text-center space-y-3"
         >
-          <div className="w-12 h-12 rounded-2xl bg-[#271149] text-[#FF4D8D] mx-auto flex items-center justify-center">
+          <div className="w-12 h-12 rounded-2xl bg-[#271149] text-[#9B4DFF] mx-auto flex items-center justify-center">
             <Film className="w-6 h-6" />
           </div>
           <div>
@@ -327,7 +327,7 @@ export const VideoAttachmentEditor: React.FC<VideoAttachmentEditorProps> = ({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="px-4 py-1.5 rounded-full bg-[#FF1A6C] text-white text-xs font-bold hover:brightness-110 transition-all"
+              className="px-4 py-1.5 rounded-full bg-primary text-white text-xs font-bold hover:brightness-110 transition-all"
             >
               Select Device Video
             </button>
@@ -337,7 +337,7 @@ export const VideoAttachmentEditor: React.FC<VideoAttachmentEditorProps> = ({
               onClick={onUseSampleVideo}
               className="px-4 py-1.5 rounded-full bg-[#211042] hover:bg-[#2E175A] border border-purple-400/25 text-purple-100 text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span>Load Demo Stage Clip</span>
             </button>
           </div>
@@ -364,7 +364,7 @@ export const VideoAttachmentEditor: React.FC<VideoAttachmentEditorProps> = ({
                   className="w-full h-56 object-cover brightness-90"
                 />
                 <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-1.5 text-white">
-                  <div className="px-3.5 py-1.5 rounded-full bg-[#FF1A6C] text-xs font-extrabold shadow-glow-pink inline-flex items-center gap-1.5">
+                  <div className="px-3.5 py-1.5 rounded-full bg-primary text-xs font-extrabold shadow-glow-purple inline-flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Demo Stage Clip Ready ({video.durationFormatted})</span>
                   </div>
@@ -410,7 +410,7 @@ export const VideoAttachmentEditor: React.FC<VideoAttachmentEditorProps> = ({
               data-testid="create-video-title-input"
               onChange={(e) => onUpdateVideoTitle(e.target.value)}
               placeholder="Give your highlight clip a title..."
-              className="w-full bg-[#0C041C] text-white placeholder:text-purple-200/40 text-xs sm:text-sm rounded-2xl px-3.5 py-2.5 border border-purple-400/20 focus:border-[#FF1A6C] outline-none"
+              className="w-full bg-[#0C041C] text-white placeholder:text-purple-200/40 text-xs sm:text-sm rounded-2xl px-3.5 py-2.5 border border-purple-400/20 focus:border-primary outline-none"
             />
           </div>
         </div>

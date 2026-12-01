@@ -169,7 +169,13 @@ void main() {
 
       // 1. Brand logo
       expect(find.byKey(const Key('header_brand_logo')), findsOneWidget);
-      expect(find.text('PL'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('header_brand_logo')),
+          matching: find.byType(Image),
+        ),
+        findsOneWidget,
+      );
 
       // 2. Search field
       expect(find.byKey(const Key('header_search_field')), findsOneWidget);

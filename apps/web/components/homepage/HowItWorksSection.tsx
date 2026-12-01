@@ -15,7 +15,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ lang }) =>
     {
       step: '01',
       icon: <Download className="w-6 h-6 text-popo-pink" />,
-      title: isUr ? 'ایپ حاصل کریں' : 'Download Popo Live',
+      title: isUr ? 'ایپ حاصل کریں' : 'Download Kigio Live',
       desc: isUr
         ? 'گوگل پلے یا ایپل ایپ اسٹور سے آفیشل ایپ مفت میں انسٹال کریں۔'
         : 'Get the official app for Android or iOS from the verified app store.',
@@ -51,7 +51,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ lang }) =>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="text-xs font-bold uppercase tracking-widest text-popo-cyan px-3.5 py-1.5 rounded-full bg-popo-cyan/10 border border-popo-cyan/20">
-            {isUr ? 'طریقہ کار' : 'How Popo Live Works'}
+            {isUr ? 'طریقہ کار' : 'How Kigio Live Works'}
           </span>
           <h2 className={cn('text-3xl sm:text-4xl font-extrabold text-white mt-4', isUr && 'font-urdu')}>
             {isUr
@@ -60,7 +60,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ lang }) =>
           </h2>
           <p className="text-sm sm:text-base text-popo-text-secondary mt-3">
             {isUr
-              ? 'چاہے آپ ناظر ہوں یا ہوسٹ، پوپو لائیو پر شامل ہونا انتہائی آسان اور محفوظ ہے۔'
+              ? 'چاہے آپ ناظر ہوں یا ہوسٹ، کیگیو لائیو پر شامل ہونا انتہائی آسان اور محفوظ ہے۔'
               : 'Whether you want to discover exciting content or build a global broadcasting career.'}
           </p>
         </div>

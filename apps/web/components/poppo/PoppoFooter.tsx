@@ -27,7 +27,7 @@ export const PoppoFooter: React.FC = () => {
         className="pointer-events-none select-none absolute bottom-4 left-1/2 -translate-x-1/2 text-[70px] sm:text-[110px] lg:text-[150px] font-black text-gray-100/70 tracking-widest whitespace-nowrap z-0 uppercase"
         style={{ letterSpacing: '0.08em' }}
       >
-        POPPO LIVE
+        KIGIO LIVE
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-8 sm:pb-12">
@@ -38,13 +38,13 @@ export const PoppoFooter: React.FC = () => {
             <PoppoLogo size="lg" />
             <p className="text-base font-medium text-gray-600 max-w-sm leading-relaxed">
               {isUr 
-                ? 'لائیو آئیں، نئے دوست بنائیں، خوشیوں سے لطف اندوز ہوں۔ سب کچھ پوپو لائیو پر!' 
+                ? 'لائیو آئیں، نئے دوست بنائیں، خوشیوں سے لطف اندوز ہوں۔ سب کچھ کیگیو لائیو پر!' 
                 : 'Go live. Make friends. Feel the fun. All on Poppo.'}
             </p>
             <p className="text-xs text-gray-400 max-w-md leading-relaxed">
               {isUr
-                ? 'پوپو لائیو ایک محفوظ اور متحرک تفریحی پلیٹ فارم ہے جہاں دنیا بھر کے تخلیق کار اور ناظرین ایک ساتھ جڑتے ہیں۔'
-                : 'Poppo Live is a premier global video social community empowering creators, party rooms, interactive games, and friendly live PK battles.'}
+                ? 'کیگیو لائیو ایک محفوظ اور متحرک تفریحی پلیٹ فارم ہے جہاں دنیا بھر کے تخلیق کار اور ناظرین ایک ساتھ جڑتے ہیں۔'
+                : 'Kigio Live is a premier global video social community empowering creators, party rooms, interactive games, and friendly live PK battles.'}
             </p>
 
             {/* Social Icons */}
@@ -216,7 +216,7 @@ export const PoppoFooter: React.FC = () => {
         {/* Bottom Bar: Copyright & Compliance */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
           <div>
-            © 2026 POPPO LIVE. {isUr ? 'جملہ حقوق محفوظ ہیں۔' : 'All rights reserved.'}
+            © 2026 KIGIO LIVE. {isUr ? 'جملہ حقوق محفوظ ہیں۔' : 'All rights reserved.'}
           </div>
           <div className="flex items-center gap-4 flex-wrap justify-center">
             <span className="text-gray-400">V4.2.1-Global</span>

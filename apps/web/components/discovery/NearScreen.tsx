@@ -104,7 +104,7 @@ export default function NearScreen({ onBack, className = '' }: NearScreenProps) 
           onClick={handleBack}
           className="px-5 py-2 rounded-full bg-white/5 hover:bg-white/10 active:scale-95 text-xs font-semibold text-white/70 hover:text-white border border-white/10 transition-all flex items-center gap-2 cursor-pointer"
         >
-          <Compass className="w-3.5 h-3.5 text-pink-400" />
+          <Compass className="w-3.5 h-3.5 text-[#9B4DFF]" />
           <span>{isUr ? 'لائیو براڈکاسٹ دریافت کریں' : 'Return to Explore'}</span>
         </button>
       </div>

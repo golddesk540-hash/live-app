@@ -189,13 +189,13 @@ export default function PKRealGiftsScreen({
           </Link>
           <Link
             href={`/gifts/send?pkBattleId=${encodeURIComponent(battleId)}&preview=demo`}
-            className="px-2.5 py-1 rounded-full bg-pink-500/20 border border-pink-400/35 text-[10px] font-bold text-pink-200 hover:bg-pink-500/30 transition"
+            className="px-2.5 py-1 rounded-full bg-primary/20 border border-primary/50/35 text-[10px] font-bold text-purple-200 hover:bg-primary/30 transition"
           >
             {isRtl ? 'مکمل فہرست' : 'Full Stage'}
           </Link>
           <button
             onClick={() => setLang(lang === 'en' ? 'ur' : 'en')}
-            className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-pink-400"
+            className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-[#9B4DFF]"
             title="Toggle Language"
           >
             <Globe className="w-5 h-5" />
@@ -302,7 +302,7 @@ export default function PKRealGiftsScreen({
                 {/* Price Pill: (Currency Icon + Price) */}
                 <div className="mt-1 flex items-center gap-1">
                   {gift.currencyIcon === 'heart' ? (
-                    <span className="text-xs text-pink-400">💗</span>
+                    <span className="text-xs text-[#9B4DFF]">💗</span>
                   ) : gift.currencyIcon === 'diamond' ? (
                     <span className="text-xs text-cyan-400">💎</span>
                   ) : (
@@ -389,7 +389,7 @@ export default function PKRealGiftsScreen({
 
       {/* 6. BOTTOM WATERMARK BADGE ("6.10 Hand-off to Real Gifts") */}
       <div className="relative z-20 py-4 px-4 flex justify-center bg-gradient-to-t from-[#0a0618] via-[#0a0618]/90 to-transparent">
-        <div className="w-full max-w-xs py-3 rounded-2xl bg-gradient-to-r from-[#831843] via-[#881337] to-[#9f1239] text-white font-black text-center text-sm tracking-wide shadow-[0_4px_20px_rgba(159,18,57,0.4)] border border-pink-500/30">
+        <div className="w-full max-w-xs py-3 rounded-2xl bg-gradient-to-r from-[#831843] via-[#881337] to-[#9f1239] text-white font-black text-center text-sm tracking-wide shadow-[0_4px_20px_rgba(159,18,57,0.4)] border border-primary/30">
           {isRtl ? '6.10 اصلی تحائف پر منتقلی' : '6.10 Hand-off to Real Gifts'}
         </div>
       </div>

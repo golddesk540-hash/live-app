@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../services/video_call/video_call_api_service.dart';
 import 'active_video_call_screen.dart';
+import '../../theme/popo_theme.dart';
 
 /// POPO LIVE — INCOMING 1-TO-1 VIDEO CALL SCREEN
 class IncomingCallScreen extends StatefulWidget {
@@ -92,7 +93,7 @@ class _IncomingCallScreenState extends State<IncomingCallScreen> with SingleTick
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Failed to accept call.'),
-          backgroundColor: Color(0xFFFF1A6C),
+          backgroundColor: PopoTheme.primary,
         ),
       );
       Navigator.pop(context);
@@ -207,7 +208,7 @@ class _IncomingCallScreenState extends State<IncomingCallScreen> with SingleTick
                       FloatingActionButton(
                         heroTag: 'decline_call_fab',
                         onPressed: _onDecline,
-                        backgroundColor: const Color(0xFFFF1A6C),
+                        backgroundColor: PopoTheme.primary,
                         child: const Icon(Icons.call_end, color: Colors.white, size: 28),
                       ),
                       const SizedBox(height: 8),

@@ -143,7 +143,7 @@ export default function NewsCenterPage() {
               </h4>
               <p className="text-[11px] text-gray-500 mt-1">
                 {isUr
-                  ? 'پوپو لائیو ایپ میں فالو کریں اور بروقت نوٹیفیکیشنز پائیں۔'
+                  ? 'کیگیو لائیو ایپ میں فالو کریں اور بروقت نوٹیفیکیشنز پائیں۔'
                   : 'Get notified inside the app whenever new PK tournaments or features drop.'}
               </p>
               <Link

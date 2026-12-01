@@ -29,7 +29,7 @@ export const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
       solid:
         'bg-popo-dark-800 hover:bg-popo-dark-700 text-popo-text-primary border border-white/10',
       pink:
-        'bg-popo-pink hover:bg-popo-pink-hover text-white shadow-glow-pink',
+        'bg-popo-pink hover:bg-popo-pink-hover text-white shadow-glow-purple',
       ghost:
         'bg-transparent hover:bg-white/10 text-popo-text-secondary hover:text-white',
       vip:

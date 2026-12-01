@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/strings.dart';
 import '../../services/messaging/notices_service.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — Phase 8.2: System Notices
 /// Connected to Next.js backend with live mark-as-read and categories
@@ -45,7 +46,7 @@ class SystemNoticesScreen extends StatefulWidget {
 class _SystemNoticesScreenState extends State<SystemNoticesScreen> {
   static const _bgDeep = Color(0xFF0C041C);
   static const _cardBg = Color(0xFF180A33);
-  static const _neonPink = Color(0xFFFF1A6C);
+  static const _neonPink = PopoTheme.primary;
   static const _gold = Color(0xFFFBBF24);
 
   String _selectedCategory = 'all';
@@ -403,13 +404,13 @@ class _NoticeDetailPage extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: notice.isImportant ? const Color(0xFFFBBF24).withOpacity(0.2) : const Color(0xFFFF1A6C).withOpacity(0.2),
+                  color: notice.isImportant ? const Color(0xFFFBBF24).withOpacity(0.2) : PopoTheme.primary.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
                   notice.badgeLabel,
                   style: TextStyle(
-                    color: notice.isImportant ? const Color(0xFFFBBF24) : const Color(0xFFFF1A6C),
+                    color: notice.isImportant ? const Color(0xFFFBBF24) : PopoTheme.primary,
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),

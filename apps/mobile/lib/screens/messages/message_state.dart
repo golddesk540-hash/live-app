@@ -92,7 +92,7 @@ class LocalOfficialNoticeItem {
   });
 }
 
-/// In-memory session state manager for Popo Live Messages & Chats
+/// In-memory session state manager for Kigio Live Messages & Chats
 class MessageStateManager extends ChangeNotifier {
   static final MessageStateManager instance = MessageStateManager._internal();
 
@@ -116,6 +116,8 @@ class MessageStateManager extends ChangeNotifier {
   final Map<String, String> _categoryLatestTime = {};
   bool _isLoadingInbox = false;
   String? _inboxError;
+  final Set<String> _loadingMessagesThreads = {};
+  final Map<String, String> _messagesErrors = {};
 
   List<LocalChatThread> get threads => List.unmodifiable(_threads);
 
@@ -124,6 +126,9 @@ class MessageStateManager extends ChangeNotifier {
 
   bool get isLoadingInbox => _isLoadingInbox;
   String? get inboxError => _inboxError;
+  bool isLoadingMessagesFor(String threadId) =>
+      _loadingMessagesThreads.contains(threadId);
+  String? messagesErrorFor(String threadId) => _messagesErrors[threadId];
 
   /// Resets state from current design fixture data
   void resetToFixtures() {
@@ -134,6 +139,8 @@ class MessageStateManager extends ChangeNotifier {
     _categoryLatestTime.clear();
     _inboxError = null;
     _isLoadingInbox = false;
+    _loadingMessagesThreads.clear();
+    _messagesErrors.clear();
 
     // Check design state
     if (DesignFixtures.isError || DesignFixtures.isEmpty) {
@@ -166,179 +173,180 @@ class MessageStateManager extends ChangeNotifier {
       // Populate official notice records (fixtures only when API is disabled)
       final fixtureNotices = DesignFixtures.officialNotices;
 
-    // 1. Achievements
-    final fnAchieve = fixtureNotices.firstWhere(
-      (n) => n.category == 'Achievements',
-      orElse: () => fixtureNotices[0],
-    );
-    _categoryNotices['Achievements'] = [
-      LocalOfficialNoticeItem(
-        id: fnAchieve.id,
-        category: 'Achievements',
-        title: fnAchieve.title,
-        preview: fnAchieve.preview,
-        timestamp: fnAchieve.timestamp,
-        isRead: fnAchieve.isRead,
-        isUrgent: fnAchieve.isUrgent,
-        iconEmoji: '🏆',
-        detailText:
-            'You reached the 1,000,000 diamonds milestone this calendar month! The Top Broadcaster sparkling badge and 5,000 bonus host points have been credited to your wallet.',
-      ),
-      LocalOfficialNoticeItem(
-        id: 'achieve_02',
-        category: 'Achievements',
-        title: 'Level 10 Wealth Master Badge 🌟',
-        preview:
-            'You unlocked the Level 10 Wealth Master badge for your broadcast profile.',
-        timestamp: 'Nov 14, 04:20 PM',
-        isRead: true,
-        iconEmoji: '🌟',
-        detailText:
-            'Your generous support across live rooms has unlocked exclusive entrance carriage effects and the Level 10 Golden Avatar Frame.',
-      ),
-      LocalOfficialNoticeItem(
-        id: 'achieve_03',
-        category: 'Achievements',
-        title: '1v1 PK Battle Champion ⚔️',
-        preview:
-            'Won 5 consecutive 1v1 PK battles. 5,000 bonus points credited.',
-        timestamp: 'Nov 12, 08:15 PM',
-        isRead: true,
-        iconEmoji: '⚔️',
-        detailText:
-            'Your performance during the Karachi Live PK Tournament set a new record with over 89,000 cheering reactions!',
-      ),
-    ];
+      // 1. Achievements
+      final fnAchieve = fixtureNotices.firstWhere(
+        (n) => n.category == 'Achievements',
+        orElse: () => fixtureNotices[0],
+      );
+      _categoryNotices['Achievements'] = [
+        LocalOfficialNoticeItem(
+          id: fnAchieve.id,
+          category: 'Achievements',
+          title: fnAchieve.title,
+          preview: fnAchieve.preview,
+          timestamp: fnAchieve.timestamp,
+          isRead: fnAchieve.isRead,
+          isUrgent: fnAchieve.isUrgent,
+          iconEmoji: '🏆',
+          detailText:
+              'You reached the 1,000,000 diamonds milestone this calendar month! The Top Broadcaster sparkling badge and 5,000 bonus host points have been credited to your wallet.',
+        ),
+        LocalOfficialNoticeItem(
+          id: 'achieve_02',
+          category: 'Achievements',
+          title: 'Level 10 Wealth Master Badge 🌟',
+          preview:
+              'You unlocked the Level 10 Wealth Master badge for your broadcast profile.',
+          timestamp: 'Nov 14, 04:20 PM',
+          isRead: true,
+          iconEmoji: '🌟',
+          detailText:
+              'Your generous support across live rooms has unlocked exclusive entrance carriage effects and the Level 10 Golden Avatar Frame.',
+        ),
+        LocalOfficialNoticeItem(
+          id: 'achieve_03',
+          category: 'Achievements',
+          title: '1v1 PK Battle Champion ⚔️',
+          preview:
+              'Won 5 consecutive 1v1 PK battles. 5,000 bonus points credited.',
+          timestamp: 'Nov 12, 08:15 PM',
+          isRead: true,
+          iconEmoji: '⚔️',
+          detailText:
+              'Your performance during the Karachi Live PK Tournament set a new record with over 89,000 cheering reactions!',
+        ),
+      ];
 
-    // 2. System
-    final fnSystem = fixtureNotices.firstWhere(
-      (n) => n.category == 'System',
-      orElse: () => fixtureNotices[1],
-    );
-    _categoryNotices['System'] = [
-      LocalOfficialNoticeItem(
-        id: fnSystem.id,
-        category: 'System',
-        title: fnSystem.title,
-        preview: fnSystem.preview,
-        timestamp: fnSystem.timestamp,
-        isRead: fnSystem.isRead,
-        isUrgent: fnSystem.isUrgent,
-        iconEmoji: '⚡',
-        detailText:
-            'Scheduled infrastructure maintenance completed successfully. Enjoy reduced latency on Agora audio/video channels and enhanced gift animation rendering.',
-      ),
-      LocalOfficialNoticeItem(
-        id: 'sys_02',
-        category: 'System',
-        title: 'Audio Lounge 9-Seat Update 🎙️',
-        preview:
-            'Improved low-latency audio engine for 9-seat party rooms with real-time mic controls.',
-        timestamp: 'Nov 13, 02:00 PM',
-        isRead: true,
-        iconEmoji: '🎙️',
-        detailText:
-            'Hosts can now mute/unmute co-hosts smoothly and manage audience seat requests with instantaneous tactile feedback.',
-      ),
-      LocalOfficialNoticeItem(
-        id: 'sys_03',
-        category: 'System',
-        title: 'Terms of Service & Creator Guidelines Updated 📜',
-        preview:
-            'Review the updated broadcaster community safety regulations effective December 2026.',
-        timestamp: 'Nov 08, 11:30 AM',
-        isRead: true,
-        iconEmoji: '📜',
-        detailText:
-            'All broadcasters are reminded to maintain respectful communication and comply with the Popo Live 18+ community guidelines.',
-      ),
-    ];
+      // 2. System
+      final fnSystem = fixtureNotices.firstWhere(
+        (n) => n.category == 'System',
+        orElse: () => fixtureNotices[1],
+      );
+      _categoryNotices['System'] = [
+        LocalOfficialNoticeItem(
+          id: fnSystem.id,
+          category: 'System',
+          title: fnSystem.title,
+          preview: fnSystem.preview,
+          timestamp: fnSystem.timestamp,
+          isRead: fnSystem.isRead,
+          isUrgent: fnSystem.isUrgent,
+          iconEmoji: '⚡',
+          detailText:
+              'Scheduled infrastructure maintenance completed successfully. Enjoy reduced latency on Agora audio/video channels and enhanced gift animation rendering.',
+        ),
+        LocalOfficialNoticeItem(
+          id: 'sys_02',
+          category: 'System',
+          title: 'Audio Lounge 9-Seat Update 🎙️',
+          preview:
+              'Improved low-latency audio engine for 9-seat party rooms with real-time mic controls.',
+          timestamp: 'Nov 13, 02:00 PM',
+          isRead: true,
+          iconEmoji: '🎙️',
+          detailText:
+              'Hosts can now mute/unmute co-hosts smoothly and manage audience seat requests with instantaneous tactile feedback.',
+        ),
+        LocalOfficialNoticeItem(
+          id: 'sys_03',
+          category: 'System',
+          title: 'Terms of Service & Creator Guidelines Updated 📜',
+          preview:
+              'Review the updated broadcaster community safety regulations effective December 2026.',
+          timestamp: 'Nov 08, 11:30 AM',
+          isRead: true,
+          iconEmoji: '📜',
+          detailText:
+              'All broadcasters are reminded to maintain respectful communication and comply with the Kigio Live 18+ community guidelines.',
+        ),
+      ];
 
-    // 3. Account Security
-    final fnSecurity = fixtureNotices.firstWhere(
-      (n) => n.category == 'Account Security',
-      orElse: () => fixtureNotices[2],
-    );
-    _categoryNotices['Account Security'] = [
-      LocalOfficialNoticeItem(
-        id: fnSecurity.id,
-        category: 'Account Security',
-        title: fnSecurity.title,
-        preview: fnSecurity.preview,
-        timestamp: fnSecurity.timestamp,
-        isRead: fnSecurity.isRead,
-        isUrgent: fnSecurity.isUrgent,
-        iconEmoji: '🛡️',
-        detailText:
-            'A new sign-in was confirmed on your account from Android Pixel device (Karachi, Pakistan). IP 169.58.50.184. If this was not you, lock your account immediately in Settings.',
-      ),
-      LocalOfficialNoticeItem(
-        id: 'sec_02',
-        category: 'Account Security',
-        title: 'Two-Factor Authentication (2FA) Active 🔐',
-        preview:
-            'SMS OTP verification is enabled for all coin redemptions and profile security changes.',
-        timestamp: 'Nov 10, 01:25 PM',
-        isRead: true,
-        iconEmoji: '🔐',
-        detailText:
-            'Your mobile number +92 300 1234567 is protected with 6-digit one-time password security.',
-      ),
-      LocalOfficialNoticeItem(
-        id: 'sec_03',
-        category: 'Account Security',
-        title: 'Password Changed Successfully 🔑',
-        preview:
-            'Your account password was updated from the mobile application.',
-        timestamp: 'Nov 01, 10:00 AM',
-        isRead: true,
-        iconEmoji: '🔑',
-        detailText:
-            'All other active sessions were refreshed with the new cryptographic credentials.',
-      ),
-    ];
+      // 3. Account Security
+      final fnSecurity = fixtureNotices.firstWhere(
+        (n) => n.category == 'Account Security',
+        orElse: () => fixtureNotices[2],
+      );
+      _categoryNotices['Account Security'] = [
+        LocalOfficialNoticeItem(
+          id: fnSecurity.id,
+          category: 'Account Security',
+          title: fnSecurity.title,
+          preview: fnSecurity.preview,
+          timestamp: fnSecurity.timestamp,
+          isRead: fnSecurity.isRead,
+          isUrgent: fnSecurity.isUrgent,
+          iconEmoji: '🛡️',
+          detailText:
+              'A new sign-in was confirmed on your account from Android Pixel device (Karachi, Pakistan). IP 169.58.50.184. If this was not you, lock your account immediately in Settings.',
+        ),
+        LocalOfficialNoticeItem(
+          id: 'sec_02',
+          category: 'Account Security',
+          title: 'Two-Factor Authentication (2FA) Active 🔐',
+          preview:
+              'SMS OTP verification is enabled for all coin redemptions and profile security changes.',
+          timestamp: 'Nov 10, 01:25 PM',
+          isRead: true,
+          iconEmoji: '🔐',
+          detailText:
+              'Your mobile number +92 300 1234567 is protected with 6-digit one-time password security.',
+        ),
+        LocalOfficialNoticeItem(
+          id: 'sec_03',
+          category: 'Account Security',
+          title: 'Password Changed Successfully 🔑',
+          preview:
+              'Your account password was updated from the mobile application.',
+          timestamp: 'Nov 01, 10:00 AM',
+          isRead: true,
+          iconEmoji: '🔑',
+          detailText:
+              'All other active sessions were refreshed with the new cryptographic credentials.',
+        ),
+      ];
 
-    // 4. New Followers
-    final fnFollowers = fixtureNotices.firstWhere(
-      (n) => n.category == 'New Followers',
-      orElse: () => fixtureNotices[3],
-    );
-    _categoryNotices['New Followers'] = [
-      LocalOfficialNoticeItem(
-        id: fnFollowers.id,
-        category: 'New Followers',
-        title: fnFollowers.title,
-        preview: fnFollowers.preview,
-        timestamp: fnFollowers.timestamp,
-        isRead: fnFollowers.isRead,
-        isUrgent: fnFollowers.isUrgent,
-        iconEmoji: '💖',
-        detailText:
-            'Ayesha Siddiqui, Tariq Jamil, and 22 other users started following your live studio channel. Greet them in your next live session!',
-      ),
-      LocalOfficialNoticeItem(
-        id: 'fol_02',
-        category: 'New Followers',
-        title: 'Bilawal Khan Followed You 👤',
-        preview: 'Bilawal Khan started following your broadcasting updates.',
-        timestamp: 'Nov 14, 07:10 PM',
-        isRead: true,
-        iconEmoji: '👤',
-        detailText:
-            'Bilawal Khan is a VIP Level 3 supporter from Lahore with over 5,000 diamonds contributed.',
-      ),
-      LocalOfficialNoticeItem(
-        id: 'fol_03',
-        category: 'New Followers',
-        title: 'New VIP Added You to Favorites ⭐',
-        preview: 'A follower added you to priority live stream notifications.',
-        timestamp: 'Nov 12, 09:30 AM',
-        isRead: true,
-        iconEmoji: '⭐',
-        detailText:
-            'Priority followers will be notified instantaneously whenever your live room opens.',
-      ),
-    ];
+      // 4. New Followers
+      final fnFollowers = fixtureNotices.firstWhere(
+        (n) => n.category == 'New Followers',
+        orElse: () => fixtureNotices[3],
+      );
+      _categoryNotices['New Followers'] = [
+        LocalOfficialNoticeItem(
+          id: fnFollowers.id,
+          category: 'New Followers',
+          title: fnFollowers.title,
+          preview: fnFollowers.preview,
+          timestamp: fnFollowers.timestamp,
+          isRead: fnFollowers.isRead,
+          isUrgent: fnFollowers.isUrgent,
+          iconEmoji: '💖',
+          detailText:
+              'Ayesha Siddiqui, Tariq Jamil, and 22 other users started following your live studio channel. Greet them in your next live session!',
+        ),
+        LocalOfficialNoticeItem(
+          id: 'fol_02',
+          category: 'New Followers',
+          title: 'Bilawal Khan Followed You 👤',
+          preview: 'Bilawal Khan started following your broadcasting updates.',
+          timestamp: 'Nov 14, 07:10 PM',
+          isRead: true,
+          iconEmoji: '👤',
+          detailText:
+              'Bilawal Khan is a VIP Level 3 supporter from Lahore with over 5,000 diamonds contributed.',
+        ),
+        LocalOfficialNoticeItem(
+          id: 'fol_03',
+          category: 'New Followers',
+          title: 'New VIP Added You to Favorites ⭐',
+          preview:
+              'A follower added you to priority live stream notifications.',
+          timestamp: 'Nov 12, 09:30 AM',
+          isRead: true,
+          iconEmoji: '⭐',
+          detailText:
+              'Priority followers will be notified instantaneously whenever your live room opens.',
+        ),
+      ];
     }
 
     notifyListeners();
@@ -365,7 +373,7 @@ class MessageStateManager extends ChangeNotifier {
           id: 'welcome_${DateTime.now().millisecondsSinceEpoch}',
           senderId: user.userId,
           senderName: user.nickname,
-          text: 'Hello! Thanks for connecting on Popo Live 👋',
+          text: 'Hello! Thanks for connecting on Kigio Live 👋',
           timestamp: 'Just now',
           isMine: false,
         ),
@@ -415,11 +423,13 @@ class MessageStateManager extends ChangeNotifier {
     }
 
     // Live API mode: create or fetch conversation from database
-    final res = await MessageApiService().createOrGetConversation(recipientUserId);
+    final res =
+        await MessageApiService().createOrGetConversation(recipientUserId);
     if (res.isSuccess && res.data != null) {
       final conv = (res.data['conversation'] as Map<String, dynamic>?) ??
           (res.data as Map<String, dynamic>);
-      final threadId = conv['id']?.toString() ?? conv['threadId']?.toString() ?? '';
+      final threadId =
+          conv['id']?.toString() ?? conv['threadId']?.toString() ?? '';
       final peerUser = conv['peerUser'] as Map<String, dynamic>?;
       final peerNick = peerUser?['nickname']?.toString() ??
           conv['peerNickname']?.toString() ??
@@ -440,7 +450,8 @@ class MessageStateManager extends ChangeNotifier {
         peerUserId: recipientUserId,
         peerNickname: peerNick,
         peerAvatar: peerAv,
-        lastMessage: conv['lastMessage']?.toString() ?? 'Started a new conversation',
+        lastMessage:
+            conv['lastMessage']?.toString() ?? 'Started a new conversation',
         lastMessageTime: conv['lastMessageTime']?.toString() ?? 'Just now',
         unreadCount: (conv['unreadCount'] as num?)?.toInt() ?? 0,
         isOnline: true,
@@ -539,6 +550,9 @@ class MessageStateManager extends ChangeNotifier {
   /// Fetches live messages for a thread from database backend
   Future<void> fetchLiveMessages(String threadId) async {
     if (!ApiConfig.useMessageApi) return;
+    _loadingMessagesThreads.add(threadId);
+    _messagesErrors.remove(threadId);
+    notifyListeners();
     try {
       final res = await MessageApiService().getMessages(threadId);
       if (res.isSuccess && res.data != null) {
@@ -565,19 +579,26 @@ class MessageStateManager extends ChangeNotifier {
         _threads[idx].messages.clear();
         for (final m in list) {
           _threads[idx].messages.add(
-            LocalChatMessage(
-              id: m['id']?.toString() ?? '',
-              senderId: m['senderId']?.toString() ?? '',
-              senderName: m['senderNickname']?.toString() ?? '',
-              text: m['text']?.toString() ?? m['content']?.toString() ?? '',
-              timestamp: m['timestamp']?.toString() ?? '',
-              isMine: m['isMe'] == true,
-            ),
-          );
+                LocalChatMessage(
+                  id: m['id']?.toString() ?? '',
+                  senderId: m['senderId']?.toString() ?? '',
+                  senderName: m['senderNickname']?.toString() ?? '',
+                  text: m['text']?.toString() ?? m['content']?.toString() ?? '',
+                  timestamp: m['timestamp']?.toString() ?? '',
+                  isMine: m['isMe'] == true,
+                ),
+              );
         }
-        notifyListeners();
+      } else {
+        _messagesErrors[threadId] =
+            res.error ?? res.message ?? 'Failed to load messages';
       }
-    } catch (_) {}
+    } catch (e) {
+      _messagesErrors[threadId] = e.toString();
+    } finally {
+      _loadingMessagesThreads.remove(threadId);
+      notifyListeners();
+    }
   }
 
   /// Sends a message via API.
@@ -697,7 +718,9 @@ class MessageStateManager extends ChangeNotifier {
       notifyListeners();
     }
     if (ApiConfig.useMessageApi) {
-      MessageApiService().markConversationRead(threadId).then((_) {}, onError: (_) {});
+      MessageApiService()
+          .markConversationRead(threadId)
+          .then((_) {}, onError: (_) {});
     }
   }
 
@@ -713,7 +736,9 @@ class MessageStateManager extends ChangeNotifier {
       }
     }
     if (ApiConfig.useMessageApi) {
-      MessageApiService().markNoticeRead(noticeId).then((_) {}, onError: (_) {});
+      MessageApiService()
+          .markNoticeRead(noticeId)
+          .then((_) {}, onError: (_) {});
     }
   }
 
@@ -739,13 +764,16 @@ class MessageStateManager extends ChangeNotifier {
       String slug = category.toLowerCase().trim();
       if (slug == 'account security') slug = 'security';
       if (slug == 'new followers') slug = 'followers';
-      MessageApiService().markCategoryNoticesRead(slug).then((_) {}, onError: (_) {});
+      MessageApiService()
+          .markCategoryNoticesRead(slug)
+          .then((_) {}, onError: (_) {});
     }
   }
 
   /// Unread count for an official notice category
   int getCategoryUnreadCount(String category) {
-    if (ApiConfig.useMessageApi && _categoryUnreadCounts.containsKey(category)) {
+    if (ApiConfig.useMessageApi &&
+        _categoryUnreadCounts.containsKey(category)) {
       return _categoryUnreadCounts[category] ?? 0;
     }
     final list = _categoryNotices[category];
@@ -817,8 +845,7 @@ class MessageStateManager extends ChangeNotifier {
           id: 'm_03_2',
           senderId: 'u_current_user',
           senderName: 'You',
-          text:
-              'Walaikum Assalam! Yes, the audience loved the music set.',
+          text: 'Walaikum Assalam! Yes, the audience loved the music set.',
           timestamp: 'Yesterday, 07:00 PM',
           isMine: true,
         ),

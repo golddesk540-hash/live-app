@@ -16,6 +16,7 @@ import '../recognition/recognition_screen.dart';
 import '../store/store_screen.dart';
 import '../finance/receipts_finance_screen.dart';
 import '../gifts/gift_catalog_screen.dart';
+import '../../theme/popo_theme.dart';
 
 /// ============================================================================
 /// Popo Live — Phase 7 Module 7.1: Coins and Points System
@@ -509,7 +510,7 @@ class _WalletScreenState extends State<WalletScreen> {
               ),
               const SizedBox(width: 8),
               const Text(
-                'Popo Live',
+                'Kigio Live',
                 style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w800,
@@ -1678,7 +1679,7 @@ class _WalletScreenState extends State<WalletScreen> {
                     ? Colors.amber
                     : (signedAmount >= 0
                         ? const Color(0xFF4ADE80)
-                        : Colors.pinkAccent);
+                        : PopoTheme.dangerBadge);
 
             return Container(
               margin: const EdgeInsets.only(bottom: 8),

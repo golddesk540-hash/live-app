@@ -195,7 +195,7 @@ function AccountClosureStatusContent() {
     return (
       <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF2E74]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#9B4DFF]" />
           <p className="text-xs text-white/60">
             {isUr ? 'حیثیت لوڈ ہو رہی ہے...' : 'Loading closure status...'}
           </p>
@@ -206,12 +206,12 @@ function AccountClosureStatusContent() {
 
   return (
     <main
-      className="min-h-screen bg-[#070514] text-white flex flex-col items-center py-8 px-4 sm:px-6 relative selection:bg-[#FF2E74] selection:text-white"
+      className="min-h-screen bg-[#070514] text-white flex flex-col items-center py-8 px-4 sm:px-6 relative selection:bg-[#9B4DFF] selection:text-white"
       dir={isUr ? 'rtl' : 'ltr'}
     >
       {/* Ambient background lighting */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-gradient-to-b from-purple-700/15 via-pink-600/10 to-transparent blur-[120px] rounded-full" />
+        <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-gradient-to-b from-purple-700/15 -purple-/10 to-transparent blur-[120px] rounded-full" />
       </div>
 
       <div className="w-full max-w-xl relative z-10 space-y-6">
@@ -279,7 +279,7 @@ function AccountClosureStatusContent() {
             <p className="text-xs text-white/60 max-w-sm mx-auto">
               {isUr
                 ? 'آپ کا اکاؤنٹ مکمل طور پر فعال اور محفوظ حالت میں ہے۔ آپ نے فی الوقت کوئی بندش کی درخواست نہیں دی ہے۔'
-                : 'Your Popo Live account is active and in good standing. You currently have no pending account closure requests.'}
+                : 'Your Kigio Live account is active and in good standing. You currently have no pending account closure requests.'}
             </p>
             <div className="pt-2 flex justify-center gap-3">
               <Link
@@ -290,7 +290,7 @@ function AccountClosureStatusContent() {
               </Link>
               <Link
                 href="/account/close"
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-600 to-rose-600 text-xs font-bold text-white shadow-lg shadow-pink-600/30"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-rose-600 text-xs font-bold text-white shadow-lg shadow-pink-600/30"
               >
                 {isUr ? 'نئی بندش کی درخواست دیں' : 'Request Account Closure'}
               </Link>
@@ -326,7 +326,7 @@ function AccountClosureStatusContent() {
             {/* Status Description Box */}
             <div className="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-2">
               <h4 className="text-xs font-bold text-white/90 flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#FF2E74]" />
+                <FileText className="w-4 h-4 text-[#9B4DFF]" />
                 {isUr ? 'موجودہ صورتحال کی تفصیل' : 'Current Status Overview'}
               </h4>
               <p className="text-xs text-white/80 leading-relaxed">
@@ -339,12 +339,12 @@ function AccountClosureStatusContent() {
               <div>
                 <span className="text-[10px] text-white/40 block">{isUr ? 'صارف' : 'Account'}</span>
                 <span className="text-xs font-bold text-white flex items-center gap-1.5 mt-0.5">
-                  <User className="w-3.5 h-3.5 text-[#FF2E74]" />
+                  <User className="w-3.5 h-3.5 text-[#9B4DFF]" />
                   {request.nickname}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-white/40 block">{isUr ? 'پوپو آئی ڈی' : 'Popo User ID'}</span>
+                <span className="text-[10px] text-white/40 block">{isUr ? 'کیگیو آئی ڈی' : 'Popo User ID'}</span>
                 <span className="text-xs font-mono font-bold text-white mt-0.5 block">{request.poppoId}</span>
               </div>
               <div>
@@ -383,7 +383,7 @@ function AccountClosureStatusContent() {
               ) : request.status === 'cancelled' || request.status === 'rejected' ? (
                 <Link
                   href="/account/close"
-                  className="w-full block py-3.5 text-center rounded-2xl bg-gradient-to-r from-pink-600 to-rose-600 hover:brightness-110 text-white font-bold text-xs shadow-lg shadow-pink-600/30 transition-all"
+                  className="w-full block py-3.5 text-center rounded-2xl bg-gradient-to-r from-[#7B2BFF] to-rose-600 hover:brightness-110 text-white font-bold text-xs shadow-lg shadow-pink-600/30 transition-all"
                 >
                   {isUr ? 'نئی بندش کی درخواست جمع کرائیں' : 'Submit a New Closure Request'}
                 </Link>
@@ -401,7 +401,7 @@ function AccountClosureStatusContent() {
             {auditLog.length > 0 && (
               <div className="pt-4 border-t border-white/10 space-y-3">
                 <h4 className="text-xs font-bold text-white/80 flex items-center gap-2">
-                  <History className="w-3.5 h-3.5 text-pink-400" />
+                  <History className="w-3.5 h-3.5 text-[#9B4DFF]" />
                   {isUr ? 'سیکیورٹی اور آڈٹ ٹریل' : 'Security Audit Trail'}
                 </h4>
                 <div className="space-y-2">
@@ -416,7 +416,7 @@ function AccountClosureStatusContent() {
                         </span>
                         <div className="text-[10px] text-white/40">
                           {log.previous_status ? `${log.previous_status} → ` : ''}
-                          <span className="text-pink-400 font-medium">{log.new_status}</span>
+                          <span className="text-[#9B4DFF] font-medium">{log.new_status}</span>
                         </div>
                       </div>
                       <span className="text-[10px] text-white/40">{formatDate(log.action_date)}</span>
@@ -486,7 +486,7 @@ export default function AccountClosureStatusPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF2E74]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#9B4DFF]" />
         </div>
       }
     >

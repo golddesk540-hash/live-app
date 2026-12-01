@@ -229,7 +229,7 @@ export const AgentEarningsScreen: React.FC = () => {
           <div className="flex items-center gap-3">
             <Link
               href="/live"
-              aria-label="Back to Popo Live"
+              aria-label="Back to Kigio Live"
               className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/80 hover:text-white transition"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -240,7 +240,7 @@ export const AgentEarningsScreen: React.FC = () => {
                 <span className="w-2.5 h-2.5 rounded-full bg-white" />
               </div>
               <span className="text-base sm:text-lg font-black tracking-tight text-white">
-                Popo Live
+                Kigio Live
               </span>
             </Link>
           </div>

@@ -199,11 +199,11 @@ export const FanClubScreen: React.FC = () => {
             </Link>
 
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-pink group-hover:scale-105 transition-transform">
+              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-purple group-hover:scale-105 transition-transform">
                 <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm" />
               </div>
               <span className="text-base sm:text-lg font-black tracking-tight text-white">
-                Popo <span className="text-[#FF1A6C]">Live</span>
+                Kigio <span className="text-primary">Live</span>
               </span>
             </Link>
           </div>
@@ -219,7 +219,7 @@ export const FanClubScreen: React.FC = () => {
               aria-label="Toggle My Joined Clubs"
               className={`p-2 rounded-full border transition-colors ${
                 filterTab === 'joined'
-                  ? 'bg-[#FF1A6C] border-[#FF1A6C] text-white shadow-glow-pink'
+                  ? 'bg-primary border-primary text-white shadow-glow-purple'
                   : 'bg-[#1C0D38] hover:bg-[#28154D] border-white/10 text-purple-100/85'
               }`}
             >
@@ -272,7 +272,7 @@ export const FanClubScreen: React.FC = () => {
                     onClick={() => setHeaderMenuOpen(false)}
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D]" /> Square Community
+                    <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" /> Square Community
                   </Link>
                 </div>
               )}
@@ -329,7 +329,7 @@ export const FanClubScreen: React.FC = () => {
                       type="button"
                       data-testid="hero-join-fan-club-btn"
                       onClick={() => setJoinTarget(featuredSpotlight)}
-                      className="px-7 py-2.5 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white text-xs sm:text-sm font-black shadow-glow-pink hover:brightness-110 active:scale-95 transition-all"
+                      className="px-7 py-2.5 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white text-xs sm:text-sm font-black shadow-glow-purple hover:brightness-110 active:scale-95 transition-all"
                     >
                       Join Fan Club
                     </button>
@@ -376,7 +376,7 @@ export const FanClubScreen: React.FC = () => {
                     onClick={() => setFilterTab(id)}
                     className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5 transition-all border ${
                       active
-                        ? 'bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] border-transparent text-white shadow-glow-pink'
+                        ? 'bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] border-transparent text-white shadow-glow-purple'
                         : 'bg-[#170A2F] border-white/10 text-purple-200/75 hover:text-white'
                     }`}
                   >
@@ -443,7 +443,7 @@ export const FanClubScreen: React.FC = () => {
                       onClick={() => handleOpenClub(club.id, 'overview')}
                       className={`rounded-3xl p-4 border cursor-pointer transition-all ${
                         isSelected
-                          ? 'bg-[#200D42] border-[#FF1A6C]/60 shadow-lg'
+                          ? 'bg-[#200D42] border-primary/60 shadow-lg'
                           : 'bg-[#15082B]/95 border-purple-400/20 hover:border-purple-400/40'
                       }`}
                     >
@@ -499,7 +499,7 @@ export const FanClubScreen: React.FC = () => {
                           className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold shrink-0 transition-all ${
                             isJoined
                               ? 'bg-emerald-500/20 border border-emerald-400/45 text-emerald-200'
-                              : 'bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white shadow-sm hover:brightness-110'
+                              : 'bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white shadow-sm hover:brightness-110'
                           }`}
                         >
                           {isJoined ? 'Joined' : 'Join'}
@@ -574,7 +574,7 @@ export const FanClubScreen: React.FC = () => {
       {toast && (
         <div
           data-testid="fan-club-toast"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-[#FF1A6C]/50 text-white text-xs font-bold shadow-glow-pink backdrop-blur-md whitespace-nowrap pointer-events-none"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-primary/50 text-white text-xs font-bold shadow-glow-purple backdrop-blur-md whitespace-nowrap pointer-events-none"
         >
           {toast}
         </div>

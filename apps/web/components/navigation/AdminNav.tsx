@@ -53,7 +53,7 @@ export const AdminNav: React.FC<AdminNavProps> = ({
               className={cn(
                 'flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-colors',
                 isActive
-                  ? 'bg-popo-pink text-white font-bold shadow-glow-pink'
+                  ? 'bg-popo-pink text-white font-bold shadow-glow-purple'
                   : 'text-popo-text-secondary hover:text-white hover:bg-popo-dark-850'
               )}
             >

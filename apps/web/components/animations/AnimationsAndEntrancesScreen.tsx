@@ -420,7 +420,7 @@ export default function AnimationsAndEntrancesScreen({
                 P
               </div>
               <span className="font-black text-base tracking-tight">
-                {isUrdu ? 'پوپو لائیو' : 'Popo Live'}
+                {isUrdu ? 'کیگیو لائیو' : 'Kigio Live'}
               </span>
             </div>
 
@@ -431,7 +431,7 @@ export default function AnimationsAndEntrancesScreen({
                 data-testid="toggle-language-btn"
                 className="px-2 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-bold flex items-center gap-1"
               >
-                <Globe2 className="w-3 h-3 text-pink-300" />
+                <Globe2 className="w-3 h-3 text-purple-300" />
                 {lang.toUpperCase()}
               </button>
               <button
@@ -496,10 +496,10 @@ export default function AnimationsAndEntrancesScreen({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#130428] via-transparent to-black/30" />
                   <div className="absolute bottom-2 left-3 z-10 flex items-center gap-1.5">
-                    <span className="px-2 py-0.5 rounded-md bg-black/55 border border-pink-400/40 text-xs font-black text-white shadow">
+                    <span className="px-2 py-0.5 rounded-md bg-black/55 border border-primary/50/40 text-xs font-black text-white shadow">
                       {pkScoreA.toLocaleString()}
                     </span>
-                    <span className="text-[10px] font-bold text-pink-200 drop-shadow">
+                    <span className="text-[10px] font-bold text-purple-200 drop-shadow">
                       {hostA.nickname}
                     </span>
                   </div>
@@ -537,7 +537,7 @@ export default function AnimationsAndEntrancesScreen({
                   className="w-full h-full object-cover object-top brightness-90"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#130428] via-transparent to-black/30" />
-                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 border border-pink-400/50 text-[11px] font-bold">
+                <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 border border-primary/50/50 text-[11px] font-bold">
                   LIVE ROOM {initialRoomId} • {hostA.nickname}
                 </div>
               </div>
@@ -777,7 +777,7 @@ export default function AnimationsAndEntrancesScreen({
           <div className="rounded-3xl bg-[#16072f] border border-[#3a196e] p-4 space-y-2.5 text-xs">
             <div className="flex items-center justify-between">
               <h2 className="font-extrabold text-purple-200 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-pink-300" />
+                <Sparkles className="w-3.5 h-3.5 text-purple-300" />
                 Live Priority Queue ({activeAnimations.length} playing / {queuedAnimations.length} queued)
               </h2>
               <button
@@ -807,7 +807,7 @@ export default function AnimationsAndEntrancesScreen({
             <div className="flex flex-wrap gap-2 pt-1 text-[11px]">
               <Link
                 href="/gifts/send?roomId=880219&preview=demo"
-                className="px-3 py-1.5 rounded-xl bg-[#270f4f] border border-[#4a2288] text-pink-200 font-bold"
+                className="px-3 py-1.5 rounded-xl bg-[#270f4f] border border-[#4a2288] text-purple-200 font-bold"
               >
                 Open Gift Panel
               </Link>

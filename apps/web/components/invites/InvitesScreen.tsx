@@ -162,7 +162,7 @@ export const InvitesScreen: React.FC = () => {
     setHistory(INITIAL_INVITE_HISTORY);
     setSelectedRecordId(INITIAL_INVITE_HISTORY[0]?.id ?? null);
     setMobileDetailOpen(false);
-    showToast('Restored default Popo Live demo invites');
+    showToast('Restored default Kigio Live demo invites');
   };
 
   const selectedRecord = history.find((item) => item.id === selectedRecordId) ?? null;
@@ -172,26 +172,26 @@ export const InvitesScreen: React.FC = () => {
       data-testid="invites-screen"
       className="min-h-screen bg-[#0D031B] text-white flex flex-col pb-24 lg:pb-10"
     >
-      {/* Top Popo Live Branded App Bar */}
+      {/* Top Kigio Live Branded App Bar */}
       <header className="sticky top-0 z-40 border-b border-purple-400/20 bg-[#120624]/95 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <Link
               href="/live"
-              aria-label="Back to Popo Live Home"
+              aria-label="Back to Kigio Live Home"
               className="p-2 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-white/10 text-purple-100/90 transition-colors shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
 
             <Link href="/live" className="flex items-center gap-2 shrink-0">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF1A6C] to-[#9333EA] flex items-center justify-center shadow-glow-pink">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#9B4DFF] to-[#9333EA] flex items-center justify-center shadow-glow-purple">
                 <span className="font-black text-white text-sm tracking-tight">P</span>
               </div>
               <div className="leading-tight">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-black text-sm tracking-tight text-white">Popo Live</span>
-                  <span className="px-1.5 py-0.5 rounded-md bg-[#FF1A6C]/20 border border-[#FF1A6C]/35 text-[9px] font-extrabold text-[#FF4D8D] uppercase tracking-wider">
+                  <span className="font-black text-sm tracking-tight text-white">Kigio Live</span>
+                  <span className="px-1.5 py-0.5 rounded-md bg-primary/20 border border-primary/35 text-[9px] font-extrabold text-[#9B4DFF] uppercase tracking-wider">
                     Invites
                   </span>
                 </div>
@@ -207,7 +207,7 @@ export const InvitesScreen: React.FC = () => {
               data-testid="invites-header-history-btn"
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-purple-400/25 text-xs font-bold text-purple-100 transition-colors"
             >
-              <History className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <History className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span className="hidden sm:inline">History ({history.length})</span>
               <span className="sm:hidden">{history.length}</span>
             </button>
@@ -273,7 +273,7 @@ export const InvitesScreen: React.FC = () => {
                     onClick={() => setShowHeaderMenu(false)}
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Bell className="w-3.5 h-3.5 text-[#FF4D8D]" /> Notifications
+                    <Bell className="w-3.5 h-3.5 text-[#9B4DFF]" /> Notifications
                   </Link>
                   <Link
                     href="/inbox"
@@ -294,7 +294,7 @@ export const InvitesScreen: React.FC = () => {
         {/* Heading Card */}
         <section className="rounded-3xl bg-[#110523]/90 border border-purple-400/20 p-4 sm:p-5 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FF1A6C] to-[#9333EA] flex items-center justify-center shadow-glow-pink shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#9B4DFF] to-[#9333EA] flex items-center justify-center shadow-glow-purple shrink-0">
               <UserPlus className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -302,7 +302,7 @@ export const InvitesScreen: React.FC = () => {
                 Invite Friends
               </h1>
               <p className="text-xs text-purple-200/70">
-                Grow your Popo Live circle
+                Grow your Kigio Live circle
               </p>
             </div>
           </div>
@@ -321,7 +321,7 @@ export const InvitesScreen: React.FC = () => {
               onClick={() => switchTab('invite')}
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap scroll-mt-20 ${
                 activeTab === 'invite'
-                  ? 'bg-[#FF1A6C] text-white shadow-glow-pink'
+                  ? 'bg-primary text-white shadow-glow-purple'
                   : 'text-purple-200/75 hover:text-white'
               }`}
             >
@@ -336,7 +336,7 @@ export const InvitesScreen: React.FC = () => {
               onClick={() => switchTab('contacts')}
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap scroll-mt-20 ${
                 activeTab === 'contacts'
-                  ? 'bg-[#FF1A6C] text-white shadow-glow-pink'
+                  ? 'bg-primary text-white shadow-glow-purple'
                   : 'text-purple-200/75 hover:text-white'
               }`}
             >
@@ -351,7 +351,7 @@ export const InvitesScreen: React.FC = () => {
               onClick={() => switchTab('history')}
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap scroll-mt-20 ${
                 activeTab === 'history'
-                  ? 'bg-[#FF1A6C] text-white shadow-glow-pink'
+                  ? 'bg-primary text-white shadow-glow-purple'
                   : 'text-purple-200/75 hover:text-white'
               }`}
             >
@@ -442,7 +442,7 @@ export const InvitesScreen: React.FC = () => {
           <Link
             href="/square/create"
             aria-label="Create Post"
-            className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] to-[#9333EA] flex items-center justify-center text-white shadow-glow-pink"
+            className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#9B4DFF] to-[#9333EA] flex items-center justify-center text-white shadow-glow-purple"
           >
             <PlusSquare className="w-5 h-5" />
           </Link>
@@ -455,7 +455,7 @@ export const InvitesScreen: React.FC = () => {
           </Link>
           <Link
             href="/profile"
-            className="flex flex-col items-center gap-0.5 text-[#FF1A6C]"
+            className="flex flex-col items-center gap-0.5 text-primary"
           >
             <User className="w-5 h-5" />
             <span className="text-[10px] font-extrabold">Me</span>
@@ -467,7 +467,7 @@ export const InvitesScreen: React.FC = () => {
       {toast && (
         <div
           data-testid="invites-toast"
-          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-[#FF1A6C]/50 text-white text-xs font-bold shadow-glow-pink backdrop-blur-md whitespace-nowrap pointer-events-none"
+          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-primary/50 text-white text-xs font-bold shadow-glow-purple backdrop-blur-md whitespace-nowrap pointer-events-none"
         >
           {toast}
         </div>

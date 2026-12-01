@@ -88,12 +88,12 @@ export default function AboutAndContactPage() {
           <div className="relative w-full aspect-[21/9] sm:aspect-[24/9] rounded-3xl overflow-hidden shadow-2xl border border-gray-150">
             <img
               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&auto=format&fit=crop&q=80"
-              alt="Poppo Live Global Community"
+              alt="Kigio Live Global Community"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
               <span className="text-xs font-bold uppercase tracking-wider text-purple-300">
-                Poppo Live Global Team & Creator Network
+                Kigio Live Global Team & Creator Network
               </span>
               <h2 className="text-2xl sm:text-4xl font-black mt-1">
                 {isUr ? 'دنیا کو ویڈیو اور دوستی سے جوڑنا' : 'Empowering Millions of Creators Worldwide'}
@@ -122,8 +122,8 @@ export default function AboutAndContactPage() {
               </h2>
               <p className="mt-2 text-xs sm:text-sm text-gray-600 leading-relaxed">
                 {isUr
-                  ? 'پوپو لائیو ایک جدید اور جامع لائیو براڈکاسٹنگ پلیٹ فارم ہے جس کا مقصد اجنبیوں کو دوست بنانا اور دنیا بھر کے لوگوں کے درمیان خوشیوں کا تبادلہ ہے۔'
-                  : 'Poppo Live is redefining how people interact online by combining high-definition live streaming, multi-mic voice lounges, gamified PK competitions, and genuine creator economies.'}
+                  ? 'کیگیو لائیو ایک جدید اور جامع لائیو براڈکاسٹنگ پلیٹ فارم ہے جس کا مقصد اجنبیوں کو دوست بنانا اور دنیا بھر کے لوگوں کے درمیان خوشیوں کا تبادلہ ہے۔'
+                  : 'Kigio Live is redefining how people interact online by combining high-definition live streaming, multi-mic voice lounges, gamified PK competitions, and genuine creator economies.'}
               </p>
             </div>
 
@@ -146,7 +146,7 @@ export default function AboutAndContactPage() {
 
               {/* Vision Card */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm hover:shadow-lg transition-all">
-                <div className="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-purple-100 text-primary flex items-center justify-center mb-4">
                   <Sparkles className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-950 mb-2">
@@ -178,7 +178,7 @@ export default function AboutAndContactPage() {
                   </h2>
                   <p className="text-base text-gray-600 leading-relaxed">
                     {isUr
-                      ? 'پوپو لائیو ایپ میں فوری کسٹمر سروس ٹکٹ جمع کرائیں اور ہماری تصدیق شدہ سپورٹ ٹیم سے چند منٹوں میں جواب حاصل کریں۔'
+                      ? 'کیگیو لائیو ایپ میں فوری کسٹمر سروس ٹکٹ جمع کرائیں اور ہماری تصدیق شدہ سپورٹ ٹیم سے چند منٹوں میں جواب حاصل کریں۔'
                       : 'The fastest way to resolve account, coin recharge, or live streaming questions is directly through our in-app Customer Service Ticket system.'}
                   </p>
 
@@ -190,7 +190,7 @@ export default function AboutAndContactPage() {
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-gray-900">
-                          {isUr ? 'پوپو لائیو ایپ کھولیں اور "Me" پر جائیں' : 'Open Poppo Live App & Tap "Me"'}
+                          {isUr ? 'کیگیو لائیو ایپ کھولیں اور "Me" پر جائیں' : 'Open Kigio Live App & Tap "Me"'}
                         </h4>
                         <p className="text-xs text-gray-500">
                           {isUr ? 'اپنے پروفائل کے مرکزی صفحے پر جائیں۔' : 'Navigate to your personal profile dashboard.'}
@@ -332,10 +332,10 @@ export default function AboutAndContactPage() {
                 <div className="p-4 rounded-2xl bg-gray-50 border border-gray-150 flex items-center justify-between">
                   <div>
                     <div className="text-[10px] text-gray-400 font-bold uppercase">Official Email</div>
-                    <div className="text-sm font-bold text-[#5653FE]">business@poppolive.com</div>
+                    <div className="text-sm font-bold text-[#5653FE]">business@kigolive.com</div>
                   </div>
                   <a
-                    href="mailto:business@poppolive.com"
+                    href="mailto:business@kigolive.com"
                     className="px-4 py-1.5 rounded-full bg-[#5653FE] text-white text-xs font-bold hover:bg-[#433ffd]"
                   >
                     Send Email
@@ -359,10 +359,10 @@ export default function AboutAndContactPage() {
                 <div className="p-4 rounded-2xl bg-gray-50 border border-gray-150 flex items-center justify-between">
                   <div>
                     <div className="text-[10px] text-gray-400 font-bold uppercase">Official Email</div>
-                    <div className="text-sm font-bold text-gray-900">support@poppolive.com</div>
+                    <div className="text-sm font-bold text-gray-900">support@kigolive.com</div>
                   </div>
                   <a
-                    href="mailto:support@poppolive.com"
+                    href="mailto:support@kigolive.com"
                     className="px-4 py-1.5 rounded-full bg-gray-900 text-white text-xs font-bold hover:bg-gray-800"
                   >
                     Send Email
@@ -425,7 +425,7 @@ export default function AboutAndContactPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-xs font-bold text-gray-700 mb-1">
-                        {isUr ? 'پوپو لائیو یوزر آئی ڈی (اختیاری)' : 'Poppo Live User ID (Optional)'}
+                        {isUr ? 'کیگیو لائیو یوزر آئی ڈی (اختیاری)' : 'Kigio Live User ID (Optional)'}
                       </label>
                       <input
                         type="text"

@@ -36,7 +36,7 @@ export const VideoCallDisabledButton: React.FC<VideoCallDisabledButtonProps> = (
           className={`relative inline-flex items-center gap-1 px-2.5 py-2 rounded-full bg-[#1C0E36]/80 border border-purple-400/20 text-purple-200/55 hover:text-purple-100/80 hover:border-purple-400/40 cursor-not-allowed transition-colors ${className}`}
         >
           <VideoOff className="w-4 h-4 shrink-0" />
-          <span className="px-1.5 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-[9px] font-black text-[#FF6BA3] uppercase tracking-wider leading-none">
+          <span className="px-1.5 py-0.5 rounded-full bg-primary/20 border border-primary/45 text-[9px] font-black text-[#FF6BA3] uppercase tracking-wider leading-none">
             OFF
           </span>
         </button>
@@ -51,7 +51,7 @@ export const VideoCallDisabledButton: React.FC<VideoCallDisabledButtonProps> = (
         >
           <VideoOff className="w-3.5 h-3.5 shrink-0" />
           <span>1-to-1 Video Call</span>
-          <span className="px-2 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-[9px] font-black text-[#FF6BA3] uppercase">
+          <span className="px-2 py-0.5 rounded-full bg-primary/20 border border-primary/45 text-[9px] font-black text-[#FF6BA3] uppercase">
             OFF
           </span>
         </button>
@@ -66,7 +66,7 @@ export const VideoCallDisabledButton: React.FC<VideoCallDisabledButtonProps> = (
         >
           <VideoOff className="w-4 h-4 shrink-0" />
           <span>Video Call</span>
-          <span className="px-1.5 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-[9px] font-black text-[#FF6BA3] uppercase">
+          <span className="px-1.5 py-0.5 rounded-full bg-primary/20 border border-primary/45 text-[9px] font-black text-[#FF6BA3] uppercase">
             OFF
           </span>
         </button>
@@ -82,8 +82,8 @@ export const VideoCallDisabledButton: React.FC<VideoCallDisabledButtonProps> = (
       >
         <div data-testid="video-call-disabled-modal" className="space-y-4">
           <div className="rounded-2xl bg-[#1B0D35] border border-purple-400/25 p-4 text-center space-y-2">
-            <div className="w-12 h-12 rounded-2xl mx-auto bg-[#FF1A6C]/15 border border-[#FF1A6C]/40 flex items-center justify-center">
-              <VideoOff className="w-6 h-6 text-[#FF4D8D]" />
+            <div className="w-12 h-12 rounded-2xl mx-auto bg-primary/15 border border-primary/40 flex items-center justify-center">
+              <VideoOff className="w-6 h-6 text-[#9B4DFF]" />
             </div>
             <h4 className="text-sm font-black text-white">
               1-to-1 Video Calls are Turned Off
@@ -116,7 +116,7 @@ export const VideoCallDisabledButton: React.FC<VideoCallDisabledButtonProps> = (
               href="/video-call"
               onClick={() => setInfoOpen(false)}
               data-testid="modal-view-video-call-status-link"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-pink"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-purple"
             >
               <span>View Status Screen</span>
               <ExternalLink className="w-3.5 h-3.5" />

@@ -20,7 +20,7 @@ export default function CookiePolicyPage() {
         <p>
           {isUr
             ? 'کوکیز چھوٹی متنی فائلیں ہوتی ہیں جو ویب ڈیسک ٹاپ کا استعمال کرتے ہوئے آپ کے کمپیوٹر براؤزر میں محفوظ ہوتی ہیں۔ یہ آپ کا لاگ ان سیشن برقرار رکھنے اور زبان کی ترجیحات محفوظ کرنے میں مدد دیتی ہیں۔'
-            : 'Cookies and local storage tokens are small data files placed on your browser when accessing Poppo Live Web. They allow our systems to recognize your browser session and retain your selected language and interface settings.'}
+            : 'Cookies and local storage tokens are small data files placed on your browser when accessing Kigio Live Web. They allow our systems to recognize your browser session and retain your selected language and interface settings.'}
         </p>
       </section>
 

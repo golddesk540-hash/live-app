@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../api/api_config.dart';
 import 'video_call_history_screen.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — Module 8.9 / Full Parity F2 1-to-1 Video Call
 /// When enabled, renders active VideoCallHistoryScreen.
@@ -31,11 +32,11 @@ class VideoCallDisabledScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: const Color(0xFF180A33),
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: const Color(0xFFFF1A6C).withOpacity(0.35)),
+              border: Border.all(color: PopoTheme.primary.withOpacity(0.35)),
             ),
             child: const Column(
               children: [
-                Icon(Icons.videocam_off_rounded, color: Color(0xFFFF4D8D), size: 48),
+                Icon(Icons.videocam_off_rounded, color: const Color(0xFF9B4DFF), size: 48),
                 SizedBox(height: 12),
                 Text(
                   'Video calls are turned off',

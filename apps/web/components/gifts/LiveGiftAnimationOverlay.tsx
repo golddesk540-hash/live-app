@@ -69,7 +69,7 @@ export default function LiveGiftAnimationOverlay({
         {/* Gift Avatar Thumbnail */}
         <div
           className={`relative w-11 h-11 rounded-xl flex-shrink-0 flex items-center justify-center bg-[#120624]/80 border ${
-            isLuxury ? 'border-amber-300/60' : 'border-pink-400/40'
+            isLuxury ? 'border-amber-300/60' : 'border-primary/50/40'
           }`}
         >
           <img
@@ -87,16 +87,16 @@ export default function LiveGiftAnimationOverlay({
 
         {/* Sender -> Gift -> Host Info */}
         <div className="min-w-0 flex-1 leading-tight">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-pink-200 truncate">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-purple-200 truncate">
             <span className="text-white truncate max-w-[110px]">{activeGift.senderNickname}</span>
-            <span className="text-pink-300/80 font-medium">{isUrdu ? 'نے بھیجا' : 'sent'}</span>
+            <span className="text-purple-300/80 font-medium">{isUrdu ? 'نے بھیجا' : 'sent'}</span>
             <span className="text-amber-300 truncate">{displayGiftName}</span>
           </div>
           <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-purple-200/85 truncate">
             <span>{isUrdu ? 'وصول کنندہ:' : 'To:'}</span>
             <span className="font-semibold text-white">{activeGift.recipientNickname}</span>
             {activeGift.pkHostSide && (
-              <span className="px-1.5 py-0.5 rounded bg-pink-500/25 border border-pink-400/35 text-[9px] font-bold text-pink-200 uppercase">
+              <span className="px-1.5 py-0.5 rounded bg-primary/25 border border-primary/50/35 text-[9px] font-bold text-purple-200 uppercase">
                 {activeGift.pkHostSide === 'host_a' ? 'Host A' : 'Host B'}
               </span>
             )}

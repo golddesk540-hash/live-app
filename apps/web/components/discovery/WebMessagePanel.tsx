@@ -525,7 +525,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
         peerUserId: person.userId,
         peerNickname: person.nickname,
         peerAvatar: person.avatarUrl,
-        lastMessage: 'Hey! Nice to connect on Popo Live 👋',
+        lastMessage: 'Hey! Nice to connect on Kigio Live 👋',
         lastMessageTime: 'Just now',
         unreadCount: 0,
         isOnline: person.isOnline,
@@ -540,7 +540,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
             senderId: person.userId,
             senderNickname: person.nickname,
             senderAvatar: person.avatarUrl,
-            text: 'Hey! Nice to connect on Popo Live 👋',
+            text: 'Hey! Nice to connect on Kigio Live 👋',
             timestamp: 'Just now',
             isMe: false,
           },
@@ -585,7 +585,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                 <h2 className="text-base font-extrabold text-gray-900">
                   {activeNoticeCategory} Notice
                 </h2>
-                <p className="text-xs text-gray-400">Official verified Popo Live notices</p>
+                <p className="text-xs text-gray-400">Official verified Kigio Live notices</p>
               </div>
             </div>
           </div>

@@ -4,8 +4,8 @@ import { Loader2 } from 'lucide-react';
 import StaffPreviewTool from '@/components/staff/StaffPreviewTool';
 
 export const metadata: Metadata = {
-  title: 'Staff Preview (Test Rooms) | Popo Live',
-  description: 'Internal testing and review tool for Popo Live authorized staff and QA engineers.',
+  title: 'Staff Preview (Test Rooms) | Kigio Live',
+  description: 'Internal testing and review tool for Kigio Live authorized staff and QA engineers.',
 };
 
 export default function StaffPage() {

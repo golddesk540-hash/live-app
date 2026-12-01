@@ -27,7 +27,7 @@ export const EventEmptyState: React.FC<EventEmptyStateProps> = ({
     no_events: {
       title: 'No events available',
       description:
-        'Sample Popo Live events are hidden in this preview state. Restore events to browse creator leaderboards.',
+        'Sample Kigio Live events are hidden in this preview state. Restore events to browse creator leaderboards.',
       defaultCta: 'Restore Sample Events',
       icon: <Trophy className="w-6 h-6 text-amber-300" />,
     },

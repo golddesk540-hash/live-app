@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — REAL-TIME WEBSOCKET BROADCAST BRIDGE
+ * KIGIO LIVE — REAL-TIME WEBSOCKET BROADCAST BRIDGE
  * 
  * Bridges confirmed PostgreSQL database commits in Next.js API routes
  * to the real-time WebSocket server on port 4001.

@@ -178,11 +178,11 @@ export const NewHostPackScreen: React.FC = () => {
             </button>
 
             <Link href="/live" className="flex items-center gap-2 shrink-0">
-              <div className="w-8 h-8 rounded-full bg-[#1F0B3B] border-2 border-[#FF1A6C] flex items-center justify-center shadow-glow-pink">
+              <div className="w-8 h-8 rounded-full bg-[#1F0B3B] border-2 border-primary flex items-center justify-center shadow-glow-purple">
                 <div className="w-2.5 h-2.5 rounded-full bg-white" />
               </div>
               <div className="leading-tight flex items-center gap-1.5">
-                <span className="font-black text-sm tracking-tight text-white">Popo Live</span>
+                <span className="font-black text-sm tracking-tight text-white">Kigio Live</span>
                 <span className="hidden xs:inline-block px-1.5 py-0.5 rounded-md bg-amber-400/15 border border-amber-400/35 text-[9px] font-extrabold text-amber-300 uppercase tracking-wider">
                   Phase 9.4
                 </span>
@@ -205,7 +205,7 @@ export const NewHostPackScreen: React.FC = () => {
                 href={item.href}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
                   item.active
-                    ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                    ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                     : 'text-purple-200/75 hover:text-white hover:bg-[#1E0E3D]'
                 }`}
               >
@@ -223,7 +223,7 @@ export const NewHostPackScreen: React.FC = () => {
             >
               <Bell className="w-4 h-4 text-[#FF6BA3]" />
               {unreadNotifications > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#FF1A6C] text-white text-[9px] font-black flex items-center justify-center border border-[#120624]">
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-primary text-white text-[9px] font-black flex items-center justify-center border border-[#120624]">
                   {unreadNotifications}
                 </span>
               )}
@@ -350,7 +350,7 @@ export const NewHostPackScreen: React.FC = () => {
               data-testid={`pack-view-tab-${tab.id}`}
               className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition-all ${
                 viewMode === tab.id && !selectedStep && !searchQuery.trim()
-                  ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                   : 'bg-[#190B33] text-purple-200/75 border border-purple-400/20 hover:text-white'
               }`}
             >
@@ -533,7 +533,7 @@ export const NewHostPackScreen: React.FC = () => {
                 <h2 className="text-sm font-extrabold text-white">Help &amp; Support</h2>
               </div>
               <p className="text-xs text-purple-200/75 leading-relaxed">
-                This New-Host Pack connects directly to Popo Live profile, safety, and host goal modules for interactive frontend exploration.
+                This New-Host Pack connects directly to Kigio Live profile, safety, and host goal modules for interactive frontend exploration.
               </p>
               <div className="rounded-2xl bg-[#190B34] border border-purple-400/20 p-3 flex items-start gap-2 text-[11px] text-purple-200/75">
                 <Info className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
@@ -544,7 +544,7 @@ export const NewHostPackScreen: React.FC = () => {
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   href="/help"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF85B3] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B56CFF] hover:underline"
                 >
                   <span>Support Center ↗</span>
                 </Link>
@@ -574,7 +574,7 @@ export const NewHostPackScreen: React.FC = () => {
                 href={item.href}
                 className={`flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition-colors ${
                   item.active
-                    ? 'bg-[#FF1A6C]/20 text-[#FF85B3]'
+                    ? 'bg-primary/20 text-[#B56CFF]'
                     : 'text-purple-200/65 hover:text-white'
                 }`}
               >
@@ -591,7 +591,7 @@ export const NewHostPackScreen: React.FC = () => {
         <div
           role="status"
           data-testid="new-host-pack-toast"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#240F4A] border border-[#FF1A6C]/55 text-xs font-extrabold text-white shadow-2xl flex items-center gap-2 max-w-[92vw]"
+          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#240F4A] border border-primary/55 text-xs font-extrabold text-white shadow-2xl flex items-center gap-2 max-w-[92vw]"
         >
           <Sparkles className="w-4 h-4 text-[#FF6BA3] shrink-0" />
           <span className="truncate">{toast}</span>

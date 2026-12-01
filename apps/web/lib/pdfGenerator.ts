@@ -1,5 +1,5 @@
 // =============================================================================
-// Popo Live Phase 7 Module 7.10 — Pure TypeScript Standards-Compliant PDF-1.4 Builder
+// Kigio Live Phase 7 Module 7.10 — Pure TypeScript Standards-Compliant PDF-1.4 Builder
 // Zero external font/binary dependencies (works reliably in Next.js serverless & PM2).
 // Produces valid mobile-friendly printable PDF receipts & multi-page finance reports.
 // =============================================================================
@@ -128,7 +128,7 @@ export function generateReceiptPdfBuffer(r: PdfReceiptInput): Buffer {
     // Deep purple branded header + neon pink bottom accent bar
     '0.075 0.031 0.165 rg 32 712 531 98 re f',
     '1.0 0.180 0.455 rg 32 712 531 5 re f',
-    'BT /F2 20 Tf 1 1 1 rg 52 770 Td (POPO LIVE) Tj ET',
+    'BT /F2 20 Tf 1 1 1 rg 52 770 Td (KIGIO LIVE) Tj ET',
     'BT /F1 10.5 Tf 0.98 0.75 0.14 rg 52 746 Td (OFFICIAL FINANCIAL TRANSACTION RECEIPT) Tj ET',
     `BT /F2 11 Tf ${statusColor} rg 422 768 Td (${pdfEscape(statusBadgeLabel)}) Tj ET`,
     'BT /F1 8.5 Tf 0.80 0.76 0.92 rg 422 746 Td (Verified Backend Record) Tj ET',
@@ -160,8 +160,8 @@ export function generateReceiptPdfBuffer(r: PdfReceiptInput): Buffer {
     ],
     ['Platform Share (30%)', `${Number(r.platformShareCoins || 0).toLocaleString()} Coins`],
     ['Item / Plan Summary', r.itemDetailSummary || 'Standard Ledger Entry'],
-    ['Payment Method', r.paymentMethod || 'Popo Live Wallet'],
-    ['Provider Reference', r.providerReferenceMasked || 'Internal Popo Live Reference'],
+    ['Payment Method', r.paymentMethod || 'Kigio Live Wallet'],
+    ['Provider Reference', r.providerReferenceMasked || 'Internal Kigio Live Reference'],
     ['Status', r.status.toUpperCase()],
     ['Issued Date (UTC)', r.issuedAt],
   ];
@@ -296,7 +296,7 @@ export function generateFinanceReportPdfBuffer(report: PdfFinanceReportInput): B
     cmds.push(
       `BT /F1 7.5 Tf 0.45 0.38 0.55 rg 32 24 Td (${pdfEscape(
         report.disclaimer ||
-          'Popo Live Authorized Finance Report — Coins, Host Points (70% non-cash share), Platform Share (30%), and Cash Revenue are tracked strictly separately.'
+          'Kigio Live Authorized Finance Report — Coins, Host Points (70% non-cash share), Platform Share (30%), and Cash Revenue are tracked strictly separately.'
       )}) Tj ET`
     );
     streams.push(cmds.join('\n'));

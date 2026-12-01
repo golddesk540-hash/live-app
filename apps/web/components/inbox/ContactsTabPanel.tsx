@@ -64,7 +64,7 @@ export const ContactsTabPanel: React.FC<ContactsTabPanelProps> = ({
               onClick={() => setFilterMode('all')}
               className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
                 filterMode === 'all'
-                  ? 'bg-[#FF1A6C] text-white shadow-glow-pink'
+                  ? 'bg-primary text-white shadow-glow-purple'
                   : 'bg-[#1D0F39] text-purple-200/70 hover:text-white border border-white/10'
               }`}
             >
@@ -92,7 +92,7 @@ export const ContactsTabPanel: React.FC<ContactsTabPanelProps> = ({
         <EmptyState
           icon={<Users className="w-7 h-7" />}
           title="No Contacts Yet"
-          description="Follow hosts or accept incoming requests to build your Popo Live contact circle."
+          description="Follow hosts or accept incoming requests to build your Kigio Live contact circle."
           actionLabel={onRestoreDemo ? 'Load Sample Contacts' : undefined}
           onAction={onRestoreDemo}
           className="bg-[#160B2C]/80 border-purple-400/15 py-8"
@@ -103,7 +103,7 @@ export const ContactsTabPanel: React.FC<ContactsTabPanelProps> = ({
           title={searchQuery.trim() ? 'No matching contacts' : 'No contacts online right now'}
           description={
             searchQuery.trim()
-              ? `No contacts matched "${searchQuery}". Try another name or Popo ID.`
+              ? `No contacts matched "${searchQuery}". Try another name or Kigio ID.`
               : 'All saved hosts are currently offline. Switch to All Contacts to start a chat.'
           }
           actionLabel={searchQuery.trim() ? 'Clear Search' : 'Show All Contacts'}
@@ -132,7 +132,7 @@ export const ContactsTabPanel: React.FC<ContactsTabPanelProps> = ({
                     <span className="text-xs">{contact.countryFlag}</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-[11px] text-purple-200/65 mt-0.5 truncate">
-                    <span className="text-[#FF4D8D] font-semibold inline-flex items-center gap-0.5">
+                    <span className="text-[#9B4DFF] font-semibold inline-flex items-center gap-0.5">
                       <Sparkles className="w-2.5 h-2.5" />
                       {contact.roleTag}
                     </span>
@@ -142,7 +142,7 @@ export const ContactsTabPanel: React.FC<ContactsTabPanelProps> = ({
                         contact.status === 'online'
                           ? 'text-emerald-400 font-medium'
                           : contact.status === 'live'
-                          ? 'text-[#FF4D8D] font-medium'
+                          ? 'text-[#9B4DFF] font-medium'
                           : 'text-purple-200/50'
                       }
                     >
@@ -164,7 +164,7 @@ export const ContactsTabPanel: React.FC<ContactsTabPanelProps> = ({
                   type="button"
                   onClick={() => onMessageContact(contact)}
                   data-testid={`contact-msg-${contact.id}`}
-                  className="px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white shadow-glow-pink hover:brightness-110 active:scale-95 transition-all inline-flex items-center gap-1"
+                  className="px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-bold bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white shadow-glow-purple hover:brightness-110 active:scale-95 transition-all inline-flex items-center gap-1"
                 >
                   <MessageCircle className="w-3.5 h-3.5" />
                   <span>Message</span>

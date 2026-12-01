@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — WEB RUNTIME KYC & PAYOUT SERVICE
+ * KIGIO LIVE — WEB RUNTIME KYC & PAYOUT SERVICE
  * 
  * Bridges Next.js API routes with Phase 8 KYC & Payout Services
  * Adheres to PHASE8_FLAGS.useRealKyc and PHASE8_FLAGS.useRealPayout feature flags.

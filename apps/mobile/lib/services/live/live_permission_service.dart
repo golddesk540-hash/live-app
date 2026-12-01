@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../theme/popo_theme.dart';
 
 /// Permission status enumeration for live streaming
 enum LivePermissionStatus { granted, denied, permanentlyDenied, restricted }
@@ -83,7 +84,7 @@ class LivePermissionService {
         ),
         title: Row(
           children: const [
-            Icon(Icons.videocam_rounded, color: Color(0xFFFF1768), size: 24),
+            Icon(Icons.videocam_rounded, color: PopoTheme.primary, size: 24),
             SizedBox(width: 10),
             Text(
               'Camera & Microphone',
@@ -96,7 +97,7 @@ class LivePermissionService {
           ],
         ),
         content: const Text(
-          'Popo Live requires camera access to broadcast your live video and microphone access so your audience can hear you. You can adjust camera and audio anytime during the stream.',
+          'Kigio Live requires camera access to broadcast your live video and microphone access so your audience can hear you. You can adjust camera and audio anytime during the stream.',
           style: TextStyle(color: Color(0xFF9E9EA7), fontSize: 14, height: 1.4),
         ),
         actions: [
@@ -109,7 +110,7 @@ class LivePermissionService {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF1768),
+              backgroundColor: PopoTheme.primary,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(8),
               ),

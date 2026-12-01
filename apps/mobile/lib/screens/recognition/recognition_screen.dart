@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../design/design_fixtures.dart';
+import '../../theme/popo_theme.dart';
 
 /// ============================================================================
 /// Popo Live — Phase 7 Module 7.8: Wealth, Shining and Honor System Screen
@@ -437,7 +438,7 @@ class _RecognitionScreenState extends State<RecognitionScreen> {
                     color: Colors.white, size: 18),
               ),
               const Text(
-                'Popo Live',
+                'Kigio Live',
                 style: TextStyle(
                     color: Colors.white,
                     fontSize: 18,
@@ -796,7 +797,7 @@ class _RecognitionScreenState extends State<RecognitionScreen> {
                     Text(
                       _isUrdu ? 'تصدیق شدہ درجہ' : 'Verified Backend Status',
                       style: const TextStyle(
-                          color: Colors.pinkAccent,
+                          color: PopoTheme.primary,
                           fontSize: 10,
                           fontWeight: FontWeight.w800),
                     ),
@@ -844,7 +845,7 @@ class _RecognitionScreenState extends State<RecognitionScreen> {
             children: [
               Text('${pct.toStringAsFixed(1)}%',
                   style: const TextStyle(
-                      color: Colors.pinkAccent,
+                      color: PopoTheme.primary,
                       fontSize: 11,
                       fontWeight: FontWeight.w800)),
               Text(
@@ -1143,7 +1144,7 @@ class _RecognitionScreenState extends State<RecognitionScreen> {
                               color: Colors.white54, fontSize: 11)),
                       trailing: Text('${h['scoreAtChange']} pts',
                           style: const TextStyle(
-                              color: Colors.pinkAccent, fontSize: 11)),
+                              color: PopoTheme.primary, fontSize: 11)),
                     ))
                 .toList(),
       ),

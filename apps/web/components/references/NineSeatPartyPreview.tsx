@@ -100,7 +100,7 @@ export const NineSeatPartyPreview: React.FC<NineSeatPartyPreviewProps> = ({
           />
 
           {/* Audio Wave / Mic Indicator */}
-          <div className="absolute -bottom-1 -right-1 bg-popo-pink text-white p-1 rounded-full text-xs shadow-glow-pink">
+          <div className="absolute -bottom-1 -right-1 bg-popo-pink text-white p-1 rounded-full text-xs shadow-glow-purple">
             {hostSeat.isMuted ? <MicOff className="w-3 h-3 text-red-400" /> : <Mic className="w-3 h-3" />}
           </div>
         </div>

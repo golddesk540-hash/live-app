@@ -93,13 +93,13 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
       {/* 1. BRAND LOGO */}
       <div className="flex items-center gap-3 shrink-0">
         <Link href="/live" className="flex items-center gap-2.5 group">
-          <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-primary via-purple-600 to-amber-500 p-[2px] shadow-sm group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-white rounded-[14px] flex items-center justify-center font-black text-base text-transparent bg-clip-text bg-gradient-to-tr from-primary to-amber-500">
-              P
-            </div>
-          </div>
-          <span className="font-extrabold text-lg sm:text-xl tracking-tight text-gray-900 flex items-center gap-1">
-            Popo <span className="text-primary">Live</span>
+          <img
+            src="/assets/brand/kigio-logo.png"
+            alt="Kigio Live"
+            className="w-9 h-9 rounded-xl object-contain shrink-0 shadow-sm group-hover:scale-105 transition-transform"
+          />
+          <span className="font-extrabold text-lg sm:text-xl tracking-tight text-textPrimary flex items-center gap-1">
+            Kigio <span className="text-primary">Live</span>
           </span>
         </Link>
       </div>
@@ -167,16 +167,18 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
           <span className="font-extrabold text-amber-900">{coinBalance.toLocaleString()}</span>
         </Link>
 
-        {/* Action: Download APK for Testing */}
-        <a
-          href="/popo-live.apk"
-          download="popo-live.apk"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold shadow-sm hover:shadow transition-all"
-          title="Download Android APK for Mobile Testing"
-        >
-          <Download className="w-3.5 h-3.5 shrink-0" />
-          <span>{isUr ? 'ٹیسٹنگ APK' : 'Download APK for Testing'}</span>
-        </a>
+        {/* Action: Download APK for Testing (hidden unless NEXT_PUBLIC_USE_DIRECT_APK=true) */}
+        {process.env.NEXT_PUBLIC_USE_DIRECT_APK === 'true' && (
+          <a
+            href="/popo-live.apk"
+            download="popo-live.apk"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold shadow-sm hover:shadow transition-all"
+            title="Download Android APK for Mobile Testing"
+          >
+            <Download className="w-3.5 h-3.5 shrink-0" />
+            <span>{isUr ? 'ٹیسٹنگ APK' : 'Download APK for Testing'}</span>
+          </a>
+        )}
 
         {/* Action: Get the App */}
         <button
@@ -193,7 +195,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
           type="button"
           onClick={onOpenDesktopModal || onOpenAppModal}
           className="hidden sm:flex w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-900 items-center justify-center transition-colors"
-          title="Popo Live Desktop Client"
+          title="Kigio Live Desktop Client"
           aria-label="Desktop App"
         >
           <Monitor className="w-4 h-4 text-gray-700" />

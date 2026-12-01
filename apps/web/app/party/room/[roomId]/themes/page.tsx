@@ -2,8 +2,8 @@ import React from 'react';
 import PartyThemesScreen from '@/components/party/PartyThemesScreen';
 
 export const metadata = {
-  title: 'Room Party Themes — Popo Live',
-  description: 'Customize and apply visual themes to Popo Live Party Rooms',
+  title: 'Room Party Themes — Kigio Live',
+  description: 'Customize and apply visual themes to Kigio Live Party Rooms',
 };
 
 export default function RoomPartyThemesPage({

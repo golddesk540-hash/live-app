@@ -5,7 +5,7 @@ import { resolveRoomStage } from '@/lib/giftSending';
 import { redisGet, redisSetWithTtl } from '@/lib/redis';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.4 — Premium Gift Animations & Host Entrance Engine
+// Kigio Live Phase 7 Module 7.4 — Premium Gift Animations & Host Entrance Engine
 // Strictly isolated from wallet balances, coin/points ledgers, and PK scoring.
 // =============================================================================
 

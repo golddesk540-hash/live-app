@@ -220,7 +220,7 @@ function HelpCenterContent() {
             className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white/90 flex items-center gap-1.5 transition-all"
             title="Switch Language"
           >
-            <Globe className="w-3.5 h-3.5 text-pink-400" />
+            <Globe className="w-3.5 h-3.5 text-[#9B4DFF]" />
             <span>{isUr ? 'English' : 'اردو'}</span>
           </button>
         </div>
@@ -234,12 +234,12 @@ function HelpCenterContent() {
           <button
             type="button"
             onClick={() => scrollToFaqs('all')}
-            className="relative p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#1d143c] to-[#120c27] border border-white/10 hover:border-pink-500/40 text-center transition-all duration-300 shadow-lg shadow-purple-950/40 group active:scale-[0.98]"
+            className="relative p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#1d143c] to-[#120c27] border border-white/10 hover:border-primary/40 text-center transition-all duration-300 shadow-lg shadow-purple-950/40 group active:scale-[0.98]"
           >
             <div className="w-12 h-12 sm:w-14 sm:h-14 mx-auto mb-3 rounded-full bg-gradient-to-tr from-[#99158c] to-[#e61b7b] flex items-center justify-center shadow-lg shadow-pink-600/30 group-hover:scale-105 transition-transform">
               <span className="text-xl sm:text-2xl font-black text-white">?</span>
             </div>
-            <h2 className="text-sm sm:text-base font-bold text-white mb-1 group-hover:text-pink-300 transition-colors">
+            <h2 className="text-sm sm:text-base font-bold text-white mb-1 group-hover:text-purple-300 transition-colors">
               {isUr ? 'ہیلپ سینٹر' : 'Help Center'}
             </h2>
             <p className="text-[11px] sm:text-xs text-white/60 leading-snug">
@@ -250,12 +250,12 @@ function HelpCenterContent() {
           {/* Card 2: Send Feedback */}
           <Link
             href="/feedback"
-            className="relative p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#1d143c] to-[#120c27] border border-white/10 hover:border-pink-500/40 text-center transition-all duration-300 shadow-lg shadow-purple-950/40 group active:scale-[0.98] block"
+            className="relative p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#1d143c] to-[#120c27] border border-white/10 hover:border-primary/40 text-center transition-all duration-300 shadow-lg shadow-purple-950/40 group active:scale-[0.98] block"
           >
             <div className="w-12 h-12 sm:w-14 sm:h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-tr from-[#8a19a5] to-[#f4268a] flex items-center justify-center shadow-lg shadow-pink-600/30 group-hover:scale-105 transition-transform">
               <Edit3 className="w-6 h-6 text-white" />
             </div>
-            <h2 className="text-sm sm:text-base font-bold text-white mb-1 group-hover:text-pink-300 transition-colors">
+            <h2 className="text-sm sm:text-base font-bold text-white mb-1 group-hover:text-purple-300 transition-colors">
               {isUr ? 'فیڈ بیک بھیجیں' : 'Send Feedback'}
             </h2>
             <p className="text-[11px] sm:text-xs text-white/60 leading-snug">
@@ -271,11 +271,11 @@ function HelpCenterContent() {
             className="flex-1 py-2.5 px-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between text-xs font-semibold text-white/90 transition-colors group"
           >
             <div className="flex items-center gap-2">
-              <Ticket className="w-4 h-4 text-pink-400" />
+              <Ticket className="w-4 h-4 text-[#9B4DFF]" />
               <span>{isUr ? 'میری سپورٹ ٹکٹس' : 'My Support Tickets'}</span>
             </div>
             {ticketCount !== null && ticketCount > 0 ? (
-              <span className="px-2 py-0.5 rounded-full bg-pink-500 text-[10px] font-bold text-white">
+              <span className="px-2 py-0.5 rounded-full bg-primary text-[10px] font-bold text-white">
                 {ticketCount}
               </span>
             ) : (
@@ -285,7 +285,7 @@ function HelpCenterContent() {
 
           <Link
             href="/help/contact"
-            className="flex-1 py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white flex items-center justify-center gap-1.5 text-xs font-bold transition-all shadow-md shadow-pink-600/20"
+            className="flex-1 py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-purple-600 hover:from-[#9B4DFF] hover:to-purple-500 text-white flex items-center justify-center gap-1.5 text-xs font-bold transition-all shadow-md shadow-pink-600/20"
           >
             <LifeBuoy className="w-4 h-4" />
             <span>{isUr ? 'سپورٹ سے رابطہ' : 'Contact Support'}</span>
@@ -306,7 +306,7 @@ function HelpCenterContent() {
               className="w-full flex items-center justify-between p-3 sm:p-3.5 rounded-xl hover:bg-white/5 transition-colors group text-left"
             >
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-pink-400 group-hover:bg-pink-500/10 transition-colors">
+                <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-[#9B4DFF] group-hover:bg-primary/10 transition-colors">
                   <User className="w-5 h-5" />
                 </div>
                 <span className="text-xs sm:text-sm font-semibold text-white/90 group-hover:text-white">
@@ -394,7 +394,7 @@ function HelpCenterContent() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={isUr ? 'مضامین، اکثر پوچھے گئے سوالات یا عنوانات تلاش کریں...' : 'Search help articles, questions, or topics...'}
-              className={`w-full py-2.5 sm:py-3 rounded-2xl bg-[#140f2b] border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/40 transition-colors shadow-inner ${
+              className={`w-full py-2.5 sm:py-3 rounded-2xl bg-[#140f2b] border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/40 transition-colors shadow-inner ${
                 isUr ? 'pr-10 pl-10' : 'pl-10 pr-10'
               }`}
             />
@@ -418,7 +418,7 @@ function HelpCenterContent() {
               onClick={() => setSelectedCategory('all')}
               className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                 selectedCategory === 'all'
-                  ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md shadow-pink-500/20'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-purple-600 text-white shadow-md shadow-pink-500/20'
                   : 'bg-white/5 hover:bg-white/10 text-white/70 border border-white/10'
               }`}
             >
@@ -432,7 +432,7 @@ function HelpCenterContent() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                   selectedCategory === cat.id
-                    ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md shadow-pink-500/20'
+                    ? 'bg-gradient-to-r from-[#9B4DFF] to-purple-600 text-white shadow-md shadow-pink-500/20'
                     : 'bg-white/5 hover:bg-white/10 text-white/70 border border-white/10'
                 }`}
               >
@@ -447,7 +447,7 @@ function HelpCenterContent() {
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-white flex items-center gap-1.5">
-              <HelpCircle className="w-4 h-4 text-pink-400" />
+              <HelpCircle className="w-4 h-4 text-[#9B4DFF]" />
               <span>{isUr ? 'اکثر پوچھے گئے سوالات' : 'Frequently Asked Questions'}</span>
             </h3>
             <span className="text-[11px] text-white/50 font-medium">
@@ -457,7 +457,7 @@ function HelpCenterContent() {
 
           {loading ? (
             <div className="py-12 text-center text-white/50 space-y-2">
-              <Loader2 className="w-6 h-6 animate-spin mx-auto text-pink-500" />
+              <Loader2 className="w-6 h-6 animate-spin mx-auto text-primary" />
               <p className="text-xs">{isUr ? 'معلومات لوڈ ہو رہی ہیں...' : 'Loading knowledge base...'}</p>
             </div>
           ) : filteredFaqs.length === 0 ? (
@@ -487,7 +487,7 @@ function HelpCenterContent() {
                 </button>
                 <Link
                   href="/help/contact"
-                  className="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-xs font-bold text-white transition-colors shadow-md"
+                  className="px-4 py-2 rounded-xl bg-primaryDeep hover:bg-primary text-xs font-bold text-white transition-colors shadow-md"
                 >
                   {isUr ? 'ٹکٹ درج کریں' : 'Submit Ticket'}
                 </Link>
@@ -507,7 +507,7 @@ function HelpCenterContent() {
                     key={faq.id}
                     className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                       isExpanded
-                        ? 'bg-[#1a1338] border-pink-500/40 shadow-lg shadow-purple-950/50'
+                        ? 'bg-[#1a1338] border-primary/40 shadow-lg shadow-purple-950/50'
                         : 'bg-[#140f2b]/80 border-white/10 hover:border-white/20'
                     }`}
                   >
@@ -517,13 +517,13 @@ function HelpCenterContent() {
                       className="w-full p-4 flex items-center justify-between text-left gap-3"
                     >
                       <span className={`text-xs sm:text-sm font-semibold transition-colors ${
-                        isExpanded ? 'text-pink-300' : 'text-white/90'
+                        isExpanded ? 'text-purple-300' : 'text-white/90'
                       }`}>
                         {questionText}
                       </span>
                       <ChevronDown
                         className={`w-4 h-4 text-white/50 transition-transform duration-200 shrink-0 ${
-                          isExpanded ? 'rotate-180 text-pink-400' : ''
+                          isExpanded ? 'rotate-180 text-[#9B4DFF]' : ''
                         }`}
                       />
                     </button>
@@ -575,8 +575,8 @@ function HelpCenterContent() {
         </section>
 
         {/* 5. STILL NEED HELP? CONTACT SUPPORT CALLOUT */}
-        <div className="p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-purple-900/40 via-[#1e133d] to-pink-900/30 border border-white/15 text-center space-y-2">
-          <div className="w-10 h-10 rounded-full bg-pink-500/20 border border-pink-500/30 mx-auto flex items-center justify-center text-pink-400">
+        <div className="p-5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-purple-900/40 via-[#1e133d] -purple-/30 border border-white/15 text-center space-y-2">
+          <div className="w-10 h-10 rounded-full bg-primary/20 border border-primary/30 mx-auto flex items-center justify-center text-[#9B4DFF]">
             <LifeBuoy className="w-5 h-5" />
           </div>
           <h3 className="text-sm sm:text-base font-bold text-white">
@@ -590,7 +590,7 @@ function HelpCenterContent() {
           <div className="pt-2 flex justify-center gap-3">
             <Link
               href="/help/contact"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-xs font-bold text-white shadow-md shadow-pink-600/30 transition-transform active:scale-95"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-purple-600 hover:from-[#9B4DFF] hover:to-purple-500 text-xs font-bold text-white shadow-md shadow-pink-600/30 transition-transform active:scale-95"
             >
               {isUr ? 'سپورٹ ٹکٹ جمع کروائیں' : 'Submit Support Ticket'}
             </Link>
@@ -613,7 +613,7 @@ export default function HelpPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-pink-500" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

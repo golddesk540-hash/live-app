@@ -47,8 +47,8 @@ export const NotificationDetailView: React.FC<NotificationDetailViewProps> = ({
   if (!item) {
     return (
       <div className="hidden lg:flex flex-col items-center justify-center h-full min-h-[540px] rounded-3xl bg-[#130728]/85 border border-purple-400/15 p-10 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#FF1A6C]/25 to-[#7928CA]/25 border border-[#FF1A6C]/35 flex items-center justify-center mb-4 shadow-glow-pink">
-          <Bell className="w-7 h-7 text-[#FF4D8D]" />
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#9B4DFF]/25 to-[#7928CA]/25 border border-primary/35 flex items-center justify-center mb-4 shadow-glow-purple">
+          <Bell className="w-7 h-7 text-[#9B4DFF]" />
         </div>
         <h3 className="text-lg font-extrabold text-white">Select an Activity Notification</h3>
         <p className="text-xs text-purple-200/65 max-w-xs mt-1.5 leading-relaxed">
@@ -88,7 +88,7 @@ export const NotificationDetailView: React.FC<NotificationDetailViewProps> = ({
             <img
               src={item.sender.avatarUrl}
               alt={item.sender.name}
-              className="w-10 h-10 rounded-full object-cover border-2 border-[#FF4D8D] shrink-0 group-hover:scale-105 transition-transform"
+              className="w-10 h-10 rounded-full object-cover border-2 border-[#9B4DFF] shrink-0 group-hover:scale-105 transition-transform"
             />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -96,7 +96,7 @@ export const NotificationDetailView: React.FC<NotificationDetailViewProps> = ({
                   {item.sender.name}
                 </span>
                 {item.sender.roleTag && (
-                  <span className="px-2 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-[#FF6BA3] text-[10px] font-bold">
+                  <span className="px-2 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-[#FF6BA3] text-[10px] font-bold">
                     {item.sender.roleTag}
                   </span>
                 )}
@@ -117,7 +117,7 @@ export const NotificationDetailView: React.FC<NotificationDetailViewProps> = ({
           >
             {item.isRead ? (
               <>
-                <MailOpen className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                <MailOpen className="w-3.5 h-3.5 text-[#9B4DFF]" />
                 <span>Mark Unread</span>
               </>
             ) : (
@@ -156,7 +156,7 @@ export const NotificationDetailView: React.FC<NotificationDetailViewProps> = ({
               className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
                 item.isRead
                   ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200'
-                  : 'bg-[#FF1A6C]/20 border-[#FF1A6C]/45 text-[#FF6BA3]'
+                  : 'bg-primary/20 border-primary/45 text-[#FF6BA3]'
               }`}
             >
               {item.isRead ? 'Read' : 'Unread'}
@@ -203,7 +203,7 @@ export const NotificationDetailView: React.FC<NotificationDetailViewProps> = ({
             </p>
 
             {item.commentPreview && (
-              <blockquote className="rounded-xl bg-[#1E0E3B] border-l-2 border-[#FF1A6C] px-3.5 py-2.5 text-xs sm:text-sm text-white italic">
+              <blockquote className="rounded-xl bg-[#1E0E3B] border-l-2 border-primary px-3.5 py-2.5 text-xs sm:text-sm text-white italic">
                 &ldquo;{item.commentPreview}&rdquo;
               </blockquote>
             )}
@@ -288,7 +288,7 @@ export const NotificationDetailView: React.FC<NotificationDetailViewProps> = ({
             <Link
               href={item.action.href}
               data-testid="detail-primary-nav-link"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-pink hover:brightness-110 transition-all"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-purple hover:brightness-110 transition-all"
             >
               <span>{item.action.label}</span>
               <ExternalLink className="w-3.5 h-3.5" />

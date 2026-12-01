@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../../theme/popo_theme.dart';
 
 /// ============================================================================
 /// Popo Live — Phase 6 Module 6.7: PK Activity Slot System
@@ -467,7 +468,7 @@ class _PKActivitySlotScreenState extends State<PKActivitySlotScreen> {
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.pink.withOpacity(0.35),
+                        color: PopoTheme.primary.withOpacity(0.35),
                         blurRadius: 16,
                         offset: const Offset(0, 4),
                       ),

@@ -64,10 +64,10 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
       {replyingToName && (
         <div
           data-testid="composer-reply-banner"
-          className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[#220E44] border border-[#FF1A6C]/35 text-[11px]"
+          className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[#220E44] border border-primary/35 text-[11px]"
         >
           <span className="text-purple-100/90 truncate">
-            Replying to <strong className="text-[#FF4D8D]">@{replyingToName}</strong>
+            Replying to <strong className="text-[#9B4DFF]">@{replyingToName}</strong>
           </span>
           {onCancelReply && (
             <button
@@ -93,7 +93,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
               key={emoji}
               type="button"
               onClick={() => handlePickEmoji(emoji)}
-              className="w-8 h-8 rounded-xl bg-[#241145] hover:bg-[#FF1A6C]/25 border border-white/5 text-base flex items-center justify-center transition-transform active:scale-90"
+              className="w-8 h-8 rounded-xl bg-[#241145] hover:bg-primary/25 border border-white/5 text-base flex items-center justify-center transition-transform active:scale-90"
             >
               {emoji}
             </button>
@@ -105,7 +105,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
         {!compact && (
           <div
             title="Current demo user: You"
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full shrink-0 border border-[#FF1A6C]/50 bg-gradient-to-br from-[#FF1A6C] to-[#7928CA] flex items-center justify-center text-[11px] font-black text-white shadow-sm"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full shrink-0 border border-primary/50 bg-gradient-to-br from-[#9B4DFF] to-[#7928CA] flex items-center justify-center text-[11px] font-black text-white shadow-sm"
           >
             ME
           </div>
@@ -126,7 +126,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
             className={`w-full bg-[#0C041C] text-white placeholder:text-purple-200/45 text-xs sm:text-sm rounded-full pl-3.5 ${
               draft ? 'pr-16' : 'pr-9'
             } ${compact ? 'py-2' : 'py-2.5'} border ${
-              validationError ? 'border-amber-400' : 'border-purple-400/25 focus:border-[#FF1A6C]'
+              validationError ? 'border-amber-400' : 'border-purple-400/25 focus:border-primary'
             } outline-none transition-colors`}
           />
 
@@ -152,7 +152,7 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
               aria-label="Toggle emoji picker"
               data-testid={`${inputTestId}-emoji`}
               className={`p-1 rounded-full transition-colors ${
-                showEmojis ? 'text-[#FF4D8D] bg-[#FF1A6C]/15' : 'text-purple-200/65 hover:text-white'
+                showEmojis ? 'text-[#9B4DFF] bg-primary/15' : 'text-purple-200/65 hover:text-white'
               }`}
             >
               <Smile className="w-4 h-4" />
@@ -165,8 +165,8 @@ export const CommentComposer: React.FC<CommentComposerProps> = ({
           data-testid={submitTestId}
           className={`px-3.5 ${compact ? 'py-2' : 'py-2.5'} rounded-full text-xs font-bold inline-flex items-center gap-1.5 shrink-0 transition-all ${
             draft.trim()
-              ? 'bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white shadow-glow-pink hover:brightness-110 active:scale-95'
-              : 'bg-[#251348] text-purple-200/75 border border-white/10 hover:border-[#FF1A6C]/50'
+              ? 'bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white shadow-glow-purple hover:brightness-110 active:scale-95'
+              : 'bg-[#251348] text-purple-200/75 border border-white/10 hover:border-primary/50'
           }`}
         >
           <Send className="w-3.5 h-3.5" />

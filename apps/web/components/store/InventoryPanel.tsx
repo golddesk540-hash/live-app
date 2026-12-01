@@ -52,7 +52,7 @@ export function InventoryPanel({
   return (
     <div className="space-y-4" dir={isRtl ? 'rtl' : 'ltr'} data-testid="store-inventory-panel">
       {/* Equipped Summary Ribbon */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#230e4a] to-[#170933] border border-pink-500/25 p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-3xl bg-gradient-to-r from-[#230e4a] to-[#170933] border border-primary/25 p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#ff2e74] to-[#a855f7] flex items-center justify-center shadow-lg">
             <Layers className="w-5 h-5 text-white" />
@@ -93,7 +93,7 @@ export function InventoryPanel({
             onClick={() => setFilterStatus(tab.id)}
             className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all border ${
               filterStatus === tab.id
-                ? 'bg-gradient-to-r from-[#ff2e74] to-[#ec4899] border-pink-400 text-white shadow-[0_0_16px_rgba(255,46,116,0.4)]'
+                ? 'bg-gradient-to-r from-[#ff2e74] to-[#ec4899] border-primary/50 text-white shadow-[0_0_16px_rgba(255,46,116,0.4)]'
                 : 'bg-white/[0.04] border-white/10 text-white/70 hover:text-white'
             }`}
           >
@@ -115,7 +115,7 @@ export function InventoryPanel({
                 <div key={pur.purchaseId} className="p-3.5 flex items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-3 min-w-0">
                     <div className="w-9 h-9 rounded-xl bg-purple-500/20 flex items-center justify-center flex-shrink-0">
-                      <History className="w-4 h-4 text-pink-400" />
+                      <History className="w-4 h-4 text-[#9B4DFF]" />
                     </div>
                     <div className="min-w-0">
                       <div className="font-extrabold text-white truncate">{pur.itemNameSnapshot}</div>
@@ -148,7 +148,7 @@ export function InventoryPanel({
         </div>
       ) : filteredItems.length === 0 ? (
         <div className="rounded-3xl bg-[#14082b] border border-purple-500/25 p-8 text-center">
-          <Sparkles className="w-8 h-8 text-pink-400/60 mx-auto mb-2" />
+          <Sparkles className="w-8 h-8 text-[#9B4DFF]/60 mx-auto mb-2" />
           <p className="text-sm font-bold text-white/80">
             {isRtl ? 'اس فلٹر میں کوئی آئٹم موجود نہیں ہے۔' : 'No items match this inventory filter.'}
           </p>
@@ -237,7 +237,7 @@ export function InventoryPanel({
                         onClick={() => onUnequip(inv.inventoryId)}
                         className="w-full py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-extrabold text-white flex items-center justify-center gap-1.5"
                       >
-                        <XCircle className="w-3.5 h-3.5 text-pink-300" />
+                        <XCircle className="w-3.5 h-3.5 text-purple-300" />
                         <span>{isBusy ? '...' : isRtl ? 'ان ایکوئپ کریں (Unequip)' : 'Unequip Item'}</span>
                       </button>
                     ) : (

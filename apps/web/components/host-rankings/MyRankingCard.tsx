@@ -52,7 +52,7 @@ export const MyRankingCard: React.FC<MyRankingCardProps> = ({
         </div>
         <span
           data-testid={`${testIdPrefix}my-ranking-period-badge`}
-          className="px-2.5 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-[10px] font-black uppercase tracking-wider text-pink-200"
+          className="px-2.5 py-0.5 rounded-full bg-primary/20 border border-primary/45 text-[10px] font-black uppercase tracking-wider text-purple-200"
         >
           {periodLabel}
         </span>
@@ -123,7 +123,7 @@ export const MyRankingCard: React.FC<MyRankingCardProps> = ({
               <span className="text-purple-200/70">Steady</span>
             )}
             {myEntry.movement === 'new' && (
-              <span className="text-pink-300">New Entry</span>
+              <span className="text-purple-300">New Entry</span>
             )}
           </div>
         </div>

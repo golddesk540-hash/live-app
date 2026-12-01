@@ -61,7 +61,7 @@ const SHOWCASE_AVATARS = [
 function SafeAvatar({ src, name }: { src?: string | null; name: string }) {
   const [failed, setFailed] = useState(false);
   const valid = src && src !== '/avatars/default.png' && !failed;
-  const initials = (name || 'PL').trim().slice(0, 2).toUpperCase();
+  const initials = (name || 'KL').trim().slice(0, 2).toUpperCase();
   if (!valid) {
     return (
       <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#FF2E74] to-[#7C3AED] border border-purple-300/40 shrink-0 flex items-center justify-center text-[11px] font-black text-white">
@@ -398,7 +398,7 @@ export default function RecognitionCenterScreen() {
             <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-[#FF2E74] to-[#FBBF24] flex items-center justify-center shadow-[0_0_12px_rgba(255,46,116,0.45)] font-black text-xs">
               P
             </div>
-            <span className="font-black text-base tracking-tight">Popo Live</span>
+            <span className="font-black text-base tracking-tight">Kigio Live</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -437,8 +437,8 @@ export default function RecognitionCenterScreen() {
 
         {/* Live SSE Notification Drawer */}
         {showAlertsDrawer && (
-          <div className="mx-4 mt-3 p-3 rounded-2xl bg-[#1F0F48] border border-pink-500/35 text-xs space-y-1.5">
-            <div className="font-extrabold text-pink-300 flex items-center justify-between">
+          <div className="mx-4 mt-3 p-3 rounded-2xl bg-[#1F0F48] border border-primary/35 text-xs space-y-1.5">
+            <div className="font-extrabold text-purple-300 flex items-center justify-between">
               <span>{isUr ? 'ریئل ٹائم لیول اپڈیٹس' : 'Real-Time Level Events (SSE)'}</span>
               <button type="button" onClick={() => setShowAlertsDrawer(false)} className="text-white/60 text-[10px]">
                 Close
@@ -616,11 +616,11 @@ export default function RecognitionCenterScreen() {
               {currentCatSummary && (
                 <div
                   data-testid="current-level-progress-card"
-                  className="rounded-3xl bg-[#180B39] border border-pink-500/35 p-4 space-y-3 shadow-lg"
+                  className="rounded-3xl bg-[#180B39] border border-primary/35 p-4 space-y-3 shadow-lg"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-pink-300">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">
                         {isUr
                           ? `${categoryLabels[activeCategory].ur} موجودہ درجہ`
                           : `Your Verified ${categoryLabels[activeCategory].en} Level`}
@@ -643,7 +643,7 @@ export default function RecognitionCenterScreen() {
                       <span className="text-white/75">
                         {isUr ? categoryLabels[activeCategory].metricUr : categoryLabels[activeCategory].metricEn}
                       </span>
-                      <span data-testid="progress-percent-text" className="text-pink-300">
+                      <span data-testid="progress-percent-text" className="text-purple-300">
                         {currentCatSummary.progressPercent}%
                       </span>
                     </div>
@@ -685,7 +685,7 @@ export default function RecognitionCenterScreen() {
                     </div>
                     <Link
                       href={previewMode ? '/vip?preview=demo' : '/vip'}
-                      className="text-pink-300 hover:underline font-bold flex items-center gap-0.5"
+                      className="text-purple-300 hover:underline font-bold flex items-center gap-0.5"
                     >
                       <span>{isUr ? 'وی آئی پی' : 'View VIP'}</span>
                       <ChevronRight className={`w-3.5 h-3.5 ${isUr ? 'rotate-180' : ''}`} />
@@ -714,11 +714,11 @@ export default function RecognitionCenterScreen() {
                       onClick={() => setSubTab(st.id)}
                       className={`flex-1 py-2 px-2.5 rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1.5 transition ${
                         subTab === st.id
-                          ? 'bg-[#2C155E] text-white border border-pink-400/40'
+                          ? 'bg-[#2C155E] text-white border border-primary/50/40'
                           : 'text-white/60 hover:text-white'
                       }`}
                     >
-                      <Icon className="w-3.5 h-3.5 text-pink-400" />
+                      <Icon className="w-3.5 h-3.5 text-[#9B4DFF]" />
                       <span>{isUr ? st.ur : st.en}</span>
                     </button>
                   );
@@ -827,7 +827,7 @@ export default function RecognitionCenterScreen() {
                             key={tier.levelId}
                             className={`rounded-xl px-3 py-2.5 flex items-center justify-between border ${
                               isCurrent
-                                ? 'bg-[#2B125D] border-pink-400/60'
+                                ? 'bg-[#2B125D] border-primary/50/60'
                                 : unlocked
                                 ? 'bg-[#0E0526] border-emerald-400/25'
                                 : 'bg-[#0C041E]/70 border-white/10 opacity-75'
@@ -963,7 +963,7 @@ export default function RecognitionCenterScreen() {
                 <div className="space-y-3" data-testid="recognition-history-panel">
                   <div className="rounded-2xl bg-[#160A36] border border-purple-500/25 p-4 space-y-2">
                     <h3 className="text-xs font-extrabold uppercase tracking-wider text-purple-200 flex items-center gap-1.5">
-                      <Flame className="w-4 h-4 text-pink-400" />
+                      <Flame className="w-4 h-4 text-[#9B4DFF]" />
                       <span>
                         {isUr
                           ? `${categoryLabels[activeCategory].ur} درجات کی تاریخ`
@@ -981,7 +981,7 @@ export default function RecognitionCenterScreen() {
                             </div>
                             <div className="text-[10px] text-white/50">{h.changeReason}</div>
                           </div>
-                          <span className="font-mono text-[10px] text-pink-200">{h.scoreAtChange.toLocaleString()} pts</span>
+                          <span className="font-mono text-[10px] text-purple-200">{h.scoreAtChange.toLocaleString()} pts</span>
                         </div>
                       ))
                     )}

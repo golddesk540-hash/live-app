@@ -1,6 +1,6 @@
 /**
  * =============================================================================
- * POPO LIVE — FULL PARITY PHASE F4: 4-HOST PK LAUNCH (PROMPTS 1–3)
+ * KIGIO LIVE — FULL PARITY PHASE F4: 4-HOST PK LAUNCH (PROMPTS 1–3)
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Page 3 — F4)
  *
  * Responsibilities:

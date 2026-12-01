@@ -7,7 +7,7 @@ import 'face_verification_screen.dart';
 
 /// Screen 1/6: Go Live Entry — Gate Screen
 /// Validates broadcaster eligibility, camera & microphone permissions, and community compliance
-/// Implemented for Phase 3 (D2) Prompt 3 according to Popo Live Complete Product Design v1.1.
+/// Implemented for Phase 3 (D2) Prompt 3 according to Kigio Live Complete Product Design v1.1.
 class GoLiveGateScreen extends StatefulWidget {
   const GoLiveGateScreen({super.key});
 
@@ -115,7 +115,7 @@ class _GoLiveGateScreenState extends State<GoLiveGateScreen> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: const LinearGradient(
-                      colors: [Color(0xFFFF1768), Color(0xFFFF5252)],
+                      colors: [PopoTheme.primary, Color(0xFFFF5252)],
                     ),
                     boxShadow: [
                       BoxShadow(
@@ -362,7 +362,7 @@ class _GoLiveGateScreenState extends State<GoLiveGateScreen> {
               ),
               const Expanded(
                 child: Text(
-                  'I agree to adhere to Popo Live Community Guidelines and broadcast safely.',
+                  'I agree to adhere to Kigio Live Community Guidelines and broadcast safely.',
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 11.5,
@@ -380,7 +380,7 @@ class _GoLiveGateScreenState extends State<GoLiveGateScreen> {
               borderRadius: BorderRadius.circular(25),
               gradient: isEligible && _rulesAccepted
                   ? const LinearGradient(
-                      colors: [Color(0xFFFF1768), Color(0xFFFF5252)],
+                      colors: [PopoTheme.primary, Color(0xFFFF5252)],
                     )
                   : null,
               color: isEligible && _rulesAccepted ? null : Colors.white12,

@@ -60,7 +60,7 @@ class _PreLiveSetupScreenState extends State<PreLiveSetupScreen> {
 
     final setupResult = PreLiveSetupResult(
       success: true,
-      message: 'Broadcast staged successfully via Popo Fixture Engine',
+      message: 'Broadcast staged successfully via Kigio Fixture Engine',
       roomId: 'room_karachi_nights',
       roomNumber: '8800001',
       title: _title,
@@ -179,7 +179,7 @@ class _PreLiveSetupScreenState extends State<PreLiveSetupScreen> {
             // Notice
             const Center(
               child: Text(
-                'Demonstration Mode · Connected to Popo Live Fixture Engine',
+                'Demonstration Mode · Connected to Kigio Live Fixture Engine',
                 style: TextStyle(
                   color: PopoTheme.textSecondary,
                   fontSize: 11,
@@ -466,7 +466,7 @@ class _PreLiveSetupScreenState extends State<PreLiveSetupScreen> {
           const Divider(color: PopoTheme.borderSubtle, height: 16),
           _buildConfigRow('Target Frame Rate', '30 FPS'),
           const Divider(color: PopoTheme.borderSubtle, height: 16),
-          _buildConfigRow('Server Engine', 'Popo Live Fixture Engine'),
+          _buildConfigRow('Server Engine', 'Kigio Live Fixture Engine'),
           const Divider(color: PopoTheme.borderSubtle, height: 16),
           _buildConfigRow('Broadcasting Mode', 'Demonstration (Safe Demo)'),
         ],

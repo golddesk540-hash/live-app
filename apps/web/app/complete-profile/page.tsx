@@ -229,8 +229,8 @@ function CompleteProfileContent() {
     if (calculatedAge === null || calculatedAge < 18) {
       setErrorMessage(
         isUr
-          ? 'پوپو لائیو استعمال کرنے کے لیے آپ کی عمر کم از کم ۱۸ سال ہونی چاہیے۔'
-          : 'You must be at least 18 years of age to register on Popo Live.'
+          ? 'کیگیو لائیو استعمال کرنے کے لیے آپ کی عمر کم از کم ۱۸ سال ہونی چاہیے۔'
+          : 'You must be at least 18 years of age to register on Kigio Live.'
       );
       return;
     }
@@ -258,7 +258,7 @@ function CompleteProfileContent() {
       setSuccessMessage(
         isUr
           ? 'پروفائل کامیابی کے ساتھ مکمل ہو گیا! براہ راست سٹریمنگ میں خوش آمدید۔'
-          : 'Profile successfully completed! Welcome to Popo Live.'
+          : 'Profile successfully completed! Welcome to Kigio Live.'
       );
 
       setTimeout(() => {
@@ -281,7 +281,7 @@ function CompleteProfileContent() {
   if (loadingInitial) {
     return (
       <div className="min-h-screen bg-[#07040E] flex items-center justify-center text-white">
-        <Loader2 className="w-8 h-8 animate-spin text-[#FF1A6C]" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -289,11 +289,11 @@ function CompleteProfileContent() {
   return (
     <div
       dir={isUr ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#07040E] text-white flex flex-col justify-between selection:bg-[#FF1A6C] selection:text-white relative overflow-hidden"
+      className="min-h-screen bg-[#07040E] text-white flex flex-col justify-between selection:bg-primary selection:text-white relative overflow-hidden"
     >
       {/* Ambient background glow flares matching 02_03_new_user_details.png */}
-      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[700px] h-[550px] sm:h-[700px] bg-gradient-to-tr from-purple-900/30 via-[#FF1A6C]/20 to-transparent rounded-full blur-[130px] pointer-events-none" />
-      <div className="fixed bottom-10 right-10 w-[320px] h-[320px] bg-pink-600/15 rounded-full blur-[110px] pointer-events-none" />
+      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[700px] h-[550px] sm:h-[700px] bg-gradient-to-tr from-purple-900/30 via-[#7B2BFF]/20 to-transparent rounded-full blur-[130px] pointer-events-none" />
+      <div className="fixed bottom-10 right-10 w-[320px] h-[320px] bg-primaryDeep/15 rounded-full blur-[110px] pointer-events-none" />
 
       {/* Top Header Bar */}
       <header className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-5 flex items-center justify-between z-10">
@@ -314,7 +314,7 @@ function CompleteProfileContent() {
             onClick={() => setLang('en')}
             className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
               !isUr
-                ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-sm'
+                ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-sm'
                 : 'text-gray-300 hover:text-white'
             }`}
           >
@@ -325,7 +325,7 @@ function CompleteProfileContent() {
             onClick={() => setLang('ur')}
             className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
               isUr
-                ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-sm'
+                ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-sm'
                 : 'text-gray-300 hover:text-white'
             }`}
           >
@@ -338,7 +338,7 @@ function CompleteProfileContent() {
       <main className="max-w-[420px] sm:max-w-[450px] mx-auto w-full px-4 py-6 z-10 my-auto">
         <div className="relative rounded-[32px] sm:rounded-[36px] bg-gradient-to-b from-[#140C29] via-[#0E091E] to-[#0A0614] border border-[#2D1B4E]/90 p-6 sm:p-8 shadow-[0_20px_70px_rgba(0,0,0,0.85),0_0_35px_rgba(168,85,247,0.18)] flex flex-col gap-5 text-center overflow-hidden animate-in fade-in zoom-in-95 duration-200">
           {/* Subtle top edge glow */}
-          <div className="absolute top-0 left-10 right-10 h-[2px] bg-gradient-to-r from-transparent via-[#FF1A6C] to-transparent opacity-80" />
+          <div className="absolute top-0 left-10 right-10 h-[2px] bg-gradient-to-r from-transparent via-[#7B2BFF] to-transparent opacity-80" />
 
           {/* Heading and Subtitle */}
           <div className="flex flex-col items-center gap-1.5">
@@ -369,7 +369,7 @@ function CompleteProfileContent() {
           <div className="flex flex-col items-center gap-2">
             <div className="relative group">
               {/* Outer glowing ring */}
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[3px] bg-gradient-to-tr from-[#9333EA] via-[#FF1A6C] to-[#4F46E5] shadow-[0_0_25px_rgba(255,26,108,0.35)] flex items-center justify-center overflow-hidden">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[3px] bg-gradient-to-tr from-[#9333EA] via-[#7B2BFF] to-[#4F46E5] shadow-[0_0_25px_rgba(255,26,108,0.35)] flex items-center justify-center overflow-hidden">
                 <div className="w-full h-full rounded-full bg-[#18102E] flex items-center justify-center overflow-hidden relative">
                   {avatarUrl && avatarUrl !== '/avatars/default.png' ? (
                     <img
@@ -398,7 +398,7 @@ function CompleteProfileContent() {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={avatarUploading}
                 title={isUr ? 'تصویر تبدیل کریں' : 'Change Profile Picture'}
-                className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#1F143D] border-2 border-[#FF1A6C] hover:bg-[#FF1A6C] text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95"
+                className="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-[#1F143D] border-2 border-primary hover:bg-primary text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95"
               >
                 <Camera className="w-4 h-4" />
               </button>
@@ -450,7 +450,7 @@ function CompleteProfileContent() {
                       ? 'border-emerald-500/50 focus:border-emerald-500'
                       : nicknameStatus.available === false
                       ? 'border-rose-500/50 focus:border-rose-500'
-                      : 'border-white/10 focus:border-[#FF1A6C]'
+                      : 'border-white/10 focus:border-primary'
                   }`}
                 />
                 <div className="absolute right-3.5 top-3.5 flex items-center">
@@ -498,9 +498,9 @@ function CompleteProfileContent() {
                   max={new Date().toISOString().split('T')[0]}
                   onChange={(e) => setBirthdate(e.target.value)}
                   required
-                  className="w-full bg-[#18102E] border border-white/10 rounded-2xl px-4 py-3.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-[#FF1A6C] transition-all pr-12 [color-scheme:dark]"
+                  className="w-full bg-[#18102E] border border-white/10 rounded-2xl px-4 py-3.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary transition-all pr-12 [color-scheme:dark]"
                 />
-                <div className="absolute right-3.5 top-3 pointer-events-none p-1.5 rounded-lg bg-pink-500/15 text-[#FF1A6C]">
+                <div className="absolute right-3.5 top-3 pointer-events-none p-1.5 rounded-lg bg-primary/15 text-primary">
                   <Calendar className="w-4 h-4" />
                 </div>
               </div>
@@ -518,7 +518,7 @@ function CompleteProfileContent() {
                   onClick={() => setGender('male')}
                   className={`py-3 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                     gender === 'male'
-                      ? 'bg-gradient-to-r from-[#FF1A6C]/80 via-[#9333EA]/80 to-[#FF1A6C]/80 text-white shadow-[0_0_15px_rgba(255,26,108,0.4)] border border-[#FF1A6C]/60'
+                      ? 'bg-gradient-to-r from-[#9B4DFF]/80 via-[#9333EA]/80 to-[#6A1BFF]/80 text-white shadow-[0_0_15px_rgba(255,26,108,0.4)] border border-primary/60'
                       : 'text-gray-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
@@ -536,7 +536,7 @@ function CompleteProfileContent() {
                   onClick={() => setGender('female')}
                   className={`py-3 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                     gender === 'female'
-                      ? 'bg-gradient-to-r from-[#FF1A6C]/80 via-[#9333EA]/80 to-[#FF1A6C]/80 text-white shadow-[0_0_15px_rgba(255,26,108,0.4)] border border-[#FF1A6C]/60'
+                      ? 'bg-gradient-to-r from-[#9B4DFF]/80 via-[#9333EA]/80 to-[#6A1BFF]/80 text-white shadow-[0_0_15px_rgba(255,26,108,0.4)] border border-primary/60'
                       : 'text-gray-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
@@ -554,7 +554,7 @@ function CompleteProfileContent() {
                   onClick={() => setGender('other')}
                   className={`py-3 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 ${
                     gender === 'other'
-                      ? 'bg-gradient-to-r from-[#FF1A6C]/80 via-[#9333EA]/80 to-[#FF1A6C]/80 text-white shadow-[0_0_15px_rgba(255,26,108,0.4)] border border-[#FF1A6C]/60'
+                      ? 'bg-gradient-to-r from-[#9B4DFF]/80 via-[#9333EA]/80 to-[#6A1BFF]/80 text-white shadow-[0_0_15px_rgba(255,26,108,0.4)] border border-primary/60'
                       : 'text-gray-400 hover:text-white hover:bg-white/5'
                   }`}
                 >
@@ -590,7 +590,7 @@ function CompleteProfileContent() {
             <button
               type="submit"
               disabled={isSubmitting || nicknameStatus.available === false || (calculatedAge !== null && calculatedAge < 18)}
-              className="w-full mt-2 py-4 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#FF1A6C] via-[#FF2E80] to-[#E0125C] shadow-[0_8px_25px_rgba(255,26,108,0.45)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full mt-2 py-4 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#9B4DFF] via-[#FF2E80] to-[#5B1FD6] shadow-[0_8px_25px_rgba(255,26,108,0.45)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <>
@@ -607,7 +607,7 @@ function CompleteProfileContent() {
 
       {/* Footer copyright */}
       <footer className="max-w-7xl mx-auto w-full px-4 py-5 text-center text-xs text-gray-500 z-10">
-        <span>© 2026 Popo Live Global Inc. All rights reserved.</span>
+        <span>© 2026 Kigio Live Global Inc. All rights reserved.</span>
       </footer>
 
       {/* ============================================================ */}
@@ -641,7 +641,7 @@ function CompleteProfileContent() {
                 value={countrySearch}
                 onChange={(e) => setCountrySearch(e.target.value)}
                 placeholder={isUr ? 'ملک تلاش کریں...' : 'Search country...'}
-                className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white placeholder-gray-500 outline-none focus:border-[#FF1A6C]"
+                className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-white placeholder-gray-500 outline-none focus:border-primary"
               />
             </div>
 
@@ -657,7 +657,7 @@ function CompleteProfileContent() {
                   }}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs transition-colors ${
                     selectedCountry.code === c.code
-                      ? 'bg-[#FF1A6C]/20 border border-[#FF1A6C]/50 text-white font-bold'
+                      ? 'bg-primary/20 border border-primary/50 text-white font-bold'
                       : 'hover:bg-white/5 text-gray-300'
                   }`}
                 >
@@ -686,7 +686,7 @@ export default function CompleteProfilePage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#07040E] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF1A6C]" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

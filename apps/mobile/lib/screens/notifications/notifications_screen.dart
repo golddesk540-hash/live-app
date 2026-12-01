@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/strings.dart';
 import '../../services/messaging/notifications_service.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — Phase 8.7: Notifications Screen
 /// Connected to Next.js backend with live mark-as-read and category filters
@@ -16,7 +17,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   static const _bgDeep = Color(0xFF0E051E);
   static const _appBarBg = Color(0xFF120624);
   static const _cardBg = Color(0xFF180A33);
-  static const _neonPink = Color(0xFFFF1A6C);
+  static const _neonPink = PopoTheme.primary;
 
   String _selectedCategory = 'All';
   bool _unreadOnly = false;
@@ -151,7 +152,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             onPressed: _markAllRead,
             child: Text(
               isUrdu ? 'سب پڑھیں' : 'Mark All Read',
-              style: const TextStyle(color: Color(0xFFFF4D8D), fontWeight: FontWeight.bold),
+              style: const TextStyle(color: const Color(0xFF9B4DFF), fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -298,9 +299,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               trailing: item.category == 'Followers'
                                   ? OutlinedButton(
                                       style: OutlinedButton.styleFrom(
-                                        foregroundColor: isFollowBack ? Colors.white70 : const Color(0xFFFF4D8D),
+                                        foregroundColor: isFollowBack ? Colors.white70 : const Color(0xFF9B4DFF),
                                         side: BorderSide(
-                                          color: isFollowBack ? Colors.white24 : const Color(0xFFFF4D8D),
+                                          color: isFollowBack ? Colors.white24 : const Color(0xFF9B4DFF),
                                         ),
                                         shape: const StadiumBorder(),
                                         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -324,7 +325,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                                           width: 8,
                                           height: 8,
                                           decoration: const BoxDecoration(
-                                            color: Color(0xFFFF4D8D),
+                                            color: const Color(0xFF9B4DFF),
                                             shape: BoxShape.circle,
                                           ),
                                         )

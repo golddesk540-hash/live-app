@@ -527,7 +527,7 @@ class _BlockedUsersCardState extends State<_BlockedUsersCard> {
                     Row(
                       children: [
                         const Icon(Icons.block_rounded,
-                            color: Color(0xFFFF1A6C), size: 22),
+                            color: PopoTheme.primary, size: 22),
                         const SizedBox(width: 8),
                         Text(
                           'Blocked People (${blocked.length})',
@@ -669,7 +669,7 @@ class _BlockedUsersCardState extends State<_BlockedUsersCard> {
         child: Row(
           children: [
             const Icon(Icons.block_rounded,
-                color: Color(0xFFFF1A6C), size: 20),
+                color: PopoTheme.primary, size: 20),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

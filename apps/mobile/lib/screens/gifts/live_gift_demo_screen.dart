@@ -127,7 +127,7 @@ class _LiveGiftDemoScreenState extends State<LiveGiftDemoScreen> {
       appBar: AppBar(
         backgroundColor: const Color(0xFF170830),
         elevation: 0,
-        title: const Text('Popo Live', style: TextStyle(fontWeight: FontWeight.w900)),
+        title: const Text('Kigio Live', style: TextStyle(fontWeight: FontWeight.w900)),
         actions: [
           IconButton(
             tooltip: 'Animation & Sound Settings',

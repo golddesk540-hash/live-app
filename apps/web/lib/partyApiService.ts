@@ -2,7 +2,7 @@ import { query, withTransaction } from '@/lib/db';
 import { AuthUser, calculateAge } from '@/lib/auth';
 
 /**
- * POPO LIVE — PHASE 7 (P7-P5)
+ * KIGIO LIVE — PHASE 7 (P7-P5)
  * PARTY MODULE API SERVICE & LOCKED RULES ENGINE
  */
 

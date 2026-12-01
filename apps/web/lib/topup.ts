@@ -17,7 +17,7 @@ import type { WalletActorContext } from '@/lib/walletAuth';
 import { canAccessPrivateWallet } from '@/lib/walletAuth';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.6 — Complete Coins Top-up & Recharge Engine
+// Kigio Live Phase 7 Module 7.6 — Complete Coins Top-up & Recharge Engine
 // - Server-configured packages & pricing (NO client price/bonus override)
 // - Honest multi-provider readiness (real credentials required vs HMAC Sandbox)
 // - Cryptographic HMAC-SHA256 webhook verification + replay guard

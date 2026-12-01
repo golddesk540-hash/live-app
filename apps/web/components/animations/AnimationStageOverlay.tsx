@@ -194,7 +194,7 @@ export default function AnimationStageOverlay({
                 : activeEntrance.entranceType === 'special_event'
                 ? 'bg-gradient-to-r from-[#0c4a6e]/95 via-[#701a75]/90 to-[#1e1b4b]/95 border-cyan-300/75 shadow-[0_0_24px_rgba(56,189,248,0.4)]'
                 : activeEntrance.entranceType === 'premium'
-                ? 'bg-gradient-to-r from-[#4a044e]/95 via-[#831843]/90 to-[#2e1065]/95 border-pink-400/75 shadow-[0_0_20px_rgba(244,114,182,0.4)]'
+                ? 'bg-gradient-to-r from-[#4a044e]/95 via-[#831843]/90 to-[#2e1065]/95 border-primary/50/75 shadow-[0_0_20px_rgba(244,114,182,0.4)]'
                 : 'bg-gradient-to-r from-[#1e1b4b]/95 via-[#4c1d95]/90 to-[#1e1b4b]/95 border-purple-400/60'
             }`}
           >
@@ -267,9 +267,9 @@ export default function AnimationStageOverlay({
             }`}
           >
             {/* Fireworks & Aurora Radial Glow */}
-            <div className="absolute -inset-8 rounded-full bg-radial from-pink-500/35 via-purple-600/20 to-transparent blur-xl animate-pulse" />
+            <div className="absolute -inset-8 rounded-full bg-radial from-[#9B4DFF]/35 via-purple-600/20 to-transparent blur-xl animate-pulse" />
             <div className="absolute -left-16 -top-8 w-16 h-16 rounded-full border border-amber-300/40 animate-ping opacity-60" />
-            <div className="absolute -right-16 -top-6 w-14 h-14 rounded-full border border-pink-400/50 animate-ping opacity-60" />
+            <div className="absolute -right-16 -top-6 w-14 h-14 rounded-full border border-primary/50/50 animate-ping opacity-60" />
 
             {renderGiftBanner.assetType === 'video' && renderGiftBanner.animationUrl ? (
               <video
@@ -305,7 +305,7 @@ export default function AnimationStageOverlay({
                 : 'self-center'
             }`}
           >
-            <div className="relative rounded-full p-2 bg-[#23093c]/75 border border-pink-400/50 shadow-[0_0_18px_rgba(255,0,127,0.45)]">
+            <div className="relative rounded-full p-2 bg-[#23093c]/75 border border-primary/50/50 shadow-[0_0_18px_rgba(255,0,127,0.45)]">
               <img
                 src={renderGiftBanner.imageUrl || FALLBACK_IMG}
                 alt={renderGiftBanner.giftName}
@@ -328,7 +328,7 @@ export default function AnimationStageOverlay({
                 key={item.queueId}
                 data-testid="floating-side-gift-pill"
                 data-pk-side={item.pkHostSide || 'room'}
-                className={`flex items-center gap-1.5 rounded-full bg-[#190830]/90 border border-pink-400/50 px-2.5 py-1 text-[10px] shadow-lg ${
+                className={`flex items-center gap-1.5 rounded-full bg-[#190830]/90 border border-primary/50/50 px-2.5 py-1 text-[10px] shadow-lg ${
                   item.pkHostSide === 'host_b' ? 'ml-auto' : 'mr-auto'
                 }`}
               >
@@ -341,7 +341,7 @@ export default function AnimationStageOverlay({
                   className="w-5 h-5 object-contain"
                 />
                 <span className="font-bold text-white">{item.senderNickname}</span>
-                <span className="text-pink-300">
+                <span className="text-purple-300">
                   {isUrdu && item.giftNameUr ? item.giftNameUr : item.giftName}
                 </span>
                 <span className="font-extrabold text-amber-300">x{item.quantity}</span>
@@ -380,10 +380,10 @@ export default function AnimationStageOverlay({
               <div className="text-[10px] text-purple-300/85 flex items-center gap-1.5 truncate">
                 <span>
                   {isUrdu ? 'وصول کنندہ:' : 'To:'}{' '}
-                  <strong className="text-pink-200">{renderGiftBanner.recipientNickname}</strong>
+                  <strong className="text-purple-200">{renderGiftBanner.recipientNickname}</strong>
                 </span>
                 {stageMode === 'pk' && renderGiftBanner.pkHostSide && (
-                  <span className="px-1.5 py-0.2 rounded bg-pink-500/25 border border-pink-400/40 text-[9px] font-bold text-pink-200 uppercase">
+                  <span className="px-1.5 py-0.2 rounded bg-primary/25 border border-primary/50/40 text-[9px] font-bold text-purple-200 uppercase">
                     {renderGiftBanner.pkHostSide === 'host_a' ? 'Host A' : 'Host B'}
                   </span>
                 )}

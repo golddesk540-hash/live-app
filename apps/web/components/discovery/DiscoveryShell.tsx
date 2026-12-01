@@ -275,7 +275,7 @@ export function DiscoveryShell({
 
   return (
     <div
-      className="min-h-screen bg-bgPage text-textPrimary flex flex-col font-sans antialiased pb-16 md:pb-0"
+      className="min-h-screen bg-bgPage text-textPrimary flex flex-col font-sans antialiased pb-16 md:pb-0 overflow-x-hidden"
       dir={isUr ? 'rtl' : 'ltr'}
     >
       {/* 1. TOP NAVIGATION BAR */}
@@ -316,7 +316,7 @@ export function DiscoveryShell({
         />
 
         {/* MAIN CONTENT AREA */}
-        <main className="flex-1 flex flex-col min-w-0 px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6">
+        <main className="flex-1 flex flex-col min-w-0 px-3 sm:px-6 lg:px-8 pt-4 sm:py-6 pb-24 md:pb-8 space-y-6">
           {children ? (
             children
           ) : (
@@ -432,7 +432,7 @@ export function DiscoveryShell({
                         </button>
                       </div>
                     ) : (
-                      <div data-testid="live-room-cards-grid" className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+                      <div data-testid="live-room-cards-grid" className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
                         {filteredLiveRooms.map((room) => (
                           <LiveRoomCard key={room.id} room={room} />
                         ))}
@@ -476,7 +476,7 @@ export function DiscoveryShell({
                     </h2>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
                     {DesignFixtures.userProfiles.map((creator) => (
                       <div
                         key={creator.userId}

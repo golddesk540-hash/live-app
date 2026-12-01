@@ -69,7 +69,7 @@ export const WithdrawalDetailView: React.FC<WithdrawalDetailViewProps> = ({ reco
           onClick={onBack}
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1B1033] hover:bg-[#26164A] border border-purple-500/30 text-sm font-semibold text-white cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 text-pink-400" />
+          <ArrowLeft className="w-4 h-4 text-[#9B4DFF]" />
           Back
         </button>
 
@@ -130,7 +130,7 @@ export const WithdrawalDetailView: React.FC<WithdrawalDetailViewProps> = ({ reco
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
             <p className="text-xs text-purple-300/80 flex items-center gap-1.5">
-              <CreditCard className="w-3.5 h-3.5 text-pink-400" />
+              <CreditCard className="w-3.5 h-3.5 text-[#9B4DFF]" />
               Payment Method
             </p>
             <p className="text-sm font-bold text-white mt-1">{record.paymentMethodName}</p>

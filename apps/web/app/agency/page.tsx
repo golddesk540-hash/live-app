@@ -153,7 +153,7 @@ export default function AgencyPage() {
     el?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Section 3: Why Join Popo Live Agency? (6 feature cards)
+  // Section 3: Why Join Kigio Live Agency? (6 feature cards)
   const whyJoinFeatures = [
     {
       title: isUr ? 'کری ایٹر مینجمنٹ' : 'Creator Management',
@@ -169,7 +169,7 @@ export default function AgencyPage() {
         ? 'ہوسٹس کو ان کی لائیو اسٹریمنگ سرگرمیوں کو بہتر بنانے میں مدد فراہم کریں۔'
         : 'Help hosts improve their streaming activities.',
       icon: Sparkles,
-      badgeColor: 'from-pink-500/20 to-rose-500/20 text-pink-400 border-pink-500/30',
+      badgeColor: 'from-[#9B4DFF]/20 to-rose-500/20 text-[#9B4DFF] border-primary/30',
     },
     {
       title: isUr ? 'ایجنسی ڈیش بورڈ' : 'Agency Dashboard',
@@ -282,7 +282,7 @@ export default function AgencyPage() {
       title: isUr ? 'سپورٹ ایکسیس' : 'Support Access',
       desc: isUr
         ? 'ایجنسی پارٹنرز کے لیے خصوصی ترجیحی ہیلپ ڈیسک اور رابطہ چینلز۔'
-        : 'Direct access to Popo Live agency liaison desk and priority partner support channels.',
+        : 'Direct access to Kigio Live agency liaison desk and priority partner support channels.',
       icon: Headphones,
     },
   ];
@@ -311,7 +311,7 @@ export default function AgencyPage() {
       title: isUr ? 'کمیونٹی گائیڈ لائنز کی پابندی' : 'Community Guideline Compliance',
       desc: isUr
         ? 'پلیٹ فارم کی تمام تر سیکیورٹی پالیسیوں اور چائلڈ سیفٹی اصولوں پر سختی سے عمل درآمد یقینی بنائیں۔'
-        : 'Strict adherence to Popo Live community guidelines, trust policies, and absolute zero-tolerance safety rules.',
+        : 'Strict adherence to Kigio Live community guidelines, trust policies, and absolute zero-tolerance safety rules.',
     },
     {
       title: isUr ? 'پلیٹ فارم قوانین کا احترام' : 'Respect for Platform Rules',
@@ -330,10 +330,10 @@ export default function AgencyPage() {
   // Section 8: Frequently Asked Questions (6 exact items)
   const faqs = [
     {
-      q: isUr ? 'پوپو لائیو ایجنسی کیا ہے؟' : 'What is a Popo Live agency?',
+      q: isUr ? 'کیگیو لائیو ایجنسی کیا ہے؟' : 'What is a Kigio Live agency?',
       a: isUr
-        ? 'پوپو لائیو ایجنسی ایک باضابطہ پارٹنر ادارہ ہے جو لائیو اسٹریمرز اور باصلاحیت کری ایٹرز کو پلیٹ فارم پر لاتا ہے، ان کی رہنمائی کرتا ہے اور ان کی سرگرمیوں کو منظم کرتا ہے۔'
-        : 'A Popo Live agency is an authorized partner organization that recruits, mentors, and manages live streaming creators and broadcasters on the Popo Live platform.',
+        ? 'کیگیو لائیو ایجنسی ایک باضابطہ پارٹنر ادارہ ہے جو لائیو اسٹریمرز اور باصلاحیت کری ایٹرز کو پلیٹ فارم پر لاتا ہے، ان کی رہنمائی کرتا ہے اور ان کی سرگرمیوں کو منظم کرتا ہے۔'
+        : 'A Kigio Live agency is an authorized partner organization that recruits, mentors, and manages live streaming creators and broadcasters on the Kigio Live platform.',
     },
     {
       q: isUr ? 'میں ایجنسی کے لیے کیسے درخواست دے سکتا ہوں؟' : 'How can I apply for an agency?',
@@ -356,8 +356,8 @@ export default function AgencyPage() {
     {
       q: isUr ? 'میں ایجنسی سپورٹ سے کیسے رابطہ کر سکتا ہوں؟' : 'How can I contact agency support?',
       a: isUr
-        ? 'آپ ہماری ایجنسی سپورٹ ٹیم سے براہ راست agency@popolive.com پر رابطہ کر سکتے ہیں یا ہمارے Contact Us پیج کے ذریعے میسج بھیج سکتے ہیں۔'
-        : 'Agency partners can reach our specialized agency support desk directly at agency@popolive.com or submit an inquiry through our Contact Us page.',
+        ? 'آپ ہماری ایجنسی سپورٹ ٹیم سے براہ راست agency@kigolive.com پر رابطہ کر سکتے ہیں یا ہمارے Contact Us پیج کے ذریعے میسج بھیج سکتے ہیں۔'
+        : 'Agency partners can reach our specialized agency support desk directly at agency@kigolive.com or submit an inquiry through our Contact Us page.',
     },
     {
       q: isUr ? 'مجھے ایجنسی کے قواعد و ضوابط کہاں مل سکتے ہیں؟' : 'Where can I find agency rules?',
@@ -390,14 +390,14 @@ export default function AgencyPage() {
               <div className={`inline-flex items-center gap-2 ${isUr ? 'self-end' : 'self-start'}`}>
                 <span className="text-xs font-bold uppercase tracking-widest text-popo-pink flex items-center gap-2 px-4 py-1.5 rounded-full bg-popo-pink/10 border border-popo-pink/25 shadow-sm">
                   <Briefcase className="w-3.5 h-3.5" />
-                  {isUr ? 'پوپو لائیو ایجنسی پارٹنر پروگرام' : 'Popo Live Agency Partner Program'}
+                  {isUr ? 'کیگیو لائیو ایجنسی پارٹنر پروگرام' : 'Kigio Live Agency Partner Program'}
                 </span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15]">
                 {isUr ? (
                   <>
-                    پوپو لائیو ایجنسی پارٹنر بنیں{' '}
+                    کیگیو لائیو ایجنسی پارٹنر بنیں{' '}
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-popo-pink via-purple-400 to-indigo-400">
                       اور کری ایٹرز کو فروغ دیں
                     </span>
@@ -406,7 +406,7 @@ export default function AgencyPage() {
                   <>
                     Become a{' '}
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-popo-pink via-purple-400 to-indigo-400">
-                      Popo Live Agency Partner
+                      Kigio Live Agency Partner
                     </span>
                   </>
                 )}
@@ -420,8 +420,8 @@ export default function AgencyPage() {
                 </h2>
                 <p className="text-sm sm:text-base text-gray-400 leading-relaxed max-w-2xl">
                   {isUr
-                    ? 'پوپو لائیو ایجنسی پروگرام میں شامل ہوں اور کری ایٹرز کو لائیو اسٹریمنگ، سماجی تعامل اور کمیونٹی سرگرمیوں کے ذریعے اپنی موجودگی قائم کرنے میں مدد فراہم کریں۔'
-                    : 'Join the Popo Live agency program and help creators build their presence through live streaming, social interaction and community activities.'}
+                    ? 'کیگیو لائیو ایجنسی پروگرام میں شامل ہوں اور کری ایٹرز کو لائیو اسٹریمنگ، سماجی تعامل اور کمیونٹی سرگرمیوں کے ذریعے اپنی موجودگی قائم کرنے میں مدد فراہم کریں۔'
+                    : 'Join the Kigio Live agency program and help creators build their presence through live streaming, social interaction and community activities.'}
                 </p>
               </div>
 
@@ -537,7 +537,7 @@ export default function AgencyPage() {
                   <div className="space-y-1.5">
                     <div className="p-2 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-[10px] font-bold">
+                        <div className="w-6 h-6 rounded-full bg-gradient-to-r from-purple-500 to-[#6A1BFF] flex items-center justify-center text-[10px] font-bold">
                           A
                         </div>
                         <span className="font-medium text-white">Ayesha_Live</span>
@@ -564,19 +564,19 @@ export default function AgencyPage() {
           </div>
         </section>
 
-        {/* 3. Why Join Popo Live Agency? (6 Feature Cards) */}
+        {/* 3. Why Join Kigio Live Agency? (6 Feature Cards) */}
         <section id="why-join" className="flex flex-col gap-10">
           <div className={`text-center max-w-3xl mx-auto flex flex-col gap-3`}>
             <span className="text-xs font-bold uppercase tracking-widest text-popo-pink">
               {isUr ? 'ایجنسی فوائد اور خصوصیات' : 'Agency Advantages'}
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-white">
-              {isUr ? 'پوپو لائیو ایجنسی کیوں جوائن کریں؟' : 'Why Join Popo Live Agency?'}
+              {isUr ? 'کیگیو لائیو ایجنسی کیوں جوائن کریں؟' : 'Why Join Kigio Live Agency?'}
             </h2>
             <p className="text-sm text-gray-400 leading-relaxed">
               {isUr
-                ? 'پوپو لائیو کا سرشار ایجنسی ماحولیاتی نظام آپ کو اپنے لائیو اسٹریمرز کو منظم کرنے، ان کی کارکردگی بڑھانے اور ایک باوقار پارٹنر کے طور پر ترقی کرنے کا موقع فراہم کرتا ہے۔'
-                : 'Popo Live provides agency partners with modern tools to manage broadcasters, elevate streaming performance, and grow an authentic creator network.'}
+                ? 'کیگیو لائیو کا سرشار ایجنسی ماحولیاتی نظام آپ کو اپنے لائیو اسٹریمرز کو منظم کرنے، ان کی کارکردگی بڑھانے اور ایک باوقار پارٹنر کے طور پر ترقی کرنے کا موقع فراہم کرتا ہے۔'
+                : 'Kigio Live provides agency partners with modern tools to manage broadcasters, elevate streaming performance, and grow an authentic creator network.'}
             </p>
           </div>
 
@@ -609,8 +609,8 @@ export default function AgencyPage() {
           {/* Ethical Disclaimer Notice */}
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-center text-xs text-gray-400 max-w-2xl mx-auto">
             {isUr
-              ? 'اہم وضاحت: پوپو لائیو کسی بھی مقررہ یا گارنٹی شدہ آمدنی کا دعویٰ نہیں کرتا۔ تمام ادائیگیاں اور کمیشنز ہوسٹس کی باضابطہ کارکردگی اور پلیٹ فارم کے تصدیق شدہ قواعد کے تابع ہیں۔'
-              : 'Important Notice: Popo Live does not promise fixed or guaranteed income. All earnings, shares, and commissions are subject to creator streaming performance and verified platform rules.'}
+              ? 'اہم وضاحت: کیگیو لائیو کسی بھی مقررہ یا گارنٹی شدہ آمدنی کا دعویٰ نہیں کرتا۔ تمام ادائیگیاں اور کمیشنز ہوسٹس کی باضابطہ کارکردگی اور پلیٹ فارم کے تصدیق شدہ قواعد کے تابع ہیں۔'
+              : 'Important Notice: Kigio Live does not promise fixed or guaranteed income. All earnings, shares, and commissions are subject to creator streaming performance and verified platform rules.'}
           </div>
         </section>
 
@@ -683,7 +683,7 @@ export default function AgencyPage() {
             </h2>
             <p className="text-sm text-gray-400 leading-relaxed">
               {isUr
-                ? 'پوپو لائیو پلیٹ فارم کے تحت ایجنسی پارٹنرز کو دیے جانے والے باضابطہ ٹولز اور فیچرز۔'
+                ? 'کیگیو لائیو پلیٹ فارم کے تحت ایجنسی پارٹنرز کو دیے جانے والے باضابطہ ٹولز اور فیچرز۔'
                 : 'Explore the dedicated tools, management screens, and reporting consoles built for approved agency partners.'}
             </p>
           </div>
@@ -729,7 +729,7 @@ export default function AgencyPage() {
             </h2>
             <p className="text-sm text-gray-400 leading-relaxed">
               {isUr
-                ? 'پوپو لائیو ایجنسی پارٹنرشپ کے لیے نیچے دیا گیا فارم مکمل کریں۔ ہماری ٹیم تمام تفصیلات کا جائزہ لے کر رابطہ کرے گی۔'
+                ? 'کیگیو لائیو ایجنسی پارٹنرشپ کے لیے نیچے دیا گیا فارم مکمل کریں۔ ہماری ٹیم تمام تفصیلات کا جائزہ لے کر رابطہ کرے گی۔'
                 : 'Fill out the form below to register your agency. Our partner liaison team evaluates submissions daily.'}
             </p>
 
@@ -891,7 +891,7 @@ export default function AgencyPage() {
                 <span className="text-xs text-gray-500">
                   {isUr
                     ? 'درخواست جمع کروا کر آپ پلیٹ فارم کے شرائط و ضوابط سے اتفاق کرتے ہیں۔'
-                    : 'By submitting, you agree to Popo Live partner review policies and terms.'}
+                    : 'By submitting, you agree to Kigio Live partner review policies and terms.'}
                 </span>
 
                 <Button
@@ -933,7 +933,7 @@ export default function AgencyPage() {
             <p className="text-sm text-gray-400 leading-relaxed">
               {isUr
                 ? 'تمام پارٹنر ایجنسیوں کے لیے پلیٹ فارم کے معیار اور کمیونٹی کے تحفظ کو برقرار رکھنے کے لیے عمومی رہنما اصول۔'
-                : 'General operational guidelines and compliance responsibilities expected of all Popo Live agency partners.'}
+                : 'General operational guidelines and compliance responsibilities expected of all Kigio Live agency partners.'}
             </p>
           </div>
 
@@ -981,7 +981,7 @@ export default function AgencyPage() {
             <p className="text-sm text-gray-400">
               {isUr
                 ? 'ایجنسی پارٹنرشپ، رجسٹریشن کے مراحل اور ہوسٹ مینجمنٹ کے متعلق اہم ترین جوابات۔'
-                : 'Everything you need to know about the Popo Live agency onboarding process and broadcaster management.'}
+                : 'Everything you need to know about the Kigio Live agency onboarding process and broadcaster management.'}
             </p>
           </div>
 
@@ -1028,7 +1028,7 @@ export default function AgencyPage() {
         </section>
 
         {/* 9. Agency Call to Action (CTA) */}
-        <section className="relative rounded-3xl bg-gradient-to-r from-purple-900/60 via-[#171722] to-pink-900/50 border border-white/15 p-8 sm:p-12 lg:p-16 overflow-hidden text-center flex flex-col items-center gap-6 shadow-2xl">
+        <section className="relative rounded-3xl bg-gradient-to-r from-purple-900/60 via-[#171722] -purple-/50 border border-white/15 p-8 sm:p-12 lg:p-16 overflow-hidden text-center flex flex-col items-center gap-6 shadow-2xl">
           {/* Subtle Ambient Glow */}
           <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-popo-pink/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -1038,8 +1038,8 @@ export default function AgencyPage() {
             </span>
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white">
               {isUr
-                ? 'پوپو لائیو کے ساتھ اپنا ایجنسی سفر شروع کریں'
-                : 'Start Your Agency Journey with Popo Live'}
+                ? 'کیگیو لائیو کے ساتھ اپنا ایجنسی سفر شروع کریں'
+                : 'Start Your Agency Journey with Kigio Live'}
             </h2>
             <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
               {isUr

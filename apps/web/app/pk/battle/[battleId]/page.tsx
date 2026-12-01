@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import PKScoreTimerScreen from '@/components/pk/PKScoreTimerScreen';
 
 export const metadata = {
-  title: 'PK Battle Live Score & Timer - Popo Live',
+  title: 'PK Battle Live Score & Timer - Kigio Live',
   description: 'Real-time 1v1 PK battle screen with authoritative timer, synchronized scores, and live audience interaction.',
 };
 

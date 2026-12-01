@@ -75,7 +75,7 @@ export default function PartyRoomCard({ room, onClick, className = '' }: PartyRo
               /* Fallback 2x2 simulated avatar collage if image not found */
               <div className="w-full h-full grid grid-cols-2 grid-rows-2 gap-0.5 p-0.5 bg-gradient-to-br from-purple-950 to-indigo-950">
                 <div className="rounded-md bg-purple-600/40 flex items-center justify-center text-[10px]">👤</div>
-                <div className="rounded-md bg-pink-600/40 flex items-center justify-center text-[10px]">👤</div>
+                <div className="rounded-md bg-primaryDeep/40 flex items-center justify-center text-[10px]">👤</div>
                 <div className="rounded-md bg-blue-600/40 flex items-center justify-center text-[10px]">👤</div>
                 <div className="rounded-md bg-indigo-600/40 flex items-center justify-center text-[10px]">👤</div>
               </div>
@@ -87,7 +87,7 @@ export default function PartyRoomCard({ room, onClick, className = '' }: PartyRo
 
           {/* MIDDLE: Room Title and Member Count (9-seat capacity) */}
           <div className="flex flex-col justify-center min-w-0 space-y-1">
-            <h3 className="text-sm sm:text-base font-bold text-white tracking-tight truncate group-hover:text-pink-300 transition-colors">
+            <h3 className="text-sm sm:text-base font-bold text-white tracking-tight truncate group-hover:text-purple-300 transition-colors">
               {room.title}
             </h3>
 
@@ -120,7 +120,7 @@ export default function PartyRoomCard({ room, onClick, className = '' }: PartyRo
             <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded-full bg-fuchsia-600/20 text-fuchsia-300 border border-fuchsia-500/30 text-[11px] font-bold uppercase tracking-wider flex items-center gap-1">
-                  <Radio className="w-3 h-3 text-pink-400 animate-pulse" />
+                  <Radio className="w-3 h-3 text-[#9B4DFF] animate-pulse" />
                   9-Seat Party Room
                 </span>
                 <span className="text-xs text-white/50">#{room.roomNumber}</span>
@@ -165,7 +165,7 @@ export default function PartyRoomCard({ room, onClick, className = '' }: PartyRo
               {/* Host Seat Top Center */}
               <div className="flex justify-center pb-1">
                 <div className="flex flex-col items-center">
-                  <div className="w-11 h-11 rounded-full ring-2 ring-fuchsia-500 bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center shadow-lg text-white font-bold text-xs relative">
+                  <div className="w-11 h-11 rounded-full ring-2 ring-fuchsia-500 bg-gradient-to-tr from-[#9B4DFF] to-purple-600 flex items-center justify-center shadow-lg text-white font-bold text-xs relative">
                     👑
                     <span className="absolute -bottom-1 px-1.5 py-0.2 bg-fuchsia-600 rounded-full text-[8px] font-black uppercase">
                       Host
@@ -220,7 +220,7 @@ export default function PartyRoomCard({ room, onClick, className = '' }: PartyRo
                   setShowPreviewModal(false);
                   window.location.href = `/live/room/${room.roomNumber}?type=party`;
                 }}
-                className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-pink-500 hover:brightness-110 text-white text-xs font-extrabold shadow-lg shadow-pink-500/30 transition-all flex items-center justify-center gap-1.5"
+                className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-[#6A1BFF] hover:brightness-110 text-white text-xs font-extrabold shadow-lg shadow-pink-500/30 transition-all flex items-center justify-center gap-1.5"
               >
                 <span>Enter Room</span>
                 <ExternalLink className="w-3.5 h-3.5" />

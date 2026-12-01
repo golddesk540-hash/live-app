@@ -277,7 +277,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
         <section className="rounded-3xl bg-[#110523]/95 border border-purple-400/25 p-5 sm:p-6 shadow-2xl space-y-5">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#FF1A6C] to-[#9333EA] flex items-center justify-center shadow-glow-pink shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#9B4DFF] to-[#9333EA] flex items-center justify-center shadow-glow-purple shrink-0">
                 <Compass className="w-6 h-6 text-white" />
               </div>
               <div>
@@ -286,11 +286,11 @@ export const SquareDiscoveryScreen: React.FC = () => {
                     Square Discovery
                   </h1>
                   <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-purple-200/75">
-                    popolive.app/square
+                    kigolive.com/square
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-purple-200/70 mt-1">
-                  Discover posts, creators, and hashtags across the Popo Live community on Web &amp; App.
+                  Discover posts, creators, and hashtags across the Kigio Live community on Web &amp; App.
                 </p>
               </div>
             </div>
@@ -306,7 +306,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
               <Link
                 href="/square/create"
                 data-testid="discovery-create-post-btn"
-                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-pink hover:brightness-110 inline-flex items-center gap-1.5"
+                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-purple hover:brightness-110 inline-flex items-center gap-1.5"
               >
                 <Plus className="w-4 h-4" />
                 <span>Create Post</span>
@@ -347,7 +347,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
                       onClick={() => setSearchScope(tab.id)}
                       className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
                         active
-                          ? 'bg-[#FF1A6C] text-white shadow-glow-pink'
+                          ? 'bg-primary text-white shadow-glow-purple'
                           : 'bg-[#1D0D3B] text-purple-200/80 border border-purple-400/20 hover:text-white'
                       }`}
                     >
@@ -380,7 +380,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
                     type="button"
                     data-testid="clear-recent-searches-btn"
                     onClick={handleClearRecentSearches}
-                    className="text-[11px] font-bold text-[#FF4D8D] hover:underline ml-1"
+                    className="text-[11px] font-bold text-[#9B4DFF] hover:underline ml-1"
                   >
                     Clear
                   </button>
@@ -413,7 +413,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="text-xs font-bold text-[#FF4D8D] hover:underline whitespace-nowrap shrink-0"
+                className="text-xs font-bold text-[#9B4DFF] hover:underline whitespace-nowrap shrink-0"
               >
                 Clear Search
               </button>
@@ -468,7 +468,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
                             setSearchScope('posts');
                             handleRecordSearch(topic.tag);
                           }}
-                          className="px-4 py-2 rounded-2xl bg-[#190B33] hover:bg-[#28134E] border border-purple-400/25 text-xs font-bold text-[#FF4D8D] flex items-center gap-2"
+                          className="px-4 py-2 rounded-2xl bg-[#190B33] hover:bg-[#28134E] border border-purple-400/25 text-xs font-bold text-[#9B4DFF] flex items-center gap-2"
                         >
                           <Hash className="w-3.5 h-3.5" />
                           <span>{topic.tag.replace('#', '')}</span>
@@ -503,7 +503,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
               <section className="rounded-3xl bg-[#110523]/95 border border-purple-400/20 p-4 sm:p-5 space-y-4">
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-2">
-                    <Flame className="w-5 h-5 text-[#FF4D8D]" />
+                    <Flame className="w-5 h-5 text-[#9B4DFF]" />
                     <h2 className="text-lg font-black text-white">Featured &amp; Popular Posts</h2>
                   </div>
 
@@ -523,7 +523,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
                           onClick={() => setShowcaseTab(t.id)}
                           className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
                             showcaseTab === t.id
-                              ? 'bg-[#FF1A6C] text-white shadow-glow-pink'
+                              ? 'bg-primary text-white shadow-glow-purple'
                               : 'text-purple-200/70 hover:text-white'
                           }`}
                         >
@@ -534,7 +534,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
 
                     <Link
                       href="/square"
-                      className="text-xs font-bold text-[#FF4D8D] hover:underline whitespace-nowrap"
+                      className="text-xs font-bold text-[#9B4DFF] hover:underline whitespace-nowrap"
                     >
                       View All ↗
                     </Link>
@@ -571,7 +571,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
               <section className="rounded-3xl bg-[#110523]/95 border border-purple-400/20 p-4 sm:p-5 space-y-5">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Users className="w-5 h-5 text-[#FF4D8D]" />
+                    <Users className="w-5 h-5 text-[#9B4DFF]" />
                     <h2 className="text-lg font-black text-white">Trending &amp; Recommended Creators</h2>
                   </div>
                   <Link href="/fan-club" className="text-xs font-bold text-amber-300 hover:underline">
@@ -635,7 +635,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
               <div className="rounded-3xl bg-[#110523]/95 border border-purple-400/20 p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-sm font-black text-white flex items-center gap-2">
-                    <Hash className="w-4 h-4 text-[#FF4D8D]" />
+                    <Hash className="w-4 h-4 text-[#9B4DFF]" />
                     <span>Popular Hashtags</span>
                   </h3>
                   <span className="text-[11px] text-purple-200/55">Tap to filter</span>
@@ -654,7 +654,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
                       }}
                       className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#180A32] hover:bg-[#25124A] border border-white/5 text-left transition-colors"
                     >
-                      <span className="text-xs font-extrabold text-[#FF4D8D]">{topic.tag}</span>
+                      <span className="text-xs font-extrabold text-[#9B4DFF]">{topic.tag}</span>
                       <span className="text-[11px] text-purple-200/65">{topic.posts}</span>
                     </button>
                   ))}
@@ -662,10 +662,10 @@ export const SquareDiscoveryScreen: React.FC = () => {
               </div>
 
               {/* Quick Create + Shortcuts Card */}
-              <div className="rounded-3xl bg-gradient-to-br from-[#230B45] to-[#130627] border border-[#FF1A6C]/30 p-5 space-y-3 shadow-xl">
+              <div className="rounded-3xl bg-gradient-to-br from-[#230B45] to-[#130627] border border-primary/30 p-5 space-y-3 shadow-xl">
                 <h3 className="text-sm font-black text-white flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#FF4D8D]" />
-                  <span>Explore More on Popo Live</span>
+                  <Sparkles className="w-4 h-4 text-[#9B4DFF]" />
+                  <span>Explore More on Kigio Live</span>
                 </h3>
                 <p className="text-xs text-purple-200/75 leading-relaxed">
                   Share moments in Create Tools, join host Fan Clubs, or view community posts directly on Desktop Web.
@@ -673,7 +673,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
                 <div className="flex flex-col gap-2">
                   <Link
                     href="/square/create"
-                    className="w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white text-xs font-extrabold text-center shadow-glow-pink"
+                    className="w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white text-xs font-extrabold text-center shadow-glow-purple"
                   >
                     Create Text / Photo / Video Post
                   </Link>
@@ -703,7 +703,7 @@ export const SquareDiscoveryScreen: React.FC = () => {
       {toast && (
         <div
           data-testid="discovery-toast"
-          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-[#FF1A6C]/50 text-white text-xs font-bold shadow-glow-pink backdrop-blur-md whitespace-nowrap pointer-events-none"
+          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-primary/50 text-white text-xs font-bold shadow-glow-purple backdrop-blur-md whitespace-nowrap pointer-events-none"
         >
           {toast}
         </div>
@@ -725,7 +725,7 @@ const DiscoveryPostPreviewCard: React.FC<DiscoveryPostPreviewCardProps> = ({ pos
   return (
     <article
       data-testid={`discovery-post-card-${post.id}`}
-      className="rounded-2xl bg-[#170931] border border-purple-400/20 hover:border-[#FF1A6C]/55 overflow-hidden flex flex-col justify-between transition-all shadow-lg group"
+      className="rounded-2xl bg-[#170931] border border-purple-400/20 hover:border-primary/55 overflow-hidden flex flex-col justify-between transition-all shadow-lg group"
     >
       <Link href={`/square/post/${post.id}`} className="block">
         {thumb && (
@@ -742,7 +742,7 @@ const DiscoveryPostPreviewCard: React.FC<DiscoveryPostPreviewCardProps> = ({ pos
               </span>
             )}
             {post.mediaType === 'live_room' && (
-              <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#FF1A6C] text-white text-[10px] font-black inline-flex items-center gap-1">
+              <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-primary text-white text-[10px] font-black inline-flex items-center gap-1">
                 <Radio className="w-3 h-3" /> LIVE
               </span>
             )}
@@ -771,7 +771,7 @@ const DiscoveryPostPreviewCard: React.FC<DiscoveryPostPreviewCardProps> = ({ pos
               {(post.hashtags || []).slice(0, 3).map((tag) => (
                 <span
                   key={tag}
-                  className="text-[10px] font-bold text-[#FF4D8D] bg-[#FF1A6C]/10 px-2 py-0.5 rounded-full"
+                  className="text-[10px] font-bold text-[#9B4DFF] bg-primary/10 px-2 py-0.5 rounded-full"
                 >
                   {tag}
                 </span>
@@ -784,7 +784,7 @@ const DiscoveryPostPreviewCard: React.FC<DiscoveryPostPreviewCardProps> = ({ pos
       <div className="px-4 py-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-purple-200/70">
         <div className="flex items-center gap-3">
           <span className="inline-flex items-center gap-1">
-            <Heart className="w-3.5 h-3.5 text-[#FF4D8D]" /> {post.likesCount}
+            <Heart className="w-3.5 h-3.5 text-[#9B4DFF]" /> {post.likesCount}
           </span>
           <span className="inline-flex items-center gap-1">
             <MessageCircle className="w-3.5 h-3.5 text-cyan-300" /> {post.comments.length}
@@ -794,7 +794,7 @@ const DiscoveryPostPreviewCard: React.FC<DiscoveryPostPreviewCardProps> = ({ pos
         <Link
           href={`/square/post/${post.id}`}
           data-testid={`discovery-view-post-${post.id}`}
-          className="font-extrabold text-[#FF4D8D] hover:underline"
+          className="font-extrabold text-[#9B4DFF] hover:underline"
         >
           View Details →
         </Link>
@@ -827,7 +827,7 @@ const CreatorDiscoveryCard: React.FC<CreatorDiscoveryCardProps> = ({
         className="flex items-center gap-3 min-w-0 text-left group"
       >
         <div className="relative shrink-0">
-          <div className="w-11 h-11 rounded-full overflow-hidden bg-[#241046] border-2 border-[#FF1A6C]/50">
+          <div className="w-11 h-11 rounded-full overflow-hidden bg-[#241046] border-2 border-primary/50">
             {creator.avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={creator.avatarUrl} alt={creator.name} className="w-full h-full object-cover" />
@@ -840,7 +840,7 @@ const CreatorDiscoveryCard: React.FC<CreatorDiscoveryCardProps> = ({
           <span
             className={`absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-[#170931] ${
               creator.status === 'live'
-                ? 'bg-[#FF1A6C]'
+                ? 'bg-primary'
                 : creator.status === 'online'
                 ? 'bg-emerald-400'
                 : 'bg-zinc-500'
@@ -850,7 +850,7 @@ const CreatorDiscoveryCard: React.FC<CreatorDiscoveryCardProps> = ({
 
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="text-xs sm:text-sm font-extrabold text-white group-hover:text-[#FF4D8D] truncate">
+            <span className="text-xs sm:text-sm font-extrabold text-white group-hover:text-[#9B4DFF] truncate">
               {creator.name}
             </span>
             {creator.isVip && <Crown className="w-3 h-3 text-amber-400 fill-amber-400 shrink-0" />}
@@ -868,7 +868,7 @@ const CreatorDiscoveryCard: React.FC<CreatorDiscoveryCardProps> = ({
         className={`px-3 py-1.5 rounded-full text-xs font-bold shrink-0 inline-flex items-center gap-1 transition-all ${
           isFollowing
             ? 'bg-[#26124A] border border-purple-300/25 text-purple-100'
-            : 'bg-[#FF1A6C] text-white shadow-glow-pink'
+            : 'bg-primary text-white shadow-glow-purple'
         }`}
       >
         {isFollowing ? <UserCheck className="w-3 h-3" /> : <UserPlus className="w-3 h-3" />}

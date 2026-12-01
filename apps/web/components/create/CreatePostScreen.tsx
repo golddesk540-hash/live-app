@@ -54,7 +54,7 @@ import {
 
 const MAX_CAPTION_CHARS = 500;
 const EMOJI_PALETTE = ['✨', '🔥', '💜', '🎤', '👑', '🎉', '🎵', '💫', '🥳', '👏', '❤️', '📸'];
-const QUICK_HASHTAGS = ['#PopoLive', '#PopoFamily', '#AcousticNight', '#LiveLounge', '#SquareMoments'];
+const QUICK_HASHTAGS = ['#KigioLive', '#KigioFamily', '#AcousticNight', '#LiveLounge', '#SquareMoments'];
 
 const POST_TYPE_OPTIONS: {
   id: CreatePostType;
@@ -414,9 +414,9 @@ export const CreatePostScreen: React.FC = () => {
     const hashtags = extractHashtags(cleanText);
     const defaultCaption =
       postType === 'photo'
-        ? 'Shared a new photo update on Popo Live Square ✨'
+        ? 'Shared a new photo update on Kigio Live Square ✨'
         : postType === 'video'
-        ? 'Check out this short video highlight on Popo Live ✨'
+        ? 'Check out this short video highlight on Kigio Live ✨'
         : '';
 
     const finalText = cleanText || defaultCaption;
@@ -566,11 +566,11 @@ export const CreatePostScreen: React.FC = () => {
             </Link>
 
             <Link href="/" className="flex items-center gap-2 group whitespace-nowrap shrink-0">
-              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-pink group-hover:scale-105 transition-transform shrink-0">
+              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-purple group-hover:scale-105 transition-transform shrink-0">
                 <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm" />
               </div>
               <span className="text-base sm:text-lg font-black tracking-tight text-white whitespace-nowrap">
-                Popo <span className="text-[#FF1A6C]">Live</span>
+                Kigio <span className="text-primary">Live</span>
               </span>
             </Link>
           </div>
@@ -594,7 +594,7 @@ export const CreatePostScreen: React.FC = () => {
                   onClick={handleOpenPreview}
                   className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full bg-[#221044] hover:bg-[#2D1658] border border-purple-400/25 text-xs font-extrabold text-white transition-colors"
                 >
-                  <Eye className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                  <Eye className="w-3.5 h-3.5 text-[#9B4DFF]" />
                   <span>Preview</span>
                 </button>
 
@@ -602,7 +602,7 @@ export const CreatePostScreen: React.FC = () => {
                   type="button"
                   data-testid="create-publish-btn"
                   onClick={handlePublishPost}
-                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-pink hover:brightness-110 active:scale-95 transition-all"
+                  className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-purple hover:brightness-110 active:scale-95 transition-all"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Publish</span>
@@ -634,7 +634,7 @@ export const CreatePostScreen: React.FC = () => {
             {viewMode === 'published' && (
               <Link
                 href="/square"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FF1A6C] text-white text-xs font-extrabold shadow-glow-pink"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary text-white text-xs font-extrabold shadow-glow-purple"
               >
                 <Compass className="w-3.5 h-3.5" />
                 <span>Open Square</span>
@@ -659,7 +659,7 @@ export const CreatePostScreen: React.FC = () => {
                 <Link
                   href="/square"
                   data-testid="create-view-in-square-btn"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white text-xs sm:text-sm font-extrabold shadow-glow-pink hover:brightness-110 transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white text-xs sm:text-sm font-extrabold shadow-glow-purple hover:brightness-110 transition-all"
                 >
                   <Sparkles className="w-4 h-4" />
                   <span>View in Square Feed</span>
@@ -673,7 +673,7 @@ export const CreatePostScreen: React.FC = () => {
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-white/15 text-xs sm:text-sm font-bold text-white transition-colors"
                 >
-                  <Pencil className="w-4 h-4 text-[#FF4D8D]" />
+                  <Pencil className="w-4 h-4 text-[#9B4DFF]" />
                   <span>Create Another Post</span>
                 </button>
               </div>
@@ -705,7 +705,7 @@ export const CreatePostScreen: React.FC = () => {
               <div>
                 <h1 className="text-xl sm:text-2xl font-black text-white">Post Preview</h1>
                 <p className="text-xs text-purple-200/70 mt-0.5">
-                  Previewing exactly how your post will render inside Popo Live Square ({audience}).
+                  Previewing exactly how your post will render inside Kigio Live Square ({audience}).
                 </p>
               </div>
 
@@ -716,7 +716,7 @@ export const CreatePostScreen: React.FC = () => {
                   onClick={() => setViewMode('edit')}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1E0F3D] hover:bg-[#2A1554] border border-white/15 text-xs font-bold text-white transition-colors"
                 >
-                  <Pencil className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                  <Pencil className="w-3.5 h-3.5 text-[#9B4DFF]" />
                   <span>Edit</span>
                 </button>
 
@@ -724,7 +724,7 @@ export const CreatePostScreen: React.FC = () => {
                   type="button"
                   data-testid="create-publish-from-preview-btn"
                   onClick={handlePublishPost}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-pink hover:brightness-110 transition-all"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-purple hover:brightness-110 transition-all"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Publish Locally</span>
@@ -767,7 +767,7 @@ export const CreatePostScreen: React.FC = () => {
                 {/* User Quick Share Card (Matches 08_04_create_tools.png reference card) */}
                 <div className="rounded-2xl bg-[#180A33] border border-purple-400/20 p-4 flex items-center gap-3.5">
                   <div className="relative shrink-0">
-                    <div className="p-[2.5px] rounded-full bg-gradient-to-tr from-[#FF1A6C] to-[#EC4899] shadow-glow-pink">
+                    <div className="p-[2.5px] rounded-full bg-gradient-to-tr from-[#9B4DFF] to-[#EC4899] shadow-glow-purple">
                       <div className="w-12 h-12 rounded-full overflow-hidden bg-[#221044] border-2 border-[#110523]">
                         {activeUser.avatarUrl && (
                           // eslint-disable-next-line @next/next/no-img-element
@@ -794,7 +794,7 @@ export const CreatePostScreen: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => captionRef.current?.focus()}
-                      className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FF1A6C] hover:brightness-110 text-white text-xs font-extrabold shadow-glow-pink transition-all"
+                      className="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-primary hover:brightness-110 text-white text-xs font-extrabold shadow-glow-purple transition-all"
                     >
                       <span>Create a post</span>
                     </button>
@@ -822,13 +822,13 @@ export const CreatePostScreen: React.FC = () => {
                         onClick={() => handleSelectPostType(id)}
                         className={`w-full text-left p-3.5 rounded-2xl border transition-all flex items-center gap-3 ${
                           active
-                            ? 'bg-gradient-to-r from-[#280F4F] to-[#1D0B3B] border-[#FF1A6C] shadow-glow-pink'
+                            ? 'bg-gradient-to-r from-[#280F4F] to-[#1D0B3B] border-primary shadow-glow-purple'
                             : 'bg-[#170930]/90 hover:bg-[#1E0C3D] border-purple-400/15'
                         }`}
                       >
                         <div
                           className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 transition-colors ${
-                            active ? 'bg-[#FF1A6C] text-white' : 'bg-[#29134E] text-[#FF4D8D]'
+                            active ? 'bg-primary text-white' : 'bg-[#29134E] text-[#9B4DFF]'
                           }`}
                         >
                           <Icon className="w-4 h-4" />
@@ -875,7 +875,7 @@ export const CreatePostScreen: React.FC = () => {
                   }}
                   data-testid="create-caption-input"
                   placeholder="What would you like to share?"
-                  className="w-full bg-[#0C041C] text-white placeholder:text-purple-200/45 text-sm leading-relaxed rounded-2xl p-4 border border-purple-400/20 focus:border-[#FF1A6C] outline-none resize-y min-h-[128px]"
+                  className="w-full bg-[#0C041C] text-white placeholder:text-purple-200/45 text-sm leading-relaxed rounded-2xl p-4 border border-purple-400/20 focus:border-primary outline-none resize-y min-h-[128px]"
                 />
 
                 {/* Emoji + Quick Tag Toolbar */}
@@ -887,7 +887,7 @@ export const CreatePostScreen: React.FC = () => {
                       onClick={() => setShowEmojiPicker((v) => !v)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
                         showEmojiPicker
-                          ? 'bg-[#FF1A6C]/20 border-[#FF1A6C] text-white'
+                          ? 'bg-primary/20 border-primary text-white'
                           : 'bg-[#1D0D39] hover:bg-[#27124C] border-white/10 text-purple-100'
                       }`}
                     >
@@ -930,7 +930,7 @@ export const CreatePostScreen: React.FC = () => {
                         key={em}
                         type="button"
                         onClick={() => handleAppendEmoji(em)}
-                        className="w-8 h-8 rounded-xl bg-[#1A0D35] hover:bg-[#FF1A6C]/30 text-base flex items-center justify-center transition-colors"
+                        className="w-8 h-8 rounded-xl bg-[#1A0D35] hover:bg-primary/30 text-base flex items-center justify-center transition-colors"
                       >
                         {em}
                       </button>
@@ -971,12 +971,12 @@ export const CreatePostScreen: React.FC = () => {
                   <div>
                     <h3 className="text-sm font-extrabold text-white">Audience Visibility</h3>
                     <p className="text-xs text-purple-200/60">
-                      Choose who can see this demo post on Popo Live Square.
+                      Choose who can see this demo post on Kigio Live Square.
                     </p>
                   </div>
                   <span
                     data-testid="create-selected-audience-label"
-                    className="px-3 py-1 rounded-full bg-[#241047] border border-[#FF1A6C]/35 text-xs font-extrabold text-[#FF6BA3]"
+                    className="px-3 py-1 rounded-full bg-[#241047] border border-primary/35 text-xs font-extrabold text-[#FF6BA3]"
                   >
                     {audience}
                   </span>
@@ -993,11 +993,11 @@ export const CreatePostScreen: React.FC = () => {
                         onClick={() => setAudience(id)}
                         className={`p-3 rounded-2xl border text-left transition-all ${
                           active
-                            ? 'bg-gradient-to-br from-[#FF1A6C]/25 to-[#9333EA]/20 border-[#FF1A6C] text-white'
+                            ? 'bg-gradient-to-br from-[#9B4DFF]/25 to-[#9333EA]/20 border-primary text-white'
                             : 'bg-[#190B34] hover:bg-[#221045] border-white/10 text-purple-100/80'
                         }`}
                       >
-                        <Icon className={`w-4 h-4 ${active ? 'text-[#FF4D8D]' : 'text-purple-200/65'}`} />
+                        <Icon className={`w-4 h-4 ${active ? 'text-[#9B4DFF]' : 'text-purple-200/65'}`} />
                         <div className="text-xs font-extrabold mt-1.5">{label}</div>
                         <div className="text-[10px] text-purple-200/55 mt-0.5 line-clamp-1">{description}</div>
                       </button>
@@ -1034,7 +1034,7 @@ export const CreatePostScreen: React.FC = () => {
                     onClick={handleOpenPreview}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#221044] hover:bg-[#2E175A] border border-purple-400/30 text-xs sm:text-sm font-extrabold text-white transition-all"
                   >
-                    <Eye className="w-4 h-4 text-[#FF4D8D]" />
+                    <Eye className="w-4 h-4 text-[#9B4DFF]" />
                     <span>Preview Post</span>
                   </button>
 
@@ -1042,7 +1042,7 @@ export const CreatePostScreen: React.FC = () => {
                     type="button"
                     data-testid="create-bottom-publish-btn"
                     onClick={handlePublishPost}
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white text-xs sm:text-sm font-extrabold shadow-glow-pink hover:brightness-110 active:scale-95 transition-all"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white text-xs sm:text-sm font-extrabold shadow-glow-purple hover:brightness-110 active:scale-95 transition-all"
                   >
                     <Send className="w-4 h-4" />
                     <span>Publish Locally</span>
@@ -1053,12 +1053,12 @@ export const CreatePostScreen: React.FC = () => {
 
             {/* DESKTOP RIGHT SIDEBAR: Live Summary & Creation Shortcuts */}
             <aside className="hidden lg:flex flex-col gap-4 sticky top-20">
-              <div className="rounded-3xl bg-gradient-to-br from-[#230B45] to-[#130627] border border-[#FF1A6C]/30 p-5 space-y-3 shadow-xl">
+              <div className="rounded-3xl bg-gradient-to-br from-[#230B45] to-[#130627] border border-primary/30 p-5 space-y-3 shadow-xl">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-purple-200/75">
                     Draft Summary
                   </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-[11px] font-bold text-[#FF6BA3]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-primary/20 border border-primary/40 text-[11px] font-bold text-[#FF6BA3]">
                     Frontend Demo
                   </span>
                 </div>
@@ -1097,7 +1097,7 @@ export const CreatePostScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={handlePublishPost}
-                    className="w-full py-2.5 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white text-xs font-extrabold shadow-glow-pink hover:brightness-110 transition-all"
+                    className="w-full py-2.5 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white text-xs font-extrabold shadow-glow-purple hover:brightness-110 transition-all"
                   >
                     Publish to Local Square
                   </button>
@@ -1113,7 +1113,7 @@ export const CreatePostScreen: React.FC = () => {
                 </p>
                 <Link
                   href="/live/setup"
-                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#FF4D8D] hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#9B4DFF] hover:text-white transition-colors"
                 >
                   <Radio className="w-3.5 h-3.5" />
                   <span>Open Live Room Setup ↗</span>
@@ -1137,7 +1137,7 @@ export const CreatePostScreen: React.FC = () => {
           <Compass className="w-5 h-5" />
           <span className="text-[10px] font-semibold">Square</span>
         </Link>
-        <span className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] to-[#9333EA] flex items-center justify-center text-white shadow-glow-pink">
+        <span className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#9B4DFF] to-[#9333EA] flex items-center justify-center text-white shadow-glow-purple">
           <Pencil className="w-5 h-5" />
         </span>
         <Link href="/inbox" className="flex flex-col items-center gap-1 text-purple-200/55 hover:text-white">
@@ -1154,7 +1154,7 @@ export const CreatePostScreen: React.FC = () => {
       {toast && (
         <div
           data-testid="create-toast"
-          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-[#FF1A6C]/50 text-white text-xs font-bold shadow-glow-pink backdrop-blur-md whitespace-nowrap"
+          className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-primary/50 text-white text-xs font-bold shadow-glow-purple backdrop-blur-md whitespace-nowrap"
         >
           {toast}
         </div>

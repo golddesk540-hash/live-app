@@ -66,7 +66,7 @@ export const JoinFanClubModal: React.FC<JoinFanClubModalProps> = ({
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-amber-400/25 to-pink-500/20 border border-amber-300/45 text-xs font-black text-amber-200">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-amber-400/25 to-[#6A1BFF]/20 border border-amber-300/45 text-xs font-black text-amber-200">
             <Crown className="w-4 h-4 text-amber-300 fill-amber-300" />
             <span>Badge Unlocked: {club.badgeLabel} Lv.{club.clubLevel}</span>
           </div>
@@ -113,7 +113,7 @@ export const JoinFanClubModal: React.FC<JoinFanClubModalProps> = ({
               </div>
               <div className="text-[11px] text-purple-200/70 flex items-center gap-2 mt-0.5">
                 <span className="inline-flex items-center gap-1">
-                  <Users className="w-3 h-3 text-[#FF4D8D]" />
+                  <Users className="w-3 h-3 text-[#9B4DFF]" />
                   {club.memberCount.toLocaleString()} fans
                 </span>
                 <span>·</span>
@@ -139,7 +139,7 @@ export const JoinFanClubModal: React.FC<JoinFanClubModalProps> = ({
                   ) : b.iconKey === 'sparkle' ? (
                     <Sparkles className="w-4 h-4 text-amber-300" />
                   ) : (
-                    <Heart className="w-4 h-4 text-[#FF4D8D]" />
+                    <Heart className="w-4 h-4 text-[#9B4DFF]" />
                   )}
                 </span>
                 <div className="min-w-0">

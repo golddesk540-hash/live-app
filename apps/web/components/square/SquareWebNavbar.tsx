@@ -52,13 +52,13 @@ export const SquareWebNavbar: React.FC<SquareWebNavbarProps> = ({
           </Link>
 
           <Link href="/live" className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF1A6C] to-[#9333EA] flex items-center justify-center shadow-glow-pink">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#9B4DFF] to-[#9333EA] flex items-center justify-center shadow-glow-purple">
               <span className="font-black text-white text-sm tracking-tight">P</span>
             </div>
             <div className="leading-tight">
               <div className="flex items-center gap-1.5">
-                <span className="font-black text-sm tracking-tight text-white">Popo Live</span>
-                <span className="px-1.5 py-0.5 rounded-md bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-[9px] font-extrabold text-[#FF4D8D] uppercase tracking-wider">
+                <span className="font-black text-sm tracking-tight text-white">Kigio Live</span>
+                <span className="px-1.5 py-0.5 rounded-md bg-primary/20 border border-primary/40 text-[9px] font-extrabold text-[#9B4DFF] uppercase tracking-wider">
                   Web Square
                 </span>
               </div>
@@ -77,7 +77,7 @@ export const SquareWebNavbar: React.FC<SquareWebNavbarProps> = ({
                 href={item.href}
                 className={`px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all whitespace-nowrap ${
                   item.active
-                    ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                    ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                     : 'text-purple-200/75 hover:text-white hover:bg-[#1E0E3D]'
                 }`}
               >
@@ -102,7 +102,7 @@ export const SquareWebNavbar: React.FC<SquareWebNavbarProps> = ({
             {unreadNotifications > 0 && (
               <span
                 data-testid="web-square-notifications-badge"
-                className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#FF1A6C] text-white text-[9px] font-black flex items-center justify-center border border-[#120624]"
+                className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-primary text-white text-[9px] font-black flex items-center justify-center border border-[#120624]"
               >
                 {unreadNotifications}
               </span>
@@ -114,7 +114,7 @@ export const SquareWebNavbar: React.FC<SquareWebNavbarProps> = ({
             aria-label="My Profile"
             className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-white/10 text-xs font-bold text-purple-100 transition-colors"
           >
-            <User className="w-3.5 h-3.5 text-[#FF4D8D]" />
+            <User className="w-3.5 h-3.5 text-[#9B4DFF]" />
             <span>Profile</span>
           </Link>
         </div>
@@ -128,8 +128,8 @@ export const SquareWebFooter: React.FC = () => {
     <footer className="mt-10 border-t border-purple-400/15 bg-[#0A0216]/95 py-6 px-4 text-xs text-purple-200/60">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-[#FF4D8D]" />
-          <span className="font-bold text-purple-100/85">Popo Live Square Web</span>
+          <Sparkles className="w-4 h-4 text-[#9B4DFF]" />
+          <span className="font-bold text-purple-100/85">Kigio Live Square Web</span>
           <span className="text-purple-200/45">•</span>
           <span>1-to-1 Video Call remains OFF by default</span>
         </div>

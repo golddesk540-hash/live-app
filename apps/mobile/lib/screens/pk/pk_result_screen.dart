@@ -4,7 +4,7 @@ import '../../design/design_fixtures.dart';
 import '../../theme/popo_theme.dart';
 
 /// Screen 4/4 of PK Battle Flow: PK Result & Winner Declaration
-/// Implemented for Phase 3 (D2) Prompt 4 according to Popo Live Complete Product Design v1.1.
+/// Implemented for Phase 3 (D2) Prompt 4 according to Kigio Live Complete Product Design v1.1.
 /// Features:
 /// - Winner and loser cards with fixture avatars and nicknames
 /// - Winner indicator with golden celebration trophy and laurels
@@ -374,7 +374,7 @@ class PkResultScreen extends StatelessWidget {
                     SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Fixture PK Battle Result: All battle points and results are simulated locally using Popo Live fixture engine. No real monetary transactions occurred.',
+                        'Fixture PK Battle Result: All battle points and results are simulated locally using Kigio Live fixture engine. No real monetary transactions occurred.',
                         style: TextStyle(
                           color: PopoTheme.textSecondary,
                           fontSize: 11,

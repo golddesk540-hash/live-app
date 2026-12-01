@@ -276,7 +276,7 @@ function TicketDetailContent() {
 
         {loading ? (
           <div className="py-20 text-center text-white/50 space-y-2">
-            <Loader2 className="w-8 h-8 animate-spin mx-auto text-pink-500" />
+            <Loader2 className="w-8 h-8 animate-spin mx-auto text-primary" />
             <p className="text-xs">{isUr ? 'ٹکٹ کی تفصیلات لوڈ ہو رہی ہیں...' : 'Loading ticket details...'}</p>
           </div>
         ) : errorMsg ? (
@@ -296,7 +296,7 @@ function TicketDetailContent() {
             <div className="p-5 rounded-3xl bg-[#140f2b] border border-white/10 shadow-xl space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="font-mono text-xs font-bold text-pink-400">
+                  <span className="font-mono text-xs font-bold text-[#9B4DFF]">
                     {ticket.ticket_number}
                   </span>
                   <h2 className="text-base sm:text-lg font-bold text-white">
@@ -344,7 +344,7 @@ function TicketDetailContent() {
                         <div
                           className={`w-7 h-7 rounded-full flex items-center justify-center text-xs ${
                             isSupport
-                              ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-md'
+                              ? 'bg-gradient-to-r from-[#9B4DFF] to-purple-600 text-white shadow-md'
                               : 'bg-white/10 text-white/80'
                           }`}
                         >
@@ -354,7 +354,7 @@ function TicketDetailContent() {
                           <span className="text-xs font-bold text-white flex items-center gap-1.5">
                             {reply.sender_name}
                             {isSupport && (
-                              <span className="px-1.5 py-0.2 rounded bg-pink-500/20 border border-pink-500/30 text-[9px] text-pink-300 font-semibold uppercase">
+                              <span className="px-1.5 py-0.2 rounded bg-primary/20 border border-primary/30 text-[9px] text-purple-300 font-semibold uppercase">
                                 Staff
                               </span>
                             )}
@@ -379,7 +379,7 @@ function TicketDetailContent() {
                             href={reply.attachment_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block max-w-xs rounded-xl overflow-hidden border border-white/10 hover:border-pink-500/50 transition-colors"
+                            className="block max-w-xs rounded-xl overflow-hidden border border-white/10 hover:border-primary/50 transition-colors"
                           >
                             <img
                               src={reply.attachment_url}
@@ -392,7 +392,7 @@ function TicketDetailContent() {
                             href={reply.attachment_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-xs text-pink-400 hover:text-pink-300 font-medium"
+                            className="inline-flex items-center gap-1.5 text-xs text-[#9B4DFF] hover:text-purple-300 font-medium"
                           >
                             <FileText className="w-4 h-4" />
                             <span>{isUr ? 'منسلک فائل کھولیں' : 'View Attachment Document'}</span>
@@ -417,7 +417,7 @@ function TicketDetailContent() {
                 </p>
                 <Link
                   href="/help/contact"
-                  className="inline-block text-xs font-bold text-pink-400 hover:text-pink-300"
+                  className="inline-block text-xs font-bold text-[#9B4DFF] hover:text-purple-300"
                 >
                   {isUr ? 'نیا سوال؟ نئی سپورٹ ٹکٹ درج کریں →' : 'Have a new question? Open a new ticket →'}
                 </Link>
@@ -439,7 +439,7 @@ function TicketDetailContent() {
                       ? 'سپورٹ ٹیم کو اپنا پیغام یا اضافی معلومات لکھیں...'
                       : 'Type your message or provide additional details...'
                   }
-                  className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-pink-500 focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30 resize-y"
+                  className="w-full py-2.5 px-3.5 rounded-xl bg-white/5 border border-white/15 focus:border-primary focus:outline-none text-xs sm:text-sm text-white placeholder:text-white/30 resize-y"
                 />
 
                 {/* Optional attachment upload */}
@@ -453,7 +453,7 @@ function TicketDetailContent() {
                   />
 
                   {replyAttachmentUrl ? (
-                    <div className="p-2.5 rounded-xl bg-white/5 border border-pink-500/30 flex items-center justify-between text-xs">
+                    <div className="p-2.5 rounded-xl bg-white/5 border border-primary/30 flex items-center justify-between text-xs">
                       <span className="text-white/80 truncate max-w-[200px]">
                         {replyAttachmentName || 'Attachment added'}
                       </span>
@@ -474,7 +474,7 @@ function TicketDetailContent() {
                       onClick={() => fileInputRef.current?.click()}
                       className="text-xs text-white/60 hover:text-white flex items-center gap-1.5 transition-colors"
                     >
-                      <Upload className="w-3.5 h-3.5 text-pink-400" />
+                      <Upload className="w-3.5 h-3.5 text-[#9B4DFF]" />
                       <span>{isUr ? 'اسکرین شاٹ شامل کریں' : 'Attach Screenshot (Optional)'}</span>
                     </button>
                   )}
@@ -482,7 +482,7 @@ function TicketDetailContent() {
                   {replyUploadProgress !== null && (
                     <div className="mt-1 w-full bg-white/10 rounded-full h-1 overflow-hidden">
                       <div
-                        className="bg-pink-500 h-1 transition-all"
+                        className="bg-primary h-1 transition-all"
                         style={{ width: `${replyUploadProgress}%` }}
                       />
                     </div>
@@ -493,7 +493,7 @@ function TicketDetailContent() {
                   <button
                     type="submit"
                     disabled={isSubmittingReply || !replyMessage.trim()}
-                    className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-xs font-bold text-white shadow-md shadow-pink-600/30 transition-all flex items-center gap-1.5 disabled:opacity-40"
+                    className="py-2.5 px-5 rounded-xl bg-gradient-to-r from-[#7B2BFF] to-purple-600 hover:from-[#9B4DFF] hover:to-purple-500 text-xs font-bold text-white shadow-md shadow-pink-600/30 transition-all flex items-center gap-1.5 disabled:opacity-40"
                   >
                     {isSubmittingReply ? (
                       <>
@@ -556,7 +556,7 @@ export default function TicketDetailPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#070514] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-pink-500" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

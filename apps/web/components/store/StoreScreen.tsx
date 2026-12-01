@@ -318,7 +318,7 @@ export default function StoreScreen({
       <div className="fixed inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,rgba(255,46,116,0.18),transparent_70%)] pointer-events-none" />
 
       <div className="relative max-w-5xl mx-auto px-4 pt-4">
-        {/* 1. Top Branded Popo Live Header */}
+        {/* 1. Top Branded Kigio Live Header */}
         <header className="flex items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2.5">
             <Link
@@ -332,7 +332,7 @@ export default function StoreScreen({
                 <ShoppingBag className="w-4 h-4 text-white" />
               </div>
               <div>
-                <div className="text-[11px] font-bold text-pink-300 leading-none">POPO LIVE</div>
+                <div className="text-[11px] font-bold text-purple-300 leading-none">KIGIO LIVE</div>
                 <h1 className="text-lg font-black tracking-tight leading-tight">
                   {isRtl ? 'ورچوئل اسٹور' : 'Store'}
                 </h1>
@@ -358,7 +358,7 @@ export default function StoreScreen({
               onClick={() => setLang((l) => (l === 'en' ? 'ur' : 'en'))}
               className="px-2.5 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.14] border border-white/10 text-xs font-extrabold inline-flex items-center gap-1"
             >
-              <Globe className="w-3.5 h-3.5 text-pink-400" />
+              <Globe className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span>{isRtl ? 'EN' : 'اردو'}</span>
             </button>
 
@@ -368,7 +368,7 @@ export default function StoreScreen({
               onClick={() => setMainTab((t) => (t === 'store' ? 'inventory' : 'store'))}
               className={`px-3 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 border transition-all ${
                 mainTab === 'inventory'
-                  ? 'bg-[#ff2e74] border-pink-300 text-white shadow-[0_0_16px_rgba(255,46,116,0.5)]'
+                  ? 'bg-[#ff2e74] border-purple-300 text-white shadow-[0_0_16px_rgba(255,46,116,0.5)]'
                   : 'bg-white/[0.07] border-white/10 text-white hover:bg-white/[0.12]'
               }`}
             >
@@ -489,7 +489,7 @@ export default function StoreScreen({
                     onClick={() => setShelfFilter(f.id)}
                     className={`px-3 py-2 rounded-2xl text-xs font-extrabold whitespace-nowrap border transition-all ${
                       shelfFilter === f.id
-                        ? 'bg-[#ff2e74]/20 border-[#ff2e74] text-pink-200'
+                        ? 'bg-[#ff2e74]/20 border-[#ff2e74] text-purple-200'
                         : 'bg-white/[0.04] border-white/10 text-white/65 hover:text-white'
                     }`}
                   >
@@ -506,7 +506,7 @@ export default function StoreScreen({
                 onClick={() => setActiveCategory('all')}
                 className={`px-4 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition-all border ${
                   activeCategory === 'all'
-                    ? 'bg-gradient-to-r from-[#ff2e74] to-[#ec4899] border-pink-400 text-white shadow-[0_0_18px_rgba(255,46,116,0.5)]'
+                    ? 'bg-gradient-to-r from-[#ff2e74] to-[#ec4899] border-primary/50 text-white shadow-[0_0_18px_rgba(255,46,116,0.5)]'
                     : 'bg-white/[0.05] border-white/10 text-white/75 hover:text-white'
                 }`}
               >
@@ -520,7 +520,7 @@ export default function StoreScreen({
                   onClick={() => setActiveCategory(cat.categoryId)}
                   className={`px-4 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition-all border ${
                     activeCategory === cat.categoryId
-                      ? 'bg-gradient-to-r from-[#ff2e74] to-[#ec4899] border-pink-400 text-white shadow-[0_0_18px_rgba(255,46,116,0.5)]'
+                      ? 'bg-gradient-to-r from-[#ff2e74] to-[#ec4899] border-primary/50 text-white shadow-[0_0_18px_rgba(255,46,116,0.5)]'
                       : 'bg-white/[0.05] border-white/10 text-white/75 hover:text-white'
                   }`}
                 >
@@ -537,7 +537,7 @@ export default function StoreScreen({
                     <Sparkles className="w-4 h-4 text-[#ff2e74]" />
                     <span>{isRtl ? 'نمایاں آئٹمز' : 'Featured Store Highlights'}</span>
                   </h2>
-                  <span className="text-[11px] font-bold text-pink-300">
+                  <span className="text-[11px] font-bold text-purple-300">
                     {isRtl ? `${featuredItems.length} خاص آئٹمز` : `${featuredItems.length} curated picks`}
                   </span>
                 </div>
@@ -559,7 +559,7 @@ export default function StoreScreen({
                     <button
                       type="button"
                       onClick={() => setShelfFilter('popular')}
-                      className="text-[11px] font-bold text-pink-300 hover:underline"
+                      className="text-[11px] font-bold text-purple-300 hover:underline"
                     >
                       {isRtl ? 'سب مقبول' : 'Popular →'}
                     </button>

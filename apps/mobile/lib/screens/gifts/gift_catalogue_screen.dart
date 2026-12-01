@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../models/gifts/gift_models.dart';
 import '../../services/gifts/gift_session_manager.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — M6: Complete Virtual Gift Catalogue Screen
 /// Displays the actual virtual gift catalogue returned by the backend (GET /api/gifts/catalog)
@@ -39,7 +40,7 @@ class _GiftCatalogueScreenState extends State<GiftCatalogueScreen> {
   static const Color _bgDark = Color(0xFF0D0D12);
   static const Color _surface = Color(0xFF161622);
   static const Color _cardBg = Color(0xFF1E1E2C);
-  static const Color _pink = Color(0xFFFF1768);
+  static const Color _pink = PopoTheme.primary;
   static const Color _cyan = Color(0xFF00E5FF);
   static const Color _gold = Color(0xFFFFB800);
 

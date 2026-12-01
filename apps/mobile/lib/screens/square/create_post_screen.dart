@@ -412,7 +412,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                       ),
                       tooltip: 'Add Hashtag',
                       onPressed: () {
-                        _textController.text += ' #PopoLive';
+                        _textController.text += ' #KigioLive';
                       },
                     ),
                   ],

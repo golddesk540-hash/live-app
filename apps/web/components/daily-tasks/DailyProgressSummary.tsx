@@ -34,7 +34,7 @@ export const DailyProgressSummary: React.FC<DailyProgressSummaryProps> = ({
 
           <span
             data-testid="daily-tasks-overall-percent"
-            className="px-2.5 py-1 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-xs font-black text-[#FF85B3]"
+            className="px-2.5 py-1 rounded-full bg-primary/20 border border-primary/45 text-xs font-black text-[#B56CFF]"
           >
             {summary.overallPercentage}% Complete
           </span>
@@ -61,7 +61,7 @@ export const DailyProgressSummary: React.FC<DailyProgressSummaryProps> = ({
         <div className="h-3.5 w-full rounded-full bg-[#2B174A] border border-purple-300/15 overflow-hidden p-0.5">
           <div
             data-testid="daily-tasks-main-progress-bar"
-            className="h-full rounded-full bg-gradient-to-r from-[#FF1A6C] via-[#EC4899] to-amber-300 transition-all duration-300 shadow-glow-pink"
+            className="h-full rounded-full bg-gradient-to-r from-[#9B4DFF] via-[#EC4899] to-amber-300 transition-all duration-300 shadow-glow-purple"
             style={{ width: `${summary.overallPercentage}%` }}
           />
         </div>
@@ -95,13 +95,13 @@ export const DailyProgressSummary: React.FC<DailyProgressSummaryProps> = ({
 
         <div
           data-testid="summary-card-in-progress"
-          className="rounded-2xl bg-[#130728] border border-[#FF1A6C]/25 p-3.5 space-y-1"
+          className="rounded-2xl bg-[#130728] border border-primary/25 p-3.5 space-y-1"
         >
-          <div className="flex items-center justify-between text-[#FF85B3] text-[11px] font-bold">
+          <div className="flex items-center justify-between text-[#B56CFF] text-[11px] font-bold">
             <span>In Progress</span>
             <Flame className="w-3.5 h-3.5 text-[#FF6BA3]" />
           </div>
-          <p className="text-lg sm:text-xl font-black text-[#FF85B3]">
+          <p className="text-lg sm:text-xl font-black text-[#B56CFF]">
             {summary.inProgressTasks}
           </p>
         </div>

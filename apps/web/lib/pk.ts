@@ -725,7 +725,7 @@ export const CANONICAL_FAIR_PLAY_RULES: PKFairPlayRule[] = [
     titleUr: 'تحائف کے غلط استعمال پر پابندی',
     summary: 'Self-gifting, chargeback rings, or wallet fraud strictly violate platform integrity.',
     summaryUr: 'سیلف گفٹنگ، چارج بیک یا بٹوے کا فراڈ پلیٹ فارم کے اصولوں کی خلاف ورزی ہے۔',
-    description: 'Popo Live prohibits all circular gift-swapping rings, unauthorized payment laundering, or self-tipping between alt accounts. Legitimate audience appreciation is required.',
+    description: 'Kigio Live prohibits all circular gift-swapping rings, unauthorized payment laundering, or self-tipping between alt accounts. Legitimate audience appreciation is required.',
     displayOrder: 2,
     iconName: 'gift',
     isActive: true,

@@ -2,8 +2,8 @@ import React, { Suspense } from 'react';
 import QualityCostGuardScreen from '@/components/live/QualityCostGuardScreen';
 
 export const metadata = {
-  title: 'Cost Guard | Popo Live',
-  description: 'Popo Live data cost guard and adaptive network controls (Module 4.9)',
+  title: 'Cost Guard | Kigio Live',
+  description: 'Kigio Live data cost guard and adaptive network controls (Module 4.9)',
 };
 
 export default function CostGuardPage() {

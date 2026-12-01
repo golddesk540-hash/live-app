@@ -43,7 +43,7 @@ class _CoinSellerScreenState extends State<CoinSellerScreen> {
       backgroundColor: const Color(0xFF110623),
       appBar: AppBar(
         backgroundColor: const Color(0xFF17092E),
-        title: const Text('Popo Live · Coin Seller'),
+        title: const Text('Kigio Live · Coin Seller'),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

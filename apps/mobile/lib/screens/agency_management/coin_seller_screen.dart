@@ -170,7 +170,7 @@ class _CoinSellerScreenState extends State<CoinSellerScreen> with SingleTickerPr
     final customer = _customerController.text.trim();
     if (customer.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter customer Poppo ID, User ID, or Phone.')),
+        const SnackBar(content: Text('Please enter customer Kigio ID, User ID, or Phone.')),
       );
       return;
     }
@@ -477,7 +477,7 @@ class _CoinSellerScreenState extends State<CoinSellerScreen> with SingleTickerPr
                 style: const TextStyle(color: PopoTheme.textPrimary, fontSize: 15),
                 decoration: const InputDecoration(
                   border: InputBorder.none,
-                  hintText: 'Enter Poppo ID, User ID, Phone, or Email',
+                  hintText: 'Enter Kigio ID, User ID, Phone, or Email',
                   hintStyle: TextStyle(color: PopoTheme.textTertiary, fontSize: 14),
                   icon: Icon(Icons.person_search, color: PopoTheme.cyan, size: 22),
                 ),

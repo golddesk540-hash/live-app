@@ -171,7 +171,7 @@ class _PhoneOtpScreenState extends State<PhoneOtpScreen> {
       if (result['devOtp'] != null) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Popo Live OTP: ${result['devOtp']}'),
+            content: Text('Kigio Live OTP: ${result['devOtp']}'),
             backgroundColor: PopoTheme.surface,
             duration: const Duration(seconds: 4),
           ),

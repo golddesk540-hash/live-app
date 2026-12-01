@@ -97,10 +97,10 @@ export default function LiveCenterScreen() {
   }, [activeFilter]);
 
   return (
-    <div className="min-h-screen bg-[#070817] text-white flex flex-col justify-between selection:bg-pink-500 selection:text-white">
+    <div className="min-h-screen bg-[#070817] text-white flex flex-col justify-between selection:bg-primary selection:text-white">
       {/* Background Glows */}
       <div className="fixed inset-0 bg-gradient-to-b from-[#090a23] via-[#070817] to-[#04040d] pointer-events-none" />
-      <div className="fixed top-0 right-0 w-96 h-96 bg-pink-600/10 blur-3xl pointer-events-none" />
+      <div className="fixed top-0 right-0 w-96 h-96 bg-primaryDeep/10 blur-3xl pointer-events-none" />
       <div className="fixed top-1/3 left-0 w-80 h-80 bg-purple-700/10 blur-3xl pointer-events-none" />
 
       {/* Main Container */}
@@ -185,7 +185,7 @@ export default function LiveCenterScreen() {
           {/* Card 2: Total Streaming Time */}
           <div className="bg-[#121533]/80 backdrop-blur-md rounded-2xl p-3.5 border border-white/10">
             <span className="text-[11px] font-medium text-white/50 block">Streaming Time</span>
-            <span className="text-xl sm:text-2xl font-black text-pink-400 block mt-1 tracking-tight">
+            <span className="text-xl sm:text-2xl font-black text-[#9B4DFF] block mt-1 tracking-tight">
               {kpis.totalDurationFormatted}
             </span>
             <span className="text-[10px] text-white/40 block mt-0.5">On-Air Time</span>
@@ -220,7 +220,7 @@ export default function LiveCenterScreen() {
               onClick={() => setActiveFilter('all')}
               className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
                 activeFilter === 'all'
-                  ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-rose-500 text-white shadow-sm'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -232,7 +232,7 @@ export default function LiveCenterScreen() {
               onClick={() => setActiveFilter('week')}
               className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
                 activeFilter === 'week'
-                  ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-rose-500 text-white shadow-sm'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -244,7 +244,7 @@ export default function LiveCenterScreen() {
               onClick={() => setActiveFilter('month')}
               className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
                 activeFilter === 'month'
-                  ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-rose-500 text-white shadow-sm'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -256,7 +256,7 @@ export default function LiveCenterScreen() {
         {/* Sessions List or Empty State */}
         {loading ? (
           <div className="flex-1 flex flex-col items-center justify-center py-12">
-            <div className="w-10 h-10 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mb-3" />
+            <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mb-3" />
             <p className="text-xs text-white/50">Loading session history...</p>
           </div>
         ) : sessions.length === 0 ? (
@@ -280,7 +280,7 @@ export default function LiveCenterScreen() {
             {sessions.map((s, idx) => (
               <div
                 key={s.id || idx}
-                className="bg-[#121533]/80 backdrop-blur-md rounded-2xl p-4 border border-white/10 hover:border-pink-500/30 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg"
+                className="bg-[#121533]/80 backdrop-blur-md rounded-2xl p-4 border border-white/10 hover:border-primary/30 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg"
               >
                 {/* Left: Thumbnail & Info */}
                 <div className="flex items-center gap-3">
@@ -301,7 +301,7 @@ export default function LiveCenterScreen() {
                   <div>
                     <h4 className="text-sm font-bold text-white truncate max-w-[220px] sm:max-w-xs">{s.title}</h4>
                     <div className="flex items-center gap-2 text-[11px] text-white/50 mt-0.5">
-                      <span className="text-pink-400 font-medium">{s.category}</span>
+                      <span className="text-[#9B4DFF] font-medium">{s.category}</span>
                       <span>•</span>
                       <span>{new Date(s.startedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
                     </div>

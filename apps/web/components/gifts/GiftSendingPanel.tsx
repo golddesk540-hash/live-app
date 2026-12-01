@@ -42,7 +42,7 @@ interface GiftSendingPanelProps {
 
 const COPY = {
   en: {
-    brand: 'Popo Live',
+    brand: 'Kigio Live',
     sendGiftTo: 'Send Gift to',
     sendGift: 'Send Gift',
     sending: 'Sending...',
@@ -72,7 +72,7 @@ const COPY = {
     retryBtn: 'Retry',
   },
   ur: {
-    brand: 'پوپو لائیو',
+    brand: 'کیگیو لائیو',
     sendGiftTo: 'تحفہ بھیجیں',
     sendGift: 'تحفہ بھیجیں',
     sending: 'بھیجا جا رہا ہے...',
@@ -547,7 +547,7 @@ export default function GiftSendingPanel({
       dir={isUrdu ? 'rtl' : 'ltr'}
       className={
         variant === 'drawer'
-          ? 'relative w-full max-w-[460px] mx-auto rounded-t-3xl bg-gradient-to-b from-[#17092b] via-[#100620] to-[#090313] border border-pink-500/35 text-white shadow-2xl overflow-hidden'
+          ? 'relative w-full max-w-[460px] mx-auto rounded-t-3xl bg-gradient-to-b from-[#17092b] via-[#100620] to-[#090313] border border-primary/35 text-white shadow-2xl overflow-hidden'
           : 'relative w-full max-w-[440px] md:max-w-[960px] mx-auto bg-gradient-to-b from-[#130626] via-[#0d041b] to-[#080212] text-white md:rounded-3xl md:border md:border-purple-500/25 shadow-2xl overflow-hidden'
       }
     >
@@ -603,7 +603,7 @@ export default function GiftSendingPanel({
             onClick={() => setLang((l) => (l === 'en' ? 'ur' : 'en'))}
             className="px-2 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold text-white hover:bg-white/20 flex items-center gap-1 transition"
           >
-            <Globe2 className="w-3 h-3 text-pink-300" />
+            <Globe2 className="w-3 h-3 text-purple-300" />
             <span>{lang === 'en' ? 'UR' : 'EN'}</span>
           </button>
 
@@ -694,7 +694,7 @@ export default function GiftSendingPanel({
                   </div>
                 </div>
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <div className="px-2.5 py-1 rounded-full bg-black/70 border border-pink-400/60 text-xs font-black italic tracking-wider text-amber-300 shadow-lg">
+                  <div className="px-2.5 py-1 rounded-full bg-black/70 border border-primary/50/60 text-xs font-black italic tracking-wider text-amber-300 shadow-lg">
                     VS
                   </div>
                 </div>
@@ -852,7 +852,7 @@ export default function GiftSendingPanel({
                     <div className="flex items-center gap-1">
                       <span className="text-xs font-extrabold text-white truncate">{host.nickname}</span>
                     </div>
-                    <span className="text-[10px] font-semibold text-pink-200/80">
+                    <span className="text-[10px] font-semibold text-purple-200/80">
                       ({host.badge})
                     </span>
                   </div>
@@ -874,7 +874,7 @@ export default function GiftSendingPanel({
                   onClick={() => setActiveCategory(cat.categoryId)}
                   className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap transition-all border ${
                     active
-                      ? 'bg-gradient-to-r from-[#ff2e83] to-[#b429f9] border-pink-300/60 text-white shadow'
+                      ? 'bg-gradient-to-r from-[#ff2e83] to-[#b429f9] border-purple-300/60 text-white shadow'
                       : 'bg-[#1b0b32] border-white/10 text-purple-200/80 hover:text-white'
                   }`}
                 >
@@ -959,7 +959,7 @@ export default function GiftSendingPanel({
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 text-xs font-extrabold text-white truncate">
                     <span>{isUrdu ? selectedGift.nameUr : selectedGift.name}</span>
-                    <span className="text-pink-300">x{quantity}</span>
+                    <span className="text-purple-300">x{quantity}</span>
                   </div>
                   <div className="flex items-center gap-1 text-[11px] font-bold text-amber-300">
                     <Coins className="w-3.5 h-3.5 text-amber-400" />
@@ -1004,8 +1004,8 @@ export default function GiftSendingPanel({
                     onClick={() => setQuantity(preset)}
                     className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border transition ${
                       quantity === preset
-                        ? 'bg-[#ff2e83] border-pink-300 text-white'
-                        : 'bg-[#100520] border-white/15 text-purple-200 hover:border-pink-400/50'
+                        ? 'bg-[#ff2e83] border-purple-300 text-white'
+                        : 'bg-[#100520] border-white/15 text-purple-200 hover:border-primary/50/50'
                     }`}
                   >
                     x{preset}
@@ -1141,7 +1141,7 @@ export default function GiftSendingPanel({
                     <p className="text-sm font-extrabold text-white">
                       {isUrdu ? previewQuote.giftNameUr : previewQuote.giftName}
                     </p>
-                    <p className="text-xs text-pink-300 font-bold">
+                    <p className="text-xs text-purple-300 font-bold">
                       {t.quantityLabel}: x{previewQuote.quantity} ({previewQuote.unitCoinPrice.toLocaleString()} / ea)
                     </p>
                     <p className="text-[11px] text-purple-200/80 mt-0.5 truncate">

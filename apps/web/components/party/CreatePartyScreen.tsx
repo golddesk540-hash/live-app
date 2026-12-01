@@ -23,7 +23,7 @@ import { CANONICAL_PARTY_CATEGORIES, PartyCategoryItem, RoomType } from '@/lib/p
 
 const CATEGORY_ICON_MAP: Record<string, React.ReactNode> = {
   chill_chat: <Coffee className="w-4 h-4 text-amber-400" />,
-  music: <Music className="w-4 h-4 text-pink-400" />,
+  music: <Music className="w-4 h-4 text-[#9B4DFF]" />,
   entertainment: <Sparkles className="w-4 h-4 text-cyan-400" />,
   gaming: <Gamepad2 className="w-4 h-4 text-purple-400" />,
   lifestyle: <Heart className="w-4 h-4 text-rose-400" />,
@@ -201,7 +201,7 @@ export default function CreatePartyScreen({
           </div>
         </div>
 
-        {/* TOP BRAND HEADER (< Popo Live) */}
+        {/* TOP BRAND HEADER (< Kigio Live) */}
         <div className="flex items-center gap-2 mb-3">
           <button
             type="button"
@@ -213,13 +213,13 @@ export default function CreatePartyScreen({
             <ChevronLeft className="w-6 h-6" />
           </button>
 
-          {/* Popo Live Logo with glowing gradient P letter */}
+          {/* Kigio Live Logo with glowing gradient P letter */}
           <div className="flex items-center gap-1.5">
             <div className="w-6 h-6 rounded-md bg-gradient-to-tr from-purple-500 via-fuchsia-400 to-indigo-400 flex items-center justify-center shadow-md shadow-purple-500/40 font-black text-white text-xs">
               P
             </div>
             <span className="text-lg font-bold tracking-tight text-white drop-shadow-[0_2px_12px_rgba(168,85,247,0.4)]">
-              Popo <span className="font-extrabold">Live</span>
+              Kigio <span className="font-extrabold">Live</span>
             </span>
           </div>
         </div>

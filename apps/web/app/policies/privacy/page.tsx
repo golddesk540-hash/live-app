@@ -20,13 +20,13 @@ export default function PrivacyProtectionPolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'پوپو لائیو (جسے آگے "ہم" یا "پلیٹ فارم" کہا گیا ہے) صارفین کے ذاتی ڈیٹا اور رازداری کے تحفظ کو اولین ترجیح دیتا ہے۔ یہ پرائیویسی پالیسی واضح کرتی ہے کہ جب آپ پوپو لائیو ایپلی کیشن، ویب ڈیسک ٹاپ، یا لائیو براڈکاسٹ سروسز استعمال کرتے ہیں تو ہم آپ کی معلومات کس طرح جمع، استعمال اور محفوظ کرتے ہیں۔'
-            : 'Poppo Live ("we", "us", or "our") deeply respects and protects user privacy. This Privacy Protection document outlines how personal data is collected, stored, processed, and safeguarded across all our mobile applications, web platforms, and associated live streaming services.'}
+            ? 'کیگیو لائیو (جسے آگے "ہم" یا "پلیٹ فارم" کہا گیا ہے) صارفین کے ذاتی ڈیٹا اور رازداری کے تحفظ کو اولین ترجیح دیتا ہے۔ یہ پرائیویسی پالیسی واضح کرتی ہے کہ جب آپ کیگیو لائیو ایپلی کیشن، ویب ڈیسک ٹاپ، یا لائیو براڈکاسٹ سروسز استعمال کرتے ہیں تو ہم آپ کی معلومات کس طرح جمع، استعمال اور محفوظ کرتے ہیں۔'
+            : 'Kigio Live ("we", "us", or "our") deeply respects and protects user privacy. This Privacy Protection document outlines how personal data is collected, stored, processed, and safeguarded across all our mobile applications, web platforms, and associated live streaming services.'}
         </p>
         <p>
           {isUr
             ? 'پلیٹ فارم کا استعمال شروع کر کے آپ اس بات سے اتفاق کرتے ہیں کہ آپ کا ڈیٹا اس پالیسی میں بیان کردہ شرائط اور بین الاقوامی ڈیٹا پروٹیکشن قوانین (بشمول GDPR اور CCPA) کے تحت استعمال کیا جائے گا۔'
-            : 'By registering, browsing, or utilizing Poppo Live services, you acknowledge that you have carefully read, understood, and consented to the data collection and processing methods described herein.'}
+            : 'By registering, browsing, or utilizing Kigio Live services, you acknowledge that you have carefully read, understood, and consented to the data collection and processing methods described herein.'}
         </p>
       </section>
 
@@ -93,8 +93,8 @@ export default function PrivacyProtectionPolicyPage() {
         </h2>
         <p>
           {isUr
-            ? 'پوپو لائیو آپ کا ذاتی ڈیٹا کسی تیسرے فریق کو اشتہارات یا تجارتی مقاصد کے لیے فروخت نہیں کرتا۔ معلومات کا محدود تبادلہ صرف درج ذیل حالات میں ممکن ہے:'
-            : 'Poppo Live will never sell, monetize, or trade your personal identifying data to third-party advertisers. Information is only shared under strictly controlled circumstances:'}
+            ? 'کیگیو لائیو آپ کا ذاتی ڈیٹا کسی تیسرے فریق کو اشتہارات یا تجارتی مقاصد کے لیے فروخت نہیں کرتا۔ معلومات کا محدود تبادلہ صرف درج ذیل حالات میں ممکن ہے:'
+            : 'Kigio Live will never sell, monetize, or trade your personal identifying data to third-party advertisers. Information is only shared under strictly controlled circumstances:'}
         </p>
         <ul className="list-disc list-inside space-y-1.5 pl-2">
           <li>{isUr ? 'باضابطہ پیمنٹ گیٹ ویز (Google Play, Apple Pay, باضابطہ بینکس) برائے ریچارج۔' : 'Authorized financial payment processors for secure settlement.'}</li>
@@ -110,7 +110,7 @@ export default function PrivacyProtectionPolicyPage() {
         </h2>
         <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 space-y-2">
           <p className="font-bold">
-            {isUr ? 'پوپو لائیو صرف بالغ افراد (۱۸ سال یا زائد) کے لیے مختص ہے۔' : 'Strict 18+ Age Restriction Policy:'}
+            {isUr ? 'کیگیو لائیو صرف بالغ افراد (۱۸ سال یا زائد) کے لیے مختص ہے۔' : 'Strict 18+ Age Restriction Policy:'}
           </p>
           <p className="text-xs sm:text-sm">
             {isUr

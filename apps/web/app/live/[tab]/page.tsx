@@ -16,12 +16,12 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { tab: string } }) {
   const titles: Record<string, string> = {
-    explore: 'Explore Live Streams | Popo Live',
-    following: 'Followed Streamers | Popo Live',
-    new: 'New Broadcasters | Popo Live',
+    explore: 'Explore Live Streams | Kigio Live',
+    following: 'Followed Streamers | Kigio Live',
+    new: 'New Broadcasters | Kigio Live',
   };
   return {
-    title: titles[params.tab] || 'Popo Live Discovery',
+    title: titles[params.tab] || 'Kigio Live Discovery',
   };
 }
 
@@ -35,7 +35,7 @@ export default function LiveTabRoute({ params }: { params: { tab: string } }) {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#F8F9FA] flex items-center justify-center text-gray-900">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF1A6C]" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

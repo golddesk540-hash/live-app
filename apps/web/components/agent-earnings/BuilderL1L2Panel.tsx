@@ -98,9 +98,9 @@ export default function BuilderL1L2Panel() {
           <div className="text-lg font-bold text-cyan-400 mt-1">{breakdown.l1AgentCommissionPoints.toLocaleString()} pts</div>
         </div>
         {breakdown.l2Enabled && (
-          <div className="p-4 rounded-xl bg-[#161422] border border-pink-500/30">
-            <div className="text-xs text-pink-300">L2 Sub-Agent Commission</div>
-            <div className="text-lg font-bold text-pink-400 mt-1">{breakdown.l2AgentCommissionPoints.toLocaleString()} pts</div>
+          <div className="p-4 rounded-xl bg-[#161422] border border-primary/30">
+            <div className="text-xs text-purple-300">L2 Sub-Agent Commission</div>
+            <div className="text-lg font-bold text-[#9B4DFF] mt-1">{breakdown.l2AgentCommissionPoints.toLocaleString()} pts</div>
           </div>
         )}
         <div className="p-4 rounded-xl bg-[#161422] border border-amber-500/30">
@@ -139,7 +139,7 @@ export default function BuilderL1L2Panel() {
                   <div className="flex items-center gap-2">
                     <span
                       className={`px-2 py-0.5 rounded font-bold ${
-                        c.commissionLevel === 'L2' ? 'bg-pink-500/20 text-pink-300' : 'bg-cyan-500/20 text-cyan-300'
+                        c.commissionLevel === 'L2' ? 'bg-primary/20 text-purple-300' : 'bg-cyan-500/20 text-cyan-300'
                       }`}
                     >
                       {c.commissionLevel}

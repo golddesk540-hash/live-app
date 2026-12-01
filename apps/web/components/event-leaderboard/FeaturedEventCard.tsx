@@ -20,7 +20,7 @@ export function getEventStatusStyle(status: EventStatus): {
     return {
       label: 'Live',
       bannerTag: 'LIVE EVENT',
-      classes: 'bg-[#FF1A6C]/20 border-[#FF2E74]/50 text-pink-200',
+      classes: 'bg-primary/20 border-[#FF2E74]/50 text-purple-200',
     };
   }
   if (status === 'upcoming') {
@@ -140,7 +140,7 @@ export const FeaturedEventCard: React.FC<FeaturedEventCardProps> = ({
             leftIcon={<Trophy className="w-3.5 h-3.5" />}
             onClick={() => onJumpToLeaderboard(event)}
             data-testid="featured-event-leaderboard-btn"
-            className="bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] shadow-glow-pink"
+            className="bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] shadow-glow-purple"
           >
             View Leaderboard
           </Button>

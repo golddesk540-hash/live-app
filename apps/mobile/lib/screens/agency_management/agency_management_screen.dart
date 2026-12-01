@@ -6,8 +6,9 @@ import 'withdrawal_screen.dart';
 import '../../design/design_fixtures.dart';
 import '../live/watch_history_screen.dart';
 import '../../widgets/popo_error_state.dart';
+import '../../theme/popo_theme.dart';
 
-/// Popo Live — Phase 4 Module 8: Agency Management Screen
+/// Kigio Live — Phase 4 Module 8: Agency Management Screen
 /// Guild & Agency Administration, Member Host Management, Approval Workflow, and Agency Registration.
 class AgencyManagementScreen extends StatefulWidget {
   const AgencyManagementScreen({super.key});
@@ -209,7 +210,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(e.toString().replaceFirst('Exception: ', '')),
-          backgroundColor: const Color(0xFFFF1A6C),
+          backgroundColor: PopoTheme.primary,
         ),
       );
     }
@@ -235,7 +236,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(e.toString().replaceFirst('Exception: ', '')),
-          backgroundColor: const Color(0xFFFF1A6C),
+          backgroundColor: PopoTheme.primary,
         ),
       );
     }
@@ -258,7 +259,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
             child: const Text('Cancel', style: TextStyle(color: Colors.white70)),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFF1A6C)),
+            style: ElevatedButton.styleFrom(backgroundColor: PopoTheme.primary),
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('Remove', style: TextStyle(color: Colors.white)),
           ),
@@ -279,7 +280,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Host removed from agency.'),
-              backgroundColor: Color(0xFFFF1A6C),
+              backgroundColor: PopoTheme.primary,
             ),
           );
           _fetchAgencyInfo();
@@ -287,7 +288,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(res.error ?? 'Failed to remove member'),
-              backgroundColor: const Color(0xFFFF1A6C),
+              backgroundColor: PopoTheme.primary,
             ),
           );
         }
@@ -296,7 +297,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.toString()),
-            backgroundColor: const Color(0xFFFF1A6C),
+            backgroundColor: PopoTheme.primary,
           ),
         );
       }
@@ -312,7 +313,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(res.data?['message']?.toString() ?? 'Host removed.'),
-          backgroundColor: const Color(0xFFFF1A6C),
+          backgroundColor: PopoTheme.primary,
         ),
       );
       _fetchAgencyInfo();
@@ -321,7 +322,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(e.toString().replaceFirst('Exception: ', '')),
-          backgroundColor: const Color(0xFFFF1A6C),
+          backgroundColor: PopoTheme.primary,
         ),
       );
     }
@@ -397,7 +398,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
             child: const Text('Cancel', style: TextStyle(color: Colors.white70)),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFF1A6C)),
+            style: ElevatedButton.styleFrom(backgroundColor: PopoTheme.primary),
             onPressed: () {
               if (nameCtrl.text.trim().length < 3) return;
               Navigator.pop(ctx, true);
@@ -429,7 +430,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.toString().replaceFirst('Exception: ', '')),
-            backgroundColor: const Color(0xFFFF1A6C),
+            backgroundColor: PopoTheme.primary,
           ),
         );
       }
@@ -466,7 +467,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
             child: const Text('Cancel', style: TextStyle(color: Colors.white70)),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFF1A6C)),
+            style: ElevatedButton.styleFrom(backgroundColor: PopoTheme.primary),
             onPressed: () {
               if (codeCtrl.text.trim().isEmpty) return;
               Navigator.pop(ctx, true);
@@ -493,7 +494,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(e.toString().replaceFirst('Exception: ', '')),
-            backgroundColor: const Color(0xFFFF1A6C),
+            backgroundColor: PopoTheme.primary,
           ),
         );
       }
@@ -515,7 +516,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _fetchAgencyInfo,
-        color: const Color(0xFFFF1A6C),
+        color: PopoTheme.primary,
         backgroundColor: const Color(0xFF160830),
         child: _buildBody(),
       ),
@@ -525,7 +526,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
   Widget _buildBody() {
     if (_isLoading) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFFFF1A6C)),
+        child: CircularProgressIndicator(color: PopoTheme.primary),
       );
     }
 
@@ -577,7 +578,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
                   width: double.infinity,
                   child: ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFF1A6C),
+                      backgroundColor: PopoTheme.primary,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: const StadiumBorder(),
@@ -622,7 +623,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
 
     Color statusColor = const Color(0xFF34D399);
     if (status == 'PENDING') statusColor = const Color(0xFFFFD166);
-    if (status == 'SUSPENDED' || status == 'REJECTED') statusColor = const Color(0xFFFF1A6C);
+    if (status == 'SUSPENDED' || status == 'REJECTED') statusColor = PopoTheme.dangerBadge;
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -721,7 +722,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
             return ChoiceChip(
               label: Text(tab.toUpperCase()),
               selected: active,
-              selectedColor: const Color(0xFFFF1A6C),
+              selectedColor: PopoTheme.primary,
               backgroundColor: const Color(0xFF180A31),
               labelStyle: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
               onSelected: (_) => setState(() => _selectedTab = tab),
@@ -813,7 +814,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
               return ChoiceChip(
                 label: Text(st),
                 selected: active,
-                selectedColor: const Color(0xFFFF1A6C),
+                selectedColor: PopoTheme.primary,
                 backgroundColor: const Color(0xFF16082E),
                 labelStyle: const TextStyle(color: Colors.white, fontSize: 11),
                 onSelected: (_) {
@@ -826,7 +827,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
           const SizedBox(height: 14),
 
           if (_isLoadingHosts)
-            const Center(child: CircularProgressIndicator(color: Color(0xFFFF1A6C)))
+            const Center(child: CircularProgressIndicator(color: PopoTheme.primary))
           else if (_hosts.isEmpty)
             Container(
               padding: const EdgeInsets.all(24),
@@ -880,7 +881,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
                         tooltip: 'Approve',
                       ),
                       IconButton(
-                        icon: const Icon(Icons.cancel_rounded, color: Color(0xFFFF1A6C)),
+                        icon: const Icon(Icons.cancel_rounded, color: PopoTheme.dangerBadge),
                         onPressed: () => _handleRejectHost(memberId),
                         tooltip: 'Reject',
                       ),
@@ -921,7 +922,7 @@ class _AgencyManagementScreenState extends State<AgencyManagementScreen> {
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Text(
-              'For agency inquiries, dispute resolutions, and partner certifications, please contact Popo Live Creator Support.',
+              'For agency inquiries, dispute resolutions, and partner certifications, please contact Kigio Live Creator Support.',
               style: TextStyle(color: Color(0xFFCBB9E6), fontSize: 13),
             ),
           ),

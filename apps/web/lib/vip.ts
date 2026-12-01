@@ -18,7 +18,7 @@ import {
 import { canAccessPrivateWallet, type WalletActorContext } from '@/lib/walletAuth';
 
 // =============================================================================
-// Popo Live Phase 7 Module 7.7 — Complete VIP Membership System
+// Kigio Live Phase 7 Module 7.7 — Complete VIP Membership System
 // - Backend-configured VIP plans & approved non-financial benefits
 // - Shared HMAC-SHA256 webhook verification & provider readiness with Module 7.6
 // - Optional admin-approved coin purchase using existing wallet (never invented)
@@ -1253,7 +1253,7 @@ export async function createVipPurchaseOrder(params: {
       return settleVerifiedVipOrderInTx(client, {
         orderRow: ordRow,
         plan,
-        providerDisplayName: 'Popo Coins Wallet',
+        providerDisplayName: 'Kigio Coins Wallet',
         paymentReference: deduction.transaction.transactionId,
         coinsCharged: plan.coinPrice,
       });
@@ -1265,7 +1265,7 @@ export async function createVipPurchaseOrder(params: {
       activatedImmediately: true,
       order: settled.order,
       plan,
-      provider: { providerKey: 'wallet_coins', displayName: 'Popo Coins Wallet', isSandbox: false },
+      provider: { providerKey: 'wallet_coins', displayName: 'Kigio Coins Wallet', isSandbox: false },
       membership: settled.membership,
       receipt: settled.receipt,
       message: `${plan.planName} activated using approved wallet coin deduction.`,

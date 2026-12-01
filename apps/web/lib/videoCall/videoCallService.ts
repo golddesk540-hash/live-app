@@ -1,6 +1,6 @@
 /**
  * =============================================================================
- * POPO LIVE — FULL PARITY PHASE F2: PAID 1-TO-1 VIDEO CALL SERVICE
+ * KIGIO LIVE — FULL PARITY PHASE F2: PAID 1-TO-1 VIDEO CALL SERVICE
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Page 3 — F2)
  *
  * Core Capabilities:
@@ -387,7 +387,7 @@ export async function startVideoCallSession(params: {
     callerId,
     receiverId: String(receiverUser.id),
     status: 'requesting',
-    callerNickname: callerProfile.nickname || 'Popo User',
+    callerNickname: callerProfile.nickname || 'Kigio User',
     callerAvatarUrl: callerProfile.avatar_url || '/avatars/default.png',
     callerPoppoId: callerProfile.poppo_id,
     rate: {
@@ -1426,7 +1426,7 @@ export async function getVideoCallHistory(
   const history: VideoCallHistoryItem[] = rows.map((r) => {
     const isCaller = r.caller_id === userId;
     const peerId = isCaller ? r.receiver_id : r.caller_id;
-    const peerNickname = isCaller ? r.receiver_nickname || 'Popo User' : r.caller_nickname || 'Popo User';
+    const peerNickname = isCaller ? r.receiver_nickname || 'Kigio User' : r.caller_nickname || 'Kigio User';
     const peerAvatarUrl = isCaller
       ? r.receiver_avatar_url || '/avatars/default.png'
       : r.caller_avatar_url || '/avatars/default.png';

@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — REAL OTP PROVIDER SERVICE (WEB & API RUNTIME)
+ * KIGIO LIVE — REAL OTP PROVIDER SERVICE (WEB & API RUNTIME)
  * 
  * Production-ready OTP orchestrator integrating Twilio SMS, Pakistani Local SMS Gateways,
  * and Transactional Email.
@@ -83,7 +83,7 @@ export class OtpService {
     if (!isReal) {
       if (process.env.NODE_ENV !== 'production') {
         console.log(`\n======================================================`);
-        console.log(`🔑 [POPO LIVE DEV OTP] Phone: ${masked} | Code: ${otp}`);
+        console.log(`🔑 [KIGIO LIVE DEV OTP] Phone: ${masked} | Code: ${otp}`);
         console.log(`======================================================\n`);
       }
       return {
@@ -154,7 +154,7 @@ export class OtpService {
     const params = new URLSearchParams({
       To: phone,
       From: from,
-      Body: `[Popo Live] Your verification code is ${otp}. Valid for 5 minutes. Do not share with anyone.`,
+      Body: `[Kigio Live] Your verification code is ${otp}. Valid for 5 minutes. Do not share with anyone.`,
     });
 
     const executeOnce = async () => {
@@ -212,8 +212,8 @@ export class OtpService {
           },
           body: JSON.stringify({
             recipient: phone,
-            sender: process.env.LOCAL_SMS_SENDER_ID || 'PopoLive',
-            message: `[Popo Live] Your verification code is ${otp}. Valid for 5 minutes. Do not share with anyone.`,
+            sender: process.env.LOCAL_SMS_SENDER_ID || 'KigioLive',
+            message: `[Kigio Live] Your verification code is ${otp}. Valid for 5 minutes. Do not share with anyone.`,
           }),
           signal: controller.signal,
         });
@@ -247,7 +247,7 @@ export class OtpService {
     if (!isReal) {
       if (process.env.NODE_ENV !== 'production') {
         console.log(`\n======================================================`);
-        console.log(`📧 [POPO LIVE DEV EMAIL] Email: ${masked} | Code: ${otp}`);
+        console.log(`📧 [KIGIO LIVE DEV EMAIL] Email: ${masked} | Code: ${otp}`);
         console.log(`======================================================\n`);
       }
       return {
@@ -274,12 +274,12 @@ export class OtpService {
           },
           body: JSON.stringify({
             personalizations: [{ to: [{ email }] }],
-            from: { email: process.env.SMTP_FROM || 'noreply@popolive.com', name: 'Popo Live' },
-            subject: `[Popo Live] Your verification code is ${otp}`,
+            from: { email: process.env.SMTP_FROM || 'noreply@kigolive.com', name: 'Kigio Live' },
+            subject: `[Kigio Live] Your verification code is ${otp}`,
             content: [
               {
                 type: 'text/plain',
-                value: `Your Popo Live verification code is ${otp}. Valid for 5 minutes. Do not share with anyone.`,
+                value: `Your Kigio Live verification code is ${otp}. Valid for 5 minutes. Do not share with anyone.`,
               },
             ],
           }),
@@ -302,10 +302,10 @@ export class OtpService {
       try {
         const auth = Buffer.from(`api:${mailgunKey}`).toString('base64');
         const params = new URLSearchParams({
-          from: process.env.SMTP_FROM || `Popo Live <noreply@${mailgunDomain}>`,
+          from: process.env.SMTP_FROM || `Kigio Live <noreply@${mailgunDomain}>`,
           to: email,
-          subject: `[Popo Live] Your verification code is ${otp}`,
-          text: `Your Popo Live verification code is ${otp}. Valid for 5 minutes. Do not share with anyone.`,
+          subject: `[Kigio Live] Your verification code is ${otp}`,
+          text: `Your Kigio Live verification code is ${otp}. Valid for 5 minutes. Do not share with anyone.`,
         });
         const res = await fetch(`https://api.mailgun.net/v3/${mailgunDomain}/messages`, {
           method: 'POST',

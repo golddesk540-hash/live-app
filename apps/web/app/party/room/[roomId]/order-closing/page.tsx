@@ -2,7 +2,7 @@ import React from 'react';
 import OrderAndClosingScreen from '@/components/party/OrderAndClosingScreen';
 
 export const metadata = {
-  title: 'Room Controls & Closing — Popo Live Party',
+  title: 'Room Controls & Closing — Kigio Live Party',
   description: 'Party Seat Order Management & Room Closing Lifecycle (Module 5.8)',
 };
 

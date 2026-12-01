@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import PKResultScreen from '@/components/pk/PKResultScreen';
 
 export const metadata = {
-  title: 'PK Battle Result and Winner Declaration - Popo Live',
+  title: 'PK Battle Result and Winner Declaration - Kigio Live',
   description: 'Official server-authoritative PK battle result screen with winner crown, laurel wreath, and final scores.',
 };
 

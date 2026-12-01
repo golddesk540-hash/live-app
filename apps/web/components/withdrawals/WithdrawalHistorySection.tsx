@@ -93,7 +93,7 @@ export const WithdrawalHistorySection: React.FC<WithdrawalHistorySectionProps> =
               onClick={() => onStatusFilterChange(pill.id)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition cursor-pointer ${
                 active
-                  ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-pink-400 text-white shadow'
+                  ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-primary/50 text-white shadow'
                   : 'bg-[#1A0E33] hover:bg-[#241445] border-purple-500/25 text-purple-200'
               }`}
             >
@@ -120,7 +120,7 @@ export const WithdrawalHistorySection: React.FC<WithdrawalHistorySectionProps> =
             onChange={(e) => setSearchQuery(e.target.value)}
             data-testid="history-search-input"
             placeholder="Search by Request ID (e.g. WD1024), method, or tx ref..."
-            className="w-full rounded-2xl bg-[#1A0E33] border border-purple-500/30 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-purple-300/50 focus:outline-none focus:border-pink-400"
+            className="w-full rounded-2xl bg-[#1A0E33] border border-purple-500/30 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-purple-300/50 focus:outline-none focus:border-primary/50"
           />
         </div>
 
@@ -131,7 +131,7 @@ export const WithdrawalHistorySection: React.FC<WithdrawalHistorySectionProps> =
             onChange={(e) => setDateFilter(e.target.value as WithdrawalDateFilter)}
             data-testid="history-date-select"
             aria-label="Filter withdrawal history by date"
-            className="rounded-2xl bg-[#1A0E33] border border-purple-500/30 px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-pink-400 cursor-pointer"
+            className="rounded-2xl bg-[#1A0E33] border border-purple-500/30 px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-primary/50 cursor-pointer"
           >
             <option value="all">All Dates</option>
             <option value="today">Today</option>

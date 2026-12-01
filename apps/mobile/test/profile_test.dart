@@ -100,7 +100,7 @@ void main() {
 
       expect(find.byType(AlertDialog), findsOneWidget);
       expect(
-        find.text('Are you sure you want to log out of Popo Live?'),
+        find.text('Are you sure you want to log out of Kigio Live?'),
         findsOneWidget,
       );
       expect(find.text('Cancel'), findsOneWidget);

@@ -170,7 +170,7 @@ class VideoCallHistoryItemModel {
       receiverId: json['receiverId']?.toString() ?? json['receiver_id']?.toString() ?? '',
       isCaller: json['isCaller'] ?? json['is_caller'] ?? true,
       peerId: json['peerId']?.toString() ?? json['peer_id']?.toString() ?? '',
-      peerNickname: json['peerNickname']?.toString() ?? json['peer_nickname']?.toString() ?? 'Popo User',
+      peerNickname: json['peerNickname']?.toString() ?? json['peer_nickname']?.toString() ?? 'Kigio User',
       peerAvatarUrl: json['peerAvatarUrl']?.toString() ?? json['peer_avatar_url']?.toString() ?? '/avatars/default.png',
       peerPoppoId: json['peerPoppoId']?.toString() ?? json['peer_poppo_id']?.toString(),
       status: json['status']?.toString() ?? 'ended',

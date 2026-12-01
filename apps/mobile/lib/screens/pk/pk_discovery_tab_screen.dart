@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import '../../theme/popo_theme.dart';
 
 /// ============================================================================
 /// Popo Live — Phase 6 Module 6.6: PK Discovery Tab
@@ -673,7 +674,7 @@ class _PKDiscoveryTabScreenState extends State<PKDiscoveryTabScreen> {
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
-              color: Colors.pink.withOpacity(0.3),
+              color: PopoTheme.primary.withOpacity(0.3),
               blurRadius: 16,
               offset: const Offset(0, 4),
             ),

@@ -147,7 +147,7 @@ export const DailyTaskCard: React.FC<DailyTaskCardProps> = ({
               type="button"
               onClick={() => onUnlockPreview(task.id)}
               data-testid={`task-unlock-preview-${task.id}`}
-              className="text-[#FF85B3] font-bold hover:underline shrink-0"
+              className="text-[#B56CFF] font-bold hover:underline shrink-0"
             >
               Unlock Preview
             </button>

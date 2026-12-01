@@ -38,7 +38,7 @@ export const ReportBlockModal: React.FC<ReportBlockModalProps> = ({
       isOpen={Boolean(mode)}
       onClose={onClose}
       title={mode === 'block' ? `Block ${user.name}?` : `Report ${user.name}`}
-      subtitle={`Popo ID: ${user.poppoId} • Local safety demo action`}
+      subtitle={`Kigio ID: ${user.poppoId} • Local safety demo action`}
       maxWidth="sm"
       className="bg-[#120826] border-purple-400/25"
       footer={
@@ -96,7 +96,7 @@ export const ReportBlockModal: React.FC<ReportBlockModalProps> = ({
                   onClick={() => setSelectedReason(reason)}
                   className={`w-full text-left px-3.5 py-2.5 rounded-2xl text-xs font-semibold border transition-all ${
                     active
-                      ? 'bg-[#FF1A6C]/20 border-[#FF1A6C] text-white'
+                      ? 'bg-primary/20 border-primary text-white'
                       : 'bg-[#1B0E35] border-white/10 text-purple-100/75 hover:border-white/25'
                   }`}
                 >
@@ -110,7 +110,7 @@ export const ReportBlockModal: React.FC<ReportBlockModalProps> = ({
               type="checkbox"
               checked={alsoBlock}
               onChange={(e) => setAlsoBlock(e.target.checked)}
-              className="rounded border-white/20 accent-[#FF1A6C]"
+              className="rounded border-white/20 accent-[#7B2BFF]"
             />
             <span>Also block messages from {user.name}</span>
           </label>

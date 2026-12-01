@@ -183,12 +183,12 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
           Staff Authorization Required
         </h2>
         <p className="text-xs sm:text-sm text-zinc-400 max-w-md mx-auto mb-6 leading-relaxed">
-          The Staff Preview Tool is strictly restricted to authorized Popo Live internal testers, QA engineers, and platform administrators.
+          The Staff Preview Tool is strictly restricted to authorized Kigio Live internal testers, QA engineers, and platform administrators.
         </p>
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <Link
             href="/login?redirect=/staff"
-            className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white text-xs font-bold shadow-lg shadow-pink-500/25 hover:brightness-110 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-[#5B1FD6] text-white text-xs font-bold shadow-lg shadow-pink-500/25 hover:brightness-110 flex items-center justify-center gap-2"
           >
             <LogIn className="w-4 h-4" />
             <span>Staff Log In</span>
@@ -214,7 +214,7 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
         data-testid="staff-preview-home-screen"
         className="min-h-[82vh] w-full flex flex-col justify-between items-center px-4 sm:px-6 py-3 max-w-sm sm:max-w-md mx-auto"
       >
-        {/* TOP BAR: Back Navigation + Popo Live Branding */}
+        {/* TOP BAR: Back Navigation + Kigio Live Branding */}
         <div className="w-full flex items-center justify-between py-2">
           <button
             type="button"
@@ -225,18 +225,18 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
             <ArrowLeft className="w-4 h-4" />
           </button>
 
-          {/* Centered Popo Live Brand with ambient purple backlight */}
+          {/* Centered Kigio Live Brand with ambient purple backlight */}
           <div className="flex items-center gap-2 group">
             <div className="relative">
-              <div className="absolute inset-0 bg-pink-500/30 rounded-full blur-md" />
-              <div className="relative w-8 h-8 rounded-full bg-gradient-to-tr from-[#FF2E74] via-[#A855F7] to-[#3B82F6] p-[2px] shadow-lg shadow-pink-500/20">
-                <div className="w-full h-full bg-[#120B24] rounded-full flex items-center justify-center font-black text-xs text-transparent bg-clip-text bg-gradient-to-tr from-[#FF2E74] to-yellow-300">
+              <div className="absolute inset-0 bg-primary/30 rounded-full blur-md" />
+              <div className="relative w-8 h-8 rounded-full bg-gradient-to-tr from-[#9B4DFF] via-[#A855F7] to-[#3B82F6] p-[2px] shadow-lg shadow-pink-500/20">
+                <div className="w-full h-full bg-[#120B24] rounded-full flex items-center justify-center font-black text-xs text-transparent bg-clip-text bg-gradient-to-tr from-[#9B4DFF] to-yellow-300">
                   P
                 </div>
               </div>
             </div>
             <span className="font-extrabold text-base tracking-tight text-white flex items-center gap-1">
-              Popo <span className="text-[#FF2E74]">Live</span>
+              Kigio <span className="text-[#9B4DFF]">Live</span>
             </span>
           </div>
 
@@ -284,7 +284,7 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
           <button
             type="button"
             onClick={handleOpenTestRooms}
-            className="w-full py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-fuchsia-600 via-pink-600 to-rose-600 hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base shadow-xl shadow-fuchsia-900/40 transition-all cursor-pointer"
+            className="w-full py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-fuchsia-600 -purple- to-rose-600 hover:brightness-110 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base shadow-xl shadow-fuchsia-900/40 transition-all cursor-pointer"
           >
             Open Test Rooms
           </button>
@@ -320,9 +320,9 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5">
             <Link
               href="/gifts?preview=demo"
-              className="py-3 rounded-full bg-pink-950/50 hover:bg-pink-900/50 text-pink-200 font-bold text-xs sm:text-sm border border-pink-400/30 flex items-center justify-center gap-2 transition-all"
+              className="py-3 rounded-full bg-purple-950/50 hover:bg-purple-900/50 text-purple-200 font-bold text-xs sm:text-sm border border-primary/30 flex items-center justify-center gap-2 transition-all"
             >
-              <Gift className="w-4 h-4 text-pink-400" />
+              <Gift className="w-4 h-4 text-[#9B4DFF]" />
               <span>Gift Catalog</span>
             </Link>
             <Link
@@ -410,12 +410,12 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
               className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 hover:text-white transition-colors"
               title="Refresh Test Rooms"
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-pink-400' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#9B4DFF]' : ''}`} />
             </button>
             <button
               type="button"
               onClick={() => setCurrentView('create')}
-              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-pink-600 text-white text-xs font-bold hover:brightness-110 flex items-center gap-1.5 shadow-md shadow-pink-500/20"
+              className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-[#5B1FD6] text-white text-xs font-bold hover:brightness-110 flex items-center gap-1.5 shadow-md shadow-pink-500/20"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>New Room</span>
@@ -441,7 +441,7 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
             <button
               type="button"
               onClick={() => setCurrentView('create')}
-              className="px-4 py-2 rounded-full bg-pink-600 text-white text-xs font-bold shadow-md hover:brightness-110"
+              className="px-4 py-2 rounded-full bg-primaryDeep text-white text-xs font-bold shadow-md hover:brightness-110"
             >
               Create First Test Room
             </button>
@@ -453,7 +453,7 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
               <div
                 key={room.testRoomId}
                 data-testid={`test-room-card-${room.testRoomId}`}
-                className="relative flex flex-col justify-between p-4 rounded-3xl bg-[#121324] border border-white/[0.06] hover:border-pink-500/30 transition-all shadow-xl shadow-black/40 group"
+                className="relative flex flex-col justify-between p-4 rounded-3xl bg-[#121324] border border-white/[0.06] hover:border-primary/30 transition-all shadow-xl shadow-black/40 group"
               >
                 {/* Header: Environment & Status Badges */}
                 <div className="flex items-center justify-between pb-3">
@@ -487,13 +487,13 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
                       alt={room.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                     />
-                    <div className="absolute top-1 left-1 px-1.5 py-0.5 rounded-md bg-black/70 backdrop-blur-sm text-[9px] font-black uppercase text-pink-400">
+                    <div className="absolute top-1 left-1 px-1.5 py-0.5 rounded-md bg-black/70 backdrop-blur-sm text-[9px] font-black uppercase text-[#9B4DFF]">
                       {room.category}
                     </div>
                   </div>
 
                   <div className="min-w-0 flex-1 space-y-1">
-                    <h3 className="text-sm font-bold text-white line-clamp-2 leading-snug group-hover:text-pink-300 transition-colors">
+                    <h3 className="text-sm font-bold text-white line-clamp-2 leading-snug group-hover:text-purple-300 transition-colors">
                       {room.title}
                     </h3>
 
@@ -523,7 +523,7 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
                   <button
                     type="button"
                     onClick={() => handlePreviewRoom(room)}
-                    className="px-4 py-1.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:brightness-110 active:scale-95 text-white text-xs font-bold shadow-md shadow-pink-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-1.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-[#5B1FD6] hover:brightness-110 active:scale-95 text-white text-xs font-bold shadow-md shadow-pink-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Preview</span>
@@ -573,7 +573,7 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="e.g. 60FPS Video Codec Stress Test"
               required
-              className="w-full px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 text-white text-xs focus:border-pink-500 outline-none"
+              className="w-full px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 text-white text-xs focus:border-primary outline-none"
             />
           </div>
 
@@ -584,7 +584,7 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
               value={newHost}
               onChange={(e) => setNewHost(e.target.value)}
               placeholder="e.g. Staff Tester"
-              className="w-full px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 text-white text-xs focus:border-pink-500 outline-none"
+              className="w-full px-4 py-2.5 rounded-2xl bg-white/5 border border-white/10 text-white text-xs focus:border-primary outline-none"
             />
           </div>
 
@@ -598,7 +598,7 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
                   onClick={() => setNewCategory(cat)}
                   className={`py-2 rounded-xl text-xs font-bold uppercase transition-all ${
                     newCategory === cat
-                      ? 'bg-pink-600 text-white shadow-md'
+                      ? 'bg-primaryDeep text-white shadow-md'
                       : 'bg-white/5 text-zinc-400 hover:text-white'
                   }`}
                 >
@@ -615,7 +615,7 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
           <button
             type="submit"
             disabled={creating}
-            className="w-full py-3.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:brightness-110 active:scale-95 text-white font-extrabold text-sm shadow-lg shadow-pink-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="w-full py-3.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-[#5B1FD6] hover:brightness-110 active:scale-95 text-white font-extrabold text-sm shadow-lg shadow-pink-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             {creating ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
             <span>{creating ? 'Registering Room...' : 'Register Test Room'}</span>
@@ -670,7 +670,7 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
             <div className="absolute inset-0 bg-gradient-to-t from-[#121324] via-transparent to-black/60 pointer-events-none" />
 
             <div className="absolute top-3 left-3 flex items-center gap-1.5">
-              <span className="px-2.5 py-1 rounded-full bg-[#FF2E74] text-white text-[11px] font-black uppercase tracking-wider shadow-md">
+              <span className="px-2.5 py-1 rounded-full bg-[#9B4DFF] text-white text-[11px] font-black uppercase tracking-wider shadow-md">
                 {selectedRoom.category} PREVIEW
               </span>
               <span className="px-2 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-bold">
@@ -696,16 +696,16 @@ export default function StaffPreviewTool({ initialUser }: StaffPreviewToolProps)
                 <img
                   src={selectedRoom.hostAvatarUrl}
                   alt={selectedRoom.hostNickname}
-                  className="w-11 h-11 rounded-full object-cover ring-2 ring-pink-500/60"
+                  className="w-11 h-11 rounded-full object-cover ring-2 ring-primary/60"
                 />
                 <div>
                   <p className="text-sm font-bold text-white">{selectedRoom.hostNickname}</p>
-                  <p className="text-xs text-zinc-400">Host Poppo ID: {selectedRoom.hostPoppoId}</p>
+                  <p className="text-xs text-zinc-400">Host Kigio ID: {selectedRoom.hostPoppoId}</p>
                 </div>
               </div>
 
               <div className="text-right">
-                <span className="text-xs font-black text-pink-400">
+                <span className="text-xs font-black text-[#9B4DFF]">
                   {selectedRoom.viewerSimulationCount}
                 </span>
                 <p className="text-[10px] text-zinc-500">Simulated Viewers</p>

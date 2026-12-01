@@ -154,7 +154,7 @@ function UserIdContent() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#07040E] flex items-center justify-center text-white">
-        <Loader2 className="w-8 h-8 animate-spin text-[#FF1A6C]" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
   }
@@ -165,11 +165,11 @@ function UserIdContent() {
   return (
     <div
       dir={isUr ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#07040E] text-white flex flex-col justify-between selection:bg-[#FF1A6C] selection:text-white relative overflow-hidden"
+      className="min-h-screen bg-[#07040E] text-white flex flex-col justify-between selection:bg-primary selection:text-white relative overflow-hidden"
     >
       {/* Ambient background flares matching 02_04_user_id_session.png */}
-      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[700px] h-[550px] sm:h-[700px] bg-gradient-to-tr from-purple-900/30 via-[#FF1A6C]/20 to-transparent rounded-full blur-[130px] pointer-events-none" />
-      <div className="fixed bottom-10 right-10 w-[320px] h-[320px] bg-pink-600/15 rounded-full blur-[110px] pointer-events-none" />
+      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[700px] h-[550px] sm:h-[700px] bg-gradient-to-tr from-purple-900/30 via-[#7B2BFF]/20 to-transparent rounded-full blur-[130px] pointer-events-none" />
+      <div className="fixed bottom-10 right-10 w-[320px] h-[320px] bg-primaryDeep/15 rounded-full blur-[110px] pointer-events-none" />
 
       {/* Top Header Bar */}
       <header className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-5 flex items-center justify-between z-10">
@@ -190,7 +190,7 @@ function UserIdContent() {
             onClick={() => setLang('en')}
             className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
               !isUr
-                ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-sm'
+                ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-sm'
                 : 'text-gray-300 hover:text-white'
             }`}
           >
@@ -201,7 +201,7 @@ function UserIdContent() {
             onClick={() => setLang('ur')}
             className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
               isUr
-                ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-sm'
+                ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-sm'
                 : 'text-gray-300 hover:text-white'
             }`}
           >
@@ -214,7 +214,7 @@ function UserIdContent() {
       <main className="max-w-[420px] sm:max-w-[460px] mx-auto w-full px-4 py-6 z-10 my-auto">
         <div className="relative rounded-[32px] sm:rounded-[36px] bg-gradient-to-b from-[#140C29] via-[#0E091E] to-[#0A0614] border border-[#2D1B4E]/90 p-6 sm:p-8 shadow-[0_20px_70px_rgba(0,0,0,0.85),0_0_35px_rgba(168,85,247,0.18)] flex flex-col gap-5 text-center overflow-hidden animate-in fade-in zoom-in-95 duration-200">
           {/* Subtle top edge glow */}
-          <div className="absolute top-0 left-10 right-10 h-[2px] bg-gradient-to-r from-transparent via-[#FF1A6C] to-transparent opacity-80" />
+          <div className="absolute top-0 left-10 right-10 h-[2px] bg-gradient-to-r from-transparent via-[#7B2BFF] to-transparent opacity-80" />
 
           {/* Top Right Security / Ticket Badge (Matches 02_04_user_id_session.png top-right icon) */}
           <div className="absolute top-6 right-6 w-9 h-9 rounded-full bg-purple-900/40 border border-purple-500/30 flex items-center justify-center text-purple-300 shadow-sm">
@@ -228,18 +228,18 @@ function UserIdContent() {
               onClick={() => setActiveTab('id')}
               className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition-all ${
                 activeTab === 'id'
-                  ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-md'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-md'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
-              {isUr ? 'پوپو آئی ڈی' : 'User ID Card'}
+              {isUr ? 'کیگیو آئی ڈی' : 'User ID Card'}
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('sessions')}
               className={`flex-1 py-1.5 px-3 rounded-xl text-xs font-bold transition-all ${
                 activeTab === 'sessions'
-                  ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-md'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-md'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
@@ -281,7 +281,7 @@ function UserIdContent() {
                 </svg>
 
                 {/* Glowing Pink Circular Badge with White Checkmark */}
-                <div className="relative w-20 h-20 rounded-full bg-gradient-to-tr from-[#FF1A6C] via-[#FF2E80] to-[#E0125C] shadow-[0_0_35px_rgba(255,26,108,0.55)] flex items-center justify-center transform hover:scale-105 transition-transform">
+                <div className="relative w-20 h-20 rounded-full bg-gradient-to-tr from-[#9B4DFF] via-[#FF2E80] to-[#5B1FD6] shadow-[0_0_35px_rgba(255,26,108,0.55)] flex items-center justify-center transform hover:scale-105 transition-transform">
                   <svg className="w-10 h-10 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3.5" d="M5 13l4 4L19 7" />
                   </svg>
@@ -294,7 +294,7 @@ function UserIdContent() {
                   {isUr ? 'اکاؤنٹ بن گیا!' : 'Account Created!'}
                 </h1>
                 <p className="text-xs sm:text-sm text-[#B3A8C7]">
-                  {isUr ? 'آپ کی منفرد پوپو لائیو آئی ڈی' : 'Your unique Popo Live ID'}
+                  {isUr ? 'آپ کی منفرد کیگیو لائیو آئی ڈی' : 'Your unique Kigio Live ID'}
                 </p>
               </div>
 
@@ -303,7 +303,7 @@ function UserIdContent() {
                 <div className="w-full bg-[#180E2E] hover:bg-[#1F123B] border border-purple-500/30 rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex items-center justify-between shadow-[0_8px_25px_rgba(0,0,0,0.5)] transition-all">
                   <div className="flex flex-col text-left">
                     <span className="text-[10px] uppercase font-bold text-gray-400 tracking-wider">
-                      Permanent Popo ID
+                      Permanent Kigio ID
                     </span>
                     <span className="text-xl sm:text-2xl font-black text-white font-mono tracking-wider text-[#FF90B8]">
                       ID: {profile?.poppoId || '1000123456'}
@@ -318,7 +318,7 @@ function UserIdContent() {
                     className={`p-3 rounded-2xl border transition-all transform active:scale-90 flex items-center gap-1.5 ${
                       copied
                         ? 'bg-emerald-500/20 border-emerald-500 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.4)]'
-                        : 'bg-white/10 hover:bg-[#FF1A6C] border-white/15 text-white shadow-md'
+                        : 'bg-white/10 hover:bg-primary border-white/15 text-white shadow-md'
                     }`}
                   >
                     {copied ? (
@@ -348,7 +348,7 @@ function UserIdContent() {
                 <Link href="/" className="w-full block">
                   <button
                     type="button"
-                    className="w-full py-4 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#FF1A6C] via-[#FF2E80] to-[#E0125C] shadow-[0_8px_25px_rgba(255,26,108,0.45)] hover:brightness-105 active:scale-[0.99] transition-all"
+                    className="w-full py-4 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#9B4DFF] via-[#FF2E80] to-[#5B1FD6] shadow-[0_8px_25px_rgba(255,26,108,0.45)] hover:brightness-105 active:scale-[0.99] transition-all"
                   >
                     {isUr ? 'میرے پروفائل پر جائیں' : 'Go to My Profile'}
                   </button>
@@ -359,7 +359,7 @@ function UserIdContent() {
                   onClick={() => setActiveTab('sessions')}
                   className="w-full py-2.5 text-xs text-purple-300 hover:text-white transition-colors flex items-center justify-center gap-1.5"
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#FF1A6C]" />
+                  <ShieldCheck className="w-4 h-4 text-primary" />
                   <span>{isUr ? 'فعال سیشنز اور لاگ ان ڈیوائسز دیکھیں' : 'Manage Active Logged-in Devices'}</span>
                 </button>
               </div>
@@ -477,7 +477,7 @@ function UserIdContent() {
                 className="w-full py-3 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5"
               >
                 <ArrowLeft className={`w-3.5 h-3.5 ${isUr ? 'rotate-180' : ''}`} />
-                <span>{isUr ? 'پوپو آئی ڈی کارڈ پر واپس جائیں' : 'Back to User ID Card'}</span>
+                <span>{isUr ? 'کیگیو آئی ڈی کارڈ پر واپس جائیں' : 'Back to User ID Card'}</span>
               </button>
             </div>
           )}
@@ -486,7 +486,7 @@ function UserIdContent() {
 
       {/* Footer copyright */}
       <footer className="max-w-7xl mx-auto w-full px-4 py-5 text-center text-xs text-gray-500 z-10">
-        <span>© 2026 Popo Live Global Inc. All rights reserved. Permanent ID & Secure Sessions.</span>
+        <span>© 2026 Kigio Live Global Inc. All rights reserved. Permanent ID & Secure Sessions.</span>
       </footer>
     </div>
   );
@@ -497,7 +497,7 @@ export default function UserIdPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#07040E] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF1A6C]" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

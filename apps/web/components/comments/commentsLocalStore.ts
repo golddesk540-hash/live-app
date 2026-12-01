@@ -7,9 +7,9 @@ export const COMMENT_EMOJI_OPTIONS = ['❤️', '🔥', '👏', '✨', '😍', '
 
 export const CURRENT_DEMO_COMMENTER = {
   authorName: 'You',
-  authorHandle: '@you.popolive',
+  authorHandle: '@you.kigolive',
   authorInitials: 'ME',
-  authorColor: 'from-[#FF1A6C] to-[#7928CA]',
+  authorColor: 'from-[#9B4DFF] to-[#7928CA]',
 };
 
 export function loadLocalCommentsMap(): Record<string, SquareCommentItem[]> {

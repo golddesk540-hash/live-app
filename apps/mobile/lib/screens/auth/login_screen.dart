@@ -226,10 +226,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       // Header Logo & Titles
                       Center(
                         child: Container(
-                          width: 64,
-                          height: 64,
+                          width: 68,
+                          height: 68,
                           decoration: BoxDecoration(
-                            gradient: PopoTheme.ctaGradient,
                             borderRadius: BorderRadius.circular(18),
                             boxShadow: [
                               BoxShadow(
@@ -239,13 +238,28 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ],
                           ),
-                          alignment: Alignment.center,
-                          child: const Text(
-                            'PL',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 26,
-                              fontWeight: FontWeight.w900,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(18),
+                            child: Image.asset(
+                              'assets/brand/kigio_logo.png',
+                              width: 68,
+                              height: 68,
+                              fit: BoxFit.contain,
+                              errorBuilder: (_, __, ___) => Container(
+                                decoration: BoxDecoration(
+                                  gradient: PopoTheme.ctaGradient,
+                                  borderRadius: BorderRadius.circular(18),
+                                ),
+                                alignment: Alignment.center,
+                                child: const Text(
+                                  'KL',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 26,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ),

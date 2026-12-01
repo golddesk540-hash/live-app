@@ -1,6 +1,6 @@
 /**
  * =============================================================================
- * POPO LIVE — FULL PARITY PHASE F2: WEB AGORA 1-TO-1 MEDIA CLIENT
+ * KIGIO LIVE — FULL PARITY PHASE F2: WEB AGORA 1-TO-1 MEDIA CLIENT
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Page 3 — F2)
  *
  * Capabilities:

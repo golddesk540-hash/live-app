@@ -101,7 +101,7 @@ export function StoreItemDetailModal({
       dir={isRtl ? 'rtl' : 'ltr'}
       data-testid="store-detail-modal"
     >
-      <div className="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#200c44] via-[#15072f] to-[#0e0422] border border-pink-500/35 shadow-[0_0_60px_rgba(255,46,116,0.3)] overflow-hidden">
+      <div className="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#200c44] via-[#15072f] to-[#0e0422] border border-primary/35 shadow-[0_0_60px_rgba(255,46,116,0.3)] overflow-hidden">
         {/* Top Modal Header */}
         <div className="flex items-center justify-between px-5 pt-4 pb-2">
           <span className="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-purple-500/25 border border-purple-400/35 text-purple-100">

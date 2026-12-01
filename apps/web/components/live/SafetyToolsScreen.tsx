@@ -220,7 +220,7 @@ export default function SafetyToolsScreen({
   };
 
   return (
-    <div className="min-h-screen bg-[#070814] text-white flex flex-col items-center justify-start antialiased selection:bg-pink-500 selection:text-white">
+    <div className="min-h-screen bg-[#070814] text-white flex flex-col items-center justify-start antialiased selection:bg-primary selection:text-white">
       {/* Mobile Frame (1:1 with 04_06_safety_tools.png) */}
       <div className="w-full max-w-[420px] min-h-screen bg-[#070817] flex flex-col shadow-2xl relative overflow-hidden">
 
@@ -245,7 +245,7 @@ export default function SafetyToolsScreen({
               <img
                 src={targetHostAvatar}
                 alt={targetHostName}
-                className="w-7 h-7 rounded-full object-cover border border-pink-500/50"
+                className="w-7 h-7 rounded-full object-cover border border-primary/50"
               />
               <div className="text-left leading-tight">
                 <span className="text-white text-xs font-bold block">{targetHostName}</span>
@@ -294,7 +294,7 @@ export default function SafetyToolsScreen({
                 <h2 className="text-base sm:text-lg font-bold text-white tracking-wide">
                   Safety Tools
                 </h2>
-                <span className="text-[11px] text-pink-400 font-medium">Room Protection</span>
+                <span className="text-[11px] text-[#9B4DFF] font-medium">Room Protection</span>
               </div>
 
               {/* Menu List */}
@@ -308,7 +308,7 @@ export default function SafetyToolsScreen({
                     setReportSuccessData(null);
                     setReportError(null);
                   }}
-                  className="w-full flex items-center justify-between p-3 rounded-2xl bg-[#1a1d3b]/90 hover:bg-[#21254a] border border-white/5 hover:border-pink-500/30 transition group text-left active:scale-[0.99]"
+                  className="w-full flex items-center justify-between p-3 rounded-2xl bg-[#1a1d3b]/90 hover:bg-[#21254a] border border-white/5 hover:border-primary/30 transition group text-left active:scale-[0.99]"
                 >
                   <div className="flex items-center gap-3">
                     {/* Exclamation Icon in Circle */}
@@ -424,11 +424,11 @@ export default function SafetyToolsScreen({
                   </p>
                   <div className="p-2.5 bg-black/40 rounded-xl border border-white/10 text-xs">
                     <span className="text-white/50 block">Reference Report ID:</span>
-                    <strong className="text-pink-400 font-mono text-sm">{reportSuccessData.id}</strong>
+                    <strong className="text-[#9B4DFF] font-mono text-sm">{reportSuccessData.id}</strong>
                   </div>
                   <button
                     onClick={() => setActiveDialog('menu')}
-                    className="w-full py-2.5 rounded-full bg-pink-500 hover:bg-pink-600 text-white font-semibold text-xs transition"
+                    className="w-full py-2.5 rounded-full bg-primary hover:bg-primaryDeep text-white font-semibold text-xs transition"
                   >
                     Done
                   </button>
@@ -506,7 +506,7 @@ export default function SafetyToolsScreen({
                     <button
                       type="submit"
                       disabled={!selectedReason || isSubmittingReport}
-                      className="flex-1 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-600 disabled:opacity-40 text-white font-bold text-xs shadow-md shadow-rose-500/20 transition flex items-center justify-center gap-1.5"
+                      className="flex-1 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-[#5B1FD6] disabled:opacity-40 text-white font-bold text-xs shadow-md shadow-rose-500/20 transition flex items-center justify-center gap-1.5"
                     >
                       {isSubmittingReport ? (
                         <>

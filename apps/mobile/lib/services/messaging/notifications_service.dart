@@ -84,7 +84,7 @@ class NotificationsService {
 
       return PopoNotificationItem(
         id: n['id']?.toString() ?? '',
-        user: n['actorNickname']?.toString() ?? 'Popo User',
+        user: n['actorNickname']?.toString() ?? 'Kigio User',
         category: cat,
         text: n['body']?.toString() ?? '',
         time: n['timeAgo']?.toString() ?? '',

@@ -23,8 +23,8 @@ export default function PoliciesHubPage() {
     {
       title: 'Privacy Protection',
       titleUr: 'پرائیویسی پروٹیکشن',
-      desc: 'How Poppo Live collects, safeguards, and respects user data in full compliance with global standards.',
-      descUr: 'جانیں کہ پوپو لائیو کس طرح آپ کا ڈیٹا اور رازداری محفوظ رکھتا ہے۔',
+      desc: 'How Kigio Live collects, safeguards, and respects user data in full compliance with global standards.',
+      descUr: 'جانیں کہ کیگیو لائیو کس طرح آپ کا ڈیٹا اور رازداری محفوظ رکھتا ہے۔',
       href: '/policies/privacy',
       icon: ShieldCheck,
       color: 'bg-blue-50 text-blue-600',
@@ -82,7 +82,7 @@ export default function PoliciesHubPage() {
             {isUr ? 'سرکاری فریم ورک' : 'Legal & Trust Center'}
           </span>
           <h1 className="text-4xl sm:text-6xl font-black text-gray-950 mt-4 tracking-tight">
-            {isUr ? 'پوپو لائیو پالیسیاں اور قواعد' : 'Poppo Live Policies & Agreements'}
+            {isUr ? 'کیگیو لائیو پالیسیاں اور قواعد' : 'Kigio Live Policies & Agreements'}
           </h1>
           <p className="mt-4 text-base text-gray-600 leading-relaxed">
             {isUr

@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — SERVER-SIDE ACHIEVEMENT POSTER GENERATOR (WEB RUNTIME)
+ * KIGIO LIVE — SERVER-SIDE ACHIEVEMENT POSTER GENERATOR (WEB RUNTIME)
  * 
  * Generates valid PNG achievement posters using native zlib and binary chunk construction.
  */

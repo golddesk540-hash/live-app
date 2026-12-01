@@ -30,7 +30,7 @@ const CANONICAL_RULES: HostRule[] = [
     id: 'rule_nudity',
     title: 'No nudity or sexual content',
     description:
-      'Any sexually suggestive or explicit content, pornography, transparent clothing, or indecent exposure is strictly banned on Popo Live. Violations lead to immediate termination of the live broadcast.',
+      'Any sexually suggestive or explicit content, pornography, transparent clothing, or indecent exposure is strictly banned on Kigio Live. Violations lead to immediate termination of the live broadcast.',
     category: 'Content Safety',
     displayOrder: 1,
   },
@@ -62,7 +62,7 @@ const CANONICAL_RULES: HostRule[] = [
     id: 'rule_guidelines',
     title: 'Follow community guidelines',
     description:
-      'All hosts must adhere to Popo Live Community Guidelines and Broadcaster Code of Decorum. Treat viewers, fellow broadcasters, and platform staff with dignity and respect.',
+      'All hosts must adhere to Kigio Live Community Guidelines and Broadcaster Code of Decorum. Treat viewers, fellow broadcasters, and platform staff with dignity and respect.',
     category: 'Platform Decorum',
     displayOrder: 5,
   },
@@ -213,9 +213,9 @@ export default function HostRulesScreen({
       <div className="flex-1 flex flex-col items-center px-5 pt-8 pb-4">
         {/* TOP BRAND HEADER (poppo Live logo with rainbow badge) */}
         <div className="flex items-center gap-2 mb-6">
-          <div className="w-6 h-6 rounded-md bg-gradient-to-tr from-pink-500 via-amber-400 to-cyan-400 p-[1.5px] shadow-sm flex items-center justify-center">
+          <div className="w-6 h-6 rounded-md bg-gradient-to-tr from-[#9B4DFF] via-amber-400 to-cyan-400 p-[1.5px] shadow-sm flex items-center justify-center">
             <div className="w-full h-full bg-[#181938] rounded-[5px] flex items-center justify-center">
-              <span className="text-[9px] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-yellow-200 to-cyan-300">
+              <span className="text-[9px] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-[#9B4DFF] via-yellow-200 to-cyan-300">
                 pls
               </span>
             </div>
@@ -304,7 +304,7 @@ export default function HostRulesScreen({
                   </div>
 
                   {/* Rule Title in Clean Crisp White Typography */}
-                  <span className="flex-1 text-[15px] font-semibold text-white/95 tracking-wide leading-tight group-hover:text-pink-200 transition-colors">
+                  <span className="flex-1 text-[15px] font-semibold text-white/95 tracking-wide leading-tight group-hover:text-purple-200 transition-colors">
                     {rule.title}
                   </span>
 
@@ -321,7 +321,7 @@ export default function HostRulesScreen({
                 {/* Expanded Policy Description Drawer / Accordion */}
                 {isExpanded && (
                   <div className="mt-2 ml-8 mr-1 p-3 rounded-xl bg-[#181a3d] border border-white/5 text-xs text-zinc-300 leading-relaxed animate-in fade-in slide-in-from-top-1 duration-150">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-pink-400 mb-1">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-[#9B4DFF] mb-1">
                       <span>{rule.category}</span>
                       <span className="text-zinc-400 font-mono">v{policyVersion}</span>
                     </div>
@@ -331,7 +331,7 @@ export default function HostRulesScreen({
                       <Link
                         href="/policies/community-guidelines"
                         target="_blank"
-                        className="text-pink-400 hover:underline flex items-center gap-1"
+                        className="text-[#9B4DFF] hover:underline flex items-center gap-1"
                       >
                         Read full policy <ExternalLink className="w-2.5 h-2.5" />
                       </Link>
@@ -364,7 +364,7 @@ export default function HostRulesScreen({
             {isChecked && <Check strokeWidth={3.5} className="w-3 h-3 text-white" />}
           </div>
           <span className="flex-1 text-[12px] leading-tight text-zinc-300 group-hover:text-white transition-colors">
-            I understand and agree to strictly uphold Popo Live Host Safety Rules
+            I understand and agree to strictly uphold Kigio Live Host Safety Rules
           </span>
         </label>
 

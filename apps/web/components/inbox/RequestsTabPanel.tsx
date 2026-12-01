@@ -51,7 +51,7 @@ export const RequestsTabPanel: React.FC<RequestsTabPanelProps> = ({
             <div
               key={req.id}
               data-testid={`request-card-${req.id}`}
-              className="relative rounded-2xl bg-[#180B33]/95 border border-purple-400/20 p-3.5 transition-all hover:border-[#FF1A6C]/40"
+              className="relative rounded-2xl bg-[#180B33]/95 border border-purple-400/20 p-3.5 transition-all hover:border-primary/40"
             >
               <div className="flex items-start gap-3">
                 <InboxAvatar
@@ -67,7 +67,7 @@ export const RequestsTabPanel: React.FC<RequestsTabPanelProps> = ({
                       onClick={() => onPreviewProfile(req.user)}
                       className="text-left min-w-0 flex items-center gap-1.5 group"
                     >
-                      <span className="text-sm font-extrabold text-white group-hover:text-[#FF4D8D] transition-colors truncate">
+                      <span className="text-sm font-extrabold text-white group-hover:text-[#9B4DFF] transition-colors truncate">
                         {req.user.name}
                       </span>
                       <span className="text-[11px] px-2 py-0.5 rounded-full bg-white/5 text-purple-200/75 font-semibold shrink-0">
@@ -134,7 +134,7 @@ export const RequestsTabPanel: React.FC<RequestsTabPanelProps> = ({
                       type="button"
                       onClick={() => onAcceptRequest(req.id)}
                       data-testid={`accept-request-${req.id}`}
-                      className="flex-1 min-w-[100px] py-1.5 px-3 rounded-full text-xs font-bold bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white shadow-glow-pink hover:brightness-110 active:scale-95 transition-all inline-flex items-center justify-center gap-1.5"
+                      className="flex-1 min-w-[100px] py-1.5 px-3 rounded-full text-xs font-bold bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white shadow-glow-purple hover:brightness-110 active:scale-95 transition-all inline-flex items-center justify-center gap-1.5"
                     >
                       <Check className="w-3.5 h-3.5" />
                       <span>Accept</span>

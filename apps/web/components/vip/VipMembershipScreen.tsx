@@ -41,7 +41,7 @@ const DEFAULT_BENEFIT_ROWS = [
     icon: '⭐',
     en: 'VIP Badge & Special Look',
     ur: 'وی آئی پی بیج اور خاص پہچان',
-    accent: 'from-pink-500 to-rose-400',
+    accent: 'from-[#9B4DFF] to-rose-400',
   },
   {
     key: 'vip_gift_effects',
@@ -341,7 +341,7 @@ export function VipMembershipScreen({ previewMode = false }: VipMembershipScreen
               <span className="font-black text-white text-sm">P</span>
             </div>
             <span className="font-extrabold text-base sm:text-lg tracking-tight text-white truncate">
-              Popo Live
+              Kigio Live
             </span>
           </div>
 
@@ -791,7 +791,7 @@ export function VipMembershipScreen({ previewMode = false }: VipMembershipScreen
                   >
                     <div>
                       <div className="text-xs font-bold text-amber-200">
-                        {isUr ? 'والٹ سکے استعمال کریں' : 'Popo Coins Wallet (Approved)'}
+                        {isUr ? 'والٹ سکے استعمال کریں' : 'Kigio Coins Wallet (Approved)'}
                       </div>
                       <div className="text-[10px] text-amber-300/80">
                         {selectedPlan.coinPrice.toLocaleString()} Coins
@@ -872,7 +872,7 @@ export function VipMembershipScreen({ previewMode = false }: VipMembershipScreen
                   data-testid="vip-renew-btn"
                   disabled={busyAction}
                   onClick={() => startVipCheckout('renewal')}
-                  className="w-full py-2.5 px-5 rounded-full bg-[#EC248F]/20 hover:bg-[#EC248F]/30 border border-[#EC248F]/60 text-pink-100 font-bold text-xs transition"
+                  className="w-full py-2.5 px-5 rounded-full bg-[#EC248F]/20 hover:bg-[#EC248F]/30 border border-[#EC248F]/60 text-purple-100 font-bold text-xs transition"
                 >
                   {isUr
                     ? 'موجودہ VIP رکنیت کی تجدید کریں'
@@ -960,7 +960,7 @@ export function VipMembershipScreen({ previewMode = false }: VipMembershipScreen
               </div>
               <div className="flex justify-between">
                 <span className="text-purple-200/70">Type</span>
-                <span className="uppercase font-bold text-pink-300">{pendingOrder.orderType}</span>
+                <span className="uppercase font-bold text-purple-300">{pendingOrder.orderType}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-purple-200/70">Charge</span>

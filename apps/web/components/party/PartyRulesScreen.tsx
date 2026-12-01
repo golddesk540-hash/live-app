@@ -252,7 +252,7 @@ export default function PartyRulesScreen({
         );
       case 'inappropriate':
         return (
-          <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-pink-600 to-rose-400 flex items-center justify-center text-white shadow-md shadow-pink-500/30">
+          <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#7B2BFF] to-rose-400 flex items-center justify-center text-white shadow-md shadow-pink-500/30">
             <span className="text-xs font-black">🚫</span>
           </div>
         );
@@ -319,7 +319,7 @@ export default function PartyRulesScreen({
           <ChevronLeft className="w-5 h-5" />
         </button>
 
-        {/* Center: Popo Live Branding */}
+        {/* Center: Kigio Live Branding */}
         <div className="flex items-center space-x-1 select-none">
           <span className="text-purple-400 font-extrabold text-lg tracking-tight drop-shadow-[0_0_12px_rgba(168,85,247,0.9)]">
             P

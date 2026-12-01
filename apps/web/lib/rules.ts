@@ -17,7 +17,7 @@ export const CANONICAL_HOST_RULES: HostRuleItem[] = [
     id: 'rule_nudity',
     title: 'No nudity or sexual content',
     description:
-      'Any sexually suggestive or explicit content, pornography, transparent clothing, or indecent exposure is strictly banned on Popo Live. Violations lead to immediate termination of the live broadcast.',
+      'Any sexually suggestive or explicit content, pornography, transparent clothing, or indecent exposure is strictly banned on Kigio Live. Violations lead to immediate termination of the live broadcast.',
     category: 'Content Safety',
     icon: 'check',
     displayOrder: 1,
@@ -61,7 +61,7 @@ export const CANONICAL_HOST_RULES: HostRuleItem[] = [
     id: 'rule_guidelines',
     title: 'Follow community guidelines',
     description:
-      'All hosts must adhere to Popo Live Community Guidelines and Broadcaster Code of Decorum. Treat viewers, fellow broadcasters, and platform staff with dignity and respect.',
+      'All hosts must adhere to Kigio Live Community Guidelines and Broadcaster Code of Decorum. Treat viewers, fellow broadcasters, and platform staff with dignity and respect.',
     category: 'Platform Decorum',
     icon: 'check',
     displayOrder: 5,

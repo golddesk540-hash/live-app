@@ -141,19 +141,19 @@ export function WebVideoCallDashboard({
           <div className="flex items-center gap-3">
             <Link
               href="/live"
-              aria-label="Back to Popo Live Home"
+              aria-label="Back to Kigio Live Home"
               className="p-2 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-white/10 text-purple-100 transition-colors shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
 
             <div className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF1A6C] to-[#9333EA] flex items-center justify-center shadow-lg shadow-[#FF1A6C]/20">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#9B4DFF] to-[#9333EA] flex items-center justify-center shadow-lg shadow-[#7B2BFF]/20">
                 <Video className="w-5 h-5 text-white" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-black text-sm tracking-tight text-white">Popo Live</span>
+                  <span className="font-black text-sm tracking-tight text-white">Kigio Live</span>
                   <span className="px-2 py-0.5 rounded-full bg-[#00E676]/20 border border-[#00E676]/40 text-[10px] font-extrabold text-[#00E676] uppercase tracking-wider">
                     1-to-1 Video Calls · Active
                   </span>
@@ -177,7 +177,7 @@ export function WebVideoCallDashboard({
 
             <button
               onClick={() => setShowRedirectModal(true)}
-              className="px-4 py-2 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#E11D48] hover:opacity-95 text-xs font-black text-white shadow-lg shadow-[#FF1A6C]/30 flex items-center gap-1.5 transition-all"
+              className="px-4 py-2 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#E11D48] hover:opacity-95 text-xs font-black text-white shadow-lg shadow-[#7B2BFF]/30 flex items-center gap-1.5 transition-all"
             >
               <Smartphone className="w-4 h-4" />
               <span>Open in Mobile App</span>
@@ -190,9 +190,9 @@ export function WebVideoCallDashboard({
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
         {/* Banner Section */}
         <section className="rounded-3xl bg-gradient-to-r from-[#1E083B] via-[#2D0D55] to-[#17062D] border border-purple-500/25 p-6 shadow-2xl relative overflow-hidden">
-          <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-[#FF1A6C]/10 to-transparent pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-[#9B4DFF]/10 to-transparent pointer-events-none" />
           <div className="max-w-2xl space-y-3 relative z-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 text-xs font-bold text-[#FF6BA3]">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/20 border border-primary/40 text-xs font-bold text-[#FF6BA3]">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Agora 1-to-1 Media Engine</span>
             </div>
@@ -286,17 +286,17 @@ export function WebVideoCallDashboard({
               )}
 
               {/* Native App Tip Card */}
-              <div className="p-4 rounded-2xl bg-gradient-to-br from-[#260C45] to-[#18062F] border border-[#FF1A6C]/30 space-y-2">
+              <div className="p-4 rounded-2xl bg-gradient-to-br from-[#260C45] to-[#18062F] border border-primary/30 space-y-2">
                 <div className="flex items-center gap-2 text-sm font-bold text-white">
-                  <Smartphone className="w-4 h-4 text-[#FF1A6C]" />
+                  <Smartphone className="w-4 h-4 text-primary" />
                   <span>Native Hardware Calling</span>
                 </div>
                 <p className="text-xs text-purple-200/70 leading-relaxed">
-                  For dual-camera flipping, background ringing, and hardware video acceleration, launch calls directly on the Popo Live mobile app.
+                  For dual-camera flipping, background ringing, and hardware video acceleration, launch calls directly on the Kigio Live mobile app.
                 </p>
                 <button
                   onClick={() => setShowRedirectModal(true)}
-                  className="w-full mt-2 py-2 rounded-xl bg-[#FF1A6C]/20 hover:bg-[#FF1A6C]/30 border border-[#FF1A6C]/40 text-xs font-bold text-[#FF6BA3] flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full mt-2 py-2 rounded-xl bg-primary/20 hover:bg-primary/30 border border-primary/40 text-xs font-bold text-[#FF6BA3] flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span>Launch Mobile Call</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -325,7 +325,7 @@ export function WebVideoCallDashboard({
                       onClick={() => setActiveTab(tab)}
                       className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${
                         activeTab === tab
-                          ? 'bg-[#FF1A6C] text-white'
+                          ? 'bg-primary text-white'
                           : 'text-purple-200/60 hover:text-white'
                       }`}
                     >
@@ -338,7 +338,7 @@ export function WebVideoCallDashboard({
               {/* History List */}
               {loading && filteredHistory.length === 0 ? (
                 <div className="py-12 flex flex-col items-center justify-center text-purple-300 gap-3">
-                  <RefreshCw className="w-6 h-6 animate-spin text-[#FF1A6C]" />
+                  <RefreshCw className="w-6 h-6 animate-spin text-primary" />
                   <span className="text-xs">Loading call history...</span>
                 </div>
               ) : filteredHistory.length === 0 ? (
@@ -369,7 +369,7 @@ export function WebVideoCallDashboard({
                           <div
                             className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${
                               isOutgoing
-                                ? 'bg-[#FF1A6C]/20 text-[#FF6BA3]'
+                                ? 'bg-primary/20 text-[#FF6BA3]'
                                 : isCompleted
                                 ? 'bg-[#00E676]/20 text-[#00E676]'
                                 : 'bg-amber-500/20 text-amber-400'
@@ -387,7 +387,7 @@ export function WebVideoCallDashboard({
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
                               <span className="font-bold text-sm text-white truncate">
-                                {call.peer?.nickname || 'Popo User'}
+                                {call.peer?.nickname || 'Kigio User'}
                               </span>
                               <span
                                 className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded ${
@@ -447,14 +447,14 @@ export function WebVideoCallDashboard({
 
       {/* Redirect / Deep-Link Modal */}
       {showRedirectModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-3xl bg-[#17072E] border border-purple-500/30 p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4">
+          <div className="w-full sm:max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#17072E] border border-purple-500/30 p-6 shadow-2xl space-y-5 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 flex items-center justify-center">
-                  <Smartphone className="w-5 h-5 text-[#FF6BA3]" />
+                <div className="w-9 h-9 rounded-xl bg-primary/20 border border-primary/40 flex items-center justify-center">
+                  <Smartphone className="w-5 h-5 text-primary" />
                 </div>
-                <h3 className="text-lg font-black text-white">Popo Live Mobile App</h3>
+                <h3 className="text-lg font-black text-white">Kigio Live Mobile App</h3>
               </div>
               <button
                 onClick={() => setShowRedirectModal(false)}
@@ -474,7 +474,7 @@ export function WebVideoCallDashboard({
                 <span>Deep Link Protocol Ready</span>
               </div>
               <p className="text-purple-200/60">
-                Clicking below opens the Popo Live app on Android or iOS.
+                Clicking below opens the Kigio Live app on Android or iOS.
               </p>
             </div>
 
@@ -482,9 +482,9 @@ export function WebVideoCallDashboard({
               <a
                 href="popolive://video-call"
                 onClick={() => setShowRedirectModal(false)}
-                className="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FF1A6C] to-[#E11D48] hover:opacity-95 text-center text-sm font-black text-white shadow-lg shadow-[#FF1A6C]/30 transition-all"
+                className="w-full py-3 rounded-2xl bg-gradient-to-r from-[#9B4DFF] to-[#E11D48] hover:opacity-95 text-center text-sm font-black text-white shadow-lg shadow-[#7B2BFF]/30 transition-all"
               >
-                Launch Popo Live Mobile
+                Launch Kigio Live Mobile
               </a>
               <button
                 onClick={() => setShowRedirectModal(false)}

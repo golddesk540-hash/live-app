@@ -88,7 +88,7 @@ export const VerificationProgressTracker: React.FC<VerificationProgressTrackerPr
       {/* Progress Bar */}
       <div className="w-full h-2 rounded-full bg-[#241046] overflow-hidden">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-[#FF1A6C] via-[#EC4899] to-amber-400 transition-all duration-300"
+          className="h-full rounded-full bg-gradient-to-r from-[#9B4DFF] via-[#EC4899] to-amber-400 transition-all duration-300"
           style={{ width: `${Math.max(12, Math.round((completedCount / 4) * 100))}%` }}
         />
       </div>
@@ -108,7 +108,7 @@ export const VerificationProgressTracker: React.FC<VerificationProgressTrackerPr
               onClick={() => onSelectStep(step.id)}
               className={`text-left p-2.5 sm:p-3 rounded-2xl border transition-all flex items-start gap-2.5 sm:gap-3 ${
                 isCurrent
-                  ? 'bg-[#260E4B] border-[#FF1A6C] shadow-glow-pink'
+                  ? 'bg-[#260E4B] border-primary shadow-glow-purple'
                   : step.completed
                   ? 'bg-[#170933] border-emerald-400/35 hover:border-emerald-300/60'
                   : 'bg-[#170933]/80 border-white/10 hover:border-purple-400/40'
@@ -119,7 +119,7 @@ export const VerificationProgressTracker: React.FC<VerificationProgressTrackerPr
                   step.completed
                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
                     : isCurrent
-                    ? 'bg-[#FF1A6C] text-white'
+                    ? 'bg-primary text-white'
                     : 'bg-[#251149] text-purple-200/75 border border-white/10'
                 }`}
               >

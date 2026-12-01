@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import { VipHistoryScreen } from '@/components/vip/VipHistoryScreen';
 
 export const metadata: Metadata = {
-  title: 'VIP Membership History — Popo Live',
-  description: 'Review Popo Live VIP membership purchases, renewals, expiries, and downloadable receipts.',
+  title: 'VIP Membership History — Kigio Live',
+  description: 'Review Kigio Live VIP membership purchases, renewals, expiries, and downloadable receipts.',
 };
 
 export default function VipHistoryPage({

@@ -94,8 +94,8 @@ export default function SignupPage() {
       errs.dob = isUr ? 'تاریخ پیدائش درج کریں' : 'Date of Birth is required';
     } else if (!validateAge(dob)) {
       errs.dob = isUr
-        ? 'پوپو لائیو استعمال کرنے کے لیے آپ کی عمر کم از کم ۱۸ سال ہونا لازمی ہے۔'
-        : 'You must be at least 18 years old to create a Popo Live account.';
+        ? 'کیگیو لائیو استعمال کرنے کے لیے آپ کی عمر کم از کم ۱۸ سال ہونا لازمی ہے۔'
+        : 'You must be at least 18 years old to create a Kigio Live account.';
     }
     if (!agreeTerms) {
       errs.agreeTerms = isUr
@@ -136,7 +136,7 @@ export default function SignupPage() {
         } else if (data.code === 'PHONE_EXISTS') {
           setErrors({ phoneNumber: isUr ? 'یہ فون نمبر پہلے سے رجسٹرڈ ہے۔' : 'An account with this phone number already exists.' });
         } else if (data.code === 'UNDER_18_RESTRICTION') {
-          setErrors({ dob: isUr ? 'پوپو لائیو استعمال کرنے کے لیے آپ کی عمر کم از کم ۱۸ سال ہونا لازمی ہے۔' : 'You must be at least 18 years old to create a Popo Live account.' });
+          setErrors({ dob: isUr ? 'کیگیو لائیو استعمال کرنے کے لیے آپ کی عمر کم از کم ۱۸ سال ہونا لازمی ہے۔' : 'You must be at least 18 years old to create a Kigio Live account.' });
         } else {
           setErrors({ form: data.error || (isUr ? 'اکاؤنٹ بنانے میں خرابی پیش آگئی' : 'Failed to create account. Please try again.') });
         }
@@ -162,7 +162,7 @@ export default function SignupPage() {
       }`}
     >
       {/* Background ambient lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-gradient-to-tr from-purple-600/20 via-pink-600/20 to-indigo-600/15 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-gradient-to-tr from-purple-600/20 -purple-/20 to-indigo-600/15 blur-[140px] rounded-full pointer-events-none" />
 
       {/* Top Header Bar */}
       <header className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 flex items-center justify-between z-10">
@@ -195,7 +195,7 @@ export default function SignupPage() {
             <PoppoLogo size="lg" isDark={true} />
             <div>
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                {isUr ? 'اپنا پوپو لائیو اکاؤنٹ بنائیں' : 'Create Your Popo Live Account'}
+                {isUr ? 'اپنا کیگیو لائیو اکاؤنٹ بنائیں' : 'Create Your Kigio Live Account'}
               </h1>
               <p className="text-xs sm:text-sm text-gray-400 mt-1 font-medium">
                 {isUr
@@ -387,8 +387,8 @@ export default function SignupPage() {
                 <ShieldCheck className="w-4 h-4 text-red-400 shrink-0" />
                 <span>
                   {isUr
-                    ? 'عمر کی تصدیق: پوپو لائیو صرف ۱۸ سال یا زائد عمر کے افراد کے لیے ہے۔ نابالغوں کا رجسٹریشن سختی سے ممنوع ہے۔'
-                    : 'Age Verification: Popo Live is strictly intended for individuals 18 years or older. Registration of minors is prohibited.'}
+                    ? 'عمر کی تصدیق: کیگیو لائیو صرف ۱۸ سال یا زائد عمر کے افراد کے لیے ہے۔ نابالغوں کا رجسٹریشن سختی سے ممنوع ہے۔'
+                    : 'Age Verification: Kigio Live is strictly intended for individuals 18 years or older. Registration of minors is prohibited.'}
                 </span>
               </div>
 
@@ -404,7 +404,7 @@ export default function SignupPage() {
                   <span>
                     {isUr ? (
                       <>
-                        میں تصدیق کرتا ہوں کہ میری عمر ۱۸ سال سے زیادہ ہے اور میں پوپو لائیو کے{' '}
+                        میں تصدیق کرتا ہوں کہ میری عمر ۱۸ سال سے زیادہ ہے اور میں کیگیو لائیو کے{' '}
                         <Link href="/policies/terms" target="_blank" className="text-popo-pink hover:underline font-bold">
                           استعمال کی شرائط
                         </Link>{' '}
@@ -416,7 +416,7 @@ export default function SignupPage() {
                       </>
                     ) : (
                       <>
-                        I certify that I am at least 18 years old and I agree to the Popo Live{' '}
+                        I certify that I am at least 18 years old and I agree to the Kigio Live{' '}
                         <Link href="/policies/terms" target="_blank" className="text-popo-pink hover:underline font-bold">
                           Terms of Service
                         </Link>{' '}
@@ -450,14 +450,14 @@ export default function SignupPage() {
               >
                 {isSubmitting
                   ? isUr ? 'اکاؤنٹ بن رہا ہے...' : 'Creating Account...'
-                  : isUr ? 'اکاؤنٹ بنائیں' : 'Create Popo Live Account'}
+                  : isUr ? 'اکاؤنٹ بنائیں' : 'Create Kigio Live Account'}
               </Button>
             </form>
           )}
 
           {/* Already have an account? Login link */}
           <div className="flex items-center justify-center gap-1.5 text-xs text-gray-300 pt-2 border-t border-white/10">
-            <span>{isUr ? 'پہلے سے اکاؤنٹ موجود ہے؟' : 'Already have a Popo Live account?'}</span>
+            <span>{isUr ? 'پہلے سے اکاؤنٹ موجود ہے؟' : 'Already have a Kigio Live account?'}</span>
             <Link
               href="/login"
               className="text-popo-pink font-bold hover:underline flex items-center gap-1"
@@ -471,7 +471,7 @@ export default function SignupPage() {
 
       {/* Footer copyright */}
       <footer className="max-w-7xl mx-auto w-full px-4 py-6 text-center text-xs text-gray-400 z-10">
-        <span>© 2026 Popo Live Global Inc. All rights reserved.</span>
+        <span>© 2026 Kigio Live Global Inc. All rights reserved.</span>
       </footer>
     </div>
   );

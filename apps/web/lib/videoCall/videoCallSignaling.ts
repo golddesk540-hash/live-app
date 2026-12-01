@@ -1,10 +1,10 @@
 /**
  * =============================================================================
- * POPO LIVE — FULL PARITY PHASE F2: VIDEO CALL REAL-TIME SIGNALING
+ * KIGIO LIVE — FULL PARITY PHASE F2: VIDEO CALL REAL-TIME SIGNALING
  * Master Plan Reference: POPO-LIVE-FULL-PARITY-PLAN.pdf (Page 3 — F2)
  *
  * Capabilities:
- *  1. Authenticated WebSocket event dispatching via Popo Live WS server (port 4001).
+ *  1. Authenticated WebSocket event dispatching via Kigio Live WS server (port 4001).
  *  2. Scoped channel delivery: `user:${receiverId}`, `user:${callerId}`, `call:${sessionId}`.
  *  3. Full Event Catalog: incoming, ringing, accepted, rejected, cancelled,
  *     media_connected, media_disconnected, ended, failed, timeout.

@@ -105,7 +105,7 @@ export default function RankingPage() {
               onClick={() => setActivePeriod(p)}
               className={`px-3 py-1 rounded-full capitalize font-bold transition-all ${
                 activePeriod === p
-                  ? 'bg-gradient-to-r from-pink-500 to-rose-600 text-white shadow-md'
+                  ? 'bg-gradient-to-r from-[#9B4DFF] to-rose-600 text-white shadow-md'
                   : 'text-white/60 hover:text-white'
               }`}
             >
@@ -141,7 +141,7 @@ export default function RankingPage() {
       <main className="max-w-4xl mx-auto w-full px-4 py-4 space-y-6">
         {isComingSoon ? (
           <div className="p-12 text-center rounded-3xl bg-white/[0.02] border border-white/5 space-y-3">
-            <Sparkles className="w-10 h-10 text-pink-400/60 mx-auto animate-pulse" />
+            <Sparkles className="w-10 h-10 text-[#9B4DFF]/60 mx-auto animate-pulse" />
             <h2 className="text-base font-bold text-white">Gift Ranking Coming Soon</h2>
             <p className="text-xs text-white/50 max-w-sm mx-auto">
               Gift leaderboards will be activated during the Live Gifting Phase. Currently calculating streamer achievements.
@@ -268,7 +268,7 @@ export default function RankingPage() {
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <p className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-pink-300 transition-colors">
+                          <p className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-purple-300 transition-colors">
                             {u.nickname}
                           </p>
                           {u.isVerified && (

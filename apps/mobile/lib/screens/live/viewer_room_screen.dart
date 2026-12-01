@@ -26,6 +26,7 @@ class ViewerRoomScreen extends StatefulWidget {
   final String? initialTitle;
   final String? initialHostNickname;
   final String? initialCoverUrl;
+  final LiveApiService? liveApiService;
 
   const ViewerRoomScreen({
     super.key,
@@ -33,6 +34,7 @@ class ViewerRoomScreen extends StatefulWidget {
     this.initialTitle,
     this.initialHostNickname,
     this.initialCoverUrl,
+    this.liveApiService,
   });
 
   @override
@@ -52,6 +54,9 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
   bool _isAudioMuted = false;
   bool _isError = false;
   bool _isEmpty = false;
+  String? _errorMessage;
+  String? _coinBalanceError;
+  int _consecutiveHeartbeatFailures = 0;
 
   Timer? _durationTimer;
   int _elapsedSeconds = 0;
@@ -65,7 +70,8 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
   int? _liveViewerCount;
   String? _liveViewerDisplay;
   Timer? _liveHeartbeatTimer;
-  final LiveApiService _liveApiService = LiveApiService();
+  late final LiveApiService _liveApiService =
+      widget.liveApiService ?? LiveApiService();
 
   // Real Database Live Chat (Phase B4 Prompt 4)
   Timer? _liveChatPollTimer;
@@ -77,21 +83,25 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
   int? _liveCoinBalance;
   bool _isSendingGift = false;
 
+  bool get _canRunLiveNetwork =>
+      !Platform.environment.containsKey('FLUTTER_TEST') ||
+      widget.liveApiService != null;
+
   @override
   void initState() {
     super.initState();
     _initializeRoomData();
 
     // Connect to real database presence & chat when USE_LIVE_API is active
-    if (ApiConfig.useLiveApi &&
-        !Platform.environment.containsKey('FLUTTER_TEST')) {
+    if (ApiConfig.useLiveApi && _canRunLiveNetwork) {
       _joinLiveRoom();
-      _startLiveChatPolling();
+      if (!Platform.environment.containsKey('FLUTTER_TEST')) {
+        _startLiveChatPolling();
+      }
     }
 
     // Connect to real economy wallet balance when USE_ECONOMY_API is active
-    if (ApiConfig.useEconomyApi &&
-        !Platform.environment.containsKey('FLUTTER_TEST')) {
+    if (ApiConfig.useEconomyApi && _canRunLiveNetwork) {
       _fetchViewerCoinBalance();
     }
 
@@ -144,10 +154,30 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
         if (data['coins'] != null && mounted) {
           setState(() {
             _liveCoinBalance = (data['coins'] as num).toInt();
+            _coinBalanceError = null;
+          });
+        }
+      } else {
+        debugPrint(
+          '[Economy] getCoinBalance failed (roomId=${widget.roomId}, status=${res.statusCode}, category=provider_error): ${res.errorMessage ?? 'Invalid response'}',
+        );
+        if (mounted) {
+          setState(() {
+            _coinBalanceError =
+                res.errorMessage ?? 'Wallet information unavailable.';
           });
         }
       }
-    } catch (_) {}
+    } catch (e) {
+      debugPrint(
+        '[Economy] getCoinBalance exception (roomId=${widget.roomId}, category=network_or_timeout): $e',
+      );
+      if (mounted) {
+        setState(() {
+          _coinBalanceError = 'Wallet information unavailable.';
+        });
+      }
+    }
   }
 
   Future<void> _joinLiveRoom() async {
@@ -155,34 +185,62 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
       final res = await _liveApiService.joinViewer(roomId: widget.roomId);
       if (res.isSuccess && res.data != null) {
         final data = res.data is Map ? res.data as Map : {};
+        _consecutiveHeartbeatFailures = 0;
         if (mounted) {
           setState(() {
+            _isError = false;
+            _errorMessage = null;
             _liveViewerCount =
                 int.tryParse(data['viewerCount']?.toString() ?? '');
             _liveViewerDisplay = data['viewerDisplay']?.toString();
           });
         }
-      } else if (res.statusCode == 400 &&
-          (res.errorMessage?.toLowerCase().contains('ended') ?? false)) {
+      } else {
+        final isEnded = res.statusCode == 400 &&
+            (res.errorMessage?.toLowerCase().contains('ended') ?? false);
+        final message = isEnded
+            ? 'This live broadcast has ended.'
+            : (res.errorMessage?.isNotEmpty == true
+                ? res.errorMessage!
+                : 'Unable to load Live room. Service temporarily unavailable.');
+        debugPrint(
+          '[Live] joinViewer failed (roomId=${widget.roomId}, status=${res.statusCode}, category=provider_error): $message',
+        );
         if (mounted) {
-          setState(() => _isError = true);
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('This live broadcast has ended.')),
-          );
+          setState(() {
+            _isError = true;
+            _errorMessage = message;
+          });
         }
         return;
       }
-    } catch (_) {}
+    } catch (e) {
+      debugPrint(
+        '[Live] joinViewer exception (roomId=${widget.roomId}, category=network_or_timeout): $e',
+      );
+      if (mounted) {
+        setState(() {
+          _isError = true;
+          _errorMessage =
+              'Unable to join Live room. Please check your connection and retry.';
+        });
+      }
+      return;
+    }
 
     // Periodic heartbeat to keep presence alive and synchronize real viewer count
     _liveHeartbeatTimer?.cancel();
     _liveHeartbeatTimer =
-        Timer.periodic(const Duration(seconds: 15), (_) async {
-      if (!mounted) return;
+        Timer.periodic(const Duration(seconds: 15), (timer) async {
+      if (!mounted) {
+        timer.cancel();
+        return;
+      }
       try {
         final beatRes = await _liveApiService.heartbeat(roomId: widget.roomId);
         if (beatRes.isSuccess && beatRes.data != null) {
           final data = beatRes.data is Map ? beatRes.data as Map : {};
+          _consecutiveHeartbeatFailures = 0;
           if (mounted) {
             setState(() {
               _liveViewerCount =
@@ -193,21 +251,52 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
           }
         } else if (beatRes.statusCode == 400 &&
             (beatRes.errorMessage?.toLowerCase().contains('ended') ?? false)) {
+          timer.cancel();
           if (mounted) {
-            setState(() => _isError = true);
+            setState(() {
+              _isError = true;
+              _errorMessage = 'This live broadcast has ended.';
+            });
+          }
+        } else {
+          _consecutiveHeartbeatFailures++;
+          debugPrint(
+            '[Live] heartbeat failed (roomId=${widget.roomId}, status=${beatRes.statusCode}, failures=$_consecutiveHeartbeatFailures)',
+          );
+          if (_consecutiveHeartbeatFailures >= 3 && mounted) {
+            timer.cancel();
+            setState(() {
+              _isError = true;
+              _errorMessage = 'Live connection lost. Please retry.';
+            });
           }
         }
-      } catch (_) {}
+      } catch (e) {
+        _consecutiveHeartbeatFailures++;
+        debugPrint(
+          '[Live] heartbeat exception (roomId=${widget.roomId}, failures=$_consecutiveHeartbeatFailures): $e',
+        );
+        if (_consecutiveHeartbeatFailures >= 3 && mounted) {
+          timer.cancel();
+          setState(() {
+            _isError = true;
+            _errorMessage = 'Live connection lost. Please retry.';
+          });
+        }
+      }
     });
   }
 
   void _leaveLiveRoom() async {
     try {
       await _liveApiService.leaveViewer(roomId: widget.roomId);
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('[Live] leaveViewer failed (roomId=${widget.roomId}): $e');
+    }
   }
 
   void _initializeRoomData() {
+    _errorMessage = null;
     if (DesignFixtures.isError) {
       _isError = true;
       return;
@@ -259,11 +348,15 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
       }
     }
 
-    // Load top contributors from fixture
-    try {
-      _topContributors = List.from(DesignFixtures.liveViewer.topContributors);
-    } catch (_) {
+    // Load top contributors: empty until live data arrives when USE_LIVE_API is active
+    if (ApiConfig.useLiveApi) {
       _topContributors = [];
+    } else {
+      try {
+        _topContributors = List.from(DesignFixtures.liveViewer.topContributors);
+      } catch (_) {
+        _topContributors = [];
+      }
     }
   }
 
@@ -403,8 +496,16 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
           setState(() {});
           _scrollToBottom();
         }
+      } else {
+        debugPrint(
+          '[Live] fetchLiveChatMessages failed (roomId=${widget.roomId}, status=${res.statusCode})',
+        );
       }
-    } catch (_) {}
+    } catch (e) {
+      debugPrint(
+        '[Live] fetchLiveChatMessages exception (roomId=${widget.roomId}): $e',
+      );
+    }
   }
 
   String _formatMessageTime(String? isoString) {
@@ -613,13 +714,20 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
             padding: const EdgeInsets.all(24),
             child: PopoErrorState(
               title: err.title,
-              message: err.message,
+              message: _errorMessage ?? err.message,
               retryText: err.actionLabel,
               onRetry: () {
                 setState(() {
                   _isError = false;
+                  _errorMessage = null;
                   _initializeRoomData();
                 });
+                if (ApiConfig.useLiveApi && _canRunLiveNetwork) {
+                  _joinLiveRoom();
+                }
+                if (ApiConfig.useEconomyApi && _canRunLiveNetwork) {
+                  _fetchViewerCoinBalance();
+                }
               },
             ),
           ),
@@ -1541,9 +1649,11 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
 
     return StatefulBuilder(
       builder: (ctx, setSheetState) {
-        final currentBal = ApiConfig.useEconomyApi && _liveCoinBalance != null
-            ? _liveCoinBalance!
+        final currentBal = ApiConfig.useEconomyApi
+            ? (_liveCoinBalance ?? 0)
             : DesignFixtures.currentCoinBalance;
+        final balanceUnavailable =
+            ApiConfig.useEconomyApi && _coinBalanceError != null;
         final selectedGift = gifts.isNotEmpty ? gifts[selectedGiftIndex] : null;
         final totalCost = selectedGift != null
             ? selectedGift.priceCoins * selectedQuantity
@@ -1602,7 +1712,9 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                         const Text('🪙', style: TextStyle(fontSize: 12)),
                         const SizedBox(width: 5),
                         Text(
-                          _formatNumber(currentBal),
+                          balanceUnavailable
+                              ? 'Unavailable'
+                              : _formatNumber(currentBal),
                           style: const TextStyle(
                             color: Color(0xFFD48806),
                             fontSize: 13,
@@ -1917,7 +2029,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                               : errMsg,
                                         ),
                                         backgroundColor:
-                                            const Color(0xFFFF1768),
+                                            PopoTheme.primary,
                                         duration: const Duration(seconds: 3),
                                       ),
                                     );
@@ -1928,7 +2040,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text('Gift send failed: $err'),
-                                      backgroundColor: const Color(0xFFFF1768),
+                                      backgroundColor: PopoTheme.primary,
                                       duration: const Duration(seconds: 3),
                                     ),
                                   );
@@ -1949,7 +2061,7 @@ class _ViewerRoomScreenState extends State<ViewerRoomScreen>
                                   content: Text(
                                     'Insufficient coins! You need ${_formatNumber(totalCost - currentBal)} more coins.',
                                   ),
-                                  backgroundColor: const Color(0xFFFF1768),
+                                  backgroundColor: PopoTheme.primary,
                                   duration: const Duration(seconds: 2),
                                 ),
                               );

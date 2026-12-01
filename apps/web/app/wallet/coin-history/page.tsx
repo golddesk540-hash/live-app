@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import WalletHistoryScreen from '@/components/wallet/WalletHistoryScreen';
 
 export const metadata: Metadata = {
-  title: 'Coin History | Popo Live Wallet',
+  title: 'Coin History | Kigio Live Wallet',
   description:
     'View detailed Coin top-ups, virtual gift deductions, reversals, and failed transactions.',
 };

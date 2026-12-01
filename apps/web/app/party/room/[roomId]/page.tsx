@@ -3,8 +3,8 @@ import { Metadata } from 'next';
 import SeatGridScreen from '@/components/party/SeatGridScreen';
 
 export const metadata: Metadata = {
-  title: '05_05 Audience and Chat | Popo Live',
-  description: 'Official Popo Live Audience and Chat matching 05_05_audience_and_chat.png',
+  title: '05_05 Audience and Chat | Kigio Live',
+  description: 'Official Kigio Live Audience and Chat matching 05_05_audience_and_chat.png',
 };
 
 async function getPartyRoom(roomId: string) {

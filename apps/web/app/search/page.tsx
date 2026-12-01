@@ -4,8 +4,8 @@ import { Loader2 } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Search Users, Rooms & Broadcasters | Popo Live',
-  description: 'Search for live hosts, popular broadcasters, PK battles, and 9-seat voice party rooms on Popo Live.',
+  title: 'Search Users, Rooms & Broadcasters | Kigio Live',
+  description: 'Search for live hosts, popular broadcasters, PK battles, and 9-seat voice party rooms on Kigio Live.',
 };
 
 export default function SearchPage() {

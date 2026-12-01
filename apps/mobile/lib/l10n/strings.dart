@@ -50,7 +50,7 @@ class PopoStrings {
 
   static const Map<String, Map<String, String>> _strings = {
     'en': {
-      'app_name': 'Popo Live',
+      'app_name': 'Kigio Live',
       'tab_live': 'Live',
       'tab_square': 'Square',
       'tab_message': 'Message',
@@ -78,26 +78,26 @@ class PopoStrings {
       'age_gate_title': '18+ Age Verification Required',
       'age_gate_badge': 'MANDATORY COMPLIANCE',
       'age_gate_desc':
-          'Popo Live is an adult live streaming & interactive entertainment community. By continuing, you verify that you are at least 18 years of age and agree to our Terms of Service and Privacy Policy.',
+          'Kigio Live is an adult live streaming & interactive entertainment community. By continuing, you verify that you are at least 18 years of age and agree to our Terms of Service and Privacy Policy.',
       'age_gate_checkbox':
           'I confirm that I am at least 18 years of age and agree to the Terms of Service & Privacy Policy.',
       'accept_and_continue': 'Accept & Continue',
       'age_gate_decline': 'Decline & Exit',
       'age_gate_declined_msg':
-          'Access to Popo Live is strictly restricted to adult users aged 18 and older. You cannot proceed without age confirmation.',
+          'Access to Kigio Live is strictly restricted to adult users aged 18 and older. You cannot proceed without age confirmation.',
 
       // Login
       'login_title': 'Welcome Back',
       'login_subtitle':
           'Sign in to connect with live hosts & friends worldwide',
-      'email_or_phone': 'Email, Phone or Poppo ID',
+      'email_or_phone': 'Email, Phone or Kigio ID',
       'password': 'Password',
       'forgot_password': 'Forgot Password?',
       'login_btn': 'Log In',
       'login_fixture_user': 'Quick Login with Fixture User (Demo)',
       'login_fixture_sub': 'Use fictional profile without database or API',
       'fixture_otp_hint': 'Fixture OTP code: 123456',
-      'complete_profile_btn': 'Enter Popo Live',
+      'complete_profile_btn': 'Enter Kigio Live',
       'dont_have_account': 'Don\'t have an account? Sign Up',
       'or_continue_with': 'Or continue with',
       'sign_in_with_phone': 'Sign in with Phone OTP',
@@ -133,7 +133,7 @@ class PopoStrings {
       // Complete Profile
       'complete_profile_title': 'Complete Your Profile',
       'complete_profile_subtitle':
-          'Set your nickname, birthday, and location to enter Popo Live',
+          'Set your nickname, birthday, and location to enter Kigio Live',
       'birthdate': 'Date of Birth',
       'birthdate_hint': 'Select your birthday (18+ only)',
       'gender': 'Gender',
@@ -167,7 +167,7 @@ class PopoStrings {
       'app_version': 'App Version',
       'terms_and_privacy': 'Terms & Privacy Policy',
       'account_security': 'Account Security',
-      'confirm_logout': 'Are you sure you want to log out of Popo Live?',
+      'confirm_logout': 'Are you sure you want to log out of Kigio Live?',
       'cancel': 'Cancel',
 
       // OAuth & Platform
@@ -179,7 +179,7 @@ class PopoStrings {
           'Social authentication is being initialized on the server.',
 
       // Validation
-      'err_empty_identifier': 'Please enter your email, phone, or Poppo ID.',
+      'err_empty_identifier': 'Please enter your email, phone, or Kigio ID.',
       'err_empty_password': 'Please enter your password.',
       'err_password_short': 'Password must be at least 8 characters long.',
       'err_password_mismatch': 'Passwords do not match.',
@@ -191,7 +191,7 @@ class PopoStrings {
           'Please enter a valid phone number including country code.',
       'err_invalid_otp': 'Please enter the complete 6-digit verification code.',
       'err_missing_birthdate': 'Please select your date of birth.',
-      'err_under_18': 'You must be at least 18 years old to access Popo Live.',
+      'err_under_18': 'You must be at least 18 years old to access Kigio Live.',
       'err_future_birthday': 'Date of birth cannot be in the future.',
 
       // Forgot Password
@@ -284,7 +284,7 @@ class PopoStrings {
       'retry': 'Retry',
     },
     'ur': {
-      'app_name': 'پوپو لائیو',
+      'app_name': 'کیگیو لائیو',
       'tab_live': 'لائیو',
       'tab_square': 'اسکوائر',
       'tab_message': 'پیغامات',
@@ -312,19 +312,19 @@ class PopoStrings {
       'age_gate_title': '18+ عمر کی توثیق لازمی ہے',
       'age_gate_badge': 'لازمی تعمیل',
       'age_gate_desc':
-          'پوپو لائیو بالغان کے لیے ایک لائیو اسٹریمنگ پلیٹ فارم ہے۔ آگے بڑھنے کے لیے آپ کی عمر کم از کم 18 سال ہونی چاہیے اور سروس کی شرائط سے متفق ہونا ضروری ہے۔',
+          'کیگیو لائیو بالغان کے لیے ایک لائیو اسٹریمنگ پلیٹ فارم ہے۔ آگے بڑھنے کے لیے آپ کی عمر کم از کم 18 سال ہونی چاہیے اور سروس کی شرائط سے متفق ہونا ضروری ہے۔',
       'age_gate_checkbox':
           'میں تصدیق کرتا ہوں کہ میری عمر کم از کم 18 سال ہے اور میں سروس کی شرائط اور پرائیویسی پالیسی سے متفق ہوں۔',
       'accept_and_continue': 'قبول کریں اور آگے بڑھیں',
       'age_gate_decline': 'انکار اور خروج',
       'age_gate_declined_msg':
-          'پوپو لائیو تک رسائی صرف 18 سال یا اس سے زیادہ عمر کے افراد کے لیے مخصوص ہے۔ آپ بغیر تصدیق کے داخل نہیں ہو سکتے۔',
+          'کیگیو لائیو تک رسائی صرف 18 سال یا اس سے زیادہ عمر کے افراد کے لیے مخصوص ہے۔ آپ بغیر تصدیق کے داخل نہیں ہو سکتے۔',
 
       // Login
       'login_title': 'خوش آمدید',
       'login_subtitle':
           'دنیا بھر کے لائیو ہوسٹس اور دوستوں کے ساتھ جڑنے کے لیے لاگ ان کریں',
-      'email_or_phone': 'ای میل، فون نمبر یا پوپو آئی ڈی',
+      'email_or_phone': 'ای میل، فون نمبر یا کیگیو آئی ڈی',
       'password': 'پاس ورڈ',
       'forgot_password': 'پاس ورڈ بھول گئے؟',
       'login_btn': 'لاگ ان کریں',
@@ -332,7 +332,7 @@ class PopoStrings {
       'login_fixture_sub':
           'بغیر ڈیٹا بیس یا اے پی آئی کے فرضی پروفائل استعمال کریں',
       'fixture_otp_hint': 'فکسچر او ٹی پی کوڈ: 123456',
-      'complete_profile_btn': 'پوپو لائیو میں داخل ہوں',
+      'complete_profile_btn': 'کیگیو لائیو میں داخل ہوں',
       'dont_have_account': 'اکاؤنٹ نہیں ہے؟ نیا اکاؤنٹ بنائیں',
       'or_continue_with': 'یا ان کے ساتھ لاگ ان کریں',
       'sign_in_with_phone': 'فون او ٹی پی سے سائن ان کریں',
@@ -340,7 +340,7 @@ class PopoStrings {
 
       // Register
       'register_title': 'نیا اکاؤنٹ بنائیں',
-      'register_subtitle': 'آج ہی پوپو لائیو کمیونٹی کا حصہ بنیں',
+      'register_subtitle': 'آج ہی کیگیو لائیو کمیونٹی کا حصہ بنیں',
       'nickname': 'عرفیت / نام',
       'nickname_hint': '3-20 حروف (حروف، اعداد، _)',
       'email': 'ای میل ایڈریس',
@@ -367,7 +367,7 @@ class PopoStrings {
       // Complete Profile
       'complete_profile_title': 'اپنی پروفائل مکمل کریں',
       'complete_profile_subtitle':
-          'پوپو لائیو میں داخل ہونے کے لیے اپنا نام، تاریخ پیدائش اور ملک درج کریں',
+          'کیگیو لائیو میں داخل ہونے کے لیے اپنا نام، تاریخ پیدائش اور ملک درج کریں',
       'birthdate': 'تاریخ پیدائش',
       'birthdate_hint': 'تاریخ پیدائش منتخب کریں (صرف 18+ سال)',
       'gender': 'جنس',
@@ -401,7 +401,7 @@ class PopoStrings {
       'app_version': 'ایپ ورژن',
       'terms_and_privacy': 'شرائط اور پرائیویسی پالیسی',
       'account_security': 'اکاؤنٹ سیکیورٹی',
-      'confirm_logout': 'کیا آپ واقعی پوپو لائیو سے لاگ آؤٹ کرنا چاہتے ہیں؟',
+      'confirm_logout': 'کیا آپ واقعی کیگیو لائیو سے لاگ آؤٹ کرنا چاہتے ہیں؟',
       'cancel': 'منسوخ',
 
       // OAuth & Platform
@@ -413,7 +413,7 @@ class PopoStrings {
 
       // Validation
       'err_empty_identifier':
-          'براہ کرم اپنی ای میل، فون یا پوپو آئی ڈی درج کریں۔',
+          'براہ کرم اپنی ای میل، فون یا کیگیو آئی ڈی درج کریں۔',
       'err_empty_password': 'براہ کرم اپنا پاس ورڈ درج کریں۔',
       'err_password_short': 'پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے۔',
       'err_password_mismatch': 'پاس ورڈ ایک جیسے نہیں ہیں۔',
@@ -425,7 +425,7 @@ class PopoStrings {
       'err_invalid_otp': 'براہ کرم پورا 6 ہندسوں کا تصدیقی کوڈ درج کریں۔',
       'err_missing_birthdate': 'براہ کرم اپنی تاریخ پیدائش منتخب کریں۔',
       'err_under_18':
-          'پوپو لائیو استعمال کرنے کے لیے آپ کی عمر کم از کم 18 سال ہونی چاہیے۔',
+          'کیگیو لائیو استعمال کرنے کے لیے آپ کی عمر کم از کم 18 سال ہونی چاہیے۔',
       'err_future_birthday': 'تاریخ پیدائش مستقبل کی نہیں ہو سکتی۔',
 
       // Forgot Password

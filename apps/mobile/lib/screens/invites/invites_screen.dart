@@ -7,7 +7,7 @@ import '../../theme/popo_theme.dart';
 import '../../widgets/popo_error_state.dart';
 import '../../widgets/popo_empty_state.dart';
 
-/// Popo Live — Section 5 (R3) Invites Screen
+/// Kigio Live — Section 5 (R3) Invites Screen
 /// Displays personal fixture invite code/link, invitation statistics,
 /// share actions, and joined friends list from DesignFixtures or live Community API.
 class InvitesScreen extends StatefulWidget {
@@ -209,7 +209,7 @@ class _InvitesScreenState extends State<InvitesScreen> {
           SegmentedButton<int>(
             style: SegmentedButton.styleFrom(
               backgroundColor: const Color(0xFF180A33),
-              selectedBackgroundColor: const Color(0xFFFF1A6C),
+              selectedBackgroundColor: PopoTheme.primary,
               selectedForegroundColor: Colors.white,
               foregroundColor: const Color(0xFFD8B4FE),
             ),
@@ -256,7 +256,7 @@ class _InvitesScreenState extends State<InvitesScreen> {
           ),
           const SizedBox(height: 4),
           const Text(
-            'Earn 5,000 bonus coins for every friend who joins Popo Live with your code.',
+            'Earn 5,000 bonus coins for every friend who joins Kigio Live with your code.',
             textAlign: TextAlign.center,
             style: TextStyle(color: Color(0xFFD8B4FE), fontSize: 12),
           ),
@@ -277,7 +277,7 @@ class _InvitesScreenState extends State<InvitesScreen> {
                         '${info.totalInvited}',
                         key: const Key('invites_total_invited_count'),
                         style: const TextStyle(
-                          color: Color(0xFFFF4D8D),
+                          color: const Color(0xFF9B4DFF),
                           fontSize: 22,
                           fontWeight: FontWeight.w900,
                         ),
@@ -359,7 +359,7 @@ class _InvitesScreenState extends State<InvitesScreen> {
                   info.invitationCode,
                   key: const Key('invitation_code_display'),
                   style: const TextStyle(
-                    color: Color(0xFFFF4D8D),
+                    color: const Color(0xFF9B4DFF),
                     fontSize: 20,
                     letterSpacing: 2,
                     fontWeight: FontWeight.w900,
@@ -374,7 +374,7 @@ class _InvitesScreenState extends State<InvitesScreen> {
                       style: TextStyle(
                           color: Colors.white, fontWeight: FontWeight.bold)),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF1A6C),
+                    backgroundColor: PopoTheme.primary,
                     shape: const StadiumBorder(),
                     padding:
                         const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -427,7 +427,7 @@ class _InvitesScreenState extends State<InvitesScreen> {
                 style: TextStyle(
                     color: Colors.white, fontWeight: FontWeight.bold)),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF1A6C),
+              backgroundColor: PopoTheme.primary,
               padding: const EdgeInsets.symmetric(vertical: 14),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14)),

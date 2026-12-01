@@ -516,7 +516,7 @@ export function AdminVipTab({ canManage, onStatusMessage }: AdminVipTabProps) {
                 <button
                   type="button"
                   onClick={() => handleTogglePlan(p)}
-                  className="px-2 py-1 rounded bg-pink-500/20 border border-pink-400/35 text-[10px] font-bold flex items-center gap-1"
+                  className="px-2 py-1 rounded bg-primary/20 border border-primary/50/35 text-[10px] font-bold flex items-center gap-1"
                 >
                   <Power className="w-3 h-3" />
                   <span>{p.isActive ? 'Disable' : 'Enable'}</span>
@@ -539,7 +539,7 @@ export function AdminVipTab({ canManage, onStatusMessage }: AdminVipTabProps) {
               <input
                 value={userSearch}
                 onChange={(e) => setUserSearch(e.target.value)}
-                placeholder="Search User ID / Poppo ID"
+                placeholder="Search User ID / Kigio ID"
                 className="pl-7 pr-2.5 py-1 rounded-lg bg-black/35 border border-white/15 text-white"
               />
             </div>

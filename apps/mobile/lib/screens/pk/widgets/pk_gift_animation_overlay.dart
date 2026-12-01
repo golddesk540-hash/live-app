@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../models/pk/pk_models.dart';
 import '../../../services/pk/pk_session_manager.dart';
+import '../../../theme/popo_theme.dart';
 
 /// Real-Time PK Gift Floating Animation Overlay
 /// Displays high-fidelity visual banners of incoming gifts for Host A / Host B
@@ -90,7 +91,7 @@ class _PkGiftAnimationOverlayState extends State<PkGiftAnimationOverlay>
 
     final event = _currentEvent!;
     final isHostA = event.targetSide == 'host_a';
-    final accentColor = isHostA ? const Color(0xFFFF1768) : const Color(0xFF00E5FF);
+    final accentColor = isHostA ? PopoTheme.primary : const Color(0xFF00E5FF);
     final sideLabel = isHostA ? 'HOST A' : 'HOST B';
 
     return IgnorePointer(
@@ -232,7 +233,7 @@ class _PkGiftAnimationOverlayState extends State<PkGiftAnimationOverlay>
     } else if (giftName.contains('Rocket')) {
       return const Icon(Icons.rocket_launch, color: Color(0xFF00E5FF), size: 24);
     } else if (giftName.contains('Rose')) {
-      return const Icon(Icons.favorite, color: Color(0xFFFF1768), size: 24);
+      return const Icon(Icons.favorite, color: PopoTheme.primary, size: 24);
     }
     return const Icon(Icons.card_giftcard, color: Color(0xFFFFB800), size: 24);
   }

@@ -225,7 +225,7 @@ void main() {
       expect(find.byKey(const Key('pre_live_title_text')), findsOneWidget);
       expect(find.byKey(const Key('pre_live_category_chip')), findsOneWidget);
       expect(find.text('720p HD (1280 × 720)'), findsOneWidget);
-      expect(find.text('Popo Live Fixture Engine'), findsOneWidget);
+      expect(find.text('Kigio Live Fixture Engine'), findsOneWidget);
 
       // Hardware status tiles
       expect(find.byKey(const Key('camera_status_tile')), findsOneWidget);

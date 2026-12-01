@@ -154,8 +154,8 @@ export const LiveRoomCard: React.FC<LiveRoomCardProps> = ({
       onShare(room);
     } else if (navigator.share) {
       navigator.share({
-        title: `${room.title} - ${hostName} on Popo Live`,
-        text: `Watch ${hostName} live streaming on Popo Live!`,
+        title: `${room.title} - ${hostName} on Kigio Live`,
+        text: `Watch ${hostName} live streaming on Kigio Live!`,
         url: `${window.location.origin}${targetUrl}`,
       }).catch(() => {});
     } else {

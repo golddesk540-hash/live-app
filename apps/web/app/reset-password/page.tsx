@@ -86,10 +86,10 @@ function ResetPasswordContent() {
   return (
     <div
       dir={isUr ? 'rtl' : 'ltr'}
-      className="min-h-screen bg-[#07040E] text-white flex flex-col justify-between selection:bg-[#FF1A6C] selection:text-white relative overflow-hidden"
+      className="min-h-screen bg-[#07040E] text-white flex flex-col justify-between selection:bg-primary selection:text-white relative overflow-hidden"
     >
       {/* Background ambient lighting */}
-      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[650px] h-[550px] sm:h-[650px] bg-gradient-to-tr from-purple-800/20 via-[#FF1A6C]/20 to-transparent rounded-full blur-[130px] pointer-events-none" />
+      <div className="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[650px] h-[550px] sm:h-[650px] bg-gradient-to-tr from-purple-800/20 via-[#7B2BFF]/20 to-transparent rounded-full blur-[130px] pointer-events-none" />
 
       {/* Top Header Bar */}
       <header className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-5 flex items-center justify-between z-10">
@@ -110,7 +110,7 @@ function ResetPasswordContent() {
             onClick={() => setLang('en')}
             className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
               !isUr
-                ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-sm'
+                ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-sm'
                 : 'text-gray-300 hover:text-white'
             }`}
           >
@@ -121,7 +121,7 @@ function ResetPasswordContent() {
             onClick={() => setLang('ur')}
             className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
               isUr
-                ? 'bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] text-white shadow-sm'
+                ? 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white shadow-sm'
                 : 'text-gray-300 hover:text-white'
             }`}
           >
@@ -133,12 +133,12 @@ function ResetPasswordContent() {
       {/* Main Card Center */}
       <main className="max-w-[430px] mx-auto w-full px-4 py-6 z-10 my-auto">
         <div className="relative rounded-[32px] sm:rounded-[36px] bg-gradient-to-b from-[#140C29] via-[#0E091E] to-[#0A0614] border border-[#2D1B4E]/90 p-6 sm:p-8 shadow-[0_20px_70px_rgba(0,0,0,0.85),0_0_35px_rgba(168,85,247,0.18)] flex flex-col gap-5 text-center overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-          <div className="absolute top-0 left-10 right-10 h-[2px] bg-gradient-to-r from-transparent via-[#FF1A6C] to-transparent opacity-80" />
+          <div className="absolute top-0 left-10 right-10 h-[2px] bg-gradient-to-r from-transparent via-[#7B2BFF] to-transparent opacity-80" />
 
           {/* Icon & Title */}
           <div className="flex flex-col items-center gap-2">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] to-purple-600 p-[2px] shadow-lg shadow-pink-500/30 flex items-center justify-center">
-              <div className="w-full h-full bg-[#0E091E] rounded-[14px] flex items-center justify-center text-[#FF1A6C]">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#9B4DFF] to-purple-600 p-[2px] shadow-lg shadow-pink-500/30 flex items-center justify-center">
+              <div className="w-full h-full bg-[#0E091E] rounded-[14px] flex items-center justify-center text-primary">
                 <Lock className="w-6 h-6" />
               </div>
             </div>
@@ -193,7 +193,7 @@ function ResetPasswordContent() {
                 <Link href="/login" className="w-full">
                   <button
                     type="button"
-                    className="w-full py-3.5 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#FF1A6C] to-[#E0125C] shadow-lg shadow-pink-500/30 hover:brightness-105 transition-all flex items-center justify-center gap-2"
+                    className="w-full py-3.5 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] shadow-lg shadow-pink-500/30 hover:brightness-105 transition-all flex items-center justify-center gap-2"
                   >
                     <LogIn className="w-4 h-4" />
                     <span>{isUr ? 'نئے پاس ورڈ سے لاگ ان کریں' : 'Log In with New Password'}</span>
@@ -217,7 +217,7 @@ function ResetPasswordContent() {
                     placeholder="••••••••"
                     required
                     minLength={8}
-                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-[#FF1A6C]"
+                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary"
                   />
                   <button
                     type="button"
@@ -242,7 +242,7 @@ function ResetPasswordContent() {
                     placeholder="••••••••"
                     required
                     minLength={8}
-                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-[#FF1A6C]"
+                    className="w-full bg-[#18102E] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 outline-none focus:border-primary"
                   />
                   <button
                     type="button"
@@ -257,7 +257,7 @@ function ResetPasswordContent() {
               <button
                 type="submit"
                 disabled={isSubmitting || !token}
-                className="w-full mt-2 py-3.5 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#FF1A6C] via-[#FF2E80] to-[#E0125C] shadow-[0_8px_25px_rgba(255,26,108,0.4)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full mt-2 py-3.5 px-6 rounded-full font-bold text-sm tracking-wide text-white bg-gradient-to-r from-[#9B4DFF] via-[#FF2E80] to-[#5B1FD6] shadow-[0_8px_25px_rgba(255,26,108,0.4)] hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>
@@ -276,7 +276,7 @@ function ResetPasswordContent() {
             <Link href="/forgot-password" className="hover:text-white">
               {isUr ? 'نیا لنک حاصل کریں' : 'Request New Link'}
             </Link>
-            <Link href="/login" className="text-[#FF1A6C] font-bold hover:underline">
+            <Link href="/login" className="text-primary font-bold hover:underline">
               {isUr ? 'لاگ ان صفحہ' : 'Back to Log In'}
             </Link>
           </div>
@@ -285,7 +285,7 @@ function ResetPasswordContent() {
 
       {/* Footer copyright */}
       <footer className="max-w-7xl mx-auto w-full px-4 py-5 text-center text-xs text-gray-500 z-10">
-        <span>© 2026 Popo Live Global Inc. All rights reserved.</span>
+        <span>© 2026 Kigio Live Global Inc. All rights reserved.</span>
       </footer>
     </div>
   );
@@ -296,7 +296,7 @@ export default function ResetPasswordPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#07040E] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF1A6C]" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary" />
         </div>
       }
     >

@@ -59,10 +59,10 @@ export const TASK_STATUS_STYLES: Record<
     textAccentClass: 'text-purple-200',
   },
   'In Progress': {
-    badgeClasses: 'bg-[#FF1A6C]/20 border-[#FF1A6C]/45 text-[#FF85B3]',
-    cardBorderClasses: 'border-[#FF1A6C]/35 hover:border-[#FF1A6C]/60',
-    progressBarClasses: 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899]',
-    textAccentClass: 'text-[#FF85B3]',
+    badgeClasses: 'bg-primary/20 border-primary/45 text-[#B56CFF]',
+    cardBorderClasses: 'border-primary/35 hover:border-primary/60',
+    progressBarClasses: 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899]',
+    textAccentClass: 'text-[#B56CFF]',
   },
   Completed: {
     badgeClasses: 'bg-amber-400/15 border-amber-400/45 text-amber-300',
@@ -155,7 +155,7 @@ export function createInitialDailyTasks(): DailyTaskItem[] {
       taskDate: SAMPLE_TASK_DATE,
       completedDate: null,
       instructions: [
-        'Browse active community party rooms from the Popo Live lobby.',
+        'Browse active community party rooms from the Kigio Live lobby.',
         'Take an open guest seat or participate in room conversation.',
         'Tap Mark Complete (Demo) to inspect completed task summary updates.',
       ],

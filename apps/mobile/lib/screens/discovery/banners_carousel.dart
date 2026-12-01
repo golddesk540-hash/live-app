@@ -85,14 +85,14 @@ class _BannersCarouselState extends State<BannersCarousel> {
     DiscoveryBanner(
       id: 'promo_live_your_moment',
       title: 'Live Your Moment',
-      description: 'Connect, Share & Shine on Popo Live',
+      description: 'Connect, Share & Shine on Kigio Live',
       ctaText: 'Explore Now',
       destination: '/discovery/explore',
-      badgeText: 'POPO LIVE',
+      badgeText: 'KIGIO LIVE',
     ),
     DiscoveryBanner(
       id: 'promo_star_hunt_2026',
-      title: 'Popo Live Star Hunt 2026',
+      title: 'Kigio Live Star Hunt 2026',
       description: 'Join the global creator tournament',
       ctaText: 'Join Battle',
       destination: '/event/leaderboard',

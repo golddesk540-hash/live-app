@@ -196,7 +196,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
           const mappedUser: FixtureUserProfile = {
             userId: p.id || p.userId,
             poppoId: p.poppoId || p.username || 'user',
-            nickname: p.nickname || p.displayName || 'Popo User',
+            nickname: p.nickname || p.displayName || 'Kigio User',
             username: p.username || p.poppoId || 'user',
             avatarUrl: p.avatarUrl || p.avatar || '',
             bio: p.bio || '',
@@ -405,7 +405,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
           if (codeRes.success) {
             setLiveInviteInfo({
               inviteCode: codeRes.inviteCode || codeRes.code,
-              shareLink: codeRes.shareUrl || `https://popolive.com/download?ref=${codeRes.inviteCode}`,
+              shareLink: codeRes.shareUrl || `https://kigolive.com/download?ref=${codeRes.inviteCode}`,
               totalInvited: codeRes.totalInvitedCount || 0,
               totalBonusCoins: codeRes.totalCoinsEarned || 0,
               bonusPerInvite: codeRes.bonusPerInviteCoins || 100,
@@ -1123,7 +1123,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               <div className="space-y-4">
                 <div className="p-5 rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-black text-white space-y-2">
                   <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider">Seasonal Tourney</span>
-                  <h3 className="text-lg font-black tracking-tight">Popo Live Star Hunt 2026</h3>
+                  <h3 className="text-lg font-black tracking-tight">Kigio Live Star Hunt 2026</h3>
                   <p className="text-xs text-purple-200">
                     Broadcasters gather points through live stream gifts and audience fan clubs. Top 3 win exclusive crown frames.
                   </p>
@@ -1303,7 +1303,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
       if (USE_COMMUNITY_API) {
         inviteInfo = liveInviteInfo || {
           inviteCode: user?.poppoId ? `POPO-${user.poppoId}` : 'POPO-780001',
-          shareLink: `https://popolive.com/download?ref=POPO-${user?.poppoId || '780001'}`,
+          shareLink: `https://kigolive.com/download?ref=POPO-${user?.poppoId || '780001'}`,
           totalInvited: 0,
           totalBonusCoins: 0,
           bonusPerInvite: 100,
@@ -2014,7 +2014,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
     const posterShining = livePosterPayload?.honorSummary?.shiningLevel ?? user.hostLevel;
     const posterHonor = livePosterPayload?.honorSummary?.honorLevel ?? user.honorLevel;
     const posterRooms = livePosterPayload?.stats?.totalRoomsWatched ?? 0;
-    const posterBadge = livePosterPayload?.honorSummary?.honorName || '★ Popo Live Verified Broadcaster ★';
+    const posterBadge = livePosterPayload?.honorSummary?.honorName || '★ Kigio Live Verified Broadcaster ★';
 
     const handleSavePoster = async () => {
       setIsGeneratingPoster(true);
@@ -2039,7 +2039,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
     };
 
     const handleSharePoster = () => {
-      const shareUrl = livePosterPayload?.shareableDeepLink || `https://popolive.com/profile/${user.poppoId}?from=poster`;
+      const shareUrl = livePosterPayload?.shareableDeepLink || `https://kigolive.com/profile/${user.poppoId}?from=poster`;
       if (typeof navigator !== 'undefined' && navigator.clipboard) {
         navigator.clipboard.writeText(shareUrl).catch(() => {});
       }
@@ -2070,7 +2070,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
 
             <div className="space-y-1">
               <h3 className="text-xl font-black tracking-tight">{user.nickname}</h3>
-              <p className="text-xs text-purple-300 font-mono">Popo ID: {user.poppoId}</p>
+              <p className="text-xs text-purple-300 font-mono">Kigio ID: {user.poppoId}</p>
               <p className="text-[11px] text-zinc-400 max-w-xs mx-auto">{user.bio}</p>
             </div>
 
@@ -2105,7 +2105,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               </div>
               <div>
                 <span className="text-[11px] font-bold text-white block">Scan & Watch Live</span>
-                <span className="text-[9px] text-zinc-400 block">Watched {posterRooms} rooms · Popo Live</span>
+                <span className="text-[9px] text-zinc-400 block">Watched {posterRooms} rooms · Kigio Live</span>
               </div>
             </div>
           </div>
@@ -2269,7 +2269,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
 
     return (
       <div className="space-y-6 animate-in fade-in duration-150" data-testid="profile-wallet-layout">
-        {renderSubViewHeader('Popo Coins Wallet', 'Recharge coins, view coin packages, and track verified ledger history', 'کوائن والٹ')}
+        {renderSubViewHeader('Kigio Coins Wallet', 'Recharge coins, view coin packages, and track verified ledger history', 'کوائن والٹ')}
 
         {isError ? (
           <div data-testid="wallet-error-state" className="p-8 text-center rounded-3xl bg-white border border-red-200 shadow-xs space-y-3">
@@ -2649,7 +2649,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
             <div className="flex items-center gap-2">
               <Coins className="w-5 h-5 text-yellow-200" />
               <span className="text-xs font-bold uppercase tracking-wider text-yellow-100">
-                Popo Coins
+                Kigio Coins
               </span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-black tracking-tight font-mono">
@@ -3099,8 +3099,8 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
       {/* MODAL 1: REDEEM CODE MODAL                                                */}
       {/* ========================================================================= */}
       {showRedeemModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-md bg-white rounded-3xl border border-gray-200 shadow-2xl p-6 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full sm:max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl border border-gray-200 shadow-2xl p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <div className="flex items-center gap-2">
                 <Tag className="w-5 h-5 text-primary" />
@@ -3117,7 +3117,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
 
             <p className="text-xs text-gray-500">
               Enter official promotional code to receive instant coin rewards.
-              (Try test code: <strong className="text-primary font-mono">POPO-WELCOME-2026</strong>)
+              (Try test code: <strong className="text-primary font-mono">KIGIO-WELCOME-2026</strong>)
             </p>
 
             <form onSubmit={handleRedeemCode} className="space-y-3">
@@ -3125,7 +3125,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                 type="text"
                 value={redeemInput}
                 onChange={(e) => setRedeemInput(e.target.value)}
-                placeholder="e.g. POPO-WELCOME-2026"
+                placeholder="e.g. KIGIO-WELCOME-2026"
                 className="w-full py-2.5 px-4 rounded-xl border border-gray-200 text-xs font-mono uppercase tracking-wider focus:outline-none focus:border-primary"
               />
 
@@ -3162,8 +3162,8 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
       {/* MODAL 2: HELP TOPICS MODAL                                               */}
       {/* ========================================================================= */}
       {showHelpModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-lg bg-white rounded-3xl border border-gray-200 shadow-2xl p-6 space-y-4 max-h-[85vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl border border-gray-200 shadow-2xl p-6 space-y-4 max-h-[85vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3 shrink-0">
               <div className="flex items-center gap-2">
                 <HelpCircle className="w-5 h-5 text-amber-500" />
@@ -3195,8 +3195,8 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
       {/* MODAL 3: AGENCY MANAGEMENT MODAL                                         */}
       {/* ========================================================================= */}
       {showAgencyModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-lg bg-white rounded-3xl border border-gray-200 shadow-2xl p-6 space-y-4 max-h-[85vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl border border-gray-200 shadow-2xl p-6 space-y-4 max-h-[85vh] flex flex-col">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3 shrink-0">
               <div className="flex items-center gap-2">
                 <Users className="w-5 h-5 text-purple-600" />
@@ -3241,8 +3241,8 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
       {/* MODAL 4: DIAMOND WITHDRAWAL FORM                                         */}
       {/* ========================================================================= */}
       {showWithdrawModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-md bg-white rounded-3xl border border-gray-200 shadow-2xl p-6 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full sm:max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl border border-gray-200 shadow-2xl p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <div className="flex items-center gap-2">
                 <DollarSign className="w-5 h-5 text-emerald-600" />
@@ -3340,8 +3340,8 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
       {/* MODAL 5: PEOPLE LIST (FRIENDS, FOLLOWING, FOLLOWERS, VISITORS) (R2)      */}
       {/* ========================================================================= */}
       {activeRelationType && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-full max-w-lg bg-white rounded-3xl border border-gray-200 shadow-2xl p-6 space-y-4 max-h-[85vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full sm:max-w-lg bg-white rounded-t-3xl sm:rounded-3xl border border-gray-200 shadow-2xl p-6 space-y-4 max-h-[85vh] flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <div className="flex items-center gap-2">

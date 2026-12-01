@@ -400,7 +400,7 @@ export default function PKStartingBattleScreen({
         <div className="fixed top-5 z-50 flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium shadow-2xl backdrop-blur-md transition-all animate-bounce bg-[#22133e]/95 border border-[#ff2d78]/50 text-white">
           {toastMessage.type === 'success' && <CheckCircle className="w-4 h-4 text-emerald-400" />}
           {toastMessage.type === 'error' && <AlertCircle className="w-4 h-4 text-rose-400" />}
-          {toastMessage.type === 'info' && <Radio className="w-4 h-4 text-pink-400" />}
+          {toastMessage.type === 'info' && <Radio className="w-4 h-4 text-[#9B4DFF]" />}
           <span>{toastMessage.text}</span>
         </div>
       )}
@@ -449,14 +449,14 @@ export default function PKStartingBattleScreen({
           <div className="flex items-center gap-1 bg-[#23173d] px-2.5 py-1 rounded-full border border-purple-500/30 text-xs">
             <button
               onClick={() => setLang('en')}
-              className={`px-1.5 py-0.5 rounded transition ${lang === 'en' ? 'text-pink-400 font-bold' : 'text-gray-400 hover:text-white'}`}
+              className={`px-1.5 py-0.5 rounded transition ${lang === 'en' ? 'text-[#9B4DFF] font-bold' : 'text-gray-400 hover:text-white'}`}
             >
               EN
             </button>
             <span className="text-purple-400/50">|</span>
             <button
               onClick={() => setLang('ur')}
-              className={`px-1.5 py-0.5 rounded transition ${lang === 'ur' ? 'text-pink-400 font-bold' : 'text-gray-400 hover:text-white'}`}
+              className={`px-1.5 py-0.5 rounded transition ${lang === 'ur' ? 'text-[#9B4DFF] font-bold' : 'text-gray-400 hover:text-white'}`}
             >
               اردو
             </button>
@@ -754,7 +754,7 @@ export default function PKStartingBattleScreen({
             <h3 className="text-base font-bold text-white mb-1">
               {t.invitingTitle}
             </h3>
-            <p className="text-sm font-semibold text-pink-400 mb-2">
+            <p className="text-sm font-semibold text-[#9B4DFF] mb-2">
               {activeInvite.receiverNickname}
             </p>
             <p className="text-xs text-gray-300 max-w-xs mb-6">
@@ -785,7 +785,7 @@ export default function PKStartingBattleScreen({
         {incomingInvite && (
           <div className="absolute inset-x-4 top-16 bg-[#1f1338]/95 border-2 border-[#ff2d78] rounded-3xl p-5 z-40 shadow-[0_0_40px_rgba(255,45,120,0.6)] backdrop-blur-xl animate-slide-down">
             <div className="flex items-center gap-3 mb-3">
-              <div className="relative w-12 h-12 rounded-full overflow-hidden border border-pink-500 shrink-0">
+              <div className="relative w-12 h-12 rounded-full overflow-hidden border border-primary shrink-0">
                 <img
                   src={incomingInvite.senderAvatar || '/avatars/default.png'}
                   alt={incomingInvite.senderNickname}
@@ -793,7 +793,7 @@ export default function PKStartingBattleScreen({
                 />
               </div>
               <div className="text-left rtl:text-right min-w-0">
-                <div className="text-xs font-bold text-pink-400 uppercase tracking-wider flex items-center gap-1">
+                <div className="text-xs font-bold text-[#9B4DFF] uppercase tracking-wider flex items-center gap-1">
                   <Sparkles className="w-3.5 h-3.5" />
                   {t.incomingTitle}
                 </div>
@@ -834,7 +834,7 @@ export default function PKStartingBattleScreen({
             <div className="text-sm font-bold text-white tracking-wide leading-tight">
               {t.watermarkLine1}
             </div>
-            <div className="text-xs font-medium text-pink-200/90 leading-tight">
+            <div className="text-xs font-medium text-purple-200/90 leading-tight">
               {t.watermarkLine2}
             </div>
           </div>

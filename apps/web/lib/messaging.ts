@@ -130,7 +130,7 @@ export function determineUserStatus(userRow: any): { status: 'online' | 'live' |
 
   const lastActive = userRow.last_active_at ? new Date(userRow.last_active_at) : null;
   if (lastActive && (Date.now() - lastActive.getTime()) < 10 * 60 * 1000) {
-    return { status: 'online', lastSeen: 'Online now', ringColorHex: '#FF1A6C' };
+    return { status: 'online', lastSeen: 'Online now', ringColorHex: '#7B2BFF' };
   }
   if (lastActive && (Date.now() - lastActive.getTime()) < 60 * 60 * 1000) {
     const mins = Math.floor((Date.now() - lastActive.getTime()) / 60000);
@@ -247,7 +247,7 @@ export async function getInboxConversations(userId: string): Promise<InboxConver
       id: r.id,
       opponent: {
         id: r.opp_id,
-        name: r.opp_nickname || 'Popo User',
+        name: r.opp_nickname || 'Kigio User',
         poppoId: String(r.opp_poppo_id || ''),
         avatarUrl: r.opp_avatar_url || '/assets/chat/avatar_default.png',
         status: oppStatus.status,
@@ -762,7 +762,7 @@ export async function getUserNotifications(params: {
 
   return rows.map((r: any) => {
     let ringColor = '#3B82F6';
-    if (r.category === 'followers') ringColor = '#FF1A6C';
+    if (r.category === 'followers') ringColor = '#7B2BFF';
     else if (r.category === 'likes') ringColor = '#3B82F6';
     else if (r.category === 'comments') ringColor = '#A855F7';
     else if (r.category === 'invites') ringColor = '#10B981';
@@ -772,7 +772,7 @@ export async function getUserNotifications(params: {
       id: r.id,
       category: r.category,
       actorId: r.actor_id,
-      actorNickname: r.actor_nickname || 'Popo User',
+      actorNickname: r.actor_nickname || 'Kigio User',
       actorAvatarUrl: r.actor_avatar_url || '/assets/chat/avatar_default.png',
       title: r.title,
       titleUr: r.title_ur,
@@ -828,7 +828,7 @@ export async function seedInitialConversationsIfEmpty(userId: string): Promise<v
 
   for (const h of hosts) {
     if (h.id === userId) continue;
-    const text = `Hey there! Welcome to Popo Live! 🌟`;
+    const text = `Hey there! Welcome to Kigio Live! 🌟`;
     await sendDirectMessage({
       senderId: h.id,
       recipientId: userId,

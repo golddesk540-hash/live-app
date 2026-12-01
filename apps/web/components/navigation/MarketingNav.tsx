@@ -34,7 +34,7 @@ export const MarketingNav: React.FC<MarketingNavProps> = ({
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-popo-pink via-purple-600 to-popo-cyan p-[2px] shadow-glow-pink">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-popo-pink via-purple-600 to-popo-cyan p-[2px] shadow-glow-purple">
             <div className="w-full h-full bg-popo-dark-950 rounded-[10px] flex items-center justify-center font-black text-lg text-popo-pink">
               P
             </div>

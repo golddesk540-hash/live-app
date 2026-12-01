@@ -3,9 +3,9 @@ import { Metadata } from 'next';
 import WalletScreen from '@/components/wallet/WalletScreen';
 
 export const metadata: Metadata = {
-  title: 'Wallet — Coins & Points | Popo Live',
+  title: 'Wallet — Coins & Points | Kigio Live',
   description:
-    'Manage your Popo Live Coin balance, Host Earnings Points, Coin History, and Points History with real-time updates.',
+    'Manage your Kigio Live Coin balance, Host Earnings Points, Coin History, and Points History with real-time updates.',
 };
 
 export default function WalletPage({

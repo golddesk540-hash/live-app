@@ -458,7 +458,7 @@ class _VipMembershipScreenState extends State<VipMembershipScreen> {
           backgroundColor: _bgTop,
           foregroundColor: Colors.white,
           elevation: 0,
-          title: const Text('Popo Live',
+          title: const Text('Kigio Live',
               style: TextStyle(fontWeight: FontWeight.w900)),
           actions: [
             IconButton(

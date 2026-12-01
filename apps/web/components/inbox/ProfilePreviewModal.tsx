@@ -27,9 +27,9 @@ interface ProfilePreviewModalProps {
 }
 
 const RING_STYLE_MAP: Record<InboxUserProfile['ringColor'], string> = {
-  pink: 'from-[#FF1A6C] via-[#EC4899] to-[#7928CA]',
+  pink: 'from-[#9B4DFF] via-[#EC4899] to-[#7928CA]',
   blue: 'from-[#3B82F6] via-[#00E5FF] to-[#6366F1]',
-  purple: 'from-[#9333EA] via-[#A855F7] to-[#FF1A6C]',
+  purple: 'from-[#9333EA] via-[#A855F7] to-[#6A1BFF]',
   gold: 'from-[#FFB800] via-[#FFD700] to-[#F59E0B]',
   emerald: 'from-[#10B981] via-[#34D399] to-[#06B6D4]',
 };
@@ -50,13 +50,13 @@ export const ProfilePreviewModal: React.FC<ProfilePreviewModalProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       title="Profile Preview"
-      subtitle={`Popo ID: ${user.poppoId}`}
+      subtitle={`Kigio ID: ${user.poppoId}`}
       maxWidth="sm"
       className="bg-[#120826] border-purple-400/20"
     >
       <div className="flex flex-col items-center text-center gap-4">
         <div className="relative">
-          <div className={`p-[3px] rounded-full bg-gradient-to-tr ${RING_STYLE_MAP[user.ringColor]} shadow-glow-pink`}>
+          <div className={`p-[3px] rounded-full bg-gradient-to-tr ${RING_STYLE_MAP[user.ringColor]} shadow-glow-purple`}>
             <div className="w-20 h-20 rounded-full overflow-hidden bg-[#1D0F38] flex items-center justify-center border-2 border-[#0E051E]">
               {user.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -73,7 +73,7 @@ export const ProfilePreviewModal: React.FC<ProfilePreviewModalProps> = ({
               user.status === 'online'
                 ? 'bg-emerald-400'
                 : user.status === 'live'
-                ? 'bg-[#FF1A6C] animate-pulse'
+                ? 'bg-primary animate-pulse'
                 : 'bg-zinc-500'
             }`}
           />
@@ -90,7 +90,7 @@ export const ProfilePreviewModal: React.FC<ProfilePreviewModalProps> = ({
           </p>
           <div className="flex items-center justify-center gap-2 pt-1 flex-wrap">
             <Badge variant="level" level={user.level} size="xs" />
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FF1A6C]/15 text-[#FF4D8D] border border-[#FF1A6C]/30 inline-flex items-center gap-1">
+            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-[#9B4DFF] border border-primary/30 inline-flex items-center gap-1">
               <Sparkles className="w-2.5 h-2.5" />
               {user.roleTag}
             </span>
@@ -105,7 +105,7 @@ export const ProfilePreviewModal: React.FC<ProfilePreviewModalProps> = ({
           <div className="rounded-2xl bg-[#1A0D32] border border-white/10 py-2.5 px-2">
             <div className="text-sm font-black text-white">{user.followersCount}</div>
             <div className="text-[10px] text-purple-200/60 flex items-center justify-center gap-1 mt-0.5">
-              <Users className="w-3 h-3 text-[#FF1A6C]" /> Followers
+              <Users className="w-3 h-3 text-primary" /> Followers
             </div>
           </div>
           <div className="rounded-2xl bg-[#1A0D32] border border-white/10 py-2.5 px-2">

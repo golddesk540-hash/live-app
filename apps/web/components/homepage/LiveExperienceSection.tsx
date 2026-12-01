@@ -107,7 +107,7 @@ export const LiveExperienceSection: React.FC<LiveExperienceSectionProps> = ({ la
                 onClick={() => setActiveCategory(idx)}
                 className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all select-none ${
                   isActive
-                    ? 'bg-gradient-to-r from-popo-pink to-[#FF5E3A] text-white shadow-glow-pink'
+                    ? 'bg-gradient-to-r from-popo-pink to-[#FF5E3A] text-white shadow-glow-purple'
                     : 'bg-popo-dark-850 hover:bg-popo-dark-800 text-popo-text-secondary hover:text-white border border-white/10'
                 }`}
               >

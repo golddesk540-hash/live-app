@@ -34,12 +34,12 @@ export const NoticeDetailView: React.FC<NoticeDetailViewProps> = ({
   if (!notice) {
     return (
       <div className="hidden lg:flex flex-col items-center justify-center h-full min-h-[540px] rounded-3xl bg-[#130728]/85 border border-purple-400/15 p-10 text-center">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#FF1A6C]/25 to-[#7928CA]/25 border border-[#FF1A6C]/35 flex items-center justify-center mb-4 shadow-glow-pink">
-          <Bell className="w-7 h-7 text-[#FF4D8D]" />
+        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#9B4DFF]/25 to-[#7928CA]/25 border border-primary/35 flex items-center justify-center mb-4 shadow-glow-purple">
+          <Bell className="w-7 h-7 text-[#9B4DFF]" />
         </div>
         <h3 className="text-lg font-extrabold text-white">Select a System Notice</h3>
         <p className="text-xs text-purple-200/65 max-w-xs mt-1.5 leading-relaxed">
-          Click any official Popo Live notice card on the left to inspect its full announcement details and related shortcuts.
+          Click any official Kigio Live notice card on the left to inspect its full announcement details and related shortcuts.
         </p>
       </div>
     );
@@ -67,14 +67,14 @@ export const NoticeDetailView: React.FC<NoticeDetailViewProps> = ({
           </button>
 
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#FF1A6C] to-[#7928CA] p-[2px] shadow-glow-pink">
+            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#9B4DFF] to-[#7928CA] p-[2px] shadow-glow-purple">
               <div className="w-full h-full rounded-full bg-[#120624] flex items-center justify-center">
                 <ShieldCheck className="w-4 h-4 text-amber-400" />
               </div>
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-xs sm:text-sm font-black text-white">Popo Live Official</span>
+                <span className="text-xs sm:text-sm font-black text-white">Kigio Live Official</span>
                 <span className="px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[9px] font-extrabold uppercase">
                   Verified System
                 </span>
@@ -93,7 +93,7 @@ export const NoticeDetailView: React.FC<NoticeDetailViewProps> = ({
           >
             {notice.isRead ? (
               <>
-                <MailOpen className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                <MailOpen className="w-3.5 h-3.5 text-[#9B4DFF]" />
                 <span>Mark Unread</span>
               </>
             ) : (
@@ -138,7 +138,7 @@ export const NoticeDetailView: React.FC<NoticeDetailViewProps> = ({
             className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
               notice.isRead
                 ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-400/25'
-                : 'bg-[#FF1A6C]/15 text-[#FF4D8D] border border-[#FF1A6C]/35'
+                : 'bg-primary/15 text-[#9B4DFF] border border-primary/35'
             }`}
           >
             {notice.isRead ? 'Read' : 'Unread'}
@@ -152,7 +152,7 @@ export const NoticeDetailView: React.FC<NoticeDetailViewProps> = ({
         {/* Publication Date & Time */}
         <div className="flex items-center gap-4 flex-wrap text-xs text-purple-200/70 bg-[#1B0D37] border border-white/10 rounded-2xl px-4 py-2.5">
           <span className="inline-flex items-center gap-1.5">
-            <Calendar className="w-3.5 h-3.5 text-[#FF4D8D]" />
+            <Calendar className="w-3.5 h-3.5 text-[#9B4DFF]" />
             <span>Published {notice.publicationDate}</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -177,7 +177,7 @@ export const NoticeDetailView: React.FC<NoticeDetailViewProps> = ({
             <ul className="space-y-2">
               {notice.highlights.map((item, i) => (
                 <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-purple-100/85">
-                  <CheckCircle2 className="w-4 h-4 text-[#FF4D8D] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#9B4DFF] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}

@@ -1,5 +1,5 @@
 /**
- * POPO LIVE — WEB RUNTIME ADMIN DESK BRIDGE (P8-P10)
+ * KIGIO LIVE — WEB RUNTIME ADMIN DESK BRIDGE (P8-P10)
  * 
  * Bridges Next.js /api/admin/* routes to the backend Admin Desk Service.
  * Adheres to PHASE8_FLAGS.useRealAdmin feature flag.

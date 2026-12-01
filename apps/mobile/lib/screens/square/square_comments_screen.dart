@@ -19,6 +19,7 @@ class SquareCommentsScreen extends StatefulWidget {
 class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
   final TextEditingController _commentController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
+  String? _replyingToAuthor;
 
   @override
   void initState() {
@@ -39,8 +40,13 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
   }
 
   void _submitComment() {
-    final text = _commentController.text.trim();
-    if (text.isEmpty) return;
+    final rawText = _commentController.text.trim();
+    if (rawText.isEmpty) return;
+
+    final text = (_replyingToAuthor != null &&
+            !rawText.startsWith('@$_replyingToAuthor'))
+        ? '@$_replyingToAuthor $rawText'
+        : rawText;
 
     final comment = SquareStateManager.instance.addComment(
       postId: widget.postId,
@@ -49,6 +55,9 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
 
     if (comment != null) {
       _commentController.clear();
+      if (_replyingToAuthor != null) {
+        setState(() => _replyingToAuthor = null);
+      }
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (_scrollController.hasClients) {
           _scrollController.jumpTo(_scrollController.position.maxScrollExtent);
@@ -250,6 +259,23 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                                       height: 1.3,
                                     ),
                                   ),
+                                  const SizedBox(height: 4),
+                                  GestureDetector(
+                                    key: Key('comment_reply_${comment.id}'),
+                                    onTap: () {
+                                      setState(() {
+                                        _replyingToAuthor = comment.authorName;
+                                      });
+                                    },
+                                    child: const Text(
+                                      'Reply',
+                                      style: TextStyle(
+                                        color: PopoTheme.primary,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ),
                                 ],
                               ),
                             ),
@@ -258,6 +284,36 @@ class _SquareCommentsScreenState extends State<SquareCommentsScreen> {
                       },
                     ),
             ),
+
+            // Reply target banner
+            if (_replyingToAuthor != null)
+              Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                color: PopoTheme.searchFill,
+                child: Row(
+                  children: [
+                    Text(
+                      'Replying to @$_replyingToAuthor',
+                      style: const TextStyle(
+                        color: PopoTheme.primary,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    const Spacer(),
+                    GestureDetector(
+                      onTap: () => setState(() => _replyingToAuthor = null),
+                      child: const Icon(
+                        Icons.close_rounded,
+                        size: 16,
+                        color: PopoTheme.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
 
             // Composer bar
             Container(

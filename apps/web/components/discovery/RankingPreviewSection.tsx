@@ -84,7 +84,7 @@ export default function RankingPreviewSection({ className = '' }: RankingPreview
           <h3 className="text-base sm:text-lg font-black text-white tracking-tight">
             Ranking
           </h3>
-          <span className="text-[10px] uppercase font-bold text-pink-400 bg-pink-500/10 px-2 py-0.5 rounded-full border border-pink-500/20">
+          <span className="text-[10px] uppercase font-bold text-[#9B4DFF] bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
             Monthly
           </span>
         </div>
@@ -107,7 +107,7 @@ export default function RankingPreviewSection({ className = '' }: RankingPreview
             onClick={() => setSelectedCategory(c.id as any)}
             className={`text-[10px] sm:text-[11px] font-bold px-2.5 py-1 rounded-full transition-all shrink-0 ${
               selectedCategory === c.id
-                ? 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-sm shadow-pink-500/30'
+                ? 'bg-gradient-to-r from-[#9B4DFF] to-rose-500 text-white shadow-sm shadow-pink-500/30'
                 : 'bg-white/5 text-white/60 hover:bg-white/10 hover:text-white'
             }`}
           >
@@ -119,7 +119,7 @@ export default function RankingPreviewSection({ className = '' }: RankingPreview
       {/* PODIUM DISPLAY (Matching 03_05 reference 1:1) */}
       {isComingSoon ? (
         <div className="py-8 text-center space-y-2">
-          <Sparkles className="w-6 h-6 text-pink-400/60 mx-auto animate-pulse" />
+          <Sparkles className="w-6 h-6 text-[#9B4DFF]/60 mx-auto animate-pulse" />
           <p className="text-xs font-bold text-white">Gift Ranking Coming Soon</p>
           <p className="text-[10px] text-white/50 max-w-xs mx-auto">
             Gift leaderboard analytics are being calculated in the upcoming phase.

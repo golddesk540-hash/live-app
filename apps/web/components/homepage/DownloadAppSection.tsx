@@ -72,7 +72,7 @@ export const DownloadAppSection: React.FC<DownloadAppSectionProps> = ({ lang }) 
                     href={gpHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Get Popo Live on Google Play"
+                    aria-label="Get Kigio Live on Google Play"
                     className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-black/60 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-popo-pink border border-white/15 hover:border-white/30 text-white transition-all select-none group shadow-lg"
                   >
                     <svg className="w-7 h-7 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 24 24">
@@ -110,7 +110,7 @@ export const DownloadAppSection: React.FC<DownloadAppSectionProps> = ({ lang }) 
                     href={iosHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Download Popo Live on the Apple App Store"
+                    aria-label="Download Kigio Live on the Apple App Store"
                     className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-black/60 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-popo-cyan border border-white/15 hover:border-white/30 text-white transition-all select-none group shadow-lg"
                   >
                     <svg className="w-7 h-7 fill-white shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 24 24">
@@ -133,7 +133,7 @@ export const DownloadAppSection: React.FC<DownloadAppSectionProps> = ({ lang }) 
                     href={stores.huaweiAppGallery.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Explore Popo Live on Huawei AppGallery"
+                    aria-label="Explore Kigio Live on Huawei AppGallery"
                     className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-black/60 hover:bg-black/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400 border border-white/15 hover:border-red-400/50 text-white transition-all select-none group shadow-lg"
                   >
                     <div className="text-left flex flex-col">
@@ -151,7 +151,7 @@ export const DownloadAppSection: React.FC<DownloadAppSectionProps> = ({ lang }) 
                 {stores?.directApk?.visible && stores.directApk.approvedVersion && (
                   <a
                     href="/download"
-                    aria-label={`Download Signed Popo Live APK v${stores.directApk.approvedVersion}`}
+                    aria-label={`Download Signed Kigio Live APK v${stores.directApk.approvedVersion}`}
                     className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-emerald-950/60 hover:bg-emerald-900/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 border border-emerald-500/30 text-white transition-all select-none group shadow-lg"
                   >
                     <div className="text-left flex flex-col">
@@ -171,7 +171,7 @@ export const DownloadAppSection: React.FC<DownloadAppSectionProps> = ({ lang }) 
                     <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
                     <span>
                       {isUr
-                        ? 'پوپو لائیو کے آفیشل اسٹور لنکس تصدیق مکمل ہونے پر فوری دستیاب ہوں گے۔'
+                        ? 'کیگیو لائیو کے آفیشل اسٹور لنکس تصدیق مکمل ہونے پر فوری دستیاب ہوں گے۔'
                         : 'Official mobile store listings are currently completing verification. Official links will activate once verified.'}
                     </span>
                   </div>

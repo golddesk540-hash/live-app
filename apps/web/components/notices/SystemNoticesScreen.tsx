@@ -151,7 +151,7 @@ export const SystemNoticesScreen: React.FC = () => {
         <EmptyState
           icon={<BellOff className="w-7 h-7" />}
           title="No Notices Available"
-          description="You are completely caught up. Official Popo Live system announcements will appear here."
+          description="You are completely caught up. Official Kigio Live system announcements will appear here."
           actionLabel="Restore Sample Notices"
           onAction={handleRestoreNotices}
           className="bg-[#160B2C]/80 border-purple-400/15 py-10 mt-3"
@@ -214,11 +214,11 @@ export const SystemNoticesScreen: React.FC = () => {
             </Link>
 
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-pink group-hover:scale-105 transition-transform">
+              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-purple group-hover:scale-105 transition-transform">
                 <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm" />
               </div>
               <span className="text-base sm:text-lg font-black tracking-tight text-white">
-                Popo <span className="text-[#FF1A6C]">Live</span>
+                Kigio <span className="text-primary">Live</span>
               </span>
             </Link>
           </div>
@@ -229,7 +229,7 @@ export const SystemNoticesScreen: React.FC = () => {
               data-testid="notices-square-link"
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-white/10 text-xs font-bold text-purple-100 transition-colors"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span>Square</span>
             </Link>
 
@@ -237,7 +237,7 @@ export const SystemNoticesScreen: React.FC = () => {
               href="/inbox"
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-white/10 text-xs font-bold text-purple-100 transition-colors"
             >
-              <InboxIcon className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <InboxIcon className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span>Inbox</span>
             </Link>
 
@@ -248,7 +248,7 @@ export const SystemNoticesScreen: React.FC = () => {
               aria-label="Toggle notice search"
               className={`p-2 rounded-full border transition-colors ${
                 showMobileSearch || searchQuery
-                  ? 'bg-[#FF1A6C]/20 border-[#FF1A6C] text-[#FF4D8D]'
+                  ? 'bg-primary/20 border-primary text-[#9B4DFF]'
                   : 'bg-[#1C0D38] hover:bg-[#28154D] border-white/10 text-purple-100/85'
               }`}
             >
@@ -263,13 +263,13 @@ export const SystemNoticesScreen: React.FC = () => {
               aria-label="Toggle unread filter"
               className={`p-2 rounded-full border transition-colors relative ${
                 unreadOnly
-                  ? 'bg-[#FF1A6C] border-[#FF1A6C] text-white shadow-glow-pink'
+                  ? 'bg-primary border-primary text-white shadow-glow-purple'
                   : 'bg-[#1C0D38] hover:bg-[#28154D] border-white/10 text-purple-100/85'
               }`}
             >
               <Bell className="w-4 h-4" />
               {unreadCountTotal > 0 && !unreadOnly && (
-                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#FF1A6C] ring-2 ring-[#120624]" />
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-primary ring-2 ring-[#120624]" />
               )}
             </button>
 
@@ -294,7 +294,7 @@ export const SystemNoticesScreen: React.FC = () => {
                     }}
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <CheckCheck className="w-3.5 h-3.5 text-[#FF4D8D]" /> Mark All as Read
+                    <CheckCheck className="w-3.5 h-3.5 text-[#9B4DFF]" /> Mark All as Read
                   </button>
                   <button
                     type="button"
@@ -332,7 +332,7 @@ export const SystemNoticesScreen: React.FC = () => {
                     onClick={() => setShowHeaderMenu(false)}
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <InboxIcon className="w-3.5 h-3.5 text-[#FF4D8D]" /> Open Inbox
+                    <InboxIcon className="w-3.5 h-3.5 text-[#9B4DFF]" /> Open Inbox
                   </Link>
                   <Link
                     href="/notifications"
@@ -340,14 +340,14 @@ export const SystemNoticesScreen: React.FC = () => {
                     data-testid="notices-menu-notifications-link"
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Bell className="w-3.5 h-3.5 text-[#FF4D8D]" /> Activity Notifications
+                    <Bell className="w-3.5 h-3.5 text-[#9B4DFF]" /> Activity Notifications
                   </Link>
                   <Link
                     href="/square"
                     onClick={() => setShowHeaderMenu(false)}
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-pink-400" /> Square Posts Feed
+                    <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" /> Square Posts Feed
                   </Link>
                 </div>
               )}
@@ -373,7 +373,7 @@ export const SystemNoticesScreen: React.FC = () => {
                   System Notices
                 </h1>
                 <p className="text-xs sm:text-sm text-purple-200/70 mt-0.5">
-                  Updates from Popo Live
+                  Updates from Kigio Live
                 </p>
               </div>
 
@@ -382,7 +382,7 @@ export const SystemNoticesScreen: React.FC = () => {
                   type="button"
                   onClick={handleMarkAllRead}
                   data-testid="mark-all-read-btn"
-                  className="px-3 py-1.5 rounded-full bg-[#FF1A6C]/20 hover:bg-[#FF1A6C]/30 border border-[#FF1A6C]/45 text-[#FF4D8D] hover:text-white text-[11px] font-extrabold transition-all shrink-0 inline-flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-full bg-primary/20 hover:bg-primary/30 border border-primary/45 text-[#9B4DFF] hover:text-white text-[11px] font-extrabold transition-all shrink-0 inline-flex items-center gap-1"
                 >
                   <CheckCheck className="w-3.5 h-3.5" />
                   <span>Mark All Read ({unreadCountTotal})</span>
@@ -416,7 +416,7 @@ export const SystemNoticesScreen: React.FC = () => {
                       isActive
                         ? isImportantTab
                           ? 'bg-gradient-to-r from-[#FFB800] to-[#F59E0B] text-black shadow-glow-gold'
-                          : 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                          : 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                         : 'bg-[#201040] hover:bg-[#2B1754] text-purple-100/80 border border-white/10'
                     }`}
                   >
@@ -456,7 +456,7 @@ export const SystemNoticesScreen: React.FC = () => {
                 data-testid="notices-unread-chip"
                 className={`px-3 py-1 rounded-full font-bold border transition-all inline-flex items-center gap-1.5 ${
                   unreadOnly
-                    ? 'bg-[#FF1A6C] text-white border-[#FF1A6C] shadow-glow-pink'
+                    ? 'bg-primary text-white border-primary shadow-glow-purple'
                     : 'bg-[#1B0D35] text-purple-200/80 border-white/10 hover:text-white'
                 }`}
               >
@@ -513,11 +513,11 @@ export const SystemNoticesScreen: React.FC = () => {
           <Link
             href="/live/setup"
             aria-label="Go Live"
-            className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] to-[#9333EA] flex items-center justify-center text-white shadow-glow-pink"
+            className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#9B4DFF] to-[#9333EA] flex items-center justify-center text-white shadow-glow-purple"
           >
             <Camera className="w-5 h-5" />
           </Link>
-          <Link href="/inbox" className="flex flex-col items-center gap-1 text-[#FF1A6C]">
+          <Link href="/inbox" className="flex flex-col items-center gap-1 text-primary">
             <InboxIcon className="w-5 h-5" />
             <span className="text-[10px] font-extrabold">Inbox</span>
           </Link>
@@ -532,7 +532,7 @@ export const SystemNoticesScreen: React.FC = () => {
       {toast && (
         <div
           data-testid="notices-toast"
-          className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-[#FF1A6C]/50 text-white text-xs font-bold shadow-glow-pink backdrop-blur-md whitespace-nowrap"
+          className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-primary/50 text-white text-xs font-bold shadow-glow-purple backdrop-blur-md whitespace-nowrap"
         >
           {toast}
         </div>

@@ -102,7 +102,7 @@ export default function GiftAnimationPreview({
       >
         {/* Ambient radial neon aura */}
         <div
-          className={`absolute inset-1 rounded-full bg-gradient-to-tr from-fuchsia-600/25 via-pink-500/20 to-amber-400/25 blur-xl transition-transform duration-700 ${
+          className={`absolute inset-1 rounded-full bg-gradient-to-tr from-fuchsia-600/25 via-[#7B2BFF]/20 to-amber-400/25 blur-xl transition-transform duration-700 ${
             isPlaying ? 'scale-110 animate-pulse' : 'scale-95 opacity-60'
           }`}
         />
@@ -112,10 +112,10 @@ export default function GiftAnimationPreview({
           <>
             <span className="pointer-events-none absolute top-2 left-3 w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_10px_#fbbf24] animate-ping" />
             <span
-              className="pointer-events-none absolute bottom-3 right-3 w-1.5 h-1.5 rounded-full bg-pink-400 shadow-[0_0_10px_#f472b6] animate-ping"
+              className="pointer-events-none absolute bottom-3 right-3 w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_10px_#f472b6] animate-ping"
               style={{ animationDelay: '350ms' }}
             />
-            <span className="pointer-events-none absolute inset-2 rounded-2xl border border-pink-400/30 animate-pulse" />
+            <span className="pointer-events-none absolute inset-2 rounded-2xl border border-primary/50/30 animate-pulse" />
           </>
         )}
 
@@ -151,7 +151,7 @@ export default function GiftAnimationPreview({
           <button
             type="button"
             onClick={() => setIsPlaying((prev) => !prev)}
-            className="inline-flex items-center gap-1 rounded-full bg-[#241046] border border-pink-500/40 px-2.5 py-1 text-pink-200 hover:bg-[#31155e] transition-colors"
+            className="inline-flex items-center gap-1 rounded-full bg-[#241046] border border-primary/40 px-2.5 py-1 text-purple-200 hover:bg-[#31155e] transition-colors"
           >
             {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
             <span>{isPlaying ? 'Pause' : 'Play'}</span>

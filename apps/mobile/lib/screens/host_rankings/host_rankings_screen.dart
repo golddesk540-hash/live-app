@@ -3,6 +3,7 @@ import '../profile/public_profile_screen.dart';
 import '../../design/design_fixtures.dart';
 import '../../api/api_config.dart';
 import '../../api/services/community_api_service.dart';
+import '../../theme/popo_theme.dart';
 
 /// Popo Live — Phase 4 Module 8: Host Rankings Screen
 /// Creator Leaderboard with Daily, Weekly, and Monthly Periods, Podium presentation, and Own Rank.
@@ -171,7 +172,7 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _fetchRankings,
-        color: const Color(0xFFFF1A6C),
+        color: PopoTheme.primary,
         backgroundColor: const Color(0xFF160830),
         child: Column(
           children: [
@@ -188,7 +189,7 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 9),
                         decoration: BoxDecoration(
                           color: _mainSection == 'rankings'
-                              ? const Color(0xFFFF1A6C)
+                              ? PopoTheme.primary
                               : Colors.white.withOpacity(0.06),
                           borderRadius: BorderRadius.circular(14),
                         ),
@@ -215,7 +216,7 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 9),
                         decoration: BoxDecoration(
                           color: _mainSection == 'events'
-                              ? const Color(0xFFFF1A6C)
+                              ? PopoTheme.primary
                               : Colors.white.withOpacity(0.06),
                           borderRadius: BorderRadius.circular(14),
                         ),
@@ -443,13 +444,13 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 6, vertical: 1.5),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF1A6C).withOpacity(0.2),
+                          color: PopoTheme.primary.withOpacity(0.2),
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
                           ev.badgeTitle,
                           style: const TextStyle(
-                              color: Color(0xFFFF1A6C),
+                              color: PopoTheme.primary,
                               fontSize: 9.5,
                               fontWeight: FontWeight.w800),
                         ),
@@ -495,10 +496,10 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
-            color: active ? const Color(0xFFFF1A6C) : const Color(0xFF1C0D36),
+            color: active ? PopoTheme.primary : const Color(0xFF1C0D36),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: active ? const Color(0xFFFF1A6C) : const Color(0x33A855F7),
+              color: active ? PopoTheme.primary : const Color(0x33A855F7),
             ),
           ),
           child: Center(
@@ -519,7 +520,7 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
   Widget _buildBody() {
     if (_isLoading) {
       return const Center(
-        child: CircularProgressIndicator(color: Color(0xFFFF1A6C)),
+        child: CircularProgressIndicator(color: PopoTheme.primary),
       );
     }
 
@@ -531,7 +532,7 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(Icons.error_outline_rounded,
-                  color: Color(0xFFFF1A6C), size: 48),
+                  color: PopoTheme.primary, size: 48),
               const SizedBox(height: 12),
               Text(
                 _errorMessage!,
@@ -541,7 +542,7 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
               const SizedBox(height: 16),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFF1A6C),
+                  backgroundColor: PopoTheme.primary,
                   foregroundColor: Colors.white,
                   shape: const StadiumBorder(),
                 ),
@@ -677,13 +678,13 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 5, vertical: 1),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFF1A6C).withOpacity(0.2),
+                                color: PopoTheme.primary.withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
                                 'Lv.$hostLevel',
                                 style: const TextStyle(
-                                  color: Color(0xFFFF85B3),
+                                  color: const Color(0xFFB56CFF),
                                   fontSize: 9,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -850,7 +851,7 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
       decoration: BoxDecoration(
         color: const Color(0xFF1E0C3E),
         border: const Border(
-          top: BorderSide(color: Color(0xFFFF1A6C), width: 1.5),
+          top: BorderSide(color: PopoTheme.primary, width: 1.5),
         ),
         boxShadow: [
           BoxShadow(
@@ -869,7 +870,7 @@ class _HostRankingsScreenState extends State<HostRankingsScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF1A6C),
+                  color: PopoTheme.primary,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(

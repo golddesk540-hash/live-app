@@ -393,18 +393,18 @@ export default function GoLiveGatesScreen() {
     <div className="min-h-screen bg-[#080915] text-white flex flex-col justify-between selection:bg-[#ff2465] selection:text-white relative overflow-hidden font-sans">
       {/* Ambient background glow (matching 04_01 reference) */}
       <div className="absolute top-0 right-0 w-80 h-80 bg-purple-600/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 left-0 w-64 h-64 bg-pink-600/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 left-0 w-64 h-64 bg-primaryDeep/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* Main container constrained for mobile reference parity */}
       <div className="w-full max-w-md mx-auto flex-1 flex flex-col justify-between px-5 pt-4 pb-6 z-10">
         {/* Top Header */}
         <div className="w-full flex flex-col items-center">
-          {/* Popo Live Logo */}
+          {/* Kigio Live Logo */}
           <div className="flex items-center gap-2 mb-4">
             {/* Colorful app icon */}
-            <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-cyan-400 via-pink-500 to-yellow-400 p-[1.5px] shadow-[0_0_12px_rgba(255,46,116,0.3)]">
+            <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-cyan-400 via-[#7B2BFF] to-yellow-400 p-[1.5px] shadow-[0_0_12px_rgba(255,46,116,0.3)]">
               <div className="w-full h-full bg-[#121324] rounded-[6px] flex items-center justify-center">
-                <span className="text-[10px] font-black tracking-tighter bg-gradient-to-r from-pink-400 to-cyan-300 bg-clip-text text-transparent">
+                <span className="text-[10px] font-black tracking-tighter bg-gradient-to-r from-[#9B4DFF] to-cyan-300 bg-clip-text text-transparent">
                   LIVE
                 </span>
               </div>
@@ -454,7 +454,7 @@ export default function GoLiveGatesScreen() {
             className={`w-full p-4 rounded-[22px] bg-[#141630]/90 border transition-all cursor-pointer flex items-center justify-between ${
               isFaceVerified
                 ? 'border-white/[0.08] hover:border-white/20'
-                : 'border-white/[0.08] hover:border-pink-500/30 hover:bg-[#181a38]'
+                : 'border-white/[0.08] hover:border-primary/30 hover:bg-[#181a38]'
             } shadow-[0_4px_20px_rgba(0,0,0,0.25)]`}
           >
             <div className="flex items-center gap-3.5">
@@ -506,7 +506,7 @@ export default function GoLiveGatesScreen() {
             className={`w-full p-4 rounded-[22px] bg-[#141630]/90 border transition-all cursor-pointer flex items-center justify-between ${
               isCoverUploaded
                 ? 'border-white/[0.08] hover:border-white/20'
-                : 'border-white/[0.08] hover:border-pink-500/30 hover:bg-[#181a38]'
+                : 'border-white/[0.08] hover:border-primary/30 hover:bg-[#181a38]'
             } shadow-[0_4px_20px_rgba(0,0,0,0.25)]`}
           >
             <div className="flex items-center gap-3.5">
@@ -550,7 +550,7 @@ export default function GoLiveGatesScreen() {
             className={`w-full p-4 rounded-[22px] bg-[#141630]/90 border transition-all cursor-pointer flex items-center justify-between ${
               isWealthPassed
                 ? 'border-white/[0.08] hover:border-white/20'
-                : 'border-white/[0.08] hover:border-pink-500/30 hover:bg-[#181a38]'
+                : 'border-white/[0.08] hover:border-primary/30 hover:bg-[#181a38]'
             } shadow-[0_4px_20px_rgba(0,0,0,0.25)]`}
           >
             <div className="flex items-center gap-3.5">
@@ -693,7 +693,7 @@ export default function GoLiveGatesScreen() {
               <div className="w-full my-2">
                 <div className="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="bg-gradient-to-r from-cyan-400 to-pink-500 h-full transition-all duration-300"
+                    className="bg-gradient-to-r from-cyan-400 to-[#6A1BFF] h-full transition-all duration-300"
                     style={{ width: `${scanProgress}%` }}
                   />
                 </div>
@@ -757,7 +757,7 @@ export default function GoLiveGatesScreen() {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="w-12 h-12 rounded-2xl bg-pink-600/20 border border-pink-500/30 flex items-center justify-center mb-3 text-pink-400">
+            <div className="w-12 h-12 rounded-2xl bg-primaryDeep/20 border border-primary/30 flex items-center justify-center mb-3 text-[#9B4DFF]">
               <Camera className="w-6 h-6" />
             </div>
 
@@ -825,7 +825,7 @@ export default function GoLiveGatesScreen() {
               <div className="w-full my-2">
                 <div className="w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
                   <div
-                    className="bg-gradient-to-r from-pink-500 to-purple-500 h-full transition-all duration-200"
+                    className="bg-gradient-to-r from-[#9B4DFF] to-purple-500 h-full transition-all duration-200"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
@@ -877,7 +877,7 @@ export default function GoLiveGatesScreen() {
               Wealth Level Rule
             </h3>
             <p className="text-xs text-zinc-400 mt-1 max-w-xs leading-relaxed">
-              Popo Live platform guidelines require broadcasters to attain <strong className="text-white">Level 5</strong> or above before hosting solo live streams.
+              Kigio Live platform guidelines require broadcasters to attain <strong className="text-white">Level 5</strong> or above before hosting solo live streams.
             </p>
 
             <div className="w-full p-3.5 my-3 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between text-xs">

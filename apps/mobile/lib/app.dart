@@ -28,7 +28,7 @@ class _PopoLiveAppState extends State<PopoLiveApp> {
         final isUrdu = lang == 'ur';
         return MaterialApp(
           navigatorKey: PushNotificationService.navigatorKey,
-          title: 'Popo Live',
+          title: 'Kigio Live',
           debugShowCheckedModeBanner: false,
           theme: PopoTheme.darkTheme,
           locale: Locale(lang),

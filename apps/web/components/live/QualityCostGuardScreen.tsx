@@ -194,15 +194,15 @@ export default function QualityCostGuardScreen({
   const activeProfile = QUALITY_OPTIONS.find((q) => q.id === selectedQuality) || QUALITY_OPTIONS[0];
 
   return (
-    <div className="min-h-screen bg-[#070817] text-white flex flex-col justify-between relative overflow-x-hidden selection:bg-pink-500 selection:text-white">
+    <div className="min-h-screen bg-[#070817] text-white flex flex-col justify-between relative overflow-x-hidden selection:bg-primary selection:text-white">
       {/* Background Gradients & Glows */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#090a23] via-[#070817] to-[#04040d] pointer-events-none" />
-      <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-pink-600/15 via-purple-600/10 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-[#7B2BFF]/15 via-purple-600/10 to-transparent blur-3xl pointer-events-none" />
       <div className="absolute top-1/3 left-0 w-72 h-72 bg-gradient-to-tr from-purple-800/15 to-transparent blur-3xl pointer-events-none" />
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-[#1f2247] border border-pink-500/40 text-white px-4 py-2.5 rounded-full text-xs font-semibold shadow-2xl flex items-center gap-2 animate-fade-in">
+        <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-[#1f2247] border border-primary/40 text-white px-4 py-2.5 rounded-full text-xs font-semibold shadow-2xl flex items-center gap-2 animate-fade-in">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span>{toastMessage}</span>
         </div>
@@ -227,7 +227,7 @@ export default function QualityCostGuardScreen({
               </svg>
             </button>
 
-            {/* Poppo Live Logo */}
+            {/* Kigio Live Logo */}
             <div className="flex items-center gap-1.5 pr-8">
               <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-[#ff007f] via-[#7928ca] to-[#0070f3] p-0.5 flex items-center justify-center shadow-md shadow-purple-500/20">
                 <div className="w-full h-full bg-[#12082b] rounded-[6px] flex items-center justify-center text-[9px] font-black text-white">

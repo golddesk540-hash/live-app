@@ -26,68 +26,71 @@ class PopoErrorState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
-        padding: padding,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                color: PopoTheme.surface,
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: PopoTheme.danger.withOpacity(0.35),
-                  width: 1.5,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: PopoTheme.danger.withOpacity(0.15),
-                    blurRadius: 18,
-                    spreadRadius: 2,
+      child: SingleChildScrollView(
+        physics: const BouncingScrollPhysics(),
+        child: Padding(
+          padding: padding,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                width: 80,
+                height: 80,
+                decoration: BoxDecoration(
+                  color: PopoTheme.surface,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: PopoTheme.danger.withOpacity(0.35),
+                    width: 1.5,
                   ),
-                ],
+                  boxShadow: [
+                    BoxShadow(
+                      color: PopoTheme.danger.withOpacity(0.15),
+                      blurRadius: 18,
+                      spreadRadius: 2,
+                    ),
+                  ],
+                ),
+                child: Icon(icon, color: PopoTheme.danger, size: 38),
               ),
-              child: Icon(icon, color: PopoTheme.danger, size: 38),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              title ?? PopoStrings.get('error_unknown'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: PopoTheme.textPrimary,
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                letterSpacing: 0.2,
-              ),
-            ),
-            const SizedBox(height: 8),
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 320),
-              child: Text(
-                message ?? PopoStrings.get('error_network'),
+              const SizedBox(height: 20),
+              Text(
+                title ?? PopoStrings.get('error_unknown'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: PopoTheme.textSecondary,
-                  fontSize: 13,
-                  height: 1.45,
+                  color: PopoTheme.textPrimary,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 0.2,
                 ),
               ),
-            ),
-            if (onRetry != null) ...[
-              const SizedBox(height: 24),
-              PopoPrimaryButton(
-                text: retryText ?? PopoStrings.get('retry'),
-                onPressed: onRetry,
-                icon: Icons.refresh_rounded,
-                height: 44,
-                isFullWidth: false,
-                width: 170,
+              const SizedBox(height: 8),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 320),
+                child: Text(
+                  message ?? PopoStrings.get('error_network'),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: PopoTheme.textSecondary,
+                    fontSize: 13,
+                    height: 1.45,
+                  ),
+                ),
               ),
+              if (onRetry != null) ...[
+                const SizedBox(height: 24),
+                PopoPrimaryButton(
+                  text: retryText ?? PopoStrings.get('retry'),
+                  onPressed: onRetry,
+                  icon: Icons.refresh_rounded,
+                  height: 44,
+                  isFullWidth: false,
+                  width: 170,
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

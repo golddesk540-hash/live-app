@@ -34,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ lang: propLang }) => {
           {/* Brand Info */}
           <div className={`lg:col-span-2 flex flex-col gap-4 ${isUr ? 'text-right' : 'text-left'}`}>
             <Link href="/" className={`flex items-center gap-3 ${isUr ? 'justify-end' : 'justify-start'}`}>
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-popo-pink via-purple-600 to-popo-cyan p-[2px] shadow-glow-pink">
+              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-popo-pink via-purple-600 to-popo-cyan p-[2px] shadow-glow-purple">
                 <div className="w-full h-full bg-popo-dark-950 rounded-[14px] flex items-center justify-center font-black text-xl text-popo-pink">
                   P
                 </div>
@@ -143,7 +143,7 @@ export const Footer: React.FC<FooterProps> = ({ lang: propLang }) => {
               <li><Link href="/policies/refunds" className="hover:text-white transition-colors block py-1">{isUr ? 'ریفنڈ و ورچوئل کوائنز' : 'Refund & Virtual Items'}</Link></li>
               <li><Link href="/policies/cookies" className="hover:text-white transition-colors block py-1">{isUr ? 'کوکی پالیسی' : 'Cookie Policy'}</Link></li>
               <li><Link href="/safety" className="hover:text-white transition-colors block py-1">{isUr ? 'سیفٹی اور پروٹیکشن' : 'Safety Policy (18+)'}</Link></li>
-              <li><Link href="/about" className="hover:text-white transition-colors block py-1">{isUr ? 'ہمارے متعلق' : 'About Popo Live'}</Link></li>
+              <li><Link href="/about" className="hover:text-white transition-colors block py-1">{isUr ? 'ہمارے متعلق' : 'About Kigio Live'}</Link></li>
               <li><Link href="/contact" className="hover:text-white transition-colors block py-1">{isUr ? 'سپورٹ ڈیسک' : 'Contact Support'}</Link></li>
             </ul>
           </div>
@@ -153,7 +153,7 @@ export const Footer: React.FC<FooterProps> = ({ lang: propLang }) => {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-popo-text-muted">
           <span>{t.copyright}</span>
           <span className="flex items-center gap-1">
-            <span>Built with precision for Popo Live</span>
+            <span>Built with precision for Kigio Live</span>
             <Heart className="w-3.5 h-3.5 text-popo-pink fill-popo-pink" />
           </span>
         </div>

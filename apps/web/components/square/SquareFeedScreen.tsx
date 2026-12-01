@@ -527,11 +527,11 @@ export const SquareFeedScreen: React.FC = () => {
             </Link>
 
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-pink group-hover:scale-105 transition-transform">
+              <div className="w-8 h-8 rounded-full border-2 border-purple-200/80 bg-[#1D0D39] flex items-center justify-center shadow-glow-purple group-hover:scale-105 transition-transform">
                 <span className="w-3.5 h-3.5 rounded-full bg-white shadow-sm" />
               </div>
               <span className="text-base sm:text-lg font-black tracking-tight text-white">
-                Popo <span className="text-[#FF1A6C]">Live</span>
+                Kigio <span className="text-primary">Live</span>
               </span>
             </Link>
           </div>
@@ -552,7 +552,7 @@ export const SquareFeedScreen: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-purple-400/25 text-purple-100 text-xs font-extrabold transition-colors"
               title="Open Square Web Discovery"
             >
-              <Compass className="w-3.5 h-3.5 text-[#FF4D8D]" />
+              <Compass className="w-3.5 h-3.5 text-[#9B4DFF]" />
               <span className="hidden sm:inline">Discovery</span>
             </Link>
 
@@ -560,7 +560,7 @@ export const SquareFeedScreen: React.FC = () => {
               type="button"
               onClick={() => setCreateOpen(true)}
               data-testid="square-create-shortcut"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-pink hover:brightness-110 active:scale-95 transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#D946EF] text-white text-xs font-extrabold shadow-glow-purple hover:brightness-110 active:scale-95 transition-all"
             >
               <Plus className="w-3.5 h-3.5" />
               <span className="hidden xs:inline">Create</span>
@@ -573,7 +573,7 @@ export const SquareFeedScreen: React.FC = () => {
               aria-label="Toggle feed search"
               className={`p-2 rounded-full border transition-colors ${
                 showMobileSearch || searchQuery
-                  ? 'bg-[#FF1A6C]/20 border-[#FF1A6C] text-[#FF4D8D]'
+                  ? 'bg-primary/20 border-primary text-[#9B4DFF]'
                   : 'bg-[#1C0D38] hover:bg-[#28154D] border-white/10 text-purple-100/85'
               }`}
             >
@@ -588,7 +588,7 @@ export const SquareFeedScreen: React.FC = () => {
               aria-label="Filter saved posts"
               className={`p-2 rounded-full border transition-colors ${
                 savedOnly
-                  ? 'bg-[#FF1A6C] border-[#FF1A6C] text-white shadow-glow-pink'
+                  ? 'bg-primary border-primary text-white shadow-glow-purple'
                   : 'bg-[#1C0D38] hover:bg-[#28154D] border-white/10 text-purple-100/85'
               }`}
             >
@@ -634,7 +634,7 @@ export const SquareFeedScreen: React.FC = () => {
                     }}
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D]" /> Restore All Posts
+                    <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" /> Restore All Posts
                   </button>
                   <Link
                     href="/square/discovery"
@@ -642,7 +642,7 @@ export const SquareFeedScreen: React.FC = () => {
                     data-testid="square-menu-discovery-link"
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Compass className="w-3.5 h-3.5 text-[#FF4D8D]" /> Square Discovery
+                    <Compass className="w-3.5 h-3.5 text-[#9B4DFF]" /> Square Discovery
                   </Link>
                   <Link
                     href="/square/comments"
@@ -650,7 +650,7 @@ export const SquareFeedScreen: React.FC = () => {
                     data-testid="square-menu-comments-link"
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Flag className="w-3.5 h-3.5 text-[#FF4D8D]" /> Comments & Reports
+                    <Flag className="w-3.5 h-3.5 text-[#9B4DFF]" /> Comments & Reports
                   </Link>
                   <Link
                     href="/fan-club"
@@ -673,7 +673,7 @@ export const SquareFeedScreen: React.FC = () => {
                     data-testid="square-menu-notifications-link"
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <Heart className="w-3.5 h-3.5 text-[#FF4D8D]" /> Notifications
+                    <Heart className="w-3.5 h-3.5 text-[#9B4DFF]" /> Notifications
                   </Link>
                   <Link
                     href="/invites"
@@ -681,7 +681,7 @@ export const SquareFeedScreen: React.FC = () => {
                     data-testid="square-menu-invites-link"
                     className="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-purple-100 hover:bg-white/10 flex items-center gap-2"
                   >
-                    <UserPlus className="w-3.5 h-3.5 text-pink-300" /> Invite Friends
+                    <UserPlus className="w-3.5 h-3.5 text-purple-300" /> Invite Friends
                   </Link>
                   <Link
                     href="/system-notices"
@@ -718,7 +718,7 @@ export const SquareFeedScreen: React.FC = () => {
                   href="/profile"
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-white/10 text-xs font-bold text-purple-100"
                 >
-                  <User className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                  <User className="w-3.5 h-3.5 text-[#9B4DFF]" />
                   <span>My Profile</span>
                 </Link>
               </div>
@@ -743,7 +743,7 @@ export const SquareFeedScreen: React.FC = () => {
                       onClick={() => setActiveTab(id)}
                       className={`py-2 px-3 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 ${
                         active
-                          ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+                          ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
                           : 'bg-[#211042] hover:bg-[#2B1754] text-purple-100/80 border border-white/5'
                       }`}
                     >
@@ -864,7 +864,7 @@ export const SquareFeedScreen: React.FC = () => {
           {/* DESKTOP RIGHT SIDEBAR: Discovery, Trending & Quick Creators */}
           <aside className="hidden lg:flex flex-col gap-4 sticky top-20">
             {/* Quick Create Promo */}
-            <div className="rounded-3xl bg-gradient-to-br from-[#230B45] to-[#130627] border border-[#FF1A6C]/30 p-5 shadow-xl">
+            <div className="rounded-3xl bg-gradient-to-br from-[#230B45] to-[#130627] border border-primary/30 p-5 shadow-xl">
               <h3 className="text-sm font-black text-white">Share with Popo Community</h3>
               <p className="text-xs text-purple-200/70 mt-1 leading-relaxed">
                 Post behind-the-scenes photos, party invites, and room highlights right to Square.
@@ -872,7 +872,7 @@ export const SquareFeedScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setCreateOpen(true)}
-                className="mt-3.5 w-full py-2 px-4 rounded-full bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white text-xs font-extrabold shadow-glow-pink hover:brightness-110 transition-all inline-flex items-center justify-center gap-1.5"
+                className="mt-3.5 w-full py-2 px-4 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white text-xs font-extrabold shadow-glow-purple hover:brightness-110 transition-all inline-flex items-center justify-center gap-1.5"
               >
                 <Plus className="w-4 h-4" />
                 <span>Quick Post</span>
@@ -882,7 +882,7 @@ export const SquareFeedScreen: React.FC = () => {
                 data-testid="square-sidebar-create-studio"
                 className="mt-2 w-full py-2 px-4 rounded-full bg-[#1C0D38] hover:bg-[#28154D] border border-purple-400/25 text-purple-100 text-xs font-bold transition-all inline-flex items-center justify-center gap-1.5"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#FF4D8D]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF]" />
                 <span>Open Create Tools Studio ↗</span>
               </Link>
             </div>
@@ -896,7 +896,7 @@ export const SquareFeedScreen: React.FC = () => {
                 <Link
                   href="/square/discovery"
                   data-testid="square-sidebar-discovery-link"
-                  className="text-[11px] font-bold text-[#FF4D8D] hover:underline"
+                  className="text-[11px] font-bold text-[#9B4DFF] hover:underline"
                 >
                   Explore ↗
                 </Link>
@@ -909,7 +909,7 @@ export const SquareFeedScreen: React.FC = () => {
                     onClick={() => setSearchQuery(item.tag)}
                     className="w-full flex items-center justify-between px-3 py-2 rounded-2xl bg-[#190B33] hover:bg-[#24114A] border border-white/5 text-left transition-colors"
                   >
-                    <span className="text-xs font-bold text-[#FF4D8D]">{item.tag}</span>
+                    <span className="text-xs font-bold text-[#9B4DFF]">{item.tag}</span>
                     <span className="text-[11px] text-purple-200/55">{item.posts}</span>
                   </button>
                 ))}
@@ -940,7 +940,7 @@ export const SquareFeedScreen: React.FC = () => {
                           )}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-white group-hover:text-[#FF4D8D] truncate">
+                          <div className="text-xs font-bold text-white group-hover:text-[#9B4DFF] truncate">
                             {creator.name}
                           </div>
                           <div className="text-[10px] text-purple-200/55 truncate">
@@ -955,7 +955,7 @@ export const SquareFeedScreen: React.FC = () => {
                         className={`px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 ${
                           following
                             ? 'bg-[#221044] text-purple-200 border border-white/15'
-                            : 'bg-[#FF1A6C] text-white'
+                            : 'bg-primary text-white'
                         }`}
                       >
                         {following ? 'Following' : 'Follow'}
@@ -978,7 +978,7 @@ export const SquareFeedScreen: React.FC = () => {
           <Home className="w-5 h-5" />
           <span className="text-[10px] font-semibold">Home</span>
         </Link>
-        <Link href="/square" className="flex flex-col items-center gap-1 text-[#FF1A6C]">
+        <Link href="/square" className="flex flex-col items-center gap-1 text-primary">
           <Compass className="w-5 h-5" />
           <span className="text-[10px] font-extrabold">Square</span>
         </Link>
@@ -986,7 +986,7 @@ export const SquareFeedScreen: React.FC = () => {
           href="/square/create"
           aria-label="Create Square post"
           data-testid="square-mobile-create-studio-link"
-          className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#FF1A6C] to-[#9333EA] flex items-center justify-center text-white shadow-glow-pink"
+          className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-[#9B4DFF] to-[#9333EA] flex items-center justify-center text-white shadow-glow-purple"
         >
           <Camera className="w-5 h-5" />
         </Link>
@@ -1099,7 +1099,7 @@ export const SquareFeedScreen: React.FC = () => {
                   className="w-full max-h-[380px] object-cover"
                 />
                 <div className="absolute inset-0 bg-black/45 flex flex-col items-center justify-center text-white gap-2">
-                  <div className="w-16 h-16 rounded-full bg-[#FF1A6C] flex items-center justify-center shadow-glow-pink">
+                  <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center shadow-glow-purple">
                     <Play className="w-7 h-7 fill-white ml-0.5" />
                   </div>
                   <span className="text-xs font-bold bg-black/70 px-3 py-1 rounded-full">
@@ -1124,7 +1124,7 @@ export const SquareFeedScreen: React.FC = () => {
                       type="button"
                       onClick={() => setMediaPreview({ ...mediaPreview, imageIndex: idx })}
                       className={`w-12 h-12 rounded-xl overflow-hidden border-2 transition-all ${
-                        idx === mediaPreview.imageIndex ? 'border-[#FF1A6C]' : 'border-white/15 opacity-60'
+                        idx === mediaPreview.imageIndex ? 'border-primary' : 'border-white/15 opacity-60'
                       }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1142,7 +1142,7 @@ export const SquareFeedScreen: React.FC = () => {
       {toast && (
         <div
           data-testid="square-toast"
-          className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-[#FF1A6C]/50 text-white text-xs font-bold shadow-glow-pink backdrop-blur-md whitespace-nowrap pointer-events-none"
+          className="fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1F0E3D]/95 border border-primary/50 text-white text-xs font-bold shadow-glow-purple backdrop-blur-md whitespace-nowrap pointer-events-none"
         >
           {toast}
         </div>

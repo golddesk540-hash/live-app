@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import PKWinnerBoostScreen from '@/components/pk/PKWinnerBoostScreen';
 
 export const metadata = {
-  title: 'PK Winner Boost - Popo Live',
+  title: 'PK Winner Boost - Kigio Live',
   description: 'Active PK Winner Boost reward screen.',
 };
 

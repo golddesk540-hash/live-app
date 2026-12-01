@@ -219,8 +219,8 @@ export default function PKReactionsScreen({
           </div>
           <div>
             <h2 className="text-sm font-extrabold text-white leading-tight">Sara Live</h2>
-            <div className="flex items-center gap-1 text-[11px] text-pink-400 font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-pink-400" />
+            <div className="flex items-center gap-1 text-[11px] text-[#9B4DFF] font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
               <span>32.5K</span>
             </div>
           </div>
@@ -442,7 +442,7 @@ export default function PKReactionsScreen({
 
       {/* 7. BOTTOM WATERMARK (Exact match to 06_08_reactions.png) */}
       <div className="relative z-30 py-3 px-4 flex justify-center bg-gradient-to-t from-[#070414] via-[#070414]/90 to-transparent">
-        <div className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#831843] via-[#9d174d] to-[#be185d] text-white font-bold text-sm tracking-wide shadow-[0_4px_20px_rgba(190,24,93,0.4)] border border-pink-500/30">
+        <div className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#831843] via-[#9d174d] to-[#be185d] text-white font-bold text-sm tracking-wide shadow-[0_4px_20px_rgba(190,24,93,0.4)] border border-primary/30">
           {isRtl ? '6.8 ری ایکشنز' : '6.8 Reactions'}
         </div>
       </div>

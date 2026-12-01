@@ -2,8 +2,8 @@ import React, { Suspense } from 'react';
 import WebWatchStudioScreen from '@/components/live/WebWatchStudioScreen';
 
 export const metadata = {
-  title: 'Web Watch & Web Studio | Popo Live',
-  description: 'Popo Live Web Watch and Web Studio - Real-time live streaming and broadcast (Module 4.7)',
+  title: 'Web Watch & Web Studio | Kigio Live',
+  description: 'Kigio Live Web Watch and Web Studio - Real-time live streaming and broadcast (Module 4.7)',
 };
 
 export default function WebWatchPage() {

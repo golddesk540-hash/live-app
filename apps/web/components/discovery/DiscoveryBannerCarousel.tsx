@@ -133,7 +133,7 @@ export default function DiscoveryBannerCarousel({ className = '' }: DiscoveryBan
         className="cursor-pointer relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[28/8] max-h-56 rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-r from-[#290d54] via-[#43167f] to-[#6d1bb5] border border-white/10 flex items-center justify-between p-4 sm:p-6 md:p-8"
       >
         {/* Subtle decorative galaxy glows */}
-        <div className="absolute top-0 right-1/4 w-48 h-48 rounded-full bg-pink-500/20 blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-48 h-48 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-10 left-10 w-40 h-40 rounded-full bg-purple-600/30 blur-2xl pointer-events-none" />
 
         {/* LEFT TEXT & CTA CONTENT */}

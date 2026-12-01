@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../theme/popo_theme.dart';
 import '../../services/pk/pk_4host_service.dart';
 import '../../api/services/ws_service.dart';
+import '../../widgets/popo_error_state.dart';
+import '../../widgets/popo_loading_indicator.dart';
 import 'pk_4host_result_screen.dart';
 
 class Pk4HostBattleScreen extends StatefulWidget {
@@ -135,7 +137,8 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
       slotNumber: slotNumber,
       giftId: giftId,
       quantity: 1,
-      idempotencyKey: 'pk4h_mob_${widget.battleId}_${slotNumber}_${DateTime.now().millisecondsSinceEpoch}',
+      idempotencyKey:
+          'pk4h_mob_${widget.battleId}_${slotNumber}_${DateTime.now().millisecondsSinceEpoch}',
     );
 
     if (!mounted) return;
@@ -145,7 +148,9 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
       await _loadBattleState();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(res.error ?? 'Failed to send gift'), backgroundColor: Colors.redAccent),
+        SnackBar(
+            content: Text(res.error ?? 'Failed to send gift'),
+            backgroundColor: Colors.redAccent),
       );
     }
   }
@@ -165,7 +170,9 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(res.error ?? 'Failed to complete battle'), backgroundColor: Colors.redAccent),
+        SnackBar(
+            content: Text(res.error ?? 'Failed to complete battle'),
+            backgroundColor: Colors.redAccent),
       );
     }
   }
@@ -187,7 +194,10 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
           children: [
             const Text(
               '4-Host PK Arena',
-              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 17),
+              style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 17),
             ),
             const Spacer(),
             Container(
@@ -199,7 +209,10 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
               ),
               child: Text(
                 _formatTimer(_remainingSeconds),
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 13),
               ),
             ),
           ],
@@ -214,9 +227,19 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
       ),
       body: SafeArea(
         child: _isLoading
-            ? const Center(child: CircularProgressIndicator(color: PopoTheme.primary))
+            ? const Center(
+                child: PopoLoadingIndicator(
+                  key: Key('pk4host_loading_state'),
+                  color: PopoTheme.primary,
+                ),
+              )
             : _error != null
-                ? Center(child: Text(_error!, style: const TextStyle(color: Colors.redAccent)))
+                ? PopoErrorState(
+                    key: const Key('pk4host_error_state'),
+                    title: '4-Host PK Unavailable',
+                    message: _error!,
+                    onRetry: _loadBattleState,
+                  )
                 : _buildBattleArena(),
       ),
     );
@@ -226,7 +249,7 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
     final parts = _battle?.participants ?? [];
     final totalScore = parts.fold<int>(0, (sum, p) => sum + p.score);
     final slotColors = [
-      const Color(0xFFFF1768),
+      PopoTheme.primary,
       const Color(0xFF00E5FF),
       const Color(0xFFFFB800),
       const Color(0xFF8B5CF6),
@@ -244,7 +267,8 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
               child: Row(
                 children: List.generate(4, (idx) {
                   final slot = idx + 1;
-                  final p = parts.where((x) => x.slotNumber == slot).firstOrNull;
+                  final p =
+                      parts.where((x) => x.slotNumber == slot).firstOrNull;
                   final score = p?.score ?? 0;
                   final flex = totalScore == 0 ? 1 : (score > 0 ? score : 1);
                   return Expanded(
@@ -294,17 +318,23 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 3),
                             decoration: BoxDecoration(
                               color: laneColor.withOpacity(0.2),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
                               'Slot $slot',
-                              style: TextStyle(color: laneColor, fontSize: 11, fontWeight: FontWeight.bold),
+                              style: TextStyle(
+                                  color: laneColor,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.bold),
                             ),
                           ),
-                          if (p != null && _battle?.leadingHostId == p.hostId && p.score > 0)
+                          if (p != null &&
+                              _battle?.leadingHostId == p.hostId &&
+                              p.score > 0)
                             const Text('👑', style: TextStyle(fontSize: 16)),
                         ],
                       ),
@@ -312,15 +342,22 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
                         radius: 28,
                         backgroundColor: laneColor.withOpacity(0.3),
                         child: Text(
-                          p?.hostNickname.substring(0, 1).toUpperCase() ?? '$slot',
-                          style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                          p?.hostNickname.substring(0, 1).toUpperCase() ??
+                              '$slot',
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold),
                         ),
                       ),
                       Text(
                         p?.hostNickname ?? 'Empty Slot',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14),
                       ),
                       Container(
                         width: double.infinity,
@@ -333,7 +370,10 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
                           child: Text(
                             '${p?.score ?? 0} pts',
                             key: Key('pk_4host_score_$slot'),
-                            style: TextStyle(color: laneColor, fontWeight: FontWeight.bold, fontSize: 15),
+                            style: TextStyle(
+                                color: laneColor,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15),
                           ),
                         ),
                       ),
@@ -367,13 +407,20 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: PopoTheme.primary,
                         padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
                       ),
-                      onPressed: _isSendingGift ? null : () => _sendGiftToSlot(_selectedSlot, 'rose'),
-                      icon: const Icon(Icons.card_giftcard_rounded, color: Colors.white, size: 18),
+                      onPressed: _isSendingGift
+                          ? null
+                          : () => _sendGiftToSlot(_selectedSlot, 'rose'),
+                      icon: const Icon(Icons.card_giftcard_rounded,
+                          color: Colors.white, size: 18),
                       label: Text(
-                        _isSendingGift ? 'Sending...' : 'Send Gift to Slot $_selectedSlot',
-                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                        _isSendingGift
+                            ? 'Sending...'
+                            : 'Send Gift to Slot $_selectedSlot',
+                        style: const TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -382,11 +429,15 @@ class _Pk4HostBattleScreenState extends State<Pk4HostBattleScreen> {
                     key: const Key('pk_4host_complete_btn'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.amber.shade700,
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
                     ),
                     onPressed: _finishBattleNow,
-                    child: const Text('End PK', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                    child: const Text('End PK',
+                        style: TextStyle(
+                            color: Colors.white, fontWeight: FontWeight.bold)),
                   ),
                 ],
               ),

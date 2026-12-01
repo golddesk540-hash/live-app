@@ -2,7 +2,7 @@ import React from 'react';
 import PKBattleTypeScreen from '@/components/pk/PKBattleTypeScreen';
 
 export const metadata = {
-  title: 'Configure PK Battle — Popo Live',
+  title: 'Configure PK Battle — Kigio Live',
   description: 'Select PK Battle Format for Room (Module 6.1)',
 };
 

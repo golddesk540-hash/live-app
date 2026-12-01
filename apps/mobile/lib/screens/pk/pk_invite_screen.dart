@@ -369,7 +369,7 @@ class _PkInviteScreenState extends State<PkInviteScreen> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
                   gradient: const LinearGradient(
-                    colors: [Color(0xFFFF1768), Color(0xFF00E5FF)],
+                    colors: [PopoTheme.primary, Color(0xFF00E5FF)],
                   ),
                   boxShadow: [
                     BoxShadow(

@@ -34,8 +34,8 @@ export function getCategoryVisualMeta(category: SystemNoticeItem['category']) {
       };
     case 'feature':
       return {
-        pillClass: 'bg-[#3D123D] text-[#FF4D8D] border-[#FF1A6C]/35',
-        iconBg: 'bg-[#FF1A6C]/15 text-[#FF4D8D]',
+        pillClass: 'bg-[#3D123D] text-[#9B4DFF] border-primary/35',
+        iconBg: 'bg-primary/15 text-[#9B4DFF]',
         Icon: Sparkles,
       };
     case 'wallet_gift':

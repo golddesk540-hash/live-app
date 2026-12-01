@@ -72,13 +72,13 @@ export const StarterPackDashboardView: React.FC<StarterPackDashboardViewProps> =
 
         <div
           data-testid="pack-stat-percent"
-          className="rounded-2xl bg-[#130728] border border-[#FF1A6C]/30 p-3.5 space-y-1"
+          className="rounded-2xl bg-[#130728] border border-primary/30 p-3.5 space-y-1"
         >
-          <div className="flex items-center justify-between text-[11px] font-bold text-[#FF85B3]">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[#B56CFF]">
             <span>Progress</span>
             <Sparkles className="w-3.5 h-3.5" />
           </div>
-          <p className="text-xl font-black text-[#FF85B3]">{progress.overallPercent}%</p>
+          <p className="text-xl font-black text-[#B56CFF]">{progress.overallPercent}%</p>
         </div>
       </div>
 
@@ -86,10 +86,10 @@ export const StarterPackDashboardView: React.FC<StarterPackDashboardViewProps> =
       {progress.recommendedNextStep && (
         <section
           data-testid="recommended-next-step-card"
-          className="rounded-3xl bg-gradient-to-r from-[#1D0B3B] to-[#130728] border border-[#FF1A6C]/35 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl"
+          className="rounded-3xl bg-gradient-to-r from-[#1D0B3B] to-[#130728] border border-primary/35 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl"
         >
           <div className="flex items-start gap-3.5 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-[#FF1A6C]/20 border border-[#FF1A6C]/40 flex items-center justify-center text-[#FF6BA3] shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-primary/20 border border-primary/40 flex items-center justify-center text-[#FF6BA3] shrink-0">
               {renderPackStepIcon(progress.recommendedNextStep.iconKey)}
             </div>
             <div className="min-w-0 space-y-1">
@@ -133,7 +133,7 @@ export const StarterPackDashboardView: React.FC<StarterPackDashboardViewProps> =
               type="button"
               onClick={() => onSelectCategory(category.id)}
               data-testid={`starter-guide-card-${category.id}`}
-              className="text-left rounded-3xl bg-[#130728] hover:bg-[#1B0A38] border border-purple-400/20 hover:border-[#FF1A6C]/45 p-5 space-y-3.5 transition-all shadow-lg group"
+              className="text-left rounded-3xl bg-[#130728] hover:bg-[#1B0A38] border border-purple-400/20 hover:border-primary/45 p-5 space-y-3.5 transition-all shadow-lg group"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3 min-w-0">
@@ -141,7 +141,7 @@ export const StarterPackDashboardView: React.FC<StarterPackDashboardViewProps> =
                     {renderPackStepIcon(category.iconKey)}
                   </div>
                   <div className="min-w-0 space-y-0.5">
-                    <h3 className="text-sm sm:text-base font-extrabold text-white group-hover:text-[#FF85B3] transition-colors">
+                    <h3 className="text-sm sm:text-base font-extrabold text-white group-hover:text-[#B56CFF] transition-colors">
                       {category.cardTitle}
                     </h3>
                     <p className="text-xs text-purple-200/70">{category.cardSubtitle}</p>
@@ -160,7 +160,7 @@ export const StarterPackDashboardView: React.FC<StarterPackDashboardViewProps> =
                 </div>
                 <div className="h-2 w-full rounded-full bg-[#241242] overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#FF1A6C] to-amber-300 transition-all duration-300"
+                    className="h-full rounded-full bg-gradient-to-r from-[#9B4DFF] to-amber-300 transition-all duration-300"
                     style={{ width: `${percent}%` }}
                   />
                 </div>
@@ -224,11 +224,11 @@ export const CategoryGuideView: React.FC<CategoryGuideViewProps> = ({
             <span className="text-purple-200/75">
               {completedCount} of {steps.length} guide steps complete
             </span>
-            <span className="text-[#FF85B3]">{percent}%</span>
+            <span className="text-[#B56CFF]">{percent}%</span>
           </div>
           <div className="h-2.5 w-full rounded-full bg-[#241242] overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#FF1A6C] to-amber-300 transition-all duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-[#9B4DFF] to-amber-300 transition-all duration-300"
               style={{ width: `${percent}%` }}
             />
           </div>
@@ -244,7 +244,7 @@ export const CategoryGuideView: React.FC<CategoryGuideViewProps> = ({
           <div className="flex flex-wrap gap-2">
             <Link
               href="/daily-tasks"
-              className="px-3 py-1.5 rounded-full bg-[#FF1A6C]/20 border border-[#FF1A6C]/45 text-xs font-bold text-[#FF85B3] hover:bg-[#FF1A6C]/30 transition-colors"
+              className="px-3 py-1.5 rounded-full bg-primary/20 border border-primary/45 text-xs font-bold text-[#B56CFF] hover:bg-primary/30 transition-colors"
             >
               Daily Host Tasks ↗
             </Link>
@@ -267,7 +267,7 @@ export const CategoryGuideView: React.FC<CategoryGuideViewProps> = ({
               key={step.id}
               data-testid={`pack-step-card-${step.id}`}
               className={`rounded-3xl bg-[#130728] border p-4 sm:p-5 transition-all space-y-3 shadow-lg ${
-                isDone ? 'border-emerald-400/30' : 'border-purple-400/20 hover:border-[#FF1A6C]/45'
+                isDone ? 'border-emerald-400/30' : 'border-purple-400/20 hover:border-primary/45'
               }`}
             >
               <div className="flex items-start justify-between gap-3">
@@ -286,7 +286,7 @@ export const CategoryGuideView: React.FC<CategoryGuideViewProps> = ({
                       className={`inline-block px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${
                         isDone
                           ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
-                          : 'bg-[#FF1A6C]/20 border-[#FF1A6C]/40 text-[#FF85B3]'
+                          : 'bg-primary/20 border-primary/40 text-[#B56CFF]'
                       }`}
                     >
                       {isDone ? 'Completed' : 'Pending'}
@@ -395,11 +395,11 @@ export const LearningProgressView: React.FC<LearningProgressViewProps> = ({
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs font-bold">
             <span className="text-purple-100/90">Overall Starter Pack Completion</span>
-            <span className="text-[#FF85B3]">{progress.overallPercent}%</span>
+            <span className="text-[#B56CFF]">{progress.overallPercent}%</span>
           </div>
           <div className="h-3 w-full rounded-full bg-[#241242] overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#FF1A6C] to-amber-300 transition-all duration-300"
+              className="h-full rounded-full bg-gradient-to-r from-[#9B4DFF] to-amber-300 transition-all duration-300"
               style={{ width: `${progress.overallPercent}%` }}
             />
           </div>
@@ -420,7 +420,7 @@ export const LearningProgressView: React.FC<LearningProgressViewProps> = ({
               </div>
               <div className="h-1.5 w-full rounded-full bg-[#28134A] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#FF1A6C] to-amber-300"
+                  className="h-full rounded-full bg-gradient-to-r from-[#9B4DFF] to-amber-300"
                   style={{ width: `${percent}%` }}
                 />
               </div>
@@ -437,7 +437,7 @@ export const LearningProgressView: React.FC<LearningProgressViewProps> = ({
           data-testid="progress-tab-pending"
           className={`px-4 py-1.5 rounded-full text-xs font-extrabold transition-all ${
             statusFilter === 'pending'
-              ? 'bg-gradient-to-r from-[#FF1A6C] to-[#EC4899] text-white shadow-glow-pink'
+              ? 'bg-gradient-to-r from-[#9B4DFF] to-[#EC4899] text-white shadow-glow-purple'
               : 'bg-[#190B32] border border-purple-400/20 text-purple-200/75 hover:text-white'
           }`}
         >

@@ -15,7 +15,7 @@ const HELP_ITEMS: HelpItem[] = [
     id: 'why_requested',
     question: 'Why is earning identity information requested?',
     answer:
-      'Creator platforms collect basic identity details to help verify host account ownership and protect creator payouts when official earning rules are active. Exact eligibility rules will match the finalized client-approved Popo Live policy.',
+      'Creator platforms collect basic identity details to help verify host account ownership and protect creator payouts when official earning rules are active. Exact eligibility rules will match the finalized client-approved Kigio Live policy.',
   },
   {
     id: 'what_needed',
@@ -47,7 +47,7 @@ export const IdentityHelpSection: React.FC = () => {
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-[#FF1A6C]/15 border border-[#FF1A6C]/35 flex items-center justify-center text-[#FF4D8D]">
+          <div className="w-8 h-8 rounded-xl bg-primary/15 border border-primary/35 flex items-center justify-center text-[#9B4DFF]">
             <HelpCircle className="w-4 h-4" />
           </div>
           <div>
@@ -75,7 +75,7 @@ export const IdentityHelpSection: React.FC = () => {
               >
                 <span>{item.question}</span>
                 {isOpen ? (
-                  <ChevronUp className="w-4 h-4 text-[#FF4D8D] shrink-0" />
+                  <ChevronUp className="w-4 h-4 text-[#9B4DFF] shrink-0" />
                 ) : (
                   <ChevronDown className="w-4 h-4 text-purple-200/60 shrink-0" />
                 )}
@@ -91,20 +91,20 @@ export const IdentityHelpSection: React.FC = () => {
       </div>
 
       {/* Contact Support Entry Point */}
-      <div className="rounded-2xl bg-gradient-to-r from-[#220B42] to-[#16072E] border border-[#FF1A6C]/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-2xl bg-gradient-to-r from-[#220B42] to-[#16072E] border border-primary/30 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-start gap-2.5">
           <LifeBuoy className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
           <div>
             <p className="text-xs font-extrabold text-white">Need help with your host identity profile?</p>
             <p className="text-[11px] text-purple-200/65">
-              Reach out to Popo Live creator support for general guidance.
+              Reach out to Kigio Live creator support for general guidance.
             </p>
           </div>
         </div>
         <Link
           href="/help"
           data-testid="identity-contact-support-link"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#FF1A6C] hover:brightness-110 text-white text-xs font-bold shadow-glow-pink whitespace-nowrap shrink-0 transition-all"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-primary hover:brightness-110 text-white text-xs font-bold shadow-glow-purple whitespace-nowrap shrink-0 transition-all"
         >
           <MessageSquare className="w-3.5 h-3.5" />
           <span>Contact Support</span>

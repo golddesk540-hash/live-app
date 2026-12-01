@@ -259,7 +259,7 @@ function EditProfileContent() {
     return (
       <div className="min-h-screen bg-[#0A071E] flex items-center justify-center text-white">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF2E74]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#9B4DFF]" />
           <p className="text-xs text-white/60">{isUr ? 'پروفائل لوڈ ہو رہی ہے...' : 'Loading profile...'}</p>
         </div>
       </div>
@@ -278,7 +278,7 @@ function EditProfileContent() {
             <ArrowLeft className="w-4 h-4" />
             <span>{isUr ? 'پروفائل پر واپس جائیں' : 'Back to Profile'}</span>
           </Link>
-          <h1 className="text-base font-bold bg-gradient-to-r from-white via-pink-100 to-[#FF2E74] bg-clip-text text-transparent">
+          <h1 className="text-base font-bold bg-gradient-to-r from-white -purple- to-[#9B4DFF] bg-clip-text text-transparent">
             {isUr ? 'پروفائل میں ترمیم کریں' : 'Edit Profile'}
           </h1>
           <div className="w-16" />
@@ -303,7 +303,7 @@ function EditProfileContent() {
           {/* Avatar Management Card */}
           <div className="p-6 rounded-3xl bg-white/[0.03] border border-white/10 shadow-xl backdrop-blur-md flex flex-col items-center">
             <div className="relative group">
-              <div className="relative w-28 h-28 rounded-full overflow-hidden border-4 border-[#FF2E74] shadow-[0_0_30px_rgba(255,46,116,0.4)] bg-[#0A061C]">
+              <div className="relative w-28 h-28 rounded-full overflow-hidden border-4 border-[#9B4DFF] shadow-[0_0_30px_rgba(255,46,116,0.4)] bg-[#0A061C]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={avatarUrl}
@@ -318,7 +318,7 @@ function EditProfileContent() {
                 onClick={() => fileInputRef.current?.click()}
                 className="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1 text-white cursor-pointer"
               >
-                <Camera className="w-6 h-6 text-[#FF2E74]" />
+                <Camera className="w-6 h-6 text-[#9B4DFF]" />
                 <span className="text-[10px] font-bold">{isUr ? 'تبدیل کریں' : 'Change'}</span>
               </button>
             </div>
@@ -335,7 +335,7 @@ function EditProfileContent() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#FF2E74] to-[#A855F7] text-white text-xs font-bold hover:brightness-110 shadow-md shadow-[#FF2E74]/20 transition-all"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#9B4DFF] to-[#A855F7] text-white text-xs font-bold hover:brightness-110 shadow-md shadow-[#9B4DFF]/20 transition-all"
               >
                 <Camera className="w-3.5 h-3.5" />
                 <span>{isUr ? 'نئی تصویر لگائیں' : 'Upload New Photo'}</span>
@@ -366,8 +366,8 @@ function EditProfileContent() {
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="text-xs font-semibold text-white/80 flex items-center gap-1.5">
-                  <Lock className="w-3 h-3 text-[#FF2E74]" />
-                  <span>{isUr ? 'پوپو لائیو یوزر آئی ڈی (مستقل)' : 'Popo Live User ID (Permanent)'}</span>
+                  <Lock className="w-3 h-3 text-[#9B4DFF]" />
+                  <span>{isUr ? 'کیگیو لائیو یوزر آئی ڈی (مستقل)' : 'Kigio Live User ID (Permanent)'}</span>
                 </label>
                 <span className="text-[10px] text-white/40 flex items-center gap-1">
                   <Info className="w-3 h-3" />
@@ -402,12 +402,12 @@ function EditProfileContent() {
                       ? 'border-red-500/50 focus:border-red-500'
                       : nicknameStatus.available === true
                       ? 'border-emerald-500/50 focus:border-emerald-500'
-                      : 'border-white/15 focus:border-[#FF2E74]'
+                      : 'border-white/15 focus:border-[#9B4DFF]'
                   }`}
                 />
                 {nicknameStatus.checking && (
                   <div className="absolute right-3.5 top-3.5">
-                    <Loader2 className="w-4 h-4 animate-spin text-[#FF2E74]" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#9B4DFF]" />
                   </div>
                 )}
               </div>
@@ -442,9 +442,9 @@ function EditProfileContent() {
                 placeholder={
                   isUr
                     ? 'اپنے لائیو سٹریم، مشاغل اور اوقات کے بارے میں بتائیں...'
-                    : 'Tell the Popo Live community about your streams, schedule, music, hobbies...'
+                    : 'Tell the Kigio Live community about your streams, schedule, music, hobbies...'
                 }
-                className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF2E74] transition-all resize-none"
+                className="w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#9B4DFF] transition-all resize-none"
               />
             </div>
 
@@ -474,7 +474,7 @@ function EditProfileContent() {
               <div className="grid grid-cols-3 gap-2.5">
                 {[
                   { id: 'male', label: isUr ? 'مرد' : 'Male', symbol: '♂', color: 'text-cyan-400' },
-                  { id: 'female', label: isUr ? 'عورت' : 'Female', symbol: '♀', color: 'text-pink-400' },
+                  { id: 'female', label: isUr ? 'عورت' : 'Female', symbol: '♀', color: 'text-[#9B4DFF]' },
                   { id: 'other', label: isUr ? 'دیگر' : 'Other', symbol: '⚧', color: 'text-purple-400' },
                 ].map((item) => (
                   <button
@@ -483,7 +483,7 @@ function EditProfileContent() {
                     onClick={() => setGender(item.id as any)}
                     className={`py-2.5 px-3 rounded-2xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                       gender === item.id
-                        ? 'bg-gradient-to-r from-[#FF2E74]/20 to-[#A855F7]/20 border-[#FF2E74] text-white shadow-md shadow-[#FF2E74]/20'
+                        ? 'bg-gradient-to-r from-[#9B4DFF]/20 to-[#A855F7]/20 border-[#9B4DFF] text-white shadow-md shadow-[#9B4DFF]/20'
                         : 'bg-white/5 border-white/10 text-white/60 hover:text-white hover:bg-white/10'
                     }`}
                   >
@@ -498,7 +498,7 @@ function EditProfileContent() {
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <label className="text-xs font-semibold text-white/80 flex items-center gap-1.5">
-                  <Lock className="w-3 h-3 text-[#FF2E74]" />
+                  <Lock className="w-3 h-3 text-[#9B4DFF]" />
                   <span>{isUr ? 'تاریخ پیدائش (تصدیق شدہ)' : 'Birthday (Verified 18+)'}</span>
                 </label>
                 <span className="text-[10px] text-white/40 flex items-center gap-1">
@@ -527,7 +527,7 @@ function EditProfileContent() {
             <button
               type="submit"
               disabled={isSaving || (nicknameStatus.available === false && nickname !== initialNickname)}
-              className="w-2/3 py-3 rounded-2xl bg-gradient-to-r from-[#FF2E74] to-[#A855F7] hover:brightness-110 text-white text-xs font-bold shadow-lg shadow-[#FF2E74]/30 flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+              className="w-2/3 py-3 rounded-2xl bg-gradient-to-r from-[#9B4DFF] to-[#A855F7] hover:brightness-110 text-white text-xs font-bold shadow-lg shadow-[#9B4DFF]/30 flex items-center justify-center gap-2 transition-all disabled:opacity-50"
             >
               {isSaving ? (
                 <>
@@ -567,7 +567,7 @@ function EditProfileContent() {
                   value={countrySearch}
                   onChange={(e) => setCountrySearch(e.target.value)}
                   placeholder={isUr ? 'ملک تلاش کریں...' : 'Search country...'}
-                  className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#FF2E74]"
+                  className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#9B4DFF]"
                 />
               </div>
 
@@ -583,7 +583,7 @@ function EditProfileContent() {
                     }}
                     className={`w-full px-3 py-2 rounded-xl text-left flex items-center justify-between text-xs transition-colors ${
                       selectedCountry.code === c.code
-                        ? 'bg-gradient-to-r from-[#FF2E74]/20 to-[#A855F7]/20 text-[#FF2E74] font-bold'
+                        ? 'bg-gradient-to-r from-[#9B4DFF]/20 to-[#A855F7]/20 text-[#9B4DFF] font-bold'
                         : 'hover:bg-white/5 text-white/80'
                     }`}
                   >
@@ -591,7 +591,7 @@ function EditProfileContent() {
                       <span className="text-base">{c.flag}</span>
                       <span>{c.name}</span>
                     </div>
-                    {selectedCountry.code === c.code && <CheckCircle className="w-3.5 h-3.5 text-[#FF2E74]" />}
+                    {selectedCountry.code === c.code && <CheckCircle className="w-3.5 h-3.5 text-[#9B4DFF]" />}
                   </button>
                 ))}
               </div>
@@ -617,7 +617,7 @@ export default function EditProfilePage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#0A071E] flex items-center justify-center text-white">
-          <Loader2 className="w-8 h-8 animate-spin text-[#FF2E74]" />
+          <Loader2 className="w-8 h-8 animate-spin text-[#9B4DFF]" />
         </div>
       }
     >

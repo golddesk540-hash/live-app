@@ -129,7 +129,7 @@ export const PoppoPolicyLayout: React.FC<PoppoPolicyLayoutProps> = ({
                   {isUr ? 'قانونی سوالات یا رپورٹنگ کے لیے' : 'Have questions regarding this agreement?'}
                 </h4>
                 <p className="text-xs text-gray-500 mt-0.5">
-                  Contact our compliance and data protection officer at <span className="font-semibold text-gray-800">legal@poppolive.com</span>
+                  Contact our compliance and data protection officer at <span className="font-semibold text-gray-800">legal@kigolive.com</span>
                 </p>
               </div>
               <Link
@@ -216,7 +216,7 @@ export const PoppoPolicyLayout: React.FC<PoppoPolicyLayoutProps> = ({
               </div>
               <div className="text-xs">
                 <span className="font-bold">Strict Age Requirement: </span>
-                <span>Poppo Live strictly prohibits minors under 18 years from live streaming or registering accounts.</span>
+                <span>Kigio Live strictly prohibits minors under 18 years from live streaming or registering accounts.</span>
               </div>
             </div>
 

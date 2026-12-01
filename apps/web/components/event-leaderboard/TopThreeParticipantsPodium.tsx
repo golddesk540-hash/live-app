@@ -40,7 +40,7 @@ export const TopThreeParticipantsPodium: React.FC<TopThreeParticipantsPodiumProp
     }
     if (participant.movement === 'new') {
       return (
-        <span className="text-[10px] font-extrabold uppercase tracking-wider text-pink-300">
+        <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">
           NEW
         </span>
       );

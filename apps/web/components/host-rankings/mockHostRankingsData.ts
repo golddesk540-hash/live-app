@@ -26,7 +26,7 @@ const BASE_HOSTS: Record<string, BaseMockHostProfile> = {
     verified: true,
     level: 42,
     countryLabel: 'Pakistan',
-    bio: 'Acoustic sessions, evening Q&A rooms, and community stage nights on Popo Live.',
+    bio: 'Acoustic sessions, evening Q&A rooms, and community stage nights on Kigio Live.',
     isCurrentUser: true,
   },
   host_mina: {

@@ -171,7 +171,7 @@ export default function PKFourHostArena({ initialBattleId }: { initialBattleId?:
       <div className="max-w-4xl mx-auto space-y-6">
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#FF1768] to-[#00E5FF] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#9B4DFF] to-[#00E5FF] flex items-center justify-center">
               <Users className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -197,7 +197,7 @@ export default function PKFourHostArena({ initialBattleId }: { initialBattleId?:
 
         {!battle ? (
           <div className="p-8 rounded-2xl bg-[#161422] border border-white/10 text-center space-y-4">
-            <Flame className="w-10 h-10 text-[#FF1768] mx-auto" />
+            <Flame className="w-10 h-10 text-primary mx-auto" />
             <h2 className="text-lg font-bold">Launch a 4-Host PK Battle</h2>
             <p className="text-sm text-white/60 max-w-md mx-auto">
               Create a 4-host arena, invite three eligible broadcasters to slots 2–4, and compete across four live score lanes.
@@ -205,7 +205,7 @@ export default function PKFourHostArena({ initialBattleId }: { initialBattleId?:
             <button
               onClick={handleCreateBattle}
               disabled={loading}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#FF1768] to-[#D91656] font-bold text-sm"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#9B4DFF] to-[#D91656] font-bold text-sm"
             >
               {loading ? 'Creating...' : 'Create 4-Host PK Room'}
             </button>
@@ -247,7 +247,7 @@ export default function PKFourHostArena({ initialBattleId }: { initialBattleId?:
             <div className="flex items-center justify-between bg-[#161422] px-4 py-3 rounded-xl border border-white/10 text-sm">
               <span>Status: <strong className="uppercase text-cyan-400">{battle.status}</strong></span>
               <span className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-[#FF1768]" /> {battle.remainingSeconds}s
+                <Clock className="w-4 h-4 text-primary" /> {battle.remainingSeconds}s
               </span>
             </div>
 
@@ -257,7 +257,7 @@ export default function PKFourHostArena({ initialBattleId }: { initialBattleId?:
                 {[1, 2, 3, 4].map((slot, idx) => {
                   const p = battle.participants.find((x) => x.slotNumber === slot);
                   const pct = totalScore > 0 && p ? Math.max(5, (p.score / totalScore) * 100) : 25;
-                  const colors = ['bg-[#FF1768]', 'bg-[#00E5FF]', 'bg-[#FFB800]', 'bg-[#8B5CF6]'];
+                  const colors = ['bg-primary', 'bg-[#00E5FF]', 'bg-[#FFB800]', 'bg-[#8B5CF6]'];
                   return <div key={slot} style={{ width: `${pct}%` }} className={colors[idx]} />;
                 })}
               </div>
@@ -273,7 +273,7 @@ export default function PKFourHostArena({ initialBattleId }: { initialBattleId?:
                     key={slot}
                     onClick={() => setSelectedSlot(slot)}
                     className={`cursor-pointer p-4 rounded-2xl bg-[#161422] border transition ${
-                      isSel ? 'border-[#FF1768] shadow-lg shadow-[#FF1768]/20' : 'border-white/10'
+                      isSel ? 'border-primary shadow-lg shadow-[#7B2BFF]/20' : 'border-white/10'
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs text-white/50 mb-3">
@@ -305,7 +305,7 @@ export default function PKFourHostArena({ initialBattleId }: { initialBattleId?:
                 <input
                   value={inviteHostId}
                   onChange={(e) => setInviteHostId(e.target.value)}
-                  placeholder="Host ID or Popo ID"
+                  placeholder="Host ID or Kigio ID"
                   className="flex-1 bg-black/40 border border-white/15 rounded-lg px-3 py-2 text-sm"
                 />
                 <button
@@ -318,7 +318,7 @@ export default function PKFourHostArena({ initialBattleId }: { initialBattleId?:
                 <button
                   onClick={handleStart}
                   disabled={loading || readyCount < 4}
-                  className="px-5 py-2 rounded-lg bg-[#FF1768] disabled:opacity-40 text-sm font-bold"
+                  className="px-5 py-2 rounded-lg bg-primary disabled:opacity-40 text-sm font-bold"
                 >
                   Start Battle ({readyCount}/4)
                 </button>
@@ -331,7 +331,7 @@ export default function PKFourHostArena({ initialBattleId }: { initialBattleId?:
                 <button
                   onClick={() => handleSendGift('rose')}
                   disabled={loading}
-                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#FF1768] to-[#D91656] font-bold text-sm flex items-center justify-center gap-2"
+                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#9B4DFF] to-[#D91656] font-bold text-sm flex items-center justify-center gap-2"
                 >
                   <Gift className="w-4 h-4" /> Send Rose to Slot {selectedSlot}
                 </button>

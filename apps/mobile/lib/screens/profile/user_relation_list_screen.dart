@@ -15,7 +15,7 @@ enum UserRelationType {
   visitors,
 }
 
-/// Dedicated 4-List Screen for Popo Live User Relations (Section 4, R2)
+/// Dedicated 4-List Screen for Kigio Live User Relations (Section 4, R2)
 /// Implements full person rows for Friends, Following, Followers, and Visitors.
 class UserRelationListScreen extends StatefulWidget {
   final UserRelationType type;
@@ -304,7 +304,7 @@ class _UserRelationListScreenState extends State<UserRelationListScreen> {
           message: widget.type == UserRelationType.friends
               ? 'Connect and follow users back to form mutual friendships.'
               : widget.type == UserRelationType.following
-                  ? 'Discover talented broadcasters on Popo Live and follow them.'
+                  ? 'Discover talented broadcasters on Kigio Live and follow them.'
                   : widget.type == UserRelationType.followers
                       ? 'Start live broadcasting and sharing posts on Square to gain fans.'
                       : 'Recent viewers of your profile will be listed here.',
@@ -395,7 +395,7 @@ class _UserRelationListScreenState extends State<UserRelationListScreen> {
         message: widget.type == UserRelationType.friends
             ? 'Connect and follow users back to form mutual friendships.'
             : widget.type == UserRelationType.following
-                ? 'Discover talented broadcasters on Popo Live and follow them.'
+                ? 'Discover talented broadcasters on Kigio Live and follow them.'
                 : widget.type == UserRelationType.followers
                     ? 'Start live broadcasting and sharing posts on Square to gain fans.'
                     : 'Recent viewers of your profile will be listed here.',

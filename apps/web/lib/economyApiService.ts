@@ -5,7 +5,7 @@ import { AuthUser, calculateAge, isStaffMember } from '@/lib/auth';
 import { broadcastGiftAlertToRoom, broadcastWalletUpdate } from './wsBroadcast';
 
 /**
- * POPO LIVE — PHASE 7 (P7-P7)
+ * KIGIO LIVE — PHASE 7 (P7-P7)
  * ECONOMY MODULE CENTRAL SERVICE & LOCKED RULES ENGINE
  * Single authoritative service for Coins, Points, Packages, Gifts & Transactions
  */

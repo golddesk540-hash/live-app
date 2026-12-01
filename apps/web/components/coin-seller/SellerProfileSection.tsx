@@ -121,7 +121,7 @@ export const SellerProfileSection: React.FC<SellerProfileSectionProps> = ({
             data-testid="toggle-edit-seller-profile-btn"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-purple-400/35 text-xs font-bold text-white transition cursor-pointer"
           >
-            <Edit3 className="w-3.5 h-3.5 text-pink-400" />
+            <Edit3 className="w-3.5 h-3.5 text-[#9B4DFF]" />
             {editing ? 'Cancel Edit' : 'Edit Demo Details'}
           </button>
         </div>
@@ -147,11 +147,11 @@ export const SellerProfileSection: React.FC<SellerProfileSectionProps> = ({
                   onClick={() => onStatusPreviewChange(st)}
                   className={`px-3 py-2.5 rounded-2xl border text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 ${
                     selected
-                      ? 'bg-gradient-to-r from-[#FF2E93]/25 to-purple-600/30 border-pink-400 text-white shadow-sm'
+                      ? 'bg-gradient-to-r from-[#FF2E93]/25 to-purple-600/30 border-primary/50 text-white shadow-sm'
                       : 'bg-[#140A28]/80 hover:bg-[#1E103A] border-white/10 text-purple-200/80'
                   }`}
                 >
-                  {selected && <CheckCircle2 className="w-3.5 h-3.5 text-pink-300" />}
+                  {selected && <CheckCircle2 className="w-3.5 h-3.5 text-purple-300" />}
                   {st}
                 </button>
               );
@@ -174,7 +174,7 @@ export const SellerProfileSection: React.FC<SellerProfileSectionProps> = ({
                 type="text"
                 value={sellerName}
                 onChange={(e) => setSellerName(e.target.value)}
-                className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-400"
+                className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-primary/50"
               />
             </label>
             <label className="block space-y-1 text-xs text-purple-200">
@@ -183,7 +183,7 @@ export const SellerProfileSection: React.FC<SellerProfileSectionProps> = ({
                 type="email"
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
-                className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-400"
+                className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-primary/50"
               />
             </label>
             <label className="block space-y-1 text-xs text-purple-200">
@@ -192,7 +192,7 @@ export const SellerProfileSection: React.FC<SellerProfileSectionProps> = ({
                 type="text"
                 value={contactPhone}
                 onChange={(e) => setContactPhone(e.target.value)}
-                className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-400"
+                className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-primary/50"
               />
             </label>
           </div>
@@ -202,7 +202,7 @@ export const SellerProfileSection: React.FC<SellerProfileSectionProps> = ({
               rows={2}
               value={accountNote}
               onChange={(e) => setAccountNote(e.target.value)}
-              className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-pink-400"
+              className="w-full rounded-xl bg-[#120826] border border-purple-500/30 px-3 py-2 text-sm text-white focus:outline-none focus:border-primary/50"
             />
           </label>
           <div className="flex justify-end gap-2">
@@ -227,7 +227,7 @@ export const SellerProfileSection: React.FC<SellerProfileSectionProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="rounded-3xl bg-[#1A0E33]/90 border border-purple-500/25 p-5 space-y-3.5">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Mail className="w-4 h-4 text-pink-400" />
+              <Mail className="w-4 h-4 text-[#9B4DFF]" />
               Seller Contact Information (Placeholder)
             </h3>
             <div className="space-y-2.5 text-sm">
@@ -250,7 +250,7 @@ export const SellerProfileSection: React.FC<SellerProfileSectionProps> = ({
                   <MessageSquare className="w-3.5 h-3.5 text-purple-300" />
                   Seller Desk Handle
                 </span>
-                <span className="text-xs font-semibold text-pink-300">{profile.supportHandle}</span>
+                <span className="text-xs font-semibold text-purple-300">{profile.supportHandle}</span>
               </div>
             </div>
           </div>

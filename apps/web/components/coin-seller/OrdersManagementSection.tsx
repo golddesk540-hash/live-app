@@ -120,7 +120,7 @@ export const OrdersManagementSection: React.FC<OrdersManagementSectionProps> = (
               onClick={() => onStatusFilterChange(tab.id)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition cursor-pointer ${
                 active
-                  ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-pink-400 text-white shadow'
+                  ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-primary/50 text-white shadow'
                   : 'bg-[#1A0E33] hover:bg-[#241445] border-purple-500/25 text-purple-200'
               }`}
             >
@@ -147,7 +147,7 @@ export const OrdersManagementSection: React.FC<OrdersManagementSectionProps> = (
             onChange={(e) => setSearchQuery(e.target.value)}
             data-testid="orders-search-input"
             placeholder="Search by Order ID, Buyer username, Buyer ID, package, or tx ref..."
-            className="w-full rounded-2xl bg-[#1A0E33] border border-purple-500/30 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-purple-300/50 focus:outline-none focus:border-pink-400"
+            className="w-full rounded-2xl bg-[#1A0E33] border border-purple-500/30 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-purple-300/50 focus:outline-none focus:border-primary/50"
           />
         </div>
 
