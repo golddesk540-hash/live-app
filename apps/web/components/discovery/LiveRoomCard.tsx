@@ -198,9 +198,9 @@ export const LiveRoomCard: React.FC<LiveRoomCardProps> = ({
         <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
 
-        {/* TOP BAR: LIVE/PK BADGES + VIEWER COUNT (Flex prevents badge/viewer overlap on 375px/768px) */}
-        <div className="absolute top-2 inset-x-2 sm:top-2.5 sm:inset-x-2.5 z-10 flex items-center justify-between gap-1.5 pointer-events-none">
-          <div className="flex items-center gap-1 min-w-0">
+        {/* TOP BAR: LIVE/PK BADGES (STACKED VERTICALLY ON LEFT) + VIEWER COUNT ON RIGHT */}
+        <div className="absolute top-2 inset-x-2 sm:top-2.5 sm:inset-x-2.5 z-10 flex items-start justify-between gap-1.5 pointer-events-none">
+          <div className="flex flex-col items-start gap-1 min-w-0">
             {isLive ? (
               <div className="flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-liveBadge text-white text-[9.5px] sm:text-[11px] font-black uppercase tracking-wider shadow-md shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
