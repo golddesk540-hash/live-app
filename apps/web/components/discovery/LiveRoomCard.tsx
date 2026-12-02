@@ -198,31 +198,30 @@ export const LiveRoomCard: React.FC<LiveRoomCardProps> = ({
         <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/70 to-transparent pointer-events-none" />
 
-        {/* TOP-LEFT: LIVE BADGE & PK BADGE */}
-        <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5">
-          {isLive ? (
-            <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-liveBadge text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-md">
-              <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-              <span>LIVE</span>
-            </div>
-          ) : (
-            <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gray-800/80 backdrop-blur-xs text-gray-300 text-[10px] font-bold">
-              <span>ENDED</span>
-            </div>
-          )}
+        {/* TOP BAR: LIVE/PK BADGES + VIEWER COUNT (Flex prevents badge/viewer overlap on 375px/768px) */}
+        <div className="absolute top-2 inset-x-2 sm:top-2.5 sm:inset-x-2.5 z-10 flex items-center justify-between gap-1.5 pointer-events-none">
+          <div className="flex items-center gap-1 min-w-0">
+            {isLive ? (
+              <div className="flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-liveBadge text-white text-[9.5px] sm:text-[11px] font-black uppercase tracking-wider shadow-md shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                <span>LIVE</span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-gray-800/80 backdrop-blur-xs text-gray-300 text-[9.5px] sm:text-[10px] font-bold shrink-0">
+                <span>ENDED</span>
+              </div>
+            )}
 
-          {isPk && (
-            <div className="px-2 py-0.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-[9px] font-black shadow-md flex items-center gap-1">
-              <Swords className="w-3 h-3" />
-              <span>PK</span>
-            </div>
-          )}
-        </div>
+            {isPk && (
+              <div className="px-1.5 sm:px-2 py-0.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-[9px] font-black shadow-md flex items-center gap-0.5 sm:gap-1 shrink-0">
+                <Swords className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                <span>PK</span>
+              </div>
+            )}
+          </div>
 
-        {/* TOP-RIGHT: VIEWER COUNT */}
-        <div className="absolute top-2.5 right-2.5 z-10">
-          <div className="flex items-center gap-1.5 bg-black/50 backdrop-blur-xs px-2.5 py-1 rounded-full text-white text-[11px] font-bold shadow-md border border-white/20">
-            <Eye className="w-3.5 h-3.5 text-gray-200" />
+          <div className="flex items-center gap-1 bg-black/50 backdrop-blur-xs px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full text-white text-[10px] sm:text-[11px] font-bold shadow-md border border-white/20 shrink-0">
+            <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gray-200 shrink-0" />
             <span>{viewerDisplay}</span>
           </div>
         </div>

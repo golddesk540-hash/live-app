@@ -105,7 +105,7 @@ export default function MarketingHomePage() {
                   </h1>
 
                   {/* Floating Micro-Animated Emojis */}
-                  <div className="absolute -top-3 sm:-top-4 right-1 sm:right-6 lg:right-16 flex items-center gap-1.5 pointer-events-none select-none">
+                  <div className="hidden sm:flex absolute -top-4 right-6 lg:right-16 items-center gap-1.5 pointer-events-none select-none">
                     <span className="text-xl sm:text-3xl animate-gentle-bob drop-shadow-sm">💖</span>
                     <span className="text-lg sm:text-2xl animate-gentle-bob-delayed drop-shadow-sm">✨</span>
                   </div>

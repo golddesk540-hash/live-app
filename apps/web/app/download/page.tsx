@@ -700,19 +700,19 @@ function DownloadContent() {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4 border-t border-white/10">
+              <div className="flex flex-col lg:flex-row items-center justify-between gap-6 pt-4 border-t border-white/10">
                 {storeVisibility?.googlePlay?.visible && storeVisibility.googlePlay.url ? (
                   <Button
                     variant="primary"
                     size="md"
                     onClick={() => window.open(storeVisibility.googlePlay!.url!, '_blank', 'noopener,noreferrer')}
-                    className="w-full sm:w-auto font-bold"
+                    className="w-full lg:w-auto font-bold"
                     leftIcon={<Download className="w-4 h-4" />}
                   >
                     Get on Google Play
                   </Button>
                 ) : (
-                  <div className="text-xs text-gray-400 bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl text-center sm:text-left">
+                  <div className="text-xs text-gray-400 bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl text-center lg:text-left">
                     Coming Soon — Official listing verification in progress (Google Play)
                   </div>
                 )}
@@ -743,19 +743,19 @@ function DownloadContent() {
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4 border-t border-white/10">
+              <div className="flex flex-col lg:flex-row items-center justify-between gap-6 pt-4 border-t border-white/10">
                 {storeVisibility?.appleAppStore?.visible && storeVisibility.appleAppStore.url ? (
                   <Button
                     variant="secondary"
                     size="md"
                     onClick={() => window.open(storeVisibility.appleAppStore!.url!, '_blank', 'noopener,noreferrer')}
-                    className="w-full sm:w-auto font-bold bg-white/10 border-white/15"
+                    className="w-full lg:w-auto font-bold bg-white/10 border-white/15"
                     leftIcon={<Download className="w-4 h-4" />}
                   >
                     Download on App Store
                   </Button>
                 ) : (
-                  <div className="text-xs text-gray-400 bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl text-center sm:text-left">
+                  <div className="text-xs text-gray-400 bg-white/5 border border-white/10 px-4 py-2.5 rounded-xl text-center lg:text-left">
                     Coming Soon — Official listing verification in progress (App Store)
                   </div>
                 )}

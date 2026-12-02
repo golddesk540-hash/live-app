@@ -188,7 +188,7 @@ export default function PoppoTermsGate() {
       <div className="fixed bottom-10 right-1/4 w-[280px] h-[280px] bg-primary/15 rounded-full blur-[90px] pointer-events-none" />
 
       {/* Main Container Card: Faithfully matches 02_01_first_open_terms_gate.png */}
-      <div className="relative w-full max-w-[420px] sm:max-w-[450px] my-auto bg-gradient-to-b from-[#140C29] via-[#0E091E] to-[#0A0614] border border-[#2D1B4E]/80 rounded-[32px] sm:rounded-[36px] p-6 sm:p-8 shadow-[0_20px_70px_rgba(0,0,0,0.8),0_0_35px_rgba(168,85,247,0.18)] text-white overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+      <div className="relative w-full max-w-[420px] sm:max-w-[450px] max-h-[90vh] overflow-y-auto my-auto bg-gradient-to-b from-[#140C29] via-[#0E091E] to-[#0A0614] border border-[#2D1B4E]/80 rounded-[32px] sm:rounded-[36px] p-6 sm:p-8 shadow-[0_20px_70px_rgba(0,0,0,0.8),0_0_35px_rgba(168,85,247,0.18)] text-white animate-in fade-in zoom-in-95 duration-300">
         {/* Subtle decorative top glow line */}
         <div className="absolute top-0 left-12 right-12 h-[2px] bg-gradient-to-r from-transparent via-[#7B2BFF] to-transparent opacity-80" />
 

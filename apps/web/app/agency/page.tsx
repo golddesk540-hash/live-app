@@ -490,29 +490,29 @@ export default function AgencyPage() {
                       </span>
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-bold text-popo-pink bg-popo-pink/10 px-2.5 py-1 rounded-full border border-popo-pink/20">
+                  <span className="text-xs font-mono font-bold text-popo-pink bg-popo-pink/10 px-2.5 py-1 rounded-full border border-popo-pink/20 whitespace-nowrap shrink-0">
                     ID: 804192
                   </span>
                 </div>
 
                 {/* Dashboard Metrics Mockup */}
-                <div className="grid grid-cols-3 gap-2.5 relative z-10">
-                  <div className="p-3 rounded-2xl bg-black/40 border border-white/5 text-center">
-                    <span className="text-[10px] text-gray-400 uppercase font-semibold block">
+                <div className="grid grid-cols-3 gap-2 sm:gap-2.5 relative z-10">
+                  <div className="p-2.5 sm:p-3 rounded-2xl bg-black/40 border border-white/5 text-center flex flex-col justify-between">
+                    <span className="text-[9px] sm:text-[10px] text-gray-400 uppercase font-semibold block whitespace-nowrap">
                       Creators
                     </span>
                     <span className="text-lg font-black text-white mt-1 block">38</span>
                     <span className="text-[9px] text-emerald-400 font-medium">● 14 Live</span>
                   </div>
-                  <div className="p-3 rounded-2xl bg-black/40 border border-white/5 text-center">
-                    <span className="text-[10px] text-gray-400 uppercase font-semibold block">
-                      Stream Hours
+                  <div className="p-2.5 sm:p-3 rounded-2xl bg-black/40 border border-white/5 text-center flex flex-col justify-between">
+                    <span className="text-[9px] sm:text-[10px] text-gray-400 uppercase font-semibold block whitespace-nowrap">
+                      Stream Hrs
                     </span>
                     <span className="text-lg font-black text-popo-pink mt-1 block">162h</span>
                     <span className="text-[9px] text-gray-400 font-medium">This Week</span>
                   </div>
-                  <div className="p-3 rounded-2xl bg-black/40 border border-white/5 text-center">
-                    <span className="text-[10px] text-gray-400 uppercase font-semibold block">
+                  <div className="p-2.5 sm:p-3 rounded-2xl bg-black/40 border border-white/5 text-center flex flex-col justify-between">
+                    <span className="text-[9px] sm:text-[10px] text-gray-400 uppercase font-semibold block whitespace-nowrap">
                       PK Battles
                     </span>
                     <span className="text-lg font-black text-purple-400 mt-1 block">84</span>

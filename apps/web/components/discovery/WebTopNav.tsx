@@ -145,12 +145,12 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
       </div>
 
       {/* 3. RIGHT ACTIONS: GET COINS, GET THE APP, DESKTOP ICON, USER AVATAR */}
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
         {/* Mobile Search Trigger Button */}
         <button
           type="button"
           onClick={() => setShowMobileSearch(!showMobileSearch)}
-          className="md:hidden w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 transition-colors"
+          className="md:hidden w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 transition-colors shrink-0"
           aria-label="Search"
         >
           <Search className="w-4 h-4" />
@@ -159,11 +159,11 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
         {/* Action: Get Coins */}
         <Link
           href="/recharge"
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-50 to-yellow-50 hover:from-amber-100 hover:to-yellow-100 border border-amber-200/80 text-amber-800 text-xs font-bold shadow-xs transition-all"
+          className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-50 to-yellow-50 hover:from-amber-100 hover:to-yellow-100 border border-amber-200/80 text-amber-800 text-xs font-bold shadow-xs transition-all whitespace-nowrap shrink-0"
           title="Top up coins"
         >
           <Coins className="w-3.5 h-3.5 text-amber-500 fill-amber-400 shrink-0" />
-          <span className="hidden sm:inline">{isUr ? 'کوائنز لیں' : 'Get Coins'}</span>
+          <span className="hidden md:inline">{isUr ? 'کوائنز لیں' : 'Get Coins'}</span>
           <span className="font-extrabold text-amber-900">{coinBalance.toLocaleString()}</span>
         </Link>
 
@@ -172,7 +172,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
           <a
             href="/popo-live.apk"
             download="popo-live.apk"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold shadow-sm hover:shadow transition-all"
+            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-xs font-bold shadow-sm hover:shadow transition-all whitespace-nowrap shrink-0"
             title="Download Android APK for Mobile Testing"
           >
             <Download className="w-3.5 h-3.5 shrink-0" />
@@ -184,9 +184,9 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
         <button
           type="button"
           onClick={onOpenAppModal}
-          className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-bgPage to-purple-50 hover:from-purple-100 hover:to-purple-200 border border-divider text-primary text-xs font-bold shadow-xs transition-all"
+          className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-bgPage to-purple-50 hover:from-purple-100 hover:to-purple-200 border border-divider text-primary text-xs font-bold shadow-xs transition-all whitespace-nowrap shrink-0"
         >
-          <Download className="w-3.5 h-3.5 text-primary" />
+          <Download className="w-3.5 h-3.5 text-primary shrink-0" />
           <span>{isUr ? 'ایپ حاصل کریں' : 'Get the App'}</span>
         </button>
 
@@ -194,7 +194,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
         <button
           type="button"
           onClick={onOpenDesktopModal || onOpenAppModal}
-          className="hidden sm:flex w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-900 items-center justify-center transition-colors"
+          className="hidden lg:flex w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-900 items-center justify-center transition-colors shrink-0"
           title="Kigio Live Desktop Client"
           aria-label="Desktop App"
         >
@@ -206,7 +206,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
           <button
             type="button"
             onClick={onToggleLang}
-            className="px-2.5 py-1 rounded-full bg-gray-100 hover:bg-gray-200 text-[11px] font-bold text-gray-700 transition-colors border border-gray-200/60"
+            className="px-2.5 py-1 rounded-full bg-gray-100 hover:bg-gray-200 text-[11px] font-bold text-gray-700 transition-colors border border-gray-200/60 whitespace-nowrap shrink-0"
             title="Toggle language"
           >
             {isUr ? 'English' : 'اردو'}
@@ -214,7 +214,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
         )}
 
         {/* User Avatar with VIP Badge & Dropdown */}
-        <div className="relative" ref={dropdownRef}>
+        <div className="relative shrink-0" ref={dropdownRef}>
           <button
             type="button"
             onClick={() => setShowUserDropdown(!showUserDropdown)}
