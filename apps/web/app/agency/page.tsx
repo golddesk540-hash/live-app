@@ -161,7 +161,7 @@ export default function AgencyPage() {
         ? 'اپنے رجسٹرڈ کری ایٹرز کا انتظام اور مکمل معاونت کریں۔'
         : 'Manage and support your registered creators.',
       icon: Users,
-      badgeColor: 'from-blue-500/20 to-indigo-500/20 text-blue-400 border-blue-500/30',
+      badgeColor: 'from-primary/15 to-ctaStart/15 text-primary border-primary/25',
     },
     {
       title: isUr ? 'ہوسٹ ڈیولپمنٹ' : 'Host Development',
@@ -177,7 +177,7 @@ export default function AgencyPage() {
         ? 'ایجنسی کی تمام معلومات اور کری ایٹرز کی لائیو سرگرمیاں دیکھیں۔'
         : 'View agency information and creator activity.',
       icon: LayoutDashboard,
-      badgeColor: 'from-purple-500/20 to-fuchsia-500/20 text-purple-400 border-purple-500/30',
+      badgeColor: 'from-purple-500/20 to-fuchsia-500/20 text-purple-400 border-divider',
     },
     {
       title: isUr ? 'پرفارمنس ٹریکنگ' : 'Performance Tracking',
@@ -185,7 +185,7 @@ export default function AgencyPage() {
         ? 'کری ایٹر ٹاسکس اور کارکردگی کے تمام ریکارڈز کو ٹریک کریں۔'
         : 'Track creator tasks and performance records.',
       icon: LineChart,
-      badgeColor: 'from-amber-500/20 to-orange-500/20 text-amber-400 border-amber-500/30',
+      badgeColor: 'from-primary/15 to-ctaEnd/15 text-primary border-primary/25',
     },
     {
       title: isUr ? 'ایجنسی ارننگز' : 'Agency Earnings',
@@ -370,7 +370,7 @@ export default function AgencyPage() {
   return (
     <div
       dir={isUr ? 'rtl' : 'ltr'}
-      className={`min-h-screen bg-[#0B0E17] text-white selection:bg-popo-pink selection:text-white ${
+      className={`min-h-screen bg-bgPage text-textPrimary selection:bg-primary selection:text-white ${
         isUr ? 'font-urdu' : 'font-sans'
       }`}
     >
@@ -381,31 +381,31 @@ export default function AgencyPage() {
         {/* 2. Agency Hero Section */}
         <section className="relative pt-6 pb-8">
           {/* Ambient Lighting Gradients */}
-          <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-popo-pink/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute top-1/3 right-1/4 -translate-y-1/2 w-96 h-96 bg-popo-purple/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-1/3 right-1/4 -translate-y-1/2 w-96 h-96 bg-primary/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
             {/* Left Content */}
             <div className={`lg:col-span-7 flex flex-col gap-6 ${isUr ? 'text-right' : 'text-left'}`}>
               <div className={`inline-flex items-center gap-2 ${isUr ? 'self-end' : 'self-start'}`}>
-                <span className="text-xs font-bold uppercase tracking-widest text-popo-pink flex items-center gap-2 px-4 py-1.5 rounded-full bg-popo-pink/10 border border-popo-pink/25 shadow-sm">
+                <span className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/25 shadow-sm">
                   <Briefcase className="w-3.5 h-3.5" />
                   {isUr ? 'کیگیو لائیو ایجنسی پارٹنر پروگرام' : 'Kigio Live Agency Partner Program'}
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15]">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-textPrimary tracking-tight leading-[1.15]">
                 {isUr ? (
                   <>
                     کیگیو لائیو ایجنسی پارٹنر بنیں{' '}
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-popo-pink via-purple-400 to-indigo-400">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-ctaStart via-primary to-ctaEnd">
                       اور کری ایٹرز کو فروغ دیں
                     </span>
                   </>
                 ) : (
                   <>
                     Become a{' '}
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-popo-pink via-purple-400 to-indigo-400">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-ctaStart via-primary to-ctaEnd">
                       Kigio Live Agency Partner
                     </span>
                   </>
@@ -413,12 +413,12 @@ export default function AgencyPage() {
               </h1>
 
               <div className="flex flex-col gap-2">
-                <h2 className="text-lg sm:text-2xl font-bold text-gray-200">
+                <h2 className="text-lg sm:text-2xl font-bold text-textPrimary">
                   {isUr
                     ? 'اپنی ٹیم بنائیں۔ کری ایٹرز کی مدد کریں۔ ساتھ آگے بڑھیں۔'
                     : 'Build Your Team. Support Creators. Grow Together.'}
                 </h2>
-                <p className="text-sm sm:text-base text-gray-400 leading-relaxed max-w-2xl">
+                <p className="text-sm sm:text-base text-textSecondary leading-relaxed max-w-2xl">
                   {isUr
                     ? 'کیگیو لائیو ایجنسی پروگرام میں شامل ہوں اور کری ایٹرز کو لائیو اسٹریمنگ، سماجی تعامل اور کمیونٹی سرگرمیوں کے ذریعے اپنی موجودگی قائم کرنے میں مدد فراہم کریں۔'
                     : 'Join the Kigio Live agency program and help creators build their presence through live streaming, social interaction and community activities.'}
@@ -444,7 +444,7 @@ export default function AgencyPage() {
                   variant="secondary"
                   size="lg"
                   onClick={scrollToWhyJoin}
-                  className="font-medium bg-white/5 border-white/10 hover:bg-white/10"
+                  className="font-medium bg-searchFill border-divider hover:bg-white/10"
                   rightIcon={<ArrowRight className="w-4 h-4" />}
                 >
                   {isUr ? 'مزید جانیں' : 'Learn More'}
@@ -452,13 +452,13 @@ export default function AgencyPage() {
               </div>
 
               {/* Trust Indicators */}
-              <div className="pt-4 flex flex-wrap items-center gap-6 text-xs text-gray-400 border-t border-white/10">
+              <div className="pt-4 flex flex-wrap items-center gap-6 text-xs text-textSecondary border-t border-divider">
                 <span className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   {isUr ? 'تصدیق شدہ پارٹنر پروگرام' : 'Verified Partner Program'}
                 </span>
                 <span className="flex items-center gap-2">
-                  <LayoutDashboard className="w-4 h-4 text-popo-pink" />
+                  <LayoutDashboard className="w-4 h-4 text-primary" />
                   {isUr ? 'سرشار ایجنسی ڈیش بورڈ' : 'Dedicated Agency Dashboard'}
                 </span>
                 <span className="flex items-center gap-2">
@@ -470,90 +470,90 @@ export default function AgencyPage() {
 
             {/* Right Original Agency Artwork / Dashboard Box */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#171722] to-[#12121A] border border-white/15 p-6 shadow-2xl shadow-purple-950/40 relative overflow-hidden flex flex-col gap-5 text-left">
+              <div className="w-full max-w-md rounded-3xl bg-surface border border-divider p-6 shadow-2xl shadow-purple-950/40 relative overflow-hidden flex flex-col gap-5 text-left">
                 {/* Decorative glow inside card */}
-                <div className="absolute top-0 right-0 w-44 h-44 bg-popo-pink/15 rounded-full blur-2xl pointer-events-none" />
+                <div className="absolute top-0 right-0 w-44 h-44 bg-primary/10 rounded-full blur-2xl pointer-events-none" />
 
                 {/* Card Header */}
-                <div className="flex items-center justify-between border-b border-white/10 pb-4 relative z-10">
+                <div className="flex items-center justify-between border-b border-divider pb-4 relative z-10">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-popo-pink to-popo-purple flex items-center justify-center text-white font-black text-lg shadow-md">
                       PA
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-white flex items-center gap-1.5">
+                      <h4 className="text-sm font-bold text-textPrimary flex items-center gap-1.5">
                         Premier Agency Network
                         <CheckCircle2 className="w-4 h-4 text-emerald-400 fill-emerald-400/20" />
                       </h4>
-                      <span className="text-[11px] text-gray-400">
+                      <span className="text-[11px] text-textSecondary">
                         Official Partner &bull; Active Tier
                       </span>
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-bold text-popo-pink bg-popo-pink/10 px-2.5 py-1 rounded-full border border-popo-pink/20 whitespace-nowrap shrink-0">
+                  <span className="text-xs font-mono font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20 whitespace-nowrap shrink-0">
                     ID: 804192
                   </span>
                 </div>
 
                 {/* Dashboard Metrics Mockup */}
                 <div className="grid grid-cols-3 gap-2 sm:gap-2.5 relative z-10">
-                  <div className="p-2.5 sm:p-3 rounded-2xl bg-black/40 border border-white/5 text-center flex flex-col justify-between">
-                    <span className="text-[9px] sm:text-[10px] text-gray-400 uppercase font-semibold block whitespace-nowrap">
+                  <div className="p-2.5 sm:p-3 rounded-2xl bg-searchFill border border-divider text-center flex flex-col justify-between">
+                    <span className="text-[9px] sm:text-[10px] text-textSecondary uppercase font-semibold block whitespace-nowrap">
                       Creators
                     </span>
-                    <span className="text-lg font-black text-white mt-1 block">38</span>
-                    <span className="text-[9px] text-emerald-400 font-medium">● 14 Live</span>
+                    <span className="text-lg font-black text-textPrimary mt-1 block">38</span>
+                    <span className="text-[9px] text-emerald-600 font-medium">● 14 Live</span>
                   </div>
-                  <div className="p-2.5 sm:p-3 rounded-2xl bg-black/40 border border-white/5 text-center flex flex-col justify-between">
-                    <span className="text-[9px] sm:text-[10px] text-gray-400 uppercase font-semibold block whitespace-nowrap">
+                  <div className="p-2.5 sm:p-3 rounded-2xl bg-searchFill border border-divider text-center flex flex-col justify-between">
+                    <span className="text-[9px] sm:text-[10px] text-textSecondary uppercase font-semibold block whitespace-nowrap">
                       Stream Hrs
                     </span>
-                    <span className="text-lg font-black text-popo-pink mt-1 block">162h</span>
-                    <span className="text-[9px] text-gray-400 font-medium">This Week</span>
+                    <span className="text-lg font-black text-primary mt-1 block">162h</span>
+                    <span className="text-[9px] text-textSecondary font-medium">This Week</span>
                   </div>
-                  <div className="p-2.5 sm:p-3 rounded-2xl bg-black/40 border border-white/5 text-center flex flex-col justify-between">
-                    <span className="text-[9px] sm:text-[10px] text-gray-400 uppercase font-semibold block whitespace-nowrap">
+                  <div className="p-2.5 sm:p-3 rounded-2xl bg-searchFill border border-divider text-center flex flex-col justify-between">
+                    <span className="text-[9px] sm:text-[10px] text-textSecondary uppercase font-semibold block whitespace-nowrap">
                       PK Battles
                     </span>
-                    <span className="text-lg font-black text-purple-400 mt-1 block">84</span>
-                    <span className="text-[9px] text-purple-300 font-medium">Won 72%</span>
+                    <span className="text-lg font-black text-primary mt-1 block">84</span>
+                    <span className="text-[9px] text-primary font-medium">Won 72%</span>
                   </div>
                 </div>
 
                 {/* Live Activity Row */}
-                <div className="p-3 rounded-2xl bg-[#0B0E17]/80 border border-white/5 flex items-center justify-between text-xs text-gray-300 relative z-10">
+                <div className="p-3 rounded-2xl bg-searchFill border border-divider flex items-center justify-between text-xs text-textPrimary relative z-10">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                     <span className="text-xs font-medium">Real-Time Host Telemetry</span>
                   </div>
-                  <span className="text-xs font-mono font-bold text-gray-400">Active</span>
+                  <span className="text-xs font-mono font-bold text-textSecondary">Active</span>
                 </div>
 
                 {/* Creator Roster Sample Snippet */}
                 <div className="flex flex-col gap-2 relative z-10">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-textSecondary">
                     Sample Signed Talent
                   </span>
                   <div className="space-y-1.5">
-                    <div className="p-2 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between text-xs">
+                    <div className="p-2 rounded-xl bg-searchFill border border-divider flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-gradient-to-r from-purple-500 to-[#6A1BFF] flex items-center justify-center text-[10px] font-bold">
+                        <div className="w-6 h-6 rounded-full bg-gradient-to-r from-purple-500 to-[#6A1BFF] text-white flex items-center justify-center text-[10px] font-bold">
                           A
                         </div>
-                        <span className="font-medium text-white">Ayesha_Live</span>
+                        <span className="font-medium text-textPrimary">Ayesha_Live</span>
                       </div>
-                      <span className="text-[10px] text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                      <span className="text-[10px] text-emerald-600 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                         Broadcasting (Party Room)
                       </span>
                     </div>
-                    <div className="p-2 rounded-xl bg-white/5 border border-white/5 flex items-center justify-between text-xs">
+                    <div className="p-2 rounded-xl bg-searchFill border border-divider flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center text-[10px] font-bold">
+                        <div className="w-6 h-6 rounded-full bg-gradient-to-r from-ctaStart to-ctaEnd text-white flex items-center justify-center text-[10px] font-bold">
                           Z
                         </div>
-                        <span className="font-medium text-white">Zain_Music</span>
+                        <span className="font-medium text-textPrimary">Zain_Music</span>
                       </div>
-                      <span className="text-[10px] text-gray-400 font-medium bg-white/5 px-2 py-0.5 rounded-full">
+                      <span className="text-[10px] text-textSecondary font-medium bg-searchFill px-2 py-0.5 rounded-full">
                         Offline (Scheduled 8 PM)
                       </span>
                     </div>
@@ -567,13 +567,13 @@ export default function AgencyPage() {
         {/* 3. Why Join Kigio Live Agency? (6 Feature Cards) */}
         <section id="why-join" className="flex flex-col gap-10">
           <div className={`text-center max-w-3xl mx-auto flex flex-col gap-3`}>
-            <span className="text-xs font-bold uppercase tracking-widest text-popo-pink">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">
               {isUr ? 'ایجنسی فوائد اور خصوصیات' : 'Agency Advantages'}
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white">
+            <h2 className="text-2xl sm:text-4xl font-black text-textPrimary">
               {isUr ? 'کیگیو لائیو ایجنسی کیوں جوائن کریں؟' : 'Why Join Kigio Live Agency?'}
             </h2>
-            <p className="text-sm text-gray-400 leading-relaxed">
+            <p className="text-sm text-textSecondary leading-relaxed">
               {isUr
                 ? 'کیگیو لائیو کا سرشار ایجنسی ماحولیاتی نظام آپ کو اپنے لائیو اسٹریمرز کو منظم کرنے، ان کی کارکردگی بڑھانے اور ایک باوقار پارٹنر کے طور پر ترقی کرنے کا موقع فراہم کرتا ہے۔'
                 : 'Kigio Live provides agency partners with modern tools to manage broadcasters, elevate streaming performance, and grow an authentic creator network.'}
@@ -586,7 +586,7 @@ export default function AgencyPage() {
               return (
                 <div
                   key={idx}
-                  className={`p-7 rounded-3xl bg-[#171722] border border-white/10 hover:border-popo-pink/40 hover:bg-[#1C1C2A] transition-all duration-300 flex flex-col gap-4 relative group ${
+                  className={`p-7 rounded-3xl bg-surface border border-divider hover:border-primary/35 hover:bg-searchFill transition-all duration-300 flex flex-col gap-4 relative group ${
                     isUr ? 'text-right' : 'text-left'
                   }`}
                 >
@@ -597,17 +597,17 @@ export default function AgencyPage() {
                   >
                     <IconComp className="w-6 h-6" />
                   </div>
-                  <h3 className="text-lg font-bold text-white group-hover:text-popo-pink transition-colors">
+                  <h3 className="text-lg font-bold text-textPrimary group-hover:text-primary transition-colors">
                     {feat.title}
                   </h3>
-                  <p className="text-sm text-gray-400 leading-relaxed">{feat.desc}</p>
+                  <p className="text-sm text-textSecondary leading-relaxed">{feat.desc}</p>
                 </div>
               );
             })}
           </div>
 
           {/* Ethical Disclaimer Notice */}
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-center text-xs text-gray-400 max-w-2xl mx-auto">
+          <div className="p-4 rounded-2xl bg-searchFill border border-divider text-center text-xs text-textSecondary max-w-2xl mx-auto">
             {isUr
               ? 'اہم وضاحت: کیگیو لائیو کسی بھی مقررہ یا گارنٹی شدہ آمدنی کا دعویٰ نہیں کرتا۔ تمام ادائیگیاں اور کمیشنز ہوسٹس کی باضابطہ کارکردگی اور پلیٹ فارم کے تصدیق شدہ قواعد کے تابع ہیں۔'
               : 'Important Notice: Kigio Live does not promise fixed or guaranteed income. All earnings, shares, and commissions are subject to creator streaming performance and verified platform rules.'}
@@ -620,10 +620,10 @@ export default function AgencyPage() {
             <span className="text-xs font-bold uppercase tracking-widest text-purple-400">
               {isUr ? 'مرحلہ وار طریقہ کار' : 'Application Process'}
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white">
+            <h2 className="text-2xl sm:text-4xl font-black text-textPrimary">
               {isUr ? 'ایجنسی پروگرام کیسے کام کرتا ہے' : 'How Agency Program Works'}
             </h2>
-            <p className="text-sm text-gray-400 leading-relaxed">
+            <p className="text-sm text-textSecondary leading-relaxed">
               {isUr
                 ? 'درخواست سے لے کر باضابطہ منظوری اور کری ایٹرز کے انتظام تک کا شفاف اور آسان عمل۔'
                 : 'A structured, transparent onboarding path from initial application to active creator management.'}
@@ -633,7 +633,7 @@ export default function AgencyPage() {
           {/* Timeline Layout: Horizontal on Desktop, Vertical on Mobile */}
           <div className="relative">
             {/* Desktop Connecting Line */}
-            <div className="hidden lg:block absolute top-1/2 left-8 right-8 h-0.5 bg-gradient-to-r from-popo-pink/20 via-purple-500/40 to-indigo-500/20 -translate-y-8 z-0 pointer-events-none" />
+            <div className="hidden lg:block absolute top-1/2 left-8 right-8 h-0.5 bg-gradient-to-r from-ctaStart/20 via-primary/40 to-ctaEnd/20 -translate-y-8 z-0 pointer-events-none" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative z-10">
               {workflowSteps.map((step, idx) => {
@@ -641,27 +641,27 @@ export default function AgencyPage() {
                 return (
                   <div
                     key={idx}
-                    className={`p-6 sm:p-7 rounded-3xl bg-[#171722] border border-white/10 hover:border-white/20 transition-all flex flex-col gap-4 relative overflow-hidden ${
+                    className={`p-6 sm:p-7 rounded-3xl bg-surface border border-divider hover:border-white/20 transition-all flex flex-col gap-4 relative overflow-hidden ${
                       isUr ? 'text-right' : 'text-left'
                     }`}
                   >
                     {/* Big Decorative Step Number */}
-                    <span className="text-5xl font-black text-white/5 absolute top-3 right-4 select-none pointer-events-none">
+                    <span className="text-5xl font-black text-textPrimary/5 absolute top-3 right-4 select-none pointer-events-none">
                       {step.step}
                     </span>
 
                     <div className="flex items-center justify-between">
-                      <div className="w-12 h-12 rounded-2xl bg-popo-pink/10 border border-popo-pink/25 flex items-center justify-center text-popo-pink">
+                      <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/25 flex items-center justify-center text-primary">
                         <StepIcon className="w-6 h-6" />
                       </div>
-                      <span className="text-xs font-mono font-bold text-popo-pink bg-popo-pink/10 px-2.5 py-1 rounded-full border border-popo-pink/20">
+                      <span className="text-xs font-mono font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-full border border-primary/20">
                         Step {step.step}
                       </span>
                     </div>
 
                     <div className="flex flex-col gap-1.5 pt-2">
-                      <h3 className="text-lg font-bold text-white">{step.title}</h3>
-                      <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">
+                      <h3 className="text-lg font-bold text-textPrimary">{step.title}</h3>
+                      <p className="text-xs sm:text-sm text-textSecondary leading-relaxed">
                         {step.desc}
                       </p>
                     </div>
@@ -678,10 +678,10 @@ export default function AgencyPage() {
             <span className="text-xs font-bold uppercase tracking-widest text-emerald-400">
               {isUr ? 'پروڈکٹ کے اندر فوائد' : 'Product Capabilities'}
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white">
+            <h2 className="text-2xl sm:text-4xl font-black text-textPrimary">
               {isUr ? 'ایجنسی کے خصوصی فوائد' : 'Agency Benefits'}
             </h2>
-            <p className="text-sm text-gray-400 leading-relaxed">
+            <p className="text-sm text-textSecondary leading-relaxed">
               {isUr
                 ? 'کیگیو لائیو پلیٹ فارم کے تحت ایجنسی پارٹنرز کو دیے جانے والے باضابطہ ٹولز اور فیچرز۔'
                 : 'Explore the dedicated tools, management screens, and reporting consoles built for approved agency partners.'}
@@ -694,7 +694,7 @@ export default function AgencyPage() {
               return (
                 <div
                   key={idx}
-                  className={`p-6 rounded-3xl bg-[#131A2B]/60 border border-white/10 hover:border-emerald-500/30 transition-all flex flex-col gap-3.5 ${
+                  className={`p-6 rounded-3xl bg-surface border border-divider hover:border-emerald-500/30 transition-all flex flex-col gap-3.5 ${
                     isUr ? 'text-right' : 'text-left'
                   }`}
                 >
@@ -705,8 +705,8 @@ export default function AgencyPage() {
                   >
                     <BenIcon className="w-5 h-5" />
                   </div>
-                  <h3 className="text-base font-bold text-white">{benefit.title}</h3>
-                  <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">{benefit.desc}</p>
+                  <h3 className="text-base font-bold text-textPrimary">{benefit.title}</h3>
+                  <p className="text-xs sm:text-sm text-textSecondary leading-relaxed">{benefit.desc}</p>
                 </div>
               );
             })}
@@ -716,26 +716,26 @@ export default function AgencyPage() {
         {/* 6. Agency Application Form (10 Fields) */}
         <section
           id="application-form"
-          className="rounded-3xl bg-gradient-to-b from-[#171722] to-[#12121A] border border-white/15 p-6 sm:p-10 lg:p-12 shadow-2xl relative"
+          className="rounded-3xl bg-surface border border-divider p-6 sm:p-10 lg:p-12 shadow-2xl relative"
         >
           {/* Form Header */}
           <div className="flex flex-col gap-3 max-w-3xl mb-8">
-            <span className="text-xs font-bold uppercase tracking-widest text-popo-pink flex items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2">
               <Briefcase className="w-3.5 h-3.5" />
               {isUr ? 'آن لائن درخواست فارم' : 'Application Portal'}
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white">
+            <h2 className="text-2xl sm:text-4xl font-black text-textPrimary">
               {isUr ? 'ایجنسی پارٹنرشپ فارم' : 'Agency Application Form'}
             </h2>
-            <p className="text-sm text-gray-400 leading-relaxed">
+            <p className="text-sm text-textSecondary leading-relaxed">
               {isUr
                 ? 'کیگیو لائیو ایجنسی پارٹنرشپ کے لیے نیچے دیا گیا فارم مکمل کریں۔ ہماری ٹیم تمام تفصیلات کا جائزہ لے کر رابطہ کرے گی۔'
                 : 'Fill out the form below to register your agency. Our partner liaison team evaluates submissions daily.'}
             </p>
 
             {/* Staging Demo Mode Alert Banner */}
-            <div className="mt-2 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs flex items-center gap-2.5">
-              <AlertCircle className="w-4 h-4 shrink-0 text-amber-400" />
+            <div className="mt-2 p-3.5 rounded-2xl bg-primary/10 border border-primary/25 text-primary text-xs flex items-center gap-2.5">
+              <AlertCircle className="w-4 h-4 shrink-0 text-primary" />
               <span>
                 {isUr
                   ? 'ڈیمو موڈ: فارم کی تصدیق فعال ہے۔ فیز ۲ بیک اینڈ اے پی آئی اور ڈیٹا بیس منسلک ہونے پر درخواستیں خودکار محفوظ ہوں گی۔'
@@ -751,13 +751,13 @@ export default function AgencyPage() {
                 <CheckCircle className="w-10 h-10" />
               </div>
               <div className="flex flex-col gap-2">
-                <span className="text-xs font-mono font-bold text-popo-pink uppercase tracking-widest">
+                <span className="text-xs font-mono font-bold text-primary uppercase tracking-widest">
                   Reference: AGY-{Math.floor(10000 + Math.random() * 90000)}
                 </span>
-                <h3 className="text-2xl font-black text-white">
+                <h3 className="text-2xl font-black text-textPrimary">
                   {isUr ? 'ایجنسی کی درخواست موصول ہو گئی!' : 'Agency Application Received!'}
                 </h3>
-                <p className="text-sm text-gray-400 leading-relaxed">
+                <p className="text-sm text-textSecondary leading-relaxed">
                   {isUr
                     ? 'آپ کی معلومات ہمارے سسٹم میں موصول ہو چکی ہیں۔ ہماری ایجنسی سپورٹ ٹیم ۲۴ سے ۴۸ گھنٹوں میں ای میل یا واٹس ایپ پر رابطہ کرے گی۔'
                     : 'Thank you for applying. Our Agency Onboarding Directorate will review your application details and contact you via Email/WhatsApp within 24–48 hours.'}
@@ -854,8 +854,8 @@ export default function AgencyPage() {
                   value={experience}
                   onChange={setExperience}
                 />
-                <div className="text-xs text-gray-400 flex flex-col justify-center p-3 rounded-xl bg-white/5 border border-white/5">
-                  <span className="font-semibold text-gray-300">
+                <div className="text-xs text-textSecondary flex flex-col justify-center p-3 rounded-xl bg-searchFill border border-divider">
+                  <span className="font-semibold text-textPrimary">
                     {isUr ? 'نوٹ برائے درخواست گزار' : 'Notice for Applicants'}
                   </span>
                   <span>
@@ -882,7 +882,7 @@ export default function AgencyPage() {
                       ? 'اپنی ایجنسی، ہوسٹس کے تجربے یا سوالات کے بارے میں مزید بتائیں...'
                       : 'Provide details about your recruitment channels, host management experience, or special questions...'
                   }
-                  className="w-full bg-popo-dark-850 text-white placeholder:text-gray-500 text-sm rounded-xl p-4 transition-all duration-200 border border-white/10 outline-none focus:border-popo-pink focus:ring-2 focus:ring-popo-pink/20 resize-none"
+                  className="w-full bg-searchFill text-white placeholder:text-gray-500 text-sm rounded-xl p-4 transition-all duration-200 border border-divider outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 resize-none"
                 />
               </div>
 
@@ -899,7 +899,7 @@ export default function AgencyPage() {
                   variant="primary"
                   size="lg"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto px-10 shadow-lg shadow-popo-pink/20 font-bold"
+                  className="w-full sm:w-auto px-10 shadow-lg shadow-primary/20 font-bold"
                   leftIcon={
                     isSubmitting ? (
                       <Loader2 className="w-5 h-5 animate-spin" />
@@ -927,10 +927,10 @@ export default function AgencyPage() {
             <span className="text-xs font-bold uppercase tracking-widest text-cyan-400">
               {isUr ? 'پالیسی اور رہنمائی' : 'Platform Standards'}
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white">
+            <h2 className="text-2xl sm:text-4xl font-black text-textPrimary">
               {isUr ? 'ایجنسی کے تقاضے اور ضوابط' : 'Agency Requirements'}
             </h2>
-            <p className="text-sm text-gray-400 leading-relaxed">
+            <p className="text-sm text-textSecondary leading-relaxed">
               {isUr
                 ? 'تمام پارٹنر ایجنسیوں کے لیے پلیٹ فارم کے معیار اور کمیونٹی کے تحفظ کو برقرار رکھنے کے لیے عمومی رہنما اصول۔'
                 : 'General operational guidelines and compliance responsibilities expected of all Kigio Live agency partners.'}
@@ -941,7 +941,7 @@ export default function AgencyPage() {
             {requirementsList.map((req, idx) => (
               <div
                 key={idx}
-                className={`p-6 rounded-3xl bg-[#171722] border border-white/10 hover:border-cyan-500/30 transition-all flex flex-col gap-3 ${
+                className={`p-6 rounded-3xl bg-surface border border-divider hover:border-cyan-500/30 transition-all flex flex-col gap-3 ${
                   isUr ? 'text-right' : 'text-left'
                 }`}
               >
@@ -952,15 +952,15 @@ export default function AgencyPage() {
                 >
                   0{idx + 1}
                 </div>
-                <h3 className="text-base font-bold text-white">{req.title}</h3>
-                <p className="text-xs sm:text-sm text-gray-400 leading-relaxed">{req.desc}</p>
+                <h3 className="text-base font-bold text-textPrimary">{req.title}</h3>
+                <p className="text-xs sm:text-sm text-textSecondary leading-relaxed">{req.desc}</p>
               </div>
             ))}
           </div>
 
           {/* Standard Information Framework Disclaimer */}
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3 text-xs text-gray-400 max-w-3xl mx-auto">
-            <HelpCircle className="w-5 h-5 text-gray-400 shrink-0" />
+          <div className="p-4 rounded-2xl bg-searchFill border border-divider flex items-center gap-3 text-xs text-textSecondary max-w-3xl mx-auto">
+            <HelpCircle className="w-5 h-5 text-textSecondary shrink-0" />
             <span>
               {isUr
                 ? 'تجویز کردہ معلوماتی فریم ورک: مذکورہ بالا شرائط آپریشنل رہنمائی کا خاکہ پیش کرتی ہیں۔ باضابطہ کمیشن شیڈول اور ہوسٹ کے کوالیفکیشن درجات فیز ۹ (کری ایٹر بزنس) میں لیجر انضمام کے ساتھ جاری کیے جائیں گے۔'
@@ -972,13 +972,13 @@ export default function AgencyPage() {
         {/* 8. Frequently Asked Questions (Expandable FAQ - 6 Questions) */}
         <section id="faq" className="flex flex-col gap-8 max-w-4xl mx-auto w-full">
           <div className="text-center flex flex-col gap-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-amber-400">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">
               {isUr ? 'عام سوالات' : 'Help & Answers'}
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white">
+            <h2 className="text-2xl sm:text-4xl font-black text-textPrimary">
               {isUr ? 'اکثر پوچھے جانے والے سوالات' : 'Frequently Asked Questions'}
             </h2>
-            <p className="text-sm text-gray-400">
+            <p className="text-sm text-textSecondary">
               {isUr
                 ? 'ایجنسی پارٹنرشپ، رجسٹریشن کے مراحل اور ہوسٹ مینجمنٹ کے متعلق اہم ترین جوابات۔'
                 : 'Everything you need to know about the Kigio Live agency onboarding process and broadcaster management.'}
@@ -991,30 +991,30 @@ export default function AgencyPage() {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl bg-[#171722] border border-white/10 overflow-hidden transition-colors hover:border-white/20"
+                  className="rounded-2xl bg-surface border border-divider overflow-hidden transition-colors hover:border-white/20"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className={`w-full p-5 sm:p-6 flex items-center justify-between text-left gap-4 transition-colors ${
-                      isOpen ? 'bg-white/5' : ''
+                      isOpen ? 'bg-searchFill' : ''
                     } ${isUr ? 'flex-row-reverse text-right' : ''}`}
                   >
-                    <span className="text-sm sm:text-base font-bold text-white flex items-center gap-3">
-                      <span className="w-6 h-6 rounded-lg bg-popo-pink/15 text-popo-pink text-xs font-mono font-bold flex items-center justify-center shrink-0">
+                    <span className="text-sm sm:text-base font-bold text-textPrimary flex items-center gap-3">
+                      <span className="w-6 h-6 rounded-lg bg-primary/10 text-primary text-xs font-mono font-bold flex items-center justify-center shrink-0">
                         {idx + 1}
                       </span>
                       {faq.q}
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-popo-pink' : ''
+                      className={`w-5 h-5 text-textSecondary shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-primary' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
                     <div
-                      className={`px-6 pb-6 pt-2 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-white/5 animate-in fade-in-50 duration-150 ${
+                      className={`px-6 pb-6 pt-2 text-xs sm:text-sm text-textPrimary leading-relaxed border-t border-divider animate-in fade-in-50 duration-150 ${
                         isUr ? 'text-right' : 'text-left'
                       }`}
                     >
@@ -1028,20 +1028,20 @@ export default function AgencyPage() {
         </section>
 
         {/* 9. Agency Call to Action (CTA) */}
-        <section className="relative rounded-3xl bg-gradient-to-r from-purple-900/60 via-[#171722] -purple-/50 border border-white/15 p-8 sm:p-12 lg:p-16 overflow-hidden text-center flex flex-col items-center gap-6 shadow-2xl">
+        <section className="relative rounded-3xl bg-surface border border-divider p-8 sm:p-12 lg:p-16 overflow-hidden text-center flex flex-col items-center gap-6 shadow-sm">
           {/* Subtle Ambient Glow */}
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-popo-pink/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col items-center gap-3 max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-popo-pink px-4 py-1.5 rounded-full bg-popo-pink/10 border border-popo-pink/20">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20">
               {isUr ? 'آج ہی سفر کا آغاز کریں' : 'Join the Global Network'}
             </span>
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white">
+            <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-textPrimary">
               {isUr
                 ? 'کیگیو لائیو کے ساتھ اپنا ایجنسی سفر شروع کریں'
                 : 'Start Your Agency Journey with Kigio Live'}
             </h2>
-            <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-textPrimary leading-relaxed">
               {isUr
                 ? 'ایجنسی پارٹنر بننے کے لیے درخواست دیں اور کری ایٹرز کو اپنی لائیو اسٹریمنگ کمیونٹیز کو بڑھانے میں مدد فراہم کریں۔'
                 : 'Apply to become an agency partner and help creators grow their live streaming communities.'}
@@ -1062,7 +1062,7 @@ export default function AgencyPage() {
               <Button
                 variant="secondary"
                 size="lg"
-                className="font-medium bg-white/10 hover:bg-white/15 border-white/15 px-8"
+                className="font-medium bg-white/10 hover:bg-white/15 border-divider px-8"
                 leftIcon={<Headphones className="w-5 h-5" />}
               >
                 {isUr ? 'سپورٹ سے رابطہ کریں' : 'Contact Support'}

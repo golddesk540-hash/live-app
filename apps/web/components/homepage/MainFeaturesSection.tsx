@@ -14,7 +14,7 @@ export const MainFeaturesSection: React.FC<MainFeaturesSectionProps> = ({ lang }
   const features = [
     {
       id: 'live',
-      icon: <Video className="w-8 h-8 text-popo-pink" />,
+      icon: <Video className="w-8 h-8 text-primary" />,
       title: isUr ? 'لائیو اسٹریمنگ' : 'Live Streaming',
       shortTitle: isUr ? 'لائیو' : 'Live',
       desc: isUr
@@ -24,7 +24,7 @@ export const MainFeaturesSection: React.FC<MainFeaturesSectionProps> = ({ lang }
     },
     {
       id: 'party',
-      icon: <Users className="w-8 h-8 text-popo-pink" />,
+      icon: <Users className="w-8 h-8 text-primary" />,
       title: isUr ? 'پارٹی رومز' : 'Party Rooms',
       shortTitle: isUr ? 'پارٹی' : 'Party',
       desc: isUr
@@ -34,7 +34,7 @@ export const MainFeaturesSection: React.FC<MainFeaturesSectionProps> = ({ lang }
     },
     {
       id: 'pk',
-      icon: <Swords className="w-8 h-8 text-popo-pink" />,
+      icon: <Swords className="w-8 h-8 text-primary" />,
       title: isUr ? 'پی کے مقابلے' : 'PK Battles',
       shortTitle: isUr ? 'پی کے' : 'PK',
       desc: isUr
@@ -44,7 +44,7 @@ export const MainFeaturesSection: React.FC<MainFeaturesSectionProps> = ({ lang }
     },
     {
       id: 'gifts',
-      icon: <Gift className="w-8 h-8 text-popo-pink" />,
+      icon: <Gift className="w-8 h-8 text-primary" />,
       title: isUr ? 'تحائف اور انعامات' : 'Gifts & Rewards',
       shortTitle: isUr ? 'تحائف' : 'Gifts',
       desc: isUr
@@ -55,7 +55,7 @@ export const MainFeaturesSection: React.FC<MainFeaturesSectionProps> = ({ lang }
   ];
 
   return (
-    <section className="py-6 sm:py-12 bg-popo-dark-950 border-y border-white/5 relative z-20">
+    <section className="py-6 sm:py-12 bg-bgPage border-y border-divider relative z-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Mobile 4-Item Quick Action Row (03_homepage_mobile.png) */}
         <div className="grid grid-cols-4 gap-2 sm:hidden py-1">
@@ -63,12 +63,12 @@ export const MainFeaturesSection: React.FC<MainFeaturesSectionProps> = ({ lang }
             <a
               key={f.id}
               href={f.link}
-              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-[#131A2B]/80 border border-white/5 hover:border-popo-pink/40 active:scale-95 transition-all text-center"
+              className="flex flex-col items-center justify-center p-3 rounded-2xl bg-surface border border-divider hover:border-primary/40 active:scale-95 transition-all text-center shadow-card-light"
             >
-              <div className="w-11 h-11 rounded-xl bg-popo-pink/15 border border-popo-pink/20 flex items-center justify-center mb-1.5 text-popo-pink shadow-glow-purple/10">
-                {React.cloneElement(f.icon as React.ReactElement, { className: 'w-5 h-5 text-popo-pink' })}
+              <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-1.5 text-primary">
+                {React.cloneElement(f.icon as React.ReactElement, { className: 'w-5 h-5 text-primary' })}
               </div>
-              <span className="text-[11px] font-bold text-white truncate w-full">
+              <span className="text-[11px] font-bold text-textPrimary truncate w-full">
                 {f.shortTitle}
               </span>
             </a>
@@ -82,17 +82,17 @@ export const MainFeaturesSection: React.FC<MainFeaturesSectionProps> = ({ lang }
               key={f.id}
               href={f.link}
               className={cn(
-                'group flex flex-col items-center text-center p-6 rounded-2xl bg-[#131A2B]/60 hover:bg-[#131A2B] border border-white/5 hover:border-popo-pink/40 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-glow-purple/20',
+                'group flex flex-col items-center text-center p-6 rounded-2xl bg-surface hover:bg-surface border border-divider hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 shadow-card-light hover:shadow-card-hover',
                 isUr && 'font-urdu'
               )}
             >
-              <div className="w-16 h-16 rounded-2xl bg-popo-pink/10 border border-popo-pink/20 flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:bg-popo-pink/20">
+              <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary/15">
                 {f.icon}
               </div>
-              <h3 className="text-base sm:text-lg font-bold text-white mb-2 group-hover:text-popo-pink transition-colors">
+              <h3 className="text-base sm:text-lg font-bold text-textPrimary mb-2 group-hover:text-primary transition-colors">
                 {f.title}
               </h3>
-              <p className="text-xs sm:text-sm text-popo-text-secondary line-clamp-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-textSecondary line-clamp-2 leading-relaxed">
                 {f.desc}
               </p>
             </a>

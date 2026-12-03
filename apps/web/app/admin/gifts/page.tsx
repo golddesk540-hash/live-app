@@ -3,9 +3,9 @@ import type { Metadata } from 'next';
 import AdminGiftCatalogPanel from '@/components/gifts/AdminGiftCatalogPanel';
 
 export const metadata: Metadata = {
-  title: 'Popo Live — Gift Catalog Admin',
+  title: 'Kigio Live — Gift Catalog Admin',
   description:
-    'Authorized admin management console for Popo Live virtual gifts, categories, animations, and pricing.',
+    'Authorized admin management console for Kigio Live virtual gifts, categories, animations, and pricing.',
 };
 
 export const dynamic = 'force-dynamic';

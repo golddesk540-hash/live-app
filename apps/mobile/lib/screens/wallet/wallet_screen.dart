@@ -53,8 +53,8 @@ class _WalletScreenState extends State<WalletScreen> {
   static const Color _bgMid = Color(0xFF160E35);
   static const Color _cardDark = Color(0xFF211746);
   static const Color _cardBorder = Color(0xFF392B6E);
-  static const Color _neonPink = Color(0xFFFF2D78);
-  static const Color _goldAccent = Color(0xFFFFC83B);
+  static const Color _neonPink = PopoTheme.primary;
+  static const Color _goldAccent = PopoTheme.gold;
   static const Color _blueAccent = Color(0xFF42B8FF);
 
   bool _isUrdu = false;
@@ -1160,6 +1160,20 @@ class _WalletScreenState extends State<WalletScreen> {
                 ),
                 onPressed: () {
                   Navigator.of(ctx).pop();
+                  if (ApiConfig.useEconomyApi) {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => CoinPackagesScreen(
+                          userId: widget.userId,
+                          authToken: widget.authToken,
+                          isSandbox: widget.previewDemo,
+                          onTopupSuccess: () =>
+                              _fetchWalletState(forceFresh: true),
+                        ),
+                      ),
+                    );
+                    return;
+                  }
                   DesignFixtures.addCoins(pkg.coins + pkg.bonusCoins);
                   _loadFromFixtures();
                   ScaffoldMessenger.of(context).showSnackBar(

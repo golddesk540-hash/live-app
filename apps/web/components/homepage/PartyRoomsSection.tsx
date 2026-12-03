@@ -15,26 +15,26 @@ export const PartyRoomsSection: React.FC<PartyRoomsSectionProps> = ({ lang }) =>
   const isUr = lang === 'ur';
 
   return (
-    <section id="party" className="py-20 relative bg-popo-dark-900 border-t border-white/5 overflow-hidden">
+    <section id="party" className="py-20 relative bg-surface border-t border-divider overflow-hidden">
       {/* Background radial glow */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-popo-purple/15 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left / Info Column */}
           <div className={`lg:col-span-6 flex flex-col gap-6 ${isUr ? 'text-right' : 'text-left'}`}>
             <div className={`inline-flex items-center gap-2 ${isUr ? 'self-end' : 'self-start'}`}>
-              <span className="text-xs font-bold uppercase tracking-widest text-popo-purple-light flex items-center gap-1.5 px-3 py-1 rounded-full bg-popo-purple/15 border border-popo-purple/30">
+              <span className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/25">
                 <Users className="w-3.5 h-3.5" />
                 {t.tag}
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-black text-textPrimary tracking-tight leading-tight">
               {t.title}
             </h2>
 
-            <p className="text-sm sm:text-base text-popo-text-secondary leading-relaxed">
+            <p className="text-sm sm:text-base text-textSecondary leading-relaxed">
               {t.subtitle}
             </p>
 
@@ -43,12 +43,12 @@ export const PartyRoomsSection: React.FC<PartyRoomsSectionProps> = ({ lang }) =>
               {t.features.map((feature: string, idx: number) => (
                 <div
                   key={idx}
-                  className={`flex items-center gap-2.5 p-3 rounded-xl bg-popo-dark-850/60 border border-white/5 ${
+                  className={`flex items-center gap-2.5 p-3 rounded-xl bg-bgPage border border-divider ${
                     isUr ? 'flex-row-reverse text-right' : 'text-left'
                   }`}
                 >
-                  <CheckCircle2 className="w-4 h-4 text-popo-cyan shrink-0" />
-                  <span className="text-xs font-semibold text-white">{feature}</span>
+                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                  <span className="text-xs font-semibold text-textPrimary">{feature}</span>
                 </div>
               ))}
             </div>
@@ -63,7 +63,6 @@ export const PartyRoomsSection: React.FC<PartyRoomsSectionProps> = ({ lang }) =>
                   el?.scrollIntoView({ behavior: 'smooth' });
                 }}
                 leftIcon={<Mic className="w-4 h-4" />}
-                className="bg-gradient-to-r from-popo-purple via-popo-pink to-[#FF5E3A]"
               >
                 {t.requestSeat}
               </Button>

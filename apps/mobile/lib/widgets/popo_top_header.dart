@@ -5,8 +5,8 @@ import '../l10n/strings.dart';
 import 'popo_icon_button.dart';
 import 'popo_search_field.dart';
 
-/// Popo Live Top Chrome Header (U2 - Prompt 02)
-/// Implements official Popo Live brand mark, rounded search field with searchFill (#EEEDF5),
+/// Kigio Live Top Chrome Header (S7 - Prompt 01)
+/// Implements official Kigio Live brand mark, rounded search field with searchFill (#EEEDF5),
 /// gift catalogue icon, and notification bell with badge counter.
 class PopoTopHeader extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onSearchTap;
@@ -59,7 +59,7 @@ class PopoTopHeader extends StatelessWidget implements PreferredSizeWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12.0),
               child: Row(
                 children: [
-                  // 1. Official Popo Live Brand Mark
+                  // 1. Official Kigio Live Brand Mark
                   _buildBrandLogo(context),
                   const SizedBox(width: 8.0),
 
@@ -90,43 +90,48 @@ class PopoTopHeader extends StatelessWidget implements PreferredSizeWidget {
   }
 
   Widget _buildBrandLogo(BuildContext context) {
-    return InkWell(
-      key: const Key('header_brand_logo'),
-      onTap: onLogoTap,
-      borderRadius: BorderRadius.circular(10),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4.0),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(9),
-              child: Image.asset(
-                'assets/brand/kigio_logo.png',
-                width: 32,
-                height: 32,
-                fit: BoxFit.contain,
-                errorBuilder: (_, __, ___) => Container(
+    return Semantics(
+      button: true,
+      label: 'Kigio Live',
+      child: InkWell(
+        key: const Key('header_brand_logo'),
+        onTap: onLogoTap,
+        borderRadius: BorderRadius.circular(10),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4.0),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(9),
+                child: Image.asset(
+                  'assets/brand/kigio_logo.png',
                   width: 32,
                   height: 32,
-                  decoration: BoxDecoration(
-                    gradient: PopoTheme.ctaGradient,
-                    borderRadius: BorderRadius.circular(9),
-                  ),
-                  alignment: Alignment.center,
-                  child: const Text(
-                    'KL',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 13,
-                      letterSpacing: 0.5,
+                  fit: BoxFit.contain,
+                  semanticLabel: 'Kigio Live',
+                  errorBuilder: (_, __, ___) => Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      gradient: PopoTheme.ctaGradient,
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                    alignment: Alignment.center,
+                    child: const Text(
+                      'KL',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
+                        fontSize: 13,
+                        letterSpacing: 0.5,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -147,7 +152,7 @@ class PopoTopHeader extends StatelessWidget implements PreferredSizeWidget {
       key: const Key('header_gift_button'),
       icon: Icons.card_giftcard_rounded,
       iconSize: 21.0,
-      size: 38.0,
+      size: 44.0,
       color: PopoTheme.primary,
       tooltip: PopoStrings.get('tab_gifts'),
       onPressed: onGiftTap,
@@ -159,7 +164,7 @@ class PopoTopHeader extends StatelessWidget implements PreferredSizeWidget {
       key: const Key('header_notification_button'),
       icon: Icons.notifications_none_rounded,
       iconSize: 22.0,
-      size: 38.0,
+      size: 44.0,
       color: PopoTheme.textPrimary,
       badgeCount: notificationCount,
       badgeColor: PopoTheme.dangerBadge,

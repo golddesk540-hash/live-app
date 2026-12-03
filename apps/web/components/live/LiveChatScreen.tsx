@@ -289,17 +289,17 @@ export default function LiveChatScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-[#070814] text-white flex flex-col items-center justify-start antialiased selection:bg-primary selection:text-white">
+    <div className="min-h-screen bg-bgPage text-textPrimary flex flex-col items-center justify-start antialiased selection:bg-primary selection:text-white">
       {/* Mobile Frame Container */}
-      <div className="w-full max-w-[420px] min-h-screen bg-[#090b1c] flex flex-col shadow-2xl relative overflow-hidden">
+      <div className="w-full max-w-[420px] min-h-screen bg-surface border-x border-divider flex flex-col shadow-lg relative overflow-hidden">
         
         {/* Top Header Bar */}
-        <header className="h-14 px-3 flex items-center justify-between border-b border-white/5 bg-[#0a0c22]/90 backdrop-blur sticky top-0 z-30">
+        <header className="h-14 px-3 flex items-center justify-between border-b border-divider bg-surface/95 backdrop-blur sticky top-0 z-30">
           {/* Back Chevron */}
           <button
             onClick={() => router.back()}
             aria-label="Back"
-            className="w-9 h-9 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition active:scale-95"
+            className="w-9 h-9 rounded-full flex items-center justify-center text-textSecondary hover:text-textPrimary hover:bg-searchFill transition active:scale-95"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -308,8 +308,8 @@ export default function LiveChatScreen() {
 
           {/* Centered Kigio Live Logo */}
           <div className="flex items-center justify-center">
-            <span className="font-extrabold text-lg tracking-tight text-white flex items-center gap-1 font-sans">
-              poppo <span className="text-[#a855f7] font-semibold text-base">Live</span>
+            <span className="font-extrabold text-lg tracking-tight text-textPrimary flex items-center gap-1 font-sans">
+              Kigio <span className="text-primary font-semibold text-base">Live</span>
             </span>
           </div>
 
@@ -319,7 +319,7 @@ export default function LiveChatScreen() {
               onClick={() => setShowSafetyTools(true)}
               title="Open Safety Tools (Report, Block, Mute)"
               aria-label="Safety Tools"
-              className="w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-[#9B4DFF] hover:bg-white/10 transition active:scale-95"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-textSecondary hover:text-primary hover:bg-searchFill transition active:scale-95"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -329,7 +329,7 @@ export default function LiveChatScreen() {
               onClick={() => router.push(`/live/room/${roomId}`)}
               title="Return to stream video view"
               aria-label="View room video"
-              className="w-8 h-8 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition active:scale-95"
+              className="w-8 h-8 rounded-full flex items-center justify-center text-textSecondary hover:text-textPrimary hover:bg-searchFill transition active:scale-95"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 8V6a2 2 0 012-2h2M4 16v2a2 2 0 002 2h2m8-16h2a2 2 0 012 2v2m-2 12h2a2 2 0 002-2v-2" />
@@ -339,14 +339,14 @@ export default function LiveChatScreen() {
         </header>
 
         {/* Tab Segmented Control */}
-        <div className="px-4 pt-3 pb-2 bg-[#090b1c]">
-          <div className="bg-[#14162e] rounded-full p-1 flex items-center justify-between border border-white/5">
+        <div className="px-4 pt-3 pb-2 bg-bgPage/60 border-b border-divider">
+          <div className="bg-searchFill rounded-full p-1 flex items-center justify-between border border-divider">
             <button
               onClick={() => setActiveTab('chat')}
               className={`flex-1 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-center ${
                 activeTab === 'chat'
-                  ? 'bg-gradient-to-r from-[#ff2a54] to-[#f43f5e] text-white shadow-md shadow-pink-500/25'
-                  : 'text-white/60 hover:text-white'
+                  ? 'bg-gradient-to-r from-ctaStart to-ctaEnd text-white shadow-sm'
+                  : 'text-textSecondary hover:text-textPrimary'
               }`}
             >
               Chat
@@ -355,8 +355,8 @@ export default function LiveChatScreen() {
               onClick={() => setActiveTab('audience')}
               className={`flex-1 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-center ${
                 activeTab === 'audience'
-                  ? 'bg-gradient-to-r from-[#ff2a54] to-[#f43f5e] text-white shadow-md shadow-pink-500/25'
-                  : 'text-white/60 hover:text-white'
+                  ? 'bg-gradient-to-r from-ctaStart to-ctaEnd text-white shadow-sm'
+                  : 'text-textSecondary hover:text-textPrimary'
               }`}
             >
               Audience
@@ -365,8 +365,8 @@ export default function LiveChatScreen() {
               onClick={() => setActiveTab('top_fans')}
               className={`flex-1 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-center ${
                 activeTab === 'top_fans'
-                  ? 'bg-gradient-to-r from-[#ff2a54] to-[#f43f5e] text-white shadow-md shadow-pink-500/25'
-                  : 'text-white/60 hover:text-white'
+                  ? 'bg-gradient-to-r from-ctaStart to-ctaEnd text-white shadow-sm'
+                  : 'text-textSecondary hover:text-textPrimary'
               }`}
             >
               Top Fans
@@ -376,13 +376,13 @@ export default function LiveChatScreen() {
 
         {/* Notification / Toast Banner */}
         {errorMessage && (
-          <div className="mx-4 mt-2 px-3 py-1.5 bg-red-500/90 text-white text-xs rounded-lg text-center animate-pulse">
+          <div className="mx-4 mt-2 px-3 py-1.5 bg-danger/10 border border-danger/30 text-danger text-xs rounded-lg text-center font-semibold">
             {errorMessage}
           </div>
         )}
 
         {giftEffect && (
-          <div className="mx-4 mt-2 px-4 py-2 bg-gradient-to-r from-[#9B4DFF]/90 to-purple-600/90 text-white font-bold text-xs rounded-full text-center shadow-lg shadow-pink-500/40 animate-bounce">
+          <div className="mx-4 mt-2 px-4 py-2 bg-gradient-to-r from-ctaStart to-ctaEnd text-white font-bold text-xs rounded-full text-center shadow-md animate-bounce">
             {giftEffect}
           </div>
         )}
@@ -398,7 +398,7 @@ export default function LiveChatScreen() {
                 .map((msg) => (
                 <div key={msg.id} className="flex items-start gap-2.5 group">
                   {/* Sender Avatar */}
-                  <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-white/10 bg-slate-800">
+                  <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-divider bg-searchFill">
                     <img
                       src={msg.senderAvatarUrl || '/assets/studio/default_host_avatar.png'}
                       alt={msg.senderNickname}
@@ -412,14 +412,14 @@ export default function LiveChatScreen() {
                   {/* Message Bubble Line */}
                   <div className="flex-1 min-w-0 pt-0.5 leading-snug">
                     {msg.senderRole === 'host' && (
-                      <span className="inline-block bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full mr-1.5 shadow-sm">
+                      <span className="inline-block bg-primary text-white text-[9px] font-bold px-1.5 py-0.2 rounded-full mr-1.5 shadow-xs">
                         HOST
                       </span>
                     )}
-                    <span className="text-[#a2a7be] font-medium text-[13px] sm:text-sm mr-1">
+                    <span className="text-textSecondary font-semibold text-[13px] sm:text-sm mr-1">
                       {msg.senderNickname}:
                     </span>
-                    <span className="text-white text-[13px] sm:text-sm font-normal break-words">
+                    <span className="text-textPrimary text-[13px] sm:text-sm font-normal break-words">
                       {msg.messageText}
                     </span>
                     {msg.emoji && (
@@ -466,8 +466,8 @@ export default function LiveChatScreen() {
                   <button
                     className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
                       user.isFollowing
-                        ? 'bg-white/10 text-white/70'
-                        : 'bg-primary text-white shadow-sm shadow-pink-500/20'
+                        ? 'bg-searchFill text-textSecondary border border-divider'
+                        : 'bg-primary text-white shadow-sm'
                     }`}
                   >
                     {user.isFollowing ? 'Followed' : '+ Follow'}
@@ -536,17 +536,17 @@ export default function LiveChatScreen() {
           )}
 
           {/* Bottom Chat Input Bar */}
-          <div className="p-3 bg-[#0a0c20]/95 backdrop-blur border-t border-white/5">
+          <div className="p-3 bg-surface/95 backdrop-blur border-t border-divider">
             <form onSubmit={handleSendMessage} className="flex items-center gap-2">
               {/* Rounded Input Pill */}
-              <div className="flex-1 flex items-center bg-[#171933] border border-white/10 rounded-full px-4 py-2 focus-within:border-primary/50 transition">
+              <div className="flex-1 flex items-center bg-searchFill border border-divider rounded-full px-4 py-2 focus-within:border-primary focus-within:bg-surface transition">
                 <input
                   type="text"
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
                   placeholder="Say something..."
                   maxLength={300}
-                  className="flex-1 bg-transparent text-white placeholder-white/40 text-xs sm:text-sm outline-none"
+                  className="flex-1 bg-transparent text-textPrimary placeholder-textSecondary text-xs sm:text-sm outline-none"
                 />
 
                 {/* Smiley Face Emoji Button */}
@@ -554,7 +554,7 @@ export default function LiveChatScreen() {
                   type="button"
                   onClick={() => setShowEmojiPicker(!showEmojiPicker)}
                   aria-label="Insert Emoji"
-                  className="text-white/70 hover:text-white p-0.5 ml-1 transition hover:scale-110 active:scale-95"
+                  className="text-textSecondary hover:text-primary p-0.5 ml-1 transition hover:scale-110 active:scale-95"
                 >
                   <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path
@@ -572,7 +572,7 @@ export default function LiveChatScreen() {
                     type="submit"
                     disabled={isSending}
                     aria-label="Send Message"
-                    className="ml-2 w-6 h-6 rounded-full bg-gradient-to-r from-[#9B4DFF] to-rose-500 flex items-center justify-center text-white text-xs font-bold hover:scale-105 active:scale-95 transition"
+                    className="ml-2 w-6 h-6 rounded-full bg-gradient-to-r from-ctaStart to-ctaEnd flex items-center justify-center text-white text-xs font-bold hover:scale-105 active:scale-95 transition"
                   >
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
@@ -581,13 +581,13 @@ export default function LiveChatScreen() {
                 )}
               </div>
 
-              {/* Pink Circular Gift Button */}
+              {/* Purple Circular Gift Button */}
               <button
                 type="button"
                 onClick={triggerGiftReaction}
                 title="Send Gift"
                 aria-label="Send Gift"
-                className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#ff2a54] to-[#ff638b] shadow-lg shadow-pink-500/30 flex items-center justify-center text-white flex-shrink-0 cursor-pointer hover:scale-105 active:scale-95 transition"
+                className="w-10 h-10 rounded-full bg-gradient-to-tr from-ctaStart to-ctaEnd shadow-md flex items-center justify-center text-white flex-shrink-0 cursor-pointer hover:scale-105 active:scale-95 transition"
               >
                 <span className="text-xl">🎁</span>
               </button>
@@ -624,9 +624,9 @@ export default function LiveChatScreen() {
           </div>
         )}
 
-        {/* Bottom Banner matching reference: "4.5 Live Chat" */}
-        <div className="h-9 bg-[#1a163a] border-t border-white/5 flex items-center justify-center">
-          <span className="text-white/90 text-xs sm:text-[13px] font-medium tracking-wide">
+        {/* Bottom Banner */}
+        <div className="h-9 bg-bgPage border-t border-divider flex items-center justify-center">
+          <span className="text-textSecondary text-xs sm:text-[13px] font-semibold tracking-wide">
             4.5 Live Chat
           </span>
         </div>

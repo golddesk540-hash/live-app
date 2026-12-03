@@ -746,9 +746,9 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
   // Loading State Handler for Live Final API
   if (USE_FINAL_API && liveLoading) {
     return (
-      <div data-testid="profile-loading-state" className="p-10 text-center rounded-3xl bg-white border border-gray-100 shadow-xs space-y-4">
+      <div data-testid="profile-loading-state" className="p-10 text-center rounded-3xl bg-surface border border-divider shadow-xs space-y-4">
         <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-xs text-gray-500 font-medium">{isUr ? 'لوڈ ہو رہا ہے...' : 'Loading profile...'}</p>
+        <p className="text-xs text-textSecondary font-medium">{isUr ? 'لوڈ ہو رہا ہے...' : 'Loading profile...'}</p>
       </div>
     );
   }
@@ -756,14 +756,14 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
   // Error State Handler for Entire Profile
   if (profileError || !user) {
     return (
-      <div data-testid="profile-error-state" className="p-10 text-center rounded-3xl bg-white border border-red-200 shadow-xs space-y-4">
-        <div className="w-14 h-14 rounded-full bg-red-50 text-red-500 flex items-center justify-center mx-auto">
+      <div data-testid="profile-error-state" className="p-10 text-center rounded-3xl bg-surface border border-danger/30 shadow-xs space-y-4">
+        <div className="w-14 h-14 rounded-full bg-danger/10 text-danger flex items-center justify-center mx-auto">
           <AlertCircle className="w-8 h-8" />
         </div>
-        <h3 className="text-base font-extrabold text-gray-900">
+        <h3 className="text-base font-extrabold text-textPrimary">
           {isUr ? 'پروفائل سروس فی الوقت دستیاب نہیں ہے' : 'User Profile Unavailable'}
         </h3>
-        <p className="text-xs text-gray-500 max-w-sm mx-auto">
+        <p className="text-xs text-textSecondary max-w-sm mx-auto">
           {profileError || 'Unable to synchronize user profile. Please check your network and retry.'}
         </p>
         <button
@@ -2525,12 +2525,12 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
         </div>
       )}
 
-      {/* 1. PROFILE HEADER CARD (Authentic Fixture Image and Details) */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white border border-gray-200/90 shadow-xs relative overflow-hidden">
+      {/* 1. PROFILE HEADER CARD */}
+      <div className="p-6 sm:p-8 rounded-3xl bg-surface border border-divider shadow-xs relative overflow-hidden">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 relative z-10">
           {/* Avatar with VIP Golden Crown Ring */}
           <div className="relative shrink-0">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-4 ring-amber-400 shadow-md bg-gradient-to-br from-purple-100 to-indigo-100 flex items-center justify-center">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden ring-4 ring-[#FFB800] shadow-md bg-bgPage flex items-center justify-center">
               {user.avatarUrl ? (
                 <img
                   src={user.avatarUrl}
@@ -2538,22 +2538,22 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <User className="w-10 h-10 text-gray-400" />
+                <User className="w-10 h-10 text-textSecondary" />
               )}
             </div>
-            <div className="absolute -top-1.5 -right-1.5 w-7 h-7 rounded-full bg-gradient-to-r from-amber-400 to-yellow-500 text-white flex items-center justify-center shadow-sm">
-              <Crown className="w-4 h-4 fill-white" />
+            <div className="absolute -top-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#FFB800] text-textPrimary flex items-center justify-center shadow-sm">
+              <Crown className="w-4 h-4 fill-current" />
             </div>
           </div>
 
           {/* User Information */}
           <div className="flex-1 text-center sm:text-left space-y-2 min-w-0">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-black text-textPrimary tracking-tight">
                 {user.nickname}
               </h1>
               <span className="text-base">{user.flagEmoji}</span>
-              <span className="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-black uppercase tracking-wider shadow-xs">
+              <span className="px-2 py-0.5 rounded-full bg-[#FFB800] text-textPrimary text-[10px] font-black uppercase tracking-wider shadow-xs">
                 VIP {liveVipLevel !== null ? liveVipLevel : user.vipLevel}
               </span>
             </div>
@@ -2566,18 +2566,18 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               <span className="px-2.5 py-0.5 rounded-md bg-primary/10 text-primary font-extrabold border border-primary/20 text-[10px]">
                 Shining Lv. {liveShiningLevel !== null ? liveShiningLevel : user.hostLevel}
               </span>
-              <span className="text-[11px] text-gray-400">
+              <span className="text-[11px] text-textSecondary">
                 {user.bio}
               </span>
             </div>
 
             {/* User ID & Copy Button & Settings */}
-            <div className="flex items-center justify-center sm:justify-start gap-2 pt-1 text-xs text-gray-500">
-              <span>ID: <strong className="text-gray-800 font-mono">{user.poppoId}</strong></span>
+            <div className="flex items-center justify-center sm:justify-start gap-2 pt-1 text-xs text-textSecondary">
+              <span>ID: <strong className="text-textPrimary font-mono">{user.poppoId}</strong></span>
               <button
                 type="button"
                 onClick={handleCopyId}
-                className="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-[11px] font-bold transition-colors flex items-center gap-1"
+                className="px-2.5 py-1 rounded-lg bg-searchFill hover:bg-divider text-textPrimary border border-divider text-[11px] font-bold transition-colors flex items-center gap-1"
                 title="Copy User ID"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -2586,7 +2586,7 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               <Link
                 href="/settings"
                 data-testid="profile-btn-settings"
-                className="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 text-[11px] font-bold transition-colors flex items-center gap-1"
+                className="px-2.5 py-1 rounded-lg bg-searchFill hover:bg-divider text-textPrimary border border-divider text-[11px] font-bold transition-colors flex items-center gap-1"
                 title="Account Settings"
               >
                 <Settings className="w-3.5 h-3.5" />
@@ -2596,47 +2596,47 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
           </div>
         </div>
 
-        {/* 2. FOUR PROFILE STATS ROW (Clickable - Section 4, R2 - Actual Fixture Friends Count) */}
-        <div className="grid grid-cols-4 gap-2 sm:gap-4 mt-8 pt-6 border-t border-gray-100 text-center">
+        {/* 2. FOUR PROFILE STATS ROW */}
+        <div className="grid grid-cols-4 gap-2 sm:gap-4 mt-8 pt-6 border-t border-divider text-center">
           <button
             type="button"
             data-testid="profile-stat-friends"
             onClick={() => setActiveRelationType('friends')}
-            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-purple-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-purple-200"
+            className="p-3 rounded-2xl bg-bgPage hover:bg-searchFill active:scale-95 transition-all text-center group cursor-pointer border border-divider/60 hover:border-primary/30"
             title="View Friends List"
           >
-            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-primary transition-colors">{user.friendsCount}</span>
-            <span className="text-xs font-semibold text-gray-500">Friends</span>
+            <span className="block text-base sm:text-xl font-black text-textPrimary group-hover:text-primary transition-colors">{user.friendsCount}</span>
+            <span className="text-xs font-semibold text-textSecondary">Friends</span>
           </button>
           <button
             type="button"
             data-testid="profile-stat-following"
             onClick={() => setActiveRelationType('following')}
-            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-purple-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-purple-200"
+            className="p-3 rounded-2xl bg-bgPage hover:bg-searchFill active:scale-95 transition-all text-center group cursor-pointer border border-divider/60 hover:border-primary/30"
             title="View Following List"
           >
-            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-primary transition-colors">{user.followingCount}</span>
-            <span className="text-xs font-semibold text-gray-500">Following</span>
+            <span className="block text-base sm:text-xl font-black text-textPrimary group-hover:text-primary transition-colors">{user.followingCount}</span>
+            <span className="text-xs font-semibold text-textSecondary">Following</span>
           </button>
           <button
             type="button"
             data-testid="profile-stat-followers"
             onClick={() => setActiveRelationType('followers')}
-            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-purple-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-purple-200"
+            className="p-3 rounded-2xl bg-bgPage hover:bg-searchFill active:scale-95 transition-all text-center group cursor-pointer border border-divider/60 hover:border-primary/30"
             title="View Followers List"
           >
-            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-primary transition-colors">{(user.followersCount / 1000).toFixed(1)}k</span>
-            <span className="text-xs font-semibold text-gray-500">Followers</span>
+            <span className="block text-base sm:text-xl font-black text-textPrimary group-hover:text-primary transition-colors">{(user.followersCount / 1000).toFixed(1)}k</span>
+            <span className="text-xs font-semibold text-textSecondary">Followers</span>
           </button>
           <button
             type="button"
             data-testid="profile-stat-visitors"
             onClick={() => setActiveRelationType('visitors')}
-            className="p-3 rounded-2xl bg-gray-50/80 hover:bg-purple-50/60 active:scale-95 transition-all text-center group cursor-pointer border border-transparent hover:border-purple-200"
+            className="p-3 rounded-2xl bg-bgPage hover:bg-searchFill active:scale-95 transition-all text-center group cursor-pointer border border-divider/60 hover:border-primary/30"
             title="View Visitors List"
           >
-            <span className="block text-base sm:text-xl font-black text-gray-900 group-hover:text-primary transition-colors">{(user.visitorCount / 1000).toFixed(1)}k</span>
-            <span className="text-xs font-semibold text-gray-500">Visitors</span>
+            <span className="block text-base sm:text-xl font-black text-textPrimary group-hover:text-primary transition-colors">{(user.visitorCount / 1000).toFixed(1)}k</span>
+            <span className="text-xs font-semibold text-textSecondary">Visitors</span>
           </button>
         </div>
       </div>
@@ -2794,15 +2794,15 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
       {/* 6. STREAMER CENTER & BUILDER CENTER HUBS */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Streamer Center Card */}
-        <div className="p-6 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div className="p-6 rounded-3xl bg-surface border border-divider shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-divider pb-3">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <Radio className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-extrabold text-gray-900">Streamer Center</h3>
-                <p className="text-[11px] text-gray-400">Broadcaster tasks, level perks, and earnings</p>
+                <h3 className="text-sm font-extrabold text-textPrimary">Streamer Center</h3>
+                <p className="text-[11px] text-textSecondary">Broadcaster tasks, level perks, and earnings</p>
               </div>
             </div>
 
@@ -2821,15 +2821,15 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div
               onClick={() => setActiveSubView('reward')}
-              className="p-3 rounded-2xl bg-gray-50 hover:bg-purple-50/50 border border-gray-100 space-y-1 cursor-pointer transition"
+              className="p-3 rounded-2xl bg-bgPage hover:bg-searchFill border border-divider space-y-1 cursor-pointer transition"
             >
-              <span className="text-[10px] text-gray-400 font-bold uppercase">Daily Host Tasks</span>
-              <p className="font-extrabold text-gray-900">
+              <span className="text-[10px] text-textSecondary font-bold uppercase">Daily Host Tasks</span>
+              <p className="font-extrabold text-textPrimary">
                 {liveDailyTasks
                   ? `${liveDailyTasks.filter((t) => t.isCompleted || t.status === 'Completed' || t.isRewardClaimed).length} of ${liveDailyTasks.length} Completed`
                   : '3 of 5 Completed'}
               </p>
-              <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-divider rounded-full overflow-hidden">
                 <div
                   className="h-full bg-primary"
                   style={{
@@ -2841,9 +2841,9 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               </div>
             </div>
 
-            <div className="p-3 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
-              <span className="text-[10px] text-gray-400 font-bold uppercase">Task Level</span>
-              <p className="font-extrabold text-gray-900">
+            <div className="p-3 rounded-2xl bg-bgPage border border-divider space-y-1">
+              <span className="text-[10px] text-textSecondary font-bold uppercase">Task Level</span>
+              <p className="font-extrabold text-textPrimary">
                 {liveStreamerLevel ? `Level ${liveStreamerLevel.currentLevel} · ${liveStreamerLevel.levelName}` : 'Level 14 · Advanced'}
               </p>
               <span className="text-[10px] text-emerald-600 font-semibold">
@@ -2851,22 +2851,22 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
               </span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
-              <span className="text-[10px] text-gray-400 font-bold uppercase">Starter Pack</span>
-              <p className="font-extrabold text-gray-900">
+            <div className="p-3 rounded-2xl bg-bgPage border border-divider space-y-1">
+              <span className="text-[10px] text-textSecondary font-bold uppercase">Starter Pack</span>
+              <p className="font-extrabold text-textPrimary">
                 {liveStarterPack ? (liveStarterPack.isClaimed ? 'Claimed (Active)' : 'Available to Claim') : 'Claimed (Active)'}
               </p>
-              <span className="text-[10px] text-purple-600 font-semibold">
+              <span className="text-[10px] text-primary font-semibold">
                 {liveStarterPack?.welcomeBadge || 'Priority Broadcaster'}
               </span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
-              <span className="text-[10px] text-gray-400 font-bold uppercase">Earning Identity</span>
-              <p className="font-extrabold text-gray-900">
+            <div className="p-3 rounded-2xl bg-bgPage border border-divider space-y-1">
+              <span className="text-[10px] text-textSecondary font-bold uppercase">Earning Identity</span>
+              <p className="font-extrabold text-textPrimary">
                 {liveEarningIdentity ? (liveEarningIdentity.status === 'verified' ? 'Verified Broadcaster' : (liveEarningIdentity.status === 'submitted' ? 'Under Review' : 'Identity Verification')) : 'Verified Broadcaster'}
               </p>
-              <span className="text-[10px] text-blue-600 font-semibold">
+              <span className="text-[10px] text-primary font-semibold">
                 {liveEarningIdentity?.earningEligible ? 'Earning Eligible' : 'KYC Pending'}
               </span>
             </div>
@@ -2874,48 +2874,48 @@ export const WebProfilePanel: React.FC<WebProfilePanelProps> = ({
         </div>
 
         {/* Builder Center Card */}
-        <div className="p-6 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-4">
-          <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+        <div className="p-6 rounded-3xl bg-surface border border-divider shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-divider pb-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <Briefcase className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-extrabold text-gray-900">Builder Center</h3>
-                <p className="text-[11px] text-gray-400">Agency roster, coin sellers & withdrawals</p>
+                <h3 className="text-sm font-extrabold text-textPrimary">Builder Center</h3>
+                <p className="text-[11px] text-textSecondary">Agency roster, coin sellers & withdrawals</p>
               </div>
             </div>
 
             <button
               type="button"
               onClick={() => setShowAgencyModal(true)}
-              className="px-3 py-1.5 rounded-full bg-purple-50 text-purple-700 hover:bg-purple-100 text-xs font-bold transition"
+              className="px-3 py-1.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 text-xs font-bold transition"
             >
               My Agency
             </button>
           </div>
 
           <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
-              <span className="text-[10px] text-gray-400 font-bold uppercase">Agency Details</span>
-              <p className="font-extrabold text-gray-900 truncate">{agency.agencyName}</p>
-              <span className="text-[10px] text-gray-500 font-mono">Code: {agency.agencyCode}</span>
+            <div className="p-3 rounded-2xl bg-bgPage border border-divider space-y-1">
+              <span className="text-[10px] text-textSecondary font-bold uppercase">Agency Details</span>
+              <p className="font-extrabold text-textPrimary truncate">{agency.agencyName}</p>
+              <span className="text-[10px] text-textSecondary font-mono">Code: {agency.agencyCode}</span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
-              <span className="text-[10px] text-gray-400 font-bold uppercase">Agency Members</span>
-              <p className="font-extrabold text-gray-900">{agencyMembers.length} Broadcasters</p>
+            <div className="p-3 rounded-2xl bg-bgPage border border-divider space-y-1">
+              <span className="text-[10px] text-textSecondary font-bold uppercase">Agency Members</span>
+              <p className="font-extrabold text-textPrimary">{agencyMembers.length} Broadcasters</p>
               <span className="text-[10px] text-emerald-600 font-semibold">Active Roster</span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
-              <span className="text-[10px] text-gray-400 font-bold uppercase">Coin Seller</span>
-              <p className="font-extrabold text-gray-900 truncate">{coinSeller.sellerName}</p>
-              <span className="text-[10px] text-gray-500">{coinSeller.whatsappContact}</span>
+            <div className="p-3 rounded-2xl bg-bgPage border border-divider space-y-1">
+              <span className="text-[10px] text-textSecondary font-bold uppercase">Coin Seller</span>
+              <p className="font-extrabold text-textPrimary truncate">{coinSeller.sellerName}</p>
+              <span className="text-[10px] text-textSecondary">{coinSeller.whatsappContact}</span>
             </div>
 
-            <div className="p-3 rounded-2xl bg-gray-50 border border-gray-100 space-y-1">
-              <span className="text-[10px] text-gray-400 font-bold uppercase">Withdrawable</span>
+            <div className="p-3 rounded-2xl bg-bgPage border border-divider space-y-1">
+              <span className="text-[10px] text-textSecondary font-bold uppercase">Withdrawable</span>
               <p className="font-extrabold text-emerald-600">${(wallet.withdrawableUsd || 420.5).toFixed(2)} USD</p>
               <button
                 type="button"

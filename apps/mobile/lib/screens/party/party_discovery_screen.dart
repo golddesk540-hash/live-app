@@ -446,7 +446,7 @@ class _PartyDiscoveryScreenState extends State<PartyDiscoveryScreen>
           child: PopoEmptyState(
             key: const Key('party_empty_state'),
             icon: Icons.celebration_outlined,
-            iconColor: const Color(0xFFFF9800),
+            iconColor: PopoTheme.primary,
             title: 'No Party Rooms Available',
             message:
                 'All party lounges are currently quiet. Open a 9-seat room to invite your friends!',

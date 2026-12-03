@@ -103,8 +103,8 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
           </p>
         </div>
 
-        <div className="rounded-2xl bg-[#1A0E33] border border-amber-400/35 px-3.5 py-2 text-right">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-amber-300/85">
+        <div className="rounded-2xl bg-surface border border-primary/25 px-3.5 py-2 text-right">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-primary/85">
             Available Demo Balance
           </p>
           <p
@@ -119,7 +119,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="rounded-3xl bg-[#1A0E33]/95 border border-purple-500/30 p-5 md:p-6 space-y-5 shadow-xl"
+        className="rounded-3xl bg-surface border border-divider p-5 md:p-6 space-y-5 shadow-xl"
       >
         {errors.length > 0 && (
           <div
@@ -158,7 +158,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
                       amountInput: String(Math.min(preset, availableBalance)),
                     })
                   }
-                  className="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-amber-300 cursor-pointer"
+                  className="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-divider text-[11px] font-bold text-primary cursor-pointer"
                 >
                   {formatPts(preset)}
                 </button>
@@ -167,7 +167,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
           </div>
 
           <div className="relative">
-            <Coins className="w-4 h-4 text-amber-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Coins className="w-4 h-4 text-primary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               id="withdrawal-amount-input"
               type="number"
@@ -179,7 +179,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
               placeholder="Enter amount (e.g. 1000)"
               className="w-full rounded-2xl bg-[#120826] border border-purple-500/35 pl-10 pr-16 py-3 text-base font-bold text-white placeholder:text-purple-300/45 focus:outline-none focus:border-primary/50"
             />
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-amber-300">
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-primary">
               pts (Demo)
             </span>
           </div>
@@ -198,7 +198,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
         </div>
 
         {/* Account Information */}
-        <div className="space-y-3 pt-1 border-t border-white/10">
+        <div className="space-y-3 pt-1 border-t border-divider">
           <p className="text-xs font-bold uppercase tracking-wider text-purple-200">
             Account Information (Placeholder Values Only)
           </p>
@@ -212,7 +212,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
                 onChange={(e) => onChangeDraft({ ...draft, accountHolderName: e.target.value })}
                 data-testid="form-holder-name-input"
                 placeholder="e.g. Zara Creator (Demo)"
-                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
+                className="w-full rounded-2xl bg-[#120826] border border-divider px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
               />
             </label>
 
@@ -224,7 +224,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
                 onChange={(e) => onChangeDraft({ ...draft, accountIdentifier: e.target.value })}
                 data-testid="form-identifier-input"
                 placeholder={selectedMethod?.identifierPlaceholder ?? 'e.g. DEMO-004821'}
-                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
+                className="w-full rounded-2xl bg-[#120826] border border-divider px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
               />
             </label>
 
@@ -236,7 +236,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
                 onChange={(e) => onChangeDraft({ ...draft, extraField: e.target.value })}
                 data-testid="form-extra-field-input"
                 placeholder={selectedMethod?.extraFieldPlaceholder ?? 'e.g. Sample Demo Provider'}
-                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
+                className="w-full rounded-2xl bg-[#120826] border border-divider px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
               />
             </label>
 
@@ -248,14 +248,14 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
                 onChange={(e) => onChangeDraft({ ...draft, additionalNote: e.target.value })}
                 data-testid="form-note-input"
                 placeholder="Optional note for local history entry"
-                className="w-full rounded-2xl bg-[#120826] border border-purple-500/30 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
+                className="w-full rounded-2xl bg-[#120826] border border-divider px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-primary/50"
               />
             </label>
           </div>
         </div>
 
         <div className="rounded-2xl bg-purple-950/60 border border-purple-400/20 px-3.5 py-2.5 flex items-center gap-2 text-xs text-purple-200/80">
-          <Info className="w-4 h-4 text-amber-300 shrink-0" />
+          <Info className="w-4 h-4 text-primary shrink-0" />
           <span>
             Frontend preview only: official limits, payout fees, and real bank transfers are not
             active here.
@@ -267,7 +267,7 @@ export const WithdrawalRequestFormView: React.FC<WithdrawalFormProps> = ({
             type="button"
             data-testid="form-cancel-btn"
             onClick={onCancel}
-            className="px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-purple-100 cursor-pointer"
+            className="px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-divider text-xs font-bold text-purple-100 cursor-pointer"
           >
             Cancel
           </button>
@@ -310,25 +310,25 @@ export const WithdrawalReviewView: React.FC<WithdrawalReviewProps> = ({
         <button
           type="button"
           onClick={onEditRequest}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1A0E33] hover:bg-[#26164A] border border-purple-500/30 text-xs font-bold text-white cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface hover:bg-[#26164A] border border-divider text-xs font-bold text-white cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5 text-[#9B4DFF]" />
           Edit Request
         </button>
 
-        <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-200">
+        <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary">
           Step 2 · Withdrawal Review
         </span>
       </div>
 
       <div className="rounded-3xl bg-gradient-to-br from-[#27134D] via-[#1B0E35] to-[#140A28] border border-purple-500/35 p-5 md:p-6 space-y-5 shadow-xl">
-        <div className="text-center pb-4 border-b border-white/10">
+        <div className="text-center pb-4 border-b border-divider">
           <p className="text-xs font-bold uppercase tracking-widest text-purple-200/75">
             Requested Demo Amount
           </p>
           <p
             data-testid="review-requested-amount"
-            className="text-3xl md:text-4xl font-extrabold text-amber-300 mt-1 tabular-nums"
+            className="text-3xl md:text-4xl font-extrabold text-primary mt-1 tabular-nums"
           >
             {formatPts(numericAmount)}{' '}
             <span className="text-base font-bold text-white">pts (Demo)</span>
@@ -340,26 +340,26 @@ export const WithdrawalReviewView: React.FC<WithdrawalReviewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-          <div className="rounded-2xl bg-[#130926] border border-white/10 p-3.5">
+          <div className="rounded-2xl bg-searchFill border border-divider p-3.5">
             <p className="text-xs text-purple-300/80">Selected Payment Method</p>
             <p className="text-sm font-bold text-white mt-0.5">
               {method?.name ?? 'Placeholder Method'}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#130926] border border-white/10 p-3.5">
+          <div className="rounded-2xl bg-searchFill border border-divider p-3.5">
             <p className="text-xs text-purple-300/80">Masked Account Details</p>
-            <p className="text-sm font-mono font-bold text-amber-300 mt-0.5">
+            <p className="text-sm font-mono font-bold text-primary mt-0.5">
               {maskDemoAccountIdentifier(draft.accountIdentifier)} ({draft.extraField})
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#130926] border border-white/10 p-3.5">
+          <div className="rounded-2xl bg-searchFill border border-divider p-3.5">
             <p className="text-xs text-purple-300/80">Account Holder</p>
             <p className="text-sm font-bold text-white mt-0.5">{draft.accountHolderName}</p>
           </div>
 
-          <div className="rounded-2xl bg-[#130926] border border-white/10 p-3.5">
+          <div className="rounded-2xl bg-searchFill border border-divider p-3.5">
             <p className="text-xs text-purple-300/80">Request Information</p>
             <p className="text-sm font-semibold text-purple-100 mt-0.5">
               {draft.additionalNote || 'Frontend demonstration request · Pending initial status'}
@@ -367,8 +367,8 @@ export const WithdrawalReviewView: React.FC<WithdrawalReviewProps> = ({
           </div>
         </div>
 
-        <div className="rounded-2xl bg-amber-500/10 border border-amber-400/35 px-4 py-3 flex items-start gap-2.5 text-xs text-amber-100">
-          <ShieldCheck className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+        <div className="rounded-2xl bg-primary/10 border border-primary/25 px-4 py-3 flex items-start gap-2.5 text-xs text-textPrimary">
+          <ShieldCheck className="w-4 h-4 text-primary shrink-0 mt-0.5" />
           <p>
             <strong>Frontend Demonstration Notice:</strong> No real money will be transferred and no
             payment gateway is connected. Confirming adds a sample request entry to local history.
@@ -380,7 +380,7 @@ export const WithdrawalReviewView: React.FC<WithdrawalReviewProps> = ({
             type="button"
             data-testid="review-cancel-btn"
             onClick={onCancel}
-            className="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-purple-200 cursor-pointer"
+            className="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-divider text-xs font-bold text-purple-200 cursor-pointer"
           >
             Cancel
           </button>
@@ -421,7 +421,7 @@ export const WithdrawalConfirmationView: React.FC<RequestConfirmationProps> = ({
   return (
     <section
       data-testid="withdrawal-confirmation-view"
-      className="rounded-3xl bg-gradient-to-br from-[#231244] via-[#1A0E33] to-[#120825] border border-emerald-400/35 p-6 md:p-8 text-center space-y-5 shadow-xl"
+      className="rounded-3xl bg-surface border border-emerald-400/35 p-6 md:p-8 text-center space-y-5 shadow-sm"
     >
       <div className="mx-auto w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-400/45 flex items-center justify-center">
         <CheckCircle2 className="w-8 h-8 text-emerald-300" />
@@ -440,12 +440,12 @@ export const WithdrawalConfirmationView: React.FC<RequestConfirmationProps> = ({
         </p>
       </div>
 
-      <div className="max-w-lg mx-auto rounded-2xl bg-[#130926] border border-white/10 p-4 grid grid-cols-2 gap-3 text-left text-xs">
+      <div className="max-w-lg mx-auto rounded-2xl bg-searchFill border border-divider p-4 grid grid-cols-2 gap-3 text-left text-xs">
         <div>
           <p className="text-purple-300/75">Request Reference</p>
           <p
             data-testid="confirmation-request-id"
-            className="font-mono text-sm font-extrabold text-amber-300 mt-0.5"
+            className="font-mono text-sm font-extrabold text-primary mt-0.5"
           >
             {record.id}
           </p>
@@ -462,7 +462,7 @@ export const WithdrawalConfirmationView: React.FC<RequestConfirmationProps> = ({
         </div>
         <div>
           <p className="text-purple-300/75">Date & Initial Status</p>
-          <p className="font-bold text-amber-200 mt-0.5">
+          <p className="font-bold text-primary mt-0.5">
             {record.requestDateLabel} · {record.status}
           </p>
         </div>
@@ -481,7 +481,7 @@ export const WithdrawalConfirmationView: React.FC<RequestConfirmationProps> = ({
           type="button"
           data-testid="confirmation-back-dashboard-btn"
           onClick={onBackToDashboard}
-          className="px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white cursor-pointer"
+          className="px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-divider text-xs font-bold text-white cursor-pointer"
         >
           Back to Dashboard
         </button>

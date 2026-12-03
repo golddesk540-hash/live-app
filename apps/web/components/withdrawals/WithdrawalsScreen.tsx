@@ -254,13 +254,13 @@ export const WithdrawalsScreen: React.FC = () => {
       className="min-h-screen bg-gradient-to-b from-[#17092E] via-[#110623] to-[#0B0418] text-white pb-16"
     >
       {/* Top App Bar matching 09_10_withdrawals.png */}
-      <header className="sticky top-0 z-30 backdrop-blur-xl bg-[#15082B]/90 border-b border-white/10">
+      <header className="sticky top-0 z-30 backdrop-blur-xl bg-[#15082B]/90 border-b border-divider">
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
               href="/earnings"
               data-testid="withdrawals-back-earnings"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition"
+              className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-divider flex items-center justify-center transition"
               title="Back to Earnings & Creator Center"
             >
               <ArrowLeft className="w-4 h-4 text-purple-100" />
@@ -317,10 +317,10 @@ export const WithdrawalsScreen: React.FC = () => {
                   onClick={handleResetDemo}
                   className="w-full text-left px-2.5 py-2 rounded-xl hover:bg-white/10 text-white font-semibold flex items-center gap-2 cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-amber-300" />
+                  <RotateCcw className="w-3.5 h-3.5 text-primary" />
                   Reset Demo Balances & Records
                 </button>
-                <div className="border-t border-white/10 my-1" />
+                <div className="border-t border-divider my-1" />
                 <p className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-purple-300">
                   Preview Empty States
                 </p>
@@ -347,7 +347,7 @@ export const WithdrawalsScreen: React.FC = () => {
                     {label}
                   </button>
                 ))}
-                <div className="border-t border-white/10 my-1" />
+                <div className="border-t border-divider my-1" />
                 <Link
                   href="/coin-seller"
                   className="block px-2.5 py-1.5 rounded-xl hover:bg-white/10 text-purple-200"
@@ -378,13 +378,13 @@ export const WithdrawalsScreen: React.FC = () => {
 
           <div
             data-testid="withdrawals-user-card"
-            className="flex items-center gap-3 rounded-2xl bg-[#1E103A]/90 border border-purple-500/30 px-3.5 py-2 self-start md:self-auto"
+            className="flex items-center gap-3 rounded-2xl bg-[#1E103A]/90 border border-divider px-3.5 py-2 self-start md:self-auto"
           >
             <Avatar src={user.avatar} alt={user.displayName} size="sm" ring="vip" />
             <div>
               <p className="text-xs font-bold text-white flex items-center gap-1.5">
                 {user.displayName}
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 border border-primary/25 text-primary">
                   Demo Account
                 </span>
               </p>
@@ -433,7 +433,7 @@ export const WithdrawalsScreen: React.FC = () => {
                 className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold border whitespace-nowrap transition cursor-pointer ${
                   active
                     ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-primary/50 text-white shadow-lg shadow-pink-500/20'
-                    : 'bg-[#190D30] hover:bg-[#241445] border-purple-500/25 text-purple-200'
+                    : 'bg-[#190D30] hover:bg-searchFill border-divider text-purple-200'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -523,7 +523,7 @@ export const WithdrawalsScreen: React.FC = () => {
                   <p className="text-[11px] font-bold uppercase tracking-widest text-purple-200/80">
                     AVAILABLE BALANCE
                   </p>
-                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300">
+                  <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-primary/10 border border-primary/25 text-primary">
                     Approved Unit: pts
                   </span>
                 </div>
@@ -534,21 +534,21 @@ export const WithdrawalsScreen: React.FC = () => {
                     className="text-4xl font-extrabold text-white tracking-tight tabular-nums"
                   >
                     {formatPts(summary.availableDemoBalance)}{' '}
-                    <span className="text-base font-bold text-amber-300">pts</span>
+                    <span className="text-base font-bold text-primary">pts</span>
                   </p>
                   <p className="text-xs text-purple-200/75 mt-1">Demo balance · Not real funds</p>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10">
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-divider">
                   <button
                     type="button"
                     onClick={() => navigateTab('history', 'Pending')}
-                    className="rounded-2xl bg-[#130926]/80 hover:bg-[#1B0D35] border border-white/10 p-2.5 text-left transition cursor-pointer"
+                    className="rounded-2xl bg-searchFill hover:bg-bgPage border border-divider p-2.5 text-left transition cursor-pointer"
                   >
                     <p className="text-[10px] text-purple-300">Pending</p>
                     <p
                       data-testid="dashboard-pending-amount"
-                      className="text-xs font-extrabold text-amber-300 mt-0.5 tabular-nums"
+                      className="text-xs font-extrabold text-primary mt-0.5 tabular-nums"
                     >
                       {formatPts(summary.pendingAmount)} pts
                     </p>
@@ -556,7 +556,7 @@ export const WithdrawalsScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigateTab('history', 'Completed')}
-                    className="rounded-2xl bg-[#130926]/80 hover:bg-[#1B0D35] border border-white/10 p-2.5 text-left transition cursor-pointer"
+                    className="rounded-2xl bg-searchFill hover:bg-bgPage border border-divider p-2.5 text-left transition cursor-pointer"
                   >
                     <p className="text-[10px] text-purple-300">Completed</p>
                     <p
@@ -569,7 +569,7 @@ export const WithdrawalsScreen: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigateTab('history', 'All')}
-                    className="rounded-2xl bg-[#130926]/80 hover:bg-[#1B0D35] border border-white/10 p-2.5 text-left transition cursor-pointer"
+                    className="rounded-2xl bg-searchFill hover:bg-bgPage border border-divider p-2.5 text-left transition cursor-pointer"
                   >
                     <p className="text-[10px] text-purple-300">Total Requests</p>
                     <p
@@ -597,7 +597,7 @@ export const WithdrawalsScreen: React.FC = () => {
                     onClick={() => navigateTab('history', 'All')}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-purple-400/30 text-xs font-bold text-purple-100 cursor-pointer"
                   >
-                    <History className="w-3.5 h-3.5 text-amber-300" />
+                    <History className="w-3.5 h-3.5 text-primary" />
                     Withdrawal History ({summary.totalRequestsCount})
                   </button>
                 </div>
@@ -626,7 +626,7 @@ export const WithdrawalsScreen: React.FC = () => {
                 )}
 
                 <div className="space-y-2.5">
-                  <label className="block rounded-2xl bg-[#1B0E36] border border-purple-500/25 px-4 py-3.5 focus-within:border-primary/50 transition">
+                  <label className="block rounded-2xl bg-[#1B0E36] border border-divider px-4 py-3.5 focus-within:border-primary/50 transition">
                     <span className="block text-sm font-bold text-white">Withdrawal amount</span>
                     <input
                       type="number"
@@ -647,7 +647,7 @@ export const WithdrawalsScreen: React.FC = () => {
                     type="button"
                     data-testid="dashboard-select-method-card"
                     onClick={() => navigateTab('payment_methods')}
-                    className="w-full text-left rounded-2xl bg-[#1B0E36] hover:bg-[#231247] border border-purple-500/25 px-4 py-3.5 flex items-center justify-between gap-3 transition cursor-pointer"
+                    className="w-full text-left rounded-2xl bg-[#1B0E36] hover:bg-[#231247] border border-divider px-4 py-3.5 flex items-center justify-between gap-3 transition cursor-pointer"
                   >
                     <div>
                       <p className="text-sm font-bold text-white">Payment method</p>
@@ -660,7 +660,7 @@ export const WithdrawalsScreen: React.FC = () => {
                     type="button"
                     data-testid="dashboard-account-details-card"
                     onClick={() => navigateTab('account_details')}
-                    className="w-full text-left rounded-2xl bg-[#1B0E36] hover:bg-[#231247] border border-purple-500/25 px-4 py-3.5 flex items-center justify-between gap-3 transition cursor-pointer"
+                    className="w-full text-left rounded-2xl bg-[#1B0E36] hover:bg-[#231247] border border-divider px-4 py-3.5 flex items-center justify-between gap-3 transition cursor-pointer"
                   >
                     <div>
                       <p className="text-sm font-bold text-white">Account details</p>
@@ -702,7 +702,7 @@ export const WithdrawalsScreen: React.FC = () => {
                       rec.status === 'Approved' || rec.status === 'Completed'
                         ? 'text-emerald-300'
                         : rec.status === 'Pending'
-                        ? 'text-amber-300'
+                        ? 'text-primary'
                         : rec.status === 'Rejected'
                         ? 'text-rose-300'
                         : 'text-sky-300';
@@ -715,7 +715,7 @@ export const WithdrawalsScreen: React.FC = () => {
                           setSelectedRecord(rec);
                           scrollToTop();
                         }}
-                        className="w-full text-left rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 px-4 py-3 flex items-center justify-between gap-3 transition cursor-pointer"
+                        className="w-full text-left rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-divider px-4 py-3 flex items-center justify-between gap-3 transition cursor-pointer"
                       >
                         <div>
                           <p className="text-xs font-bold text-white">
@@ -740,7 +740,7 @@ export const WithdrawalsScreen: React.FC = () => {
 
             {/* Secondary Column (Desktop/Tablet): Payment Methods, Status Summary & Guardrails */}
             <div className="lg:col-span-6 space-y-5">
-              <div className="rounded-3xl bg-[#1A0E33]/95 border border-purple-500/25 p-5 space-y-4">
+              <div className="rounded-3xl bg-surface border border-divider p-5 space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-extrabold text-white">
@@ -766,9 +766,9 @@ export const WithdrawalsScreen: React.FC = () => {
                 />
               </div>
 
-              <div className="rounded-3xl bg-[#1A0E33]/95 border border-purple-500/25 p-5 space-y-3.5">
+              <div className="rounded-3xl bg-surface border border-divider p-5 space-y-3.5">
                 <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
-                  <FileSpreadsheet className="w-4 h-4 text-amber-300" />
+                  <FileSpreadsheet className="w-4 h-4 text-primary" />
                   Withdrawal Status Overview
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
@@ -785,7 +785,7 @@ export const WithdrawalsScreen: React.FC = () => {
                       key={status}
                       type="button"
                       onClick={() => navigateTab('history', status)}
-                      className="rounded-2xl bg-[#130926] hover:bg-[#1D0F38] border border-white/10 p-3 text-left transition cursor-pointer space-y-1"
+                      className="rounded-2xl bg-searchFill hover:bg-bgPage border border-divider p-3 text-left transition cursor-pointer space-y-1"
                     >
                       <span
                         className={`inline-block px-2 py-0.5 rounded-full border text-[10px] font-bold ${getWithdrawalStatusStyle(status)}`}
@@ -803,7 +803,7 @@ export const WithdrawalsScreen: React.FC = () => {
                 </div>
               </div>
 
-              <div className="rounded-3xl bg-[#1A0E33]/95 border border-purple-500/25 p-5 space-y-2.5 text-xs text-purple-200/80">
+              <div className="rounded-3xl bg-surface border border-divider p-5 space-y-2.5 text-xs text-purple-200/80">
                 <div className="flex items-center gap-2 font-bold text-white">
                   <ShieldCheck className="w-4 h-4 text-emerald-300 shrink-0" />
                   <span>Frontend-Only Demo Notice</span>
@@ -813,7 +813,7 @@ export const WithdrawalsScreen: React.FC = () => {
                   shown here are frontend sample data. No real payouts, bank transfers, fees, or
                   currency conversions occur.
                 </p>
-                <div className="flex items-center gap-2 pt-1 text-[11px] text-amber-200/90">
+                <div className="flex items-center gap-2 pt-1 text-[11px] text-primary/90">
                   <Info className="w-3.5 h-3.5 shrink-0" />
                   <span>Minimum/maximum payout thresholds remain unconfigured pending product rules.</span>
                 </div>

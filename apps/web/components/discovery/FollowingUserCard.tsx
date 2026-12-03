@@ -81,9 +81,9 @@ export default function FollowingUserCard({
   return (
     <div
       data-testid={`following-user-card-${user.userId || user.id}`}
-      className={`relative flex items-center justify-between w-full py-3.5 sm:py-4 px-2 sm:px-3 hover:bg-white/[0.03] active:bg-white/[0.06] rounded-2xl transition-all ${className}`}
+      className={`relative flex items-center justify-between w-full py-3.5 sm:py-4 px-3 sm:px-4 bg-surface hover:bg-bgPage border border-divider rounded-2xl transition-all ${className}`}
     >
-      {/* LEFT & MIDDLE: Circular Avatar with subtle pink ring + Nickname + Watching Count */}
+      {/* LEFT & MIDDLE: Circular Avatar with purple ring + Nickname + Watching Count */}
       <div
         role="button"
         tabIndex={0}
@@ -91,53 +91,50 @@ export default function FollowingUserCard({
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') handleCardClick();
         }}
-        className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1 cursor-pointer"
+        className="flex items-center gap-3.5 sm:gap-4 min-w-0 flex-1 cursor-pointer group"
       >
-        {/* Circular Avatar with subtle pink ring matching 03_08_following.png */}
-        <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full shrink-0 ring-2 ring-primary/80 p-[2px] bg-gradient-to-tr from-[#9B4DFF] via-rose-500 to-purple-600 shadow-md shadow-pink-500/20">
+        <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full shrink-0 ring-2 ring-primary/80 p-[2px] bg-gradient-to-tr from-ctaStart via-primary to-ctaEnd shadow-sm">
           <img
             src={user.avatarUrl || '/avatars/default.png'}
             alt={user.nickname}
-            className="w-full h-full rounded-full object-cover"
+            className="w-full h-full rounded-full object-cover bg-searchFill"
             loading="lazy"
           />
           {user.isLive && (
-            <span className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-[#080915]" />
+            <span className="absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-surface" />
           )}
         </div>
 
         {/* User Nickname & Watching Count */}
         <div className="min-w-0 space-y-1">
-          <h3 className="text-base sm:text-lg font-bold text-white tracking-tight truncate hover:text-purple-300 transition-colors">
+          <h3 className="text-base sm:text-lg font-bold text-textPrimary tracking-tight truncate group-hover:text-primary transition-colors">
             {user.nickname}
           </h3>
 
-          <p className="text-xs sm:text-sm text-zinc-300 font-medium tracking-wide">
+          <p className="text-xs sm:text-sm text-textSecondary font-medium tracking-wide">
             {user.isLive ? (
               <span>
                 {user.viewersFormatted || `${user.viewerCount || 0}`}{' '}
-                <span className="text-zinc-400">watching</span>
+                <span className="text-textSecondary/80">watching</span>
               </span>
             ) : (
-              <span className="text-zinc-500">Offline</span>
+              <span className="text-textSecondary/70">Offline</span>
             )}
           </p>
         </div>
       </div>
 
-      {/* RIGHT: Pink LIVE Badge + Notification Bell Icon (1:1 with 03_08_following.png) */}
+      {/* RIGHT: LIVE Badge + Notification Bell Icon */}
       <div className="flex items-center gap-3 sm:gap-4 shrink-0 pl-3">
-        {/* Pink LIVE status badge */}
         {user.isLive && (user.roomNumber || user.roomId) && (
           <Link
             href={`/live/room/${user.roomNumber || user.roomId}`}
-            className="px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#FF2E74] hover:bg-[#ff1a66] active:scale-95 text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase shadow-md shadow-pink-500/30 transition-all flex items-center justify-center cursor-pointer"
+            className="px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-liveBadge hover:brightness-110 active:scale-95 text-white text-xs sm:text-sm font-extrabold tracking-wider uppercase shadow-sm transition-all flex items-center justify-center cursor-pointer"
           >
             LIVE
           </Link>
         )}
 
-        {/* Notification Bell Icon */}
         <button
           type="button"
           onClick={handleBellClick}
@@ -145,8 +142,8 @@ export default function FollowingUserCard({
           title={bellActive ? 'Live notifications enabled' : 'Live notifications disabled'}
           className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all cursor-pointer ${
             bellActive
-              ? 'text-white hover:bg-white/10'
-              : 'text-zinc-500 hover:text-zinc-300 hover:bg-white/5'
+              ? 'text-primary hover:bg-searchFill'
+              : 'text-textSecondary hover:text-textPrimary hover:bg-searchFill'
           }`}
         >
           {bellActive ? (
@@ -159,7 +156,7 @@ export default function FollowingUserCard({
 
       {/* Feedback Toast */}
       {toastMsg && (
-        <div className="absolute -top-3 right-4 z-20 px-3 py-1 rounded-full bg-black/90 border border-primary/40 text-[11px] text-purple-300 font-bold shadow-lg animate-fadeIn pointer-events-none">
+        <div className="absolute -top-3 right-4 z-20 px-3 py-1 rounded-full bg-textPrimary border border-primary/40 text-[11px] text-white font-bold shadow-lg animate-fadeIn pointer-events-none">
           {toastMsg}
         </div>
       )}

@@ -38,7 +38,7 @@ export const WebMobileNav: React.FC<WebMobileNavProps> = ({
     if (pathname.includes('/download')) return 'app';
 
     const tabParam = searchParams.get('tab');
-    if (tabParam === 'following' || pathname.includes('/live/following')) return 'following';
+    if (tabParam === 'following' || pathname.includes('/following') || pathname.includes('/live/following')) return 'following';
 
     return 'live';
   }, [activeNav, pathname, searchParams]);
@@ -83,7 +83,7 @@ export const WebMobileNav: React.FC<WebMobileNavProps> = ({
 
   return (
     <nav
-      className={`fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200/80 py-1.5 px-2 flex items-center justify-around shadow-lg md:hidden select-none ${className}`}
+      className={`fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-md border-t border-divider py-1.5 px-2 flex items-center justify-around shadow-lg md:hidden select-none ${className}`}
       dir={isUr ? 'rtl' : 'ltr'}
       aria-label="Mobile Bottom Navigation"
     >
@@ -95,10 +95,11 @@ export const WebMobileNav: React.FC<WebMobileNavProps> = ({
           <Link
             key={item.id}
             href={item.href}
-            className={`flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition-colors ${
+            aria-current={isActive ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
               isActive
                 ? 'text-primary font-bold'
-                : 'text-gray-500 hover:text-gray-800'
+                : 'text-textSecondary hover:text-textPrimary'
             }`}
           >
             <div className="relative">
@@ -118,7 +119,7 @@ export const WebMobileNav: React.FC<WebMobileNavProps> = ({
       <button
         type="button"
         onClick={onOpenAppModal}
-        className="flex flex-col items-center justify-center flex-1 py-1 text-gray-500 hover:text-primary transition-colors"
+        className="flex flex-col items-center justify-center flex-1 py-1 rounded-xl text-textSecondary hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         aria-label="Get the App"
       >
         <Download className="w-5 h-5" />

@@ -52,22 +52,22 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ lang }) => {
   ];
 
   return (
-    <section id="news" className="py-20 relative bg-popo-dark-950 border-t border-white/5">
+    <section id="news" className="py-20 relative bg-bgPage border-t border-divider">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className={`max-w-3xl mb-12 flex flex-col gap-3 ${isUr ? 'text-right ml-auto' : 'text-left'}`}>
           <div className={`inline-flex items-center gap-2 ${isUr ? 'self-end' : 'self-start'}`}>
-            <span className="text-xs font-bold uppercase tracking-widest text-popo-pink flex items-center gap-1.5 px-3 py-1 rounded-full bg-popo-pink/10 border border-popo-pink/20">
+            <span className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
               <Newspaper className="w-3.5 h-3.5" />
               {t.tag}
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-textPrimary tracking-tight leading-tight">
             {t.title}
           </h2>
 
-          <p className="text-sm sm:text-base text-popo-text-secondary leading-relaxed">
+          <p className="text-sm sm:text-base text-textSecondary leading-relaxed">
             {t.subtitle}
           </p>
         </div>
@@ -77,19 +77,19 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ lang }) => {
           {newsArticles.map((article) => (
             <article
               key={article.id}
-              className={`flex flex-col rounded-3xl bg-popo-dark-850 border border-white/10 overflow-hidden hover:border-popo-pink/40 hover:shadow-card-hover transition-all duration-300 group ${
+              className={`flex flex-col rounded-3xl bg-surface border border-divider overflow-hidden hover:border-primary/40 shadow-sm hover:shadow-md transition-all duration-300 group ${
                 isUr ? 'text-right' : 'text-left'
               }`}
             >
               {/* News Thumbnail */}
-              <div className="relative aspect-[16/10] overflow-hidden bg-popo-dark-800">
+              <div className="relative aspect-[16/10] overflow-hidden bg-searchFill">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={article.image}
                   alt={article.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute top-3 left-3 bg-black/60 backdrop-blur-md text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full text-popo-pink border border-white/10">
+                <span className="absolute top-3 left-3 bg-surface/90 backdrop-blur-md text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full text-primary border border-divider shadow-sm">
                   {article.category}
                 </span>
               </div>
@@ -97,28 +97,28 @@ export const NewsSection: React.FC<NewsSectionProps> = ({ lang }) => {
               {/* Card Body */}
               <div className="p-6 flex flex-col flex-1 justify-between gap-4">
                 <div className="flex flex-col gap-2.5">
-                  <div className={`flex items-center gap-2 text-xs text-popo-text-muted ${isUr ? 'justify-end' : 'justify-start'}`}>
-                    <Calendar className="w-3.5 h-3.5 text-popo-cyan" />
+                  <div className={`flex items-center gap-2 text-xs text-textSecondary ${isUr ? 'justify-end' : 'justify-start'}`}>
+                    <Calendar className="w-3.5 h-3.5 text-primary" />
                     <span>{article.date}</span>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-popo-pink transition-colors leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold text-textPrimary group-hover:text-primary transition-colors leading-snug">
                     {article.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-popo-text-secondary line-clamp-3 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-textSecondary line-clamp-3 leading-relaxed">
                     {article.description}
                   </p>
                 </div>
 
-                <div className={`pt-4 border-t border-white/5 flex items-center ${isUr ? 'justify-end' : 'justify-start'}`}>
+                <div className={`pt-4 border-t border-divider flex items-center ${isUr ? 'justify-end' : 'justify-start'}`}>
                   <button
                     type="button"
                     onClick={() => {
                       const el = document.getElementById('download');
                       el?.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className={`text-xs font-bold text-popo-pink hover:text-white transition-colors flex items-center gap-1.5 ${
+                    className={`text-xs font-bold text-primary hover:text-primary/80 transition-colors flex items-center gap-1.5 ${
                       isUr ? 'flex-row-reverse' : ''
                     }`}
                   >

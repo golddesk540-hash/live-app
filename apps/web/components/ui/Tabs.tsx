@@ -27,7 +27,7 @@ export const Tabs: React.FC<TabsProps> = ({
     <div
       className={cn(
         'flex items-center gap-1.5 overflow-x-auto no-scrollbar scroll-smooth py-1',
-        variant === 'underline' && 'border-b border-white/10 gap-6',
+        variant === 'underline' && 'border-b border-divider gap-6',
         className
       )}
     >
@@ -42,8 +42,8 @@ export const Tabs: React.FC<TabsProps> = ({
               className={cn(
                 'relative pb-2.5 text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap',
                 isActive
-                  ? 'text-white'
-                  : 'text-popo-text-secondary hover:text-white'
+                  ? 'text-primary'
+                  : 'text-textSecondary hover:text-textPrimary'
               )}
             >
               {tab.icon && <span className="shrink-0">{tab.icon}</span>}
@@ -52,14 +52,14 @@ export const Tabs: React.FC<TabsProps> = ({
                 <span
                   className={cn(
                     'text-[10px] px-1.5 py-0.2 rounded-full font-bold',
-                    isActive ? 'bg-popo-pink text-white' : 'bg-white/10 text-popo-text-secondary'
+                    isActive ? 'bg-primary text-white' : 'bg-searchFill text-textSecondary'
                   )}
                 >
                   {tab.badge}
                 </span>
               )}
               {isActive && (
-                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-popo-pink to-[#FF5E3A] rounded-full shadow-glow-purple" />
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-ctaStart to-ctaEnd rounded-full" />
               )}
             </button>
           );
@@ -73,8 +73,8 @@ export const Tabs: React.FC<TabsProps> = ({
               className={cn(
                 'text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap transition-all duration-150 flex items-center gap-1.5',
                 isActive
-                  ? 'bg-popo-pink/20 text-popo-pink border border-popo-pink/40'
-                  : 'bg-popo-dark-850 text-popo-text-secondary hover:text-white border border-white/5'
+                  ? 'bg-primary/10 text-primary border border-primary/25'
+                  : 'bg-searchFill text-textSecondary hover:text-textPrimary border border-divider'
               )}
             >
               {tab.icon}
@@ -91,14 +91,19 @@ export const Tabs: React.FC<TabsProps> = ({
             className={cn(
               'px-4 py-1.5 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap select-none active:scale-95',
               isActive
-                ? 'bg-gradient-to-r from-popo-pink to-[#FF5E3A] text-white shadow-glow-purple'
-                : 'bg-popo-dark-850 hover:bg-popo-dark-800 text-popo-text-secondary hover:text-white border border-white/5'
+                ? 'bg-gradient-to-r from-ctaStart to-ctaEnd text-white shadow-sm'
+                : 'bg-surface hover:bg-searchFill text-textSecondary hover:text-textPrimary border border-divider'
             )}
           >
             {tab.icon && <span className="shrink-0">{tab.icon}</span>}
             <span>{tab.label}</span>
             {tab.badge && (
-              <span className="text-[10px] bg-black/30 px-1.5 py-0.2 rounded-full font-bold">
+              <span
+                className={cn(
+                  'text-[10px] px-1.5 py-0.2 rounded-full font-bold',
+                  isActive ? 'bg-white/20 text-white' : 'bg-searchFill text-textSecondary'
+                )}
+              >
                 {tab.badge}
               </span>
             )}

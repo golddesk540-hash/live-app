@@ -549,28 +549,28 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
         'key': 'shortcut_event',
         'icon': Icons.emoji_events_rounded,
         'label': 'Event',
-        'color': PopoTheme.gold,
+        'color': PopoTheme.primary,
         'onTap': _openEvent,
       },
       {
         'key': 'shortcut_rank',
         'icon': Icons.leaderboard_rounded,
         'label': 'Rank',
-        'color': PopoTheme.primary,
+        'color': PopoTheme.primaryDeep,
         'onTap': _openRank,
       },
       {
         'key': 'shortcut_agency',
         'icon': Icons.business_center_rounded,
         'label': 'Agency',
-        'color': PopoTheme.cyan,
+        'color': PopoTheme.primary,
         'onTap': _openAgency,
       },
       {
         'key': 'shortcut_wallet',
         'icon': Icons.account_balance_wallet_rounded,
         'label': 'Wallet',
-        'color': const Color(0xFFFF5252),
+        'color': PopoTheme.gold,
         'onTap': _openWallet,
       },
     ];
@@ -644,7 +644,9 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
   // TOP HOSTS SECTION (U3 PROMPT 1)
   // ==========================================
   Widget _buildTopHostsSection(List<FixtureLiveRoom> rooms) {
-    final effectiveRooms = rooms.isNotEmpty ? rooms : DesignFixtures.liveRooms;
+    final effectiveRooms = rooms.isNotEmpty || ApiConfig.useLiveApi
+        ? rooms
+        : DesignFixtures.liveRooms;
     if (effectiveRooms.isEmpty) return const SizedBox.shrink();
 
     return Column(
@@ -1222,9 +1224,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
               height: 38,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: const LinearGradient(
-                  colors: [Color(0xFFFFD700), Color(0xFFFF9100)],
-                ),
+                gradient: PopoTheme.goldGradient,
                 boxShadow: [
                   BoxShadow(
                     color: PopoTheme.gold.withOpacity(0.4),
@@ -1434,18 +1434,14 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen>
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          gradient: const LinearGradient(
-            colors: [Color(0xFF2B0A42), Color(0xFF450D2E)],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-          ),
+          gradient: PopoTheme.ctaGradient,
           border: Border.all(
-            color: const Color(0xFF8B5CF6).withOpacity(0.4),
+            color: PopoTheme.divider,
             width: 1.0,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.35),
+              color: PopoTheme.primary.withOpacity(0.22),
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),

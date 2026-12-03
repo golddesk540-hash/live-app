@@ -87,7 +87,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200/80 h-16 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 shadow-xs ${className}`}
+      className={`sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-divider h-16 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-3 shadow-xs ${className}`}
       dir={isUr ? 'rtl' : 'ltr'}
     >
       {/* 1. BRAND LOGO */}
@@ -110,7 +110,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
           <Search
             className={`absolute ${
               isUr ? 'right-3.5' : 'left-3.5'
-            } top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400`}
+            } top-1/2 -translate-y-1/2 w-4 h-4 text-textSecondary`}
           />
           <input
             type="text"
@@ -127,7 +127,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
             }
             className={`w-full ${
               isUr ? 'pr-10 pl-9' : 'pl-10 pr-9'
-            } py-2 bg-gray-100 hover:bg-gray-200/60 focus:bg-white text-sm text-gray-900 placeholder-gray-400 border border-transparent focus:border-primary focus:ring-2 focus:ring-primary/10 rounded-full outline-none transition-all`}
+            } py-2 bg-searchFill hover:bg-divider/60 focus:bg-surface text-sm text-textPrimary placeholder-textSecondary border border-transparent focus:border-primary focus:ring-2 focus:ring-primary/10 rounded-full outline-none transition-all`}
           />
           {localSearch && (
             <button
@@ -135,7 +135,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
               onClick={handleClearSearch}
               className={`absolute ${
                 isUr ? 'left-3' : 'right-3'
-              } top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700`}
+              } top-1/2 -translate-y-1/2 text-textSecondary hover:text-textPrimary`}
               aria-label="Clear search"
             >
               <X className="w-3.5 h-3.5" />
@@ -150,7 +150,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
         <button
           type="button"
           onClick={() => setShowMobileSearch(!showMobileSearch)}
-          className="md:hidden w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-600 transition-colors shrink-0"
+          className="md:hidden w-8 h-8 rounded-full bg-searchFill hover:bg-divider flex items-center justify-center text-textSecondary transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-label="Search"
         >
           <Search className="w-4 h-4" />
@@ -184,7 +184,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
         <button
           type="button"
           onClick={onOpenAppModal}
-          className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-bgPage to-purple-50 hover:from-purple-100 hover:to-purple-200 border border-divider text-primary text-xs font-bold shadow-xs transition-all whitespace-nowrap shrink-0"
+          className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-bgPage to-purple-50 hover:from-purple-100 hover:to-purple-200 border border-divider text-primary text-xs font-bold shadow-xs transition-all whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <Download className="w-3.5 h-3.5 text-primary shrink-0" />
           <span>{isUr ? 'ایپ حاصل کریں' : 'Get the App'}</span>
@@ -194,11 +194,11 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
         <button
           type="button"
           onClick={onOpenDesktopModal || onOpenAppModal}
-          className="hidden lg:flex w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 hover:text-gray-900 items-center justify-center transition-colors shrink-0"
+          className="hidden lg:flex w-8 h-8 rounded-full bg-searchFill hover:bg-divider text-textSecondary hover:text-textPrimary items-center justify-center transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           title="Kigio Live Desktop Client"
           aria-label="Desktop App"
         >
-          <Monitor className="w-4 h-4 text-gray-700" />
+          <Monitor className="w-4 h-4 text-textPrimary" />
         </button>
 
         {/* Language Toggle */}
@@ -206,7 +206,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
           <button
             type="button"
             onClick={onToggleLang}
-            className="px-2.5 py-1 rounded-full bg-gray-100 hover:bg-gray-200 text-[11px] font-bold text-gray-700 transition-colors border border-gray-200/60 whitespace-nowrap shrink-0"
+            className="px-2.5 py-1 rounded-full bg-searchFill hover:bg-divider text-[11px] font-bold text-textPrimary transition-colors border border-divider whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             title="Toggle language"
           >
             {isUr ? 'English' : 'اردو'}
@@ -218,7 +218,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
           <button
             type="button"
             onClick={() => setShowUserDropdown(!showUserDropdown)}
-            className="flex items-center gap-1.5 p-0.5 rounded-full hover:bg-gray-100 transition-colors focus:outline-none"
+            className="flex items-center gap-1.5 p-0.5 rounded-full hover:bg-searchFill transition-colors focus:outline-none"
             aria-expanded={showUserDropdown}
             aria-label="User Profile Menu"
           >
@@ -229,18 +229,18 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
                 className="w-8 h-8 rounded-full object-cover ring-2 ring-primary/40"
               />
               {/* Online Green Indicator */}
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
+              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-surface" />
             </div>
 
             {/* Nickname & VIP badge on desktop */}
             <div className="hidden lg:flex items-center gap-1.5 pl-1">
-              <span className="text-xs font-bold text-gray-800 max-w-[85px] truncate">
+              <span className="text-xs font-bold text-textPrimary max-w-[85px] truncate">
                 {user.nickname}
               </span>
               <span className="bg-gradient-to-r from-amber-400 to-amber-500 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full shadow-2xs">
                 VIP {user.vipLevel}
               </span>
-              <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-textSecondary" />
             </div>
           </button>
 
@@ -249,7 +249,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
             <div
               className={`absolute ${
                 isUr ? 'left-0' : 'right-0'
-              } mt-2 w-64 rounded-2xl bg-white border border-gray-200 shadow-2xl p-2 z-50 text-xs space-y-1 animate-in fade-in slide-in-from-top-2 duration-150`}
+              } mt-2 w-64 rounded-2xl bg-surface border border-divider shadow-2xl p-2 z-50 text-xs space-y-1 animate-in fade-in slide-in-from-top-2 duration-150`}
             >
               {/* Profile Card Header */}
               <div className="p-3 bg-gradient-to-br from-bgPage to-purple-50/40 rounded-xl border border-divider mb-1">
@@ -260,15 +260,15 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
                     className="w-10 h-10 rounded-full object-cover ring-1 ring-primary"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="font-extrabold text-gray-900 truncate">{user.nickname}</p>
-                    <p className="text-[10px] text-gray-500">ID: {user.poppoId}</p>
+                    <p className="font-extrabold text-textPrimary truncate">{user.nickname}</p>
+                    <p className="text-[10px] text-textSecondary">ID: {user.poppoId}</p>
                   </div>
                   <span className="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-full">
                     VIP {user.vipLevel}
                   </span>
                 </div>
                 <div className="mt-2.5 pt-2 border-t border-divider flex items-center justify-between text-[11px]">
-                  <span className="text-gray-500">{isUr ? 'سکے بیلنس' : 'Coin Balance'}:</span>
+                  <span className="text-textSecondary">{isUr ? 'سکے بیلنس' : 'Coin Balance'}:</span>
                   <span className="font-extrabold text-amber-600 flex items-center gap-1">
                     <Coins className="w-3 h-3" />
                     {coinBalance.toLocaleString()}
@@ -280,7 +280,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
               <Link
                 href="/profile"
                 onClick={() => setShowUserDropdown(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors font-medium"
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-textPrimary hover:bg-searchFill transition-colors font-medium"
               >
                 <User className="w-4 h-4 text-primary" />
                 <span>{isUr ? 'میری پروفائل' : 'My Profile'}</span>
@@ -289,7 +289,7 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
               <Link
                 href="/recharge"
                 onClick={() => setShowUserDropdown(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors font-medium"
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-textPrimary hover:bg-searchFill transition-colors font-medium"
               >
                 <Coins className="w-4 h-4 text-amber-500" />
                 <span>{isUr ? 'کوائنز ریچارج' : 'Recharge Coins'}</span>
@@ -298,22 +298,22 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
               <Link
                 href="/help"
                 onClick={() => setShowUserDropdown(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors font-medium"
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-textPrimary hover:bg-searchFill transition-colors font-medium"
               >
-                <HelpCircle className="w-4 h-4 text-blue-500" />
+                <HelpCircle className="w-4 h-4 text-primary" />
                 <span>{isUr ? 'ہیلپ سینٹر' : 'Help Center'}</span>
               </Link>
 
               <Link
                 href="/settings"
                 onClick={() => setShowUserDropdown(false)}
-                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-gray-700 hover:bg-gray-100 transition-colors font-medium"
+                className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-textPrimary hover:bg-searchFill transition-colors font-medium"
               >
-                <Settings className="w-4 h-4 text-purple-500" />
+                <Settings className="w-4 h-4 text-primary" />
                 <span>{isUr ? 'سیٹنگز' : 'Settings'}</span>
               </Link>
 
-              <div className="pt-1 border-t border-gray-100">
+              <div className="pt-1 border-t border-divider">
                 <button
                   type="button"
                   onClick={() => {
@@ -333,9 +333,9 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
 
       {/* 4. EXPANDABLE MOBILE SEARCH BAR */}
       {showMobileSearch && (
-        <div className="absolute top-16 inset-x-0 bg-white border-b border-gray-200 p-3 shadow-md md:hidden z-50">
+        <div className="absolute top-16 inset-x-0 bg-surface border-b border-divider p-3 shadow-md md:hidden z-50">
           <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-textSecondary" />
             <input
               type="text"
               autoFocus
@@ -351,12 +351,12 @@ export const WebTopNav: React.FC<WebTopNavProps> = ({
                 }
               }}
               placeholder="Search streamers, rooms, ID..."
-              className="w-full pl-10 pr-9 py-2 bg-gray-100 text-sm text-gray-900 rounded-full border border-gray-200 outline-none focus:border-primary"
+              className="w-full pl-10 pr-9 py-2 bg-searchFill text-sm text-textPrimary placeholder-textSecondary rounded-full border border-divider outline-none focus:border-primary"
             />
             <button
               type="button"
               onClick={() => setShowMobileSearch(false)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-textSecondary hover:text-textPrimary"
             >
               <X className="w-4 h-4" />
             </button>

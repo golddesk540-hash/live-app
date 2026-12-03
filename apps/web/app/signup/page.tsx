@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { PoppoLogo } from '@/components/poppo/PoppoLogo';
+import { KigioLogo } from '@/components/poppo/KigioLogo';
 import { useLanguage } from '@/lib/languageContext';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
@@ -192,7 +192,7 @@ export default function SignupPage() {
         <div className="rounded-3xl bg-gradient-to-b from-[#171722] to-[#12121A] border border-white/15 p-6 sm:p-10 shadow-2xl shadow-purple-950/40 flex flex-col gap-6 text-center">
           {/* Brand Logo & Heading */}
           <div className="flex flex-col items-center gap-3">
-            <PoppoLogo size="lg" isDark={true} />
+            <KigioLogo size="lg" isDark={true} />
             <div>
               <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 {isUr ? 'اپنا کیگیو لائیو اکاؤنٹ بنائیں' : 'Create Your Kigio Live Account'}

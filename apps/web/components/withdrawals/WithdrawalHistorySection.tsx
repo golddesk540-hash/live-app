@@ -76,7 +76,7 @@ export const WithdrawalHistorySection: React.FC<WithdrawalHistorySectionProps> =
             Showing {filtered.length} of {records.length} demo withdrawal requests
           </p>
         </div>
-        <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/10 text-purple-200">
+        <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-white/5 border border-divider text-purple-200">
           Demo Records Only
         </span>
       </div>
@@ -94,7 +94,7 @@ export const WithdrawalHistorySection: React.FC<WithdrawalHistorySectionProps> =
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition cursor-pointer ${
                 active
                   ? 'bg-gradient-to-r from-[#FF2E93] to-[#C026D3] border-primary/50 text-white shadow'
-                  : 'bg-[#1A0E33] hover:bg-[#241445] border-purple-500/25 text-purple-200'
+                  : 'bg-surface hover:bg-searchFill border-divider text-purple-200'
               }`}
             >
               <span>{pill.label}</span>
@@ -120,18 +120,18 @@ export const WithdrawalHistorySection: React.FC<WithdrawalHistorySectionProps> =
             onChange={(e) => setSearchQuery(e.target.value)}
             data-testid="history-search-input"
             placeholder="Search by Request ID (e.g. WD1024), method, or tx ref..."
-            className="w-full rounded-2xl bg-[#1A0E33] border border-purple-500/30 pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-purple-300/50 focus:outline-none focus:border-primary/50"
+            className="w-full rounded-2xl bg-surface border border-divider pl-10 pr-4 py-2.5 text-sm text-white placeholder:text-purple-300/50 focus:outline-none focus:border-primary/50"
           />
         </div>
 
         <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-amber-300 shrink-0 hidden sm:block" />
+          <Calendar className="w-4 h-4 text-primary shrink-0 hidden sm:block" />
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value as WithdrawalDateFilter)}
             data-testid="history-date-select"
             aria-label="Filter withdrawal history by date"
-            className="rounded-2xl bg-[#1A0E33] border border-purple-500/30 px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-primary/50 cursor-pointer"
+            className="rounded-2xl bg-surface border border-divider px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-primary/50 cursor-pointer"
           >
             <option value="all">All Dates</option>
             <option value="today">Today</option>
@@ -161,11 +161,11 @@ export const WithdrawalHistorySection: React.FC<WithdrawalHistorySectionProps> =
               <div
                 key={rec.id}
                 data-testid={`withdrawal-card-${rec.id}`}
-                className="rounded-2xl bg-[#1A0E33]/95 border border-purple-500/25 p-4 space-y-2.5 shadow"
+                className="rounded-2xl bg-surface border border-divider p-4 space-y-2.5 shadow"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-xs font-mono font-bold text-amber-300">Request #{rec.id}</p>
+                    <p className="text-xs font-mono font-bold text-primary">Request #{rec.id}</p>
                     <p className="text-sm font-extrabold text-white mt-0.5">
                       {formatPts(rec.amount)} {rec.unitLabel} (Demo)
                     </p>
@@ -178,7 +178,7 @@ export const WithdrawalHistorySection: React.FC<WithdrawalHistorySectionProps> =
                   </span>
                 </div>
 
-                <div className="rounded-xl bg-[#120826] border border-white/5 px-3 py-2 text-xs space-y-0.5">
+                <div className="rounded-xl bg-[#120826] border border-divider px-3 py-2 text-xs space-y-0.5">
                   <p className="font-semibold text-purple-100">{rec.paymentMethodName}</p>
                   <p className="text-[11px] text-purple-300/75">
                     {rec.maskedAccountDetails} · {rec.requestDateLabel}
@@ -199,11 +199,11 @@ export const WithdrawalHistorySection: React.FC<WithdrawalHistorySectionProps> =
           </div>
 
           {/* Desktop Table */}
-          <div className="hidden lg:block rounded-3xl bg-[#1A0E33]/95 border border-purple-500/25 overflow-hidden shadow-lg">
+          <div className="hidden lg:block rounded-3xl bg-surface border border-divider overflow-hidden shadow-lg">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10 bg-[#130926]/80 text-[11px] font-bold uppercase tracking-wider text-purple-300">
+                  <tr className="border-b border-divider bg-searchFill text-[11px] font-bold uppercase tracking-wider text-purple-300">
                     <th className="py-3.5 px-4">Request ID</th>
                     <th className="py-3.5 px-4">Requested Amount</th>
                     <th className="py-3.5 px-4">Payment Method</th>
@@ -219,13 +219,13 @@ export const WithdrawalHistorySection: React.FC<WithdrawalHistorySectionProps> =
                       data-testid={`withdrawal-row-${rec.id}`}
                       className="hover:bg-white/[0.03] transition"
                     >
-                      <td className="py-3.5 px-4 font-mono text-xs font-bold text-amber-300">
+                      <td className="py-3.5 px-4 font-mono text-xs font-bold text-primary">
                         #{rec.id}
                         <div className="text-[10px] font-normal text-purple-300/70">
                           {rec.demoTxRef}
                         </div>
                       </td>
-                      <td className="py-3.5 px-4 font-extrabold text-amber-300 tabular-nums">
+                      <td className="py-3.5 px-4 font-extrabold text-primary tabular-nums">
                         <span className="inline-flex items-center gap-1.5">
                           <Coins className="w-3.5 h-3.5" />
                           {formatPts(rec.amount)} {rec.unitLabel}

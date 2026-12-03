@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../theme/popo_theme.dart';
 import '../l10n/strings.dart';
 
-/// Premium 5-Destination Bottom Navigation Bar for Popo Live (Section 3, R1)
+/// Premium 5-Destination Bottom Navigation Bar for Kigio Live (S7 - Prompt 02)
 /// Destinations in exact order:
 /// [0: Live] → [1: Party] → [2: Square] → [3: Message] → [4: Me]
 ///
@@ -112,14 +112,19 @@ class PopoBottomNavigation extends StatelessWidget {
   }) {
     final isSelected = currentIndex == index;
 
-    return InkWell(
-      onTap: () => _handleTap(index),
-      borderRadius: BorderRadius.circular(16),
-      splashColor: PopoTheme.primary.withOpacity(0.15),
-      highlightColor: Colors.transparent,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        constraints: const BoxConstraints(minWidth: 56, minHeight: 48),
+    return Expanded(
+      child: Semantics(
+        selected: isSelected,
+        button: true,
+        label: label,
+        child: InkWell(
+          onTap: () => _handleTap(index),
+          borderRadius: BorderRadius.circular(16),
+          splashColor: PopoTheme.primary.withOpacity(0.15),
+          highlightColor: Colors.transparent,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -229,6 +234,8 @@ class PopoBottomNavigation extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    ),
       ),
     );
   }

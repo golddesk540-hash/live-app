@@ -71,10 +71,10 @@ export default function MarketingHomePage() {
       <main className="overflow-hidden">
         
         {/* 2. HERO SECTION (02_marketing_homepage.png: "FROM STRANGERS TO FRIENDS") */}
-        <section className="relative pt-6 sm:pt-12 pb-14 sm:pb-24 overflow-hidden bg-gradient-to-b from-[#FAF5FF]/70 via-[#F8F9FF]/40 to-white">
+        <section className="relative pt-6 sm:pt-12 pb-14 sm:pb-24 overflow-hidden bg-gradient-to-b from-bgPage via-bgPage/70 to-surface">
           
           {/* Subtle Ambient Glows */}
-          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[340px] sm:w-[720px] h-[300px] sm:h-[360px] bg-gradient-to-r from-purple-200/30 -purple-/25 to-blue-200/30 blur-3xl rounded-full" />
+          <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[340px] sm:w-[720px] h-[300px] sm:h-[360px] bg-gradient-to-r from-primary/15 via-ctaStart/10 to-primary/15 blur-3xl rounded-full" />
           
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
@@ -83,23 +83,23 @@ export default function MarketingHomePage() {
               <div className="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-left">
                 
                 {/* Official Community Pill */}
-                <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:py-1.5 rounded-full bg-purple-50 border border-purple-150 text-[#5653FE] text-[11px] sm:text-xs font-semibold shadow-xs">
-                  <span className="w-2 h-2 rounded-full bg-[#5653FE] animate-live-dot" />
+                <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1 sm:py-1.5 rounded-full bg-surface border border-divider text-primary text-[11px] sm:text-xs font-semibold shadow-xs">
+                  <span className="w-2 h-2 rounded-full bg-primary animate-live-dot" />
                   <span>{isUr ? 'عالمی ویڈیو لائیو کمیونٹی' : 'Global Video Social Community'}</span>
-                  <span className="text-gray-300">|</span>
-                  <span className="text-gray-600 font-medium">150+ Countries</span>
+                  <span className="text-divider">|</span>
+                  <span className="text-textSecondary font-medium">150+ Countries</span>
                 </div>
 
                 {/* Main Heading: Scaled gracefully on small mobile screens */}
                 <div className="relative">
-                  <h1 className="text-[28px] xs:text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-extrabold text-gray-950 tracking-[-0.03em] leading-[1.14]">
+                  <h1 className="text-[28px] xs:text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-extrabold text-textPrimary tracking-[-0.03em] leading-[1.14]">
                     <span>FROM </span>
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5653FE] via-purple-600 to-[#6A1BFF]">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-ctaStart to-primaryDeep">
                       STRANGERS
                     </span>
                     <br className="inline" />
                     <span> TO </span>
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#9B4DFF] via-rose-500 to-[#5653FE]">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-ctaStart via-primary to-primaryDeep">
                       FRIENDS
                     </span>
                   </h1>
@@ -112,7 +112,7 @@ export default function MarketingHomePage() {
                 </div>
 
                 {/* Subtitle */}
-                <p className="text-xs sm:text-sm md:text-[15px] text-gray-600 max-w-lg mx-auto lg:mx-0 leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm md:text-[15px] text-textSecondary max-w-lg mx-auto lg:mx-0 leading-relaxed font-normal">
                   {isUr
                     ? 'کیگیو لائیو پر دنیا بھر کے دوستوں سے جڑیں، ایچ ڈی لائیو سٹریمز دیکھیں، ۹ سیٹوں والے پارٹی رومز میں گفتگو کریں اور شاندار تھری ڈی تحائف سے دوستی کو یادگار بنائیں۔'
                     : 'Go live, meet interesting people worldwide, join lively audio & video party rooms, send stunning 3D virtual gifts, and celebrate friendship every single day.'}
@@ -120,14 +120,14 @@ export default function MarketingHomePage() {
 
                 {/* 2 Official Store Download Buttons: Apple App Store & Google Play */}
                 <div className="pt-2 space-y-2">
-                  <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-400 text-center lg:text-left">
+                  <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-textSecondary text-center lg:text-left">
                     {isUr ? 'مفت ایپ ڈاؤن لوڈ کریں:' : 'Get Started On Mobile:'}
                   </div>
                   <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-2.5 max-w-sm sm:max-w-none mx-auto lg:mx-0">
                     {/* iOS */}
                     <Link
                       href="/download"
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-gray-950 hover:bg-gray-800 text-white shadow-sm transition-all hover:-translate-y-0.5 active:scale-95 justify-center sm:justify-start"
+                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-textPrimary hover:bg-primaryDeep text-white shadow-sm transition-all hover:-translate-y-0.5 active:scale-95 justify-center sm:justify-start"
                     >
                       <Apple className="w-4 h-4 text-white shrink-0" />
                       <div className="text-left">
@@ -139,7 +139,7 @@ export default function MarketingHomePage() {
                     {/* Google Play */}
                     <Link
                       href="/download"
-                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-gray-950 hover:bg-gray-800 text-white shadow-sm transition-all hover:-translate-y-0.5 active:scale-95 justify-center sm:justify-start"
+                      className="flex items-center gap-2 px-3 py-2 rounded-xl bg-textPrimary hover:bg-primaryDeep text-white shadow-sm transition-all hover:-translate-y-0.5 active:scale-95 justify-center sm:justify-start"
                     >
                       <Play className="w-4 h-4 text-emerald-400 fill-emerald-400 shrink-0" />
                       <div className="text-left">
@@ -151,20 +151,20 @@ export default function MarketingHomePage() {
                 </div>
 
                 {/* Live Stats Indicators: Responsive 3 cols */}
-                <div className="pt-3 sm:pt-4 flex items-center justify-around sm:justify-center lg:justify-start gap-4 sm:gap-8 border-t border-gray-150 max-w-sm sm:max-w-md mx-auto lg:mx-0">
+                <div className="pt-3 sm:pt-4 flex items-center justify-around sm:justify-center lg:justify-start gap-4 sm:gap-8 border-t border-divider max-w-sm sm:max-w-md mx-auto lg:mx-0">
                   <div>
-                    <div className="text-lg sm:text-2xl font-black text-gray-900 tracking-tight">50M+</div>
-                    <div className="text-[10px] sm:text-[11px] text-gray-500 font-medium">{isUr ? 'عالمی صارفین' : 'Global Users'}</div>
+                    <div className="text-lg sm:text-2xl font-black text-textPrimary tracking-tight">50M+</div>
+                    <div className="text-[10px] sm:text-[11px] text-textSecondary font-medium">{isUr ? 'عالمی صارفین' : 'Global Users'}</div>
                   </div>
-                  <div className="w-px h-6 sm:h-8 bg-gray-200" />
+                  <div className="w-px h-6 sm:h-8 bg-divider" />
                   <div>
-                    <div className="text-lg sm:text-2xl font-black text-[#5653FE] tracking-tight">150+</div>
-                    <div className="text-[10px] sm:text-[11px] text-gray-500 font-medium">{isUr ? 'ممالک' : 'Countries'}</div>
+                    <div className="text-lg sm:text-2xl font-black text-primary tracking-tight">150+</div>
+                    <div className="text-[10px] sm:text-[11px] text-textSecondary font-medium">{isUr ? 'ممالک' : 'Countries'}</div>
                   </div>
-                  <div className="w-px h-6 sm:h-8 bg-gray-200" />
+                  <div className="w-px h-6 sm:h-8 bg-divider" />
                   <div>
-                    <div className="text-lg sm:text-2xl font-black text-primary tracking-tight">24/7</div>
-                    <div className="text-[10px] sm:text-[11px] text-gray-500 font-medium">{isUr ? 'نان سٹاپ لائیو' : 'HD Broadcast'}</div>
+                    <div className="text-lg sm:text-2xl font-black text-primaryDeep tracking-tight">24/7</div>
+                    <div className="text-[10px] sm:text-[11px] text-textSecondary font-medium">{isUr ? 'نان سٹاپ لائیو' : 'HD Broadcast'}</div>
                   </div>
                 </div>
               </div>
@@ -416,7 +416,7 @@ export default function MarketingHomePage() {
               
               {/* Left Column: Visual Mockup Showcase (Scaled on mobile) */}
               <div className="lg:col-span-6 relative flex items-center justify-center px-2">
-                <div className="relative w-full max-w-[320px] sm:max-w-sm h-[380px] sm:h-[440px]">
+                <div className="relative w-full max-w-[320px] sm:max-w-sm h-[380px] sm:h-[520px]">
                   
                   {/* Phone 1: 9-Seat Party Room */}
                   <div className="absolute left-0 top-2 sm:top-4 w-[190px] sm:w-[240px] aspect-[9/18] rounded-3xl bg-gray-950 p-2 sm:p-2.5 shadow-2xl transform -rotate-6 hover:rotate-0 transition-transform duration-300 z-10 border border-purple-500/30">
@@ -621,7 +621,7 @@ export default function MarketingHomePage() {
                   {isUr ? 'سرکاری ویب سائٹ سے کوائنز ریچارج کریں' : 'Top Up Coins With Zero Extra Fees'}
                 </h3>
                 <p className="text-xs text-purple-100 mt-0.5">
-                  {isUr ? 'فوری ڈلیوری اور بہترین رعایتی بنڈلز' : 'Official Poppo recharge portal with instant balance credit.'}
+                  {isUr ? 'فوری ڈلیوری اور بہترین رعایتی بنڈلز' : 'Official Kigio Live recharge portal with instant balance credit.'}
                 </p>
               </div>
               <Link

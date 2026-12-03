@@ -93,31 +93,31 @@ export default function RankDoorSection({ className = '' }: RankDoorSectionProps
 
   return (
     <div
-      className={`w-full grid grid-cols-4 gap-2.5 sm:gap-4 md:gap-6 py-2 select-none ${className}`}
+      className={`w-full grid grid-cols-4 gap-2 sm:gap-4 md:gap-6 p-3 sm:p-4 rounded-2xl sm:rounded-3xl bg-surface border border-divider shadow-xs select-none ${className}`}
       data-testid="rank-door-section"
     >
       {doors.map((door) => (
         <Link
           key={door.id}
           href={door.destination}
-          className="group flex flex-col items-center gap-1.5 focus:outline-none"
+          className="group flex flex-col items-center gap-1.5 rounded-2xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
-          {/* SQUIRCLE ICON BUTTON (Matching 03_05 reference 1:1) */}
+          {/* SQUIRCLE ICON BUTTON */}
           <div className="relative">
             <div
-              className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl sm:rounded-3xl bg-gradient-to-br ${door.gradient} flex items-center justify-center shadow-lg group-hover:scale-110 active:scale-95 transition-all duration-200 border border-white/20`}
+              className={`w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-2xl sm:rounded-3xl bg-gradient-to-br ${door.gradient} flex items-center justify-center shadow-md group-hover:scale-105 active:scale-95 transition-all duration-200 border border-white/25`}
             >
               {renderIcon(door.iconType)}
             </div>
 
             {/* Notification alert dot if present */}
             {door.hasNotificationDot && (
-              <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-red-500 ring-2 ring-[#0c0e1e] animate-pulse" />
+              <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-liveBadge ring-2 ring-surface animate-pulse" />
             )}
           </div>
 
           {/* LABEL TEXT */}
-          <span className="text-[11px] sm:text-xs md:text-sm font-bold text-white/90 group-hover:text-white transition-colors tracking-tight">
+          <span className="text-[11px] sm:text-xs md:text-sm font-bold text-textPrimary group-hover:text-primary transition-colors tracking-tight">
             {door.title}
           </span>
         </Link>

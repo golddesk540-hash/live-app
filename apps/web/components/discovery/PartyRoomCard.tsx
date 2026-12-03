@@ -58,11 +58,11 @@ export default function PartyRoomCard({ room, onClick, className = '' }: PartyRo
           }
         }}
         data-testid={`party-room-card-${room.roomNumber}`}
-        className={`group relative flex items-center justify-between w-full px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-2xl bg-[#14172f] hover:bg-[#1a1f3e] active:scale-[0.99] border border-white/5 hover:border-white/10 shadow-lg shadow-black/20 cursor-pointer transition-all duration-200 ${className}`}
+        className={`group relative flex items-center justify-between w-full px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-2xl bg-surface hover:bg-bgPage active:scale-[0.99] border border-divider hover:border-primary/40 shadow-xs hover:shadow-md cursor-pointer transition-all duration-200 ${className}`}
       >
-        {/* LEFT: 2x2 Collage Image matching 03_06_party_discovery_list.png */}
+        {/* LEFT: 2x2 Collage Image */}
         <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-          <div className="relative w-[78px] h-[54px] sm:w-[84px] sm:h-[58px] rounded-xl overflow-hidden bg-[#0a0c1a] border border-white/10 shrink-0 shadow-md">
+          <div className="relative w-[78px] h-[54px] sm:w-[84px] sm:h-[58px] rounded-xl overflow-hidden bg-searchFill border border-divider shrink-0 shadow-xs">
             {!imgError ? (
               <img
                 src={room.collageUrl}
@@ -73,26 +73,26 @@ export default function PartyRoomCard({ room, onClick, className = '' }: PartyRo
               />
             ) : (
               /* Fallback 2x2 simulated avatar collage if image not found */
-              <div className="w-full h-full grid grid-cols-2 grid-rows-2 gap-0.5 p-0.5 bg-gradient-to-br from-purple-950 to-indigo-950">
-                <div className="rounded-md bg-purple-600/40 flex items-center justify-center text-[10px]">👤</div>
-                <div className="rounded-md bg-primaryDeep/40 flex items-center justify-center text-[10px]">👤</div>
-                <div className="rounded-md bg-blue-600/40 flex items-center justify-center text-[10px]">👤</div>
-                <div className="rounded-md bg-indigo-600/40 flex items-center justify-center text-[10px]">👤</div>
+              <div className="w-full h-full grid grid-cols-2 grid-rows-2 gap-0.5 p-0.5 bg-searchFill">
+                <div className="rounded-md bg-primary/15 flex items-center justify-center text-[10px]">👤</div>
+                <div className="rounded-md bg-primary/20 flex items-center justify-center text-[10px]">👤</div>
+                <div className="rounded-md bg-primary/15 flex items-center justify-center text-[10px]">👤</div>
+                <div className="rounded-md bg-primary/20 flex items-center justify-center text-[10px]">👤</div>
               </div>
             )}
 
             {/* Subtle live indicator dot */}
-            <span className="absolute bottom-1 right-1 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-[#14172f]" />
+            <span className="absolute bottom-1 right-1 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-surface" />
           </div>
 
           {/* MIDDLE: Room Title and Member Count (9-seat capacity) */}
           <div className="flex flex-col justify-center min-w-0 space-y-1">
-            <h3 className="text-sm sm:text-base font-bold text-white tracking-tight truncate group-hover:text-purple-300 transition-colors">
+            <h3 className="text-sm sm:text-base font-bold text-textPrimary tracking-tight truncate group-hover:text-primary transition-colors">
               {room.title}
             </h3>
 
-            <div className="flex items-center gap-1.5 text-xs text-zinc-300 font-medium">
-              <Users className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+            <div className="flex items-center gap-1.5 text-xs text-textSecondary font-medium">
+              <Users className="w-3.5 h-3.5 text-primary shrink-0" />
               <span className="tracking-wide">{seatDisplay}</span>
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function PartyRoomCard({ room, onClick, className = '' }: PartyRo
 
         {/* RIGHT: Navigation Chevron Arrow */}
         <div className="pl-2 shrink-0">
-          <ChevronRight className="w-5 h-5 text-white/40 group-hover:text-white group-hover:translate-x-0.5 transition-all duration-200" />
+          <ChevronRight className="w-5 h-5 text-textSecondary group-hover:text-primary group-hover:translate-x-0.5 transition-all duration-200" />
         </div>
       </div>
 

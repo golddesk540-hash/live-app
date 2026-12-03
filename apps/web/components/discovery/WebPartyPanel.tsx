@@ -366,7 +366,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
               onClick={() => setIsMicMuted(!isMicMuted)}
               className={`p-2.5 rounded-xl border transition-colors ${
                 isMicMuted
-                  ? 'bg-gray-100 text-gray-500 border-gray-200 hover:text-gray-800'
+                  ? 'bg-searchFill text-textSecondary border-divider hover:text-textPrimary'
                   : 'bg-emerald-50 text-emerald-600 border-emerald-300 ring-2 ring-emerald-200'
               }`}
               title={isMicMuted ? 'Microphone Muted' : 'Microphone Active'}
@@ -378,7 +378,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
             <button
               type="button"
               onClick={handleCloseRoom}
-              className="p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors"
+              className="p-2.5 rounded-xl bg-searchFill hover:bg-divider text-textPrimary border border-divider transition-colors"
               title="Close Party Room"
             >
               <X className="w-4 h-4" />
@@ -695,7 +695,7 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
               className={`px-3.5 py-1.5 rounded-full font-bold flex items-center gap-1.5 shrink-0 transition-all ${
                 isSelected
                   ? 'bg-primary/10 text-primary border border-primary/30 shadow-2xs'
-                  : 'bg-white hover:bg-gray-100 text-gray-700 border border-gray-200/80'
+                  : 'bg-surface hover:bg-searchFill text-textPrimary border border-divider'
               }`}
             >
               <span className="text-sm leading-none">{c.flag}</span>
@@ -708,45 +708,45 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
         <button
           type="button"
           onClick={() => setShowCountryModal(true)}
-          className="px-3.5 py-1.5 rounded-full bg-white hover:bg-gray-100 text-gray-700 border border-gray-200/80 font-bold flex items-center gap-1.5 shrink-0 transition-colors"
+          className="px-3.5 py-1.5 rounded-full bg-surface hover:bg-searchFill text-textPrimary border border-divider font-bold flex items-center gap-1.5 shrink-0 transition-colors"
         >
           <Globe className="w-3.5 h-3.5 text-primary" />
           <span>More Countries</span>
-          <ChevronDown className="w-3 h-3 text-gray-400" />
+          <ChevronDown className="w-3 h-3 text-textSecondary" />
         </button>
       </div>
 
       {/* 4. PARTY ROOMS LIST / CARDS */}
       {USE_PARTY_API && apiRooms === null && !apiPartyError ? (
-        <div className="p-16 text-center rounded-3xl bg-white border border-gray-100 shadow-xs space-y-3" data-testid="party-loading-state">
+        <div className="p-16 text-center rounded-3xl bg-surface border border-divider shadow-xs space-y-3" data-testid="party-loading-state">
           <Loader2 className="w-8 h-8 animate-spin text-primary mx-auto" />
-          <p className="text-xs font-semibold text-gray-500">Connecting to party rooms...</p>
+          <p className="text-xs font-semibold text-textSecondary">Connecting to party rooms...</p>
         </div>
       ) : (USE_PARTY_API ? apiPartyError : partyError) ? (
-        <div className="p-10 text-center rounded-3xl bg-white border border-red-200 shadow-xs space-y-3" data-testid="party-error-state">
-          <Users className="w-10 h-10 text-red-400 mx-auto" />
-          <h3 className="text-sm font-bold text-gray-800">Failed to connect to party rooms</h3>
-          <p className="text-xs text-gray-500 max-w-sm mx-auto">{USE_PARTY_API ? apiPartyError : partyError}</p>
+        <div className="p-10 text-center rounded-3xl bg-surface border border-danger/30 shadow-xs space-y-3" data-testid="party-error-state">
+          <Users className="w-10 h-10 text-danger mx-auto" />
+          <h3 className="text-sm font-bold text-textPrimary">Failed to connect to party rooms</h3>
+          <p className="text-xs text-textSecondary max-w-sm mx-auto">{USE_PARTY_API ? apiPartyError : partyError}</p>
           <button
             type="button"
             onClick={() => {
               setApiRooms(null);
               setApiPartyError(null);
             }}
-            className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-colors"
+            className="px-4 py-2 rounded-xl bg-danger hover:bg-danger/90 text-white text-xs font-bold transition-colors"
           >
             Retry
           </button>
         </div>
       ) : filteredPartyRooms.length === 0 ? (
-        <div className="p-10 text-center rounded-3xl bg-white border border-gray-200 shadow-xs space-y-3" data-testid="party-empty-state">
-          <Users className="w-10 h-10 text-gray-300 mx-auto" />
-          <h3 className="text-sm font-bold text-gray-800">
+        <div className="p-10 text-center rounded-3xl bg-surface border border-divider shadow-xs space-y-3" data-testid="party-empty-state">
+          <Users className="w-10 h-10 text-textSecondary/50 mx-auto" />
+          <h3 className="text-sm font-bold text-textPrimary">
             {selectedCountry !== 'ALL'
               ? `No party lounges in ${getCountryName(selectedCountry)} right now`
               : 'No party lounges currently available'}
           </h3>
-          <p className="text-xs text-gray-500 max-w-sm mx-auto">
+          <p className="text-xs text-textSecondary max-w-sm mx-auto">
             Try switching to All Countries or create your own 9-seat voice lounge!
           </p>
           <button
@@ -767,12 +767,12 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
               <div
                 key={room.id}
                 onClick={() => handleOpenRoom(room)}
-                className="group p-4 rounded-3xl bg-white border border-gray-200/90 hover:border-primary/40 shadow-xs hover:shadow-lg transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-3.5 select-none"
+                className="group p-4 rounded-3xl bg-surface border border-divider hover:border-primary/40 shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-3.5 select-none"
                 data-testid={`party-card-${room.id}`}
               >
                 {/* Top Section: Cover & Info */}
                 <div className="flex items-start gap-3.5">
-                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200/80 shrink-0">
+                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-searchFill border border-divider shrink-0">
                     <img
                       src={room.coverUrl}
                       alt={room.title}
@@ -785,13 +785,13 @@ export const WebPartyPanel: React.FC<WebPartyPanelProps> = ({
 
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center justify-between gap-1">
-                      <h3 className="text-sm font-bold text-gray-900 truncate group-hover:text-primary transition-colors">
+                      <h3 className="text-sm font-bold text-textPrimary truncate group-hover:text-primary transition-colors">
                         {room.title}
                       </h3>
                       <span className="text-xs shrink-0">{room.flagEmoji}</span>
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <div className="flex items-center gap-1.5 text-xs text-textSecondary">
                       <img
                         src={room.hostAvatar}
                         alt={room.hostNickname}

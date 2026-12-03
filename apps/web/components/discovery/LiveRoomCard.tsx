@@ -175,11 +175,11 @@ export const LiveRoomCard: React.FC<LiveRoomCardProps> = ({
         }
       }}
       aria-label={`Live room by ${hostName}: ${room.title}`}
-      className={`group flex flex-col space-y-2 select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-2xl sm:rounded-3xl ${className}`}
+      className={`group flex flex-col space-y-2 p-2 bg-surface border border-divider shadow-xs hover:shadow-md hover:border-primary/40 select-none cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-2xl sm:rounded-3xl transition-all duration-300 ${className}`}
       data-testid={`live-room-card-${roomId}`}
     >
       {/* 1. PORTRAIT CARD CONTAINER (3:4 ASPECT RATIO) */}
-      <div className="relative aspect-[3/4] w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-purple-950/40 via-gray-900 to-purple-900/30 border border-divider shadow-xs group-hover:shadow-lg group-hover:shadow-primary/10 group-hover:border-primary/40 group-focus-visible:border-primary transition-all duration-300 transform group-hover:-translate-y-1">
+      <div className="relative aspect-[3/4] w-full rounded-xl sm:rounded-2xl overflow-hidden bg-searchFill border border-divider/60 group-focus-visible:border-primary transition-all duration-300">
         {/* Cover Image */}
         <img
           src={coverSource}
@@ -265,7 +265,7 @@ export const LiveRoomCard: React.FC<LiveRoomCardProps> = ({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-textPrimary hover:bg-gray-100 rounded-xl transition-colors text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-textPrimary hover:bg-searchFill rounded-xl transition-colors text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
               >
                 {copied ? (
                   <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -278,7 +278,7 @@ export const LiveRoomCard: React.FC<LiveRoomCardProps> = ({
               <button
                 type="button"
                 onClick={handleShare}
-                className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-textPrimary hover:bg-gray-100 rounded-xl transition-colors text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-textPrimary hover:bg-searchFill rounded-xl transition-colors text-left focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
               >
                 <Share2 className="w-3.5 h-3.5 text-primary" />
                 <span>Share</span>
@@ -305,7 +305,7 @@ export const LiveRoomCard: React.FC<LiveRoomCardProps> = ({
             </span>
           </div>
           <span
-            className="text-xs font-semibold text-textSecondary bg-gray-100/90 px-1.5 py-0.5 rounded-md shrink-0 border border-divider/50"
+            className="text-xs font-semibold text-textSecondary bg-searchFill px-1.5 py-0.5 rounded-md shrink-0 border border-divider"
             title={countryName}
           >
             {flagEmoji}

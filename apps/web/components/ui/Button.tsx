@@ -26,23 +26,23 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      'inline-flex items-center justify-center font-semibold transition-all duration-200 select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-popo-dark-950';
+      'inline-flex items-center justify-center font-semibold transition-all duration-200 select-none active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none disabled:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface';
 
     const variants = {
       primary:
-        'bg-popo-pink hover:bg-popo-pink-hover text-white shadow-glow-purple focus-visible:ring-popo-pink border border-transparent',
+        'bg-cta-gradient hover:brightness-105 text-white shadow-glow-purple focus-visible:ring-primary border border-transparent',
       secondary:
-        'bg-transparent hover:bg-popo-pink/15 text-white border-2 border-popo-pink focus-visible:ring-popo-pink',
+        'bg-surface hover:bg-bgPage text-primary border-2 border-primary focus-visible:ring-primary',
       outline:
-        'bg-transparent border border-white/20 text-popo-text-secondary hover:text-white hover:border-white/40 focus-visible:ring-white/20',
+        'bg-surface border border-divider text-textPrimary hover:bg-bgPage hover:border-primary/40 focus-visible:ring-primary/30',
       ghost:
-        'bg-transparent hover:bg-white/5 text-popo-text-secondary hover:text-white focus-visible:ring-white/10',
+        'bg-transparent hover:bg-searchFill text-textSecondary hover:text-textPrimary focus-visible:ring-primary/20',
       vip:
-        'bg-gradient-to-r from-[#FFD700] via-[#FFA500] to-[#FF8C00] text-popo-dark-950 font-bold shadow-glow-gold hover:brightness-105 border border-yellow-200/30 focus-visible:ring-popo-gold',
+        'bg-popo-gold text-textPrimary font-bold shadow-glow-gold hover:brightness-105 border border-yellow-200/40 focus-visible:ring-popo-gold',
       cyan:
-        'bg-gradient-to-r from-[#00E5FF] to-[#0070F3] text-popo-dark-950 font-bold shadow-glow-cyan hover:opacity-95 focus-visible:ring-popo-cyan',
+        'bg-popo-cyan text-textPrimary font-bold shadow-glow-cyan hover:opacity-95 focus-visible:ring-popo-cyan',
       danger:
-        'bg-popo-state-error text-white hover:bg-red-600 focus-visible:ring-popo-state-error',
+        'bg-dangerBadge text-white hover:brightness-95 focus-visible:ring-dangerBadge',
     };
 
     const sizes = {

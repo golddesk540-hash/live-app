@@ -46,6 +46,9 @@ import WebLeftRail, { NavRailId } from './WebLeftRail';
 import WebMobileNav from './WebMobileNav';
 import AppDownloadModal from './AppDownloadModal';
 import LiveRoomCard from './LiveRoomCard';
+import DiscoveryBannerCarousel from './DiscoveryBannerCarousel';
+import RankingPreviewSection from './RankingPreviewSection';
+import RankDoorSection from './RankDoorSection';
 import WebPartyPanel from './WebPartyPanel';
 import WebFollowingPanel from './WebFollowingPanel';
 import WebMessagePanel from './WebMessagePanel';
@@ -329,6 +332,15 @@ export function DiscoveryShell({
               {/* ========================================================================= */}
               {(activeTab === 'live' || activeTab === 'explore') && (
                 <div className="space-y-6 animate-in fade-in duration-150" data-testid="live-discovery-panel">
+                  {/* 0. First-Viewport Promotional Banner */}
+                  <DiscoveryBannerCarousel />
+
+                  {/* 0.5 Top Hosts Leaderboard Preview */}
+                  <RankingPreviewSection />
+
+                  {/* 0.75 Discovery Shortcuts */}
+                  <RankDoorSection />
+
                   {/* 1. Country Filter Chips */}
                   <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 text-xs" data-testid="country-filter-chips">
                     {POPULAR_COUNTRY_SHORTCUTS.map((c) => {
@@ -341,7 +353,7 @@ export function DiscoveryShell({
                           className={`px-3.5 py-1.5 rounded-full font-bold flex items-center gap-1.5 shrink-0 transition-all ${
                             isSelected
                               ? 'bg-primary/10 text-primary border border-primary/30 shadow-2xs'
-                              : 'bg-white hover:bg-gray-100 text-gray-700 border border-gray-200/80'
+                              : 'bg-surface hover:bg-searchFill text-textPrimary border border-divider'
                           }`}
                         >
                           <span className="text-sm leading-none">{c.flag}</span>
@@ -370,11 +382,11 @@ export function DiscoveryShell({
                     <button
                       type="button"
                       onClick={() => setShowCountryModal(true)}
-                      className="px-3.5 py-1.5 rounded-full bg-white hover:bg-gray-100 text-gray-700 border border-gray-200/80 font-bold flex items-center gap-1.5 shrink-0 transition-colors"
+                      className="px-3.5 py-1.5 rounded-full bg-surface hover:bg-searchFill text-textPrimary border border-divider font-bold flex items-center gap-1.5 shrink-0 transition-colors"
                     >
                       <Globe className="w-3.5 h-3.5 text-primary" />
                       <span>More Countries</span>
-                      <ChevronDown className="w-3 h-3 text-gray-400" />
+                      <ChevronDown className="w-3 h-3 text-textSecondary" />
                     </button>
                   </div>
 
@@ -393,12 +405,12 @@ export function DiscoveryShell({
                     </div>
 
                     {fixturesError ? (
-                      <div data-testid="live-error-state" className="p-10 text-center rounded-3xl bg-white border border-red-200 shadow-xs space-y-3">
-                        <Radio className="w-10 h-10 text-red-400 mx-auto" />
-                        <h3 className="text-sm font-bold text-gray-800">
+                      <div data-testid="live-error-state" className="p-10 text-center rounded-3xl bg-surface border border-danger/30 shadow-xs space-y-3">
+                        <Radio className="w-10 h-10 text-danger mx-auto" />
+                        <h3 className="text-sm font-bold text-textPrimary">
                           {isUr ? 'لائیو رومز لوڈ کرنے میں مسئلہ پیش آیا' : 'Unable to load live rooms'}
                         </h3>
-                        <p className="text-xs text-gray-500 max-w-sm mx-auto">
+                        <p className="text-xs text-textSecondary max-w-sm mx-auto">
                           {fixturesError}
                         </p>
                         <button
@@ -413,14 +425,14 @@ export function DiscoveryShell({
                         </button>
                       </div>
                     ) : filteredLiveRooms.length === 0 ? (
-                      <div data-testid="live-empty-state" className="p-10 text-center rounded-3xl bg-white border border-gray-200 shadow-xs space-y-3">
-                        <Radio className="w-10 h-10 text-gray-300 mx-auto" />
-                        <h3 className="text-sm font-bold text-gray-800">
+                      <div data-testid="live-empty-state" className="p-10 text-center rounded-3xl bg-surface border border-divider shadow-xs space-y-3">
+                        <Radio className="w-10 h-10 text-textSecondary/50 mx-auto" />
+                        <h3 className="text-sm font-bold text-textPrimary">
                           {selectedCountry !== 'ALL'
                             ? `No live streams from ${getCountryName(selectedCountry)} right now`
                             : 'No active live streams right now'}
                         </h3>
-                        <p className="text-xs text-gray-500 max-w-sm mx-auto">
+                        <p className="text-xs text-textSecondary max-w-sm mx-auto">
                           Try selecting All Countries to watch live broadcasters streaming worldwide.
                         </p>
                         <button

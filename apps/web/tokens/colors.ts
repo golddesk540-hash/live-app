@@ -1,16 +1,19 @@
 /**
- * Popo Live Design System — Color Tokens
- * Official Purple Design System (Phase U0/U1 — Single Source of Truth)
- * Reference: docs/DESIGN_SYSTEM.md & docs/POPO_LIVE_PURPLE_UI_UX_PLAN.md
+ * Kigio Live Design System — Color Tokens
+ * Official Light Purple Design Constitution (S0/S1 — Single Source of Truth)
+ * Reference: docs/KIGIO_LIVE_DESIGN_SEQUENCE_SAME_TO_SAME_PLAN.md
  */
 
 export const colors = {
-  // 12 Official Approved Purple Tokens
+  // Official Locked Light Purple Tokens (S0/S1)
   purpleTokens: {
     bgPage: '#F4F0FA',
+    surface: '#FFFFFF',
     bgSurface: '#FFFFFF',
     primary: '#7B2BFF',
     primaryDeep: '#5B1FD6',
+    ctaStart: '#9B4DFF',
+    ctaEnd: '#6A1BFF',
     ctaGradient: 'linear-gradient(135deg, #9B4DFF 0%, #6A1BFF 100%)',
     bannerGradient: 'linear-gradient(90deg, #B56CFF 0%, #7B2BFF 50%, #FF5CA8 100%)',
     textPrimary: '#1A1228',
@@ -19,6 +22,7 @@ export const colors = {
     dangerBadge: '#FF3B30',
     searchFill: '#EEEDF5',
     divider: '#E6E0F0',
+    stageBlack: '#070814',
   },
 
   // Brand Primary (Mapped to Approved Violet #7B2BFF)

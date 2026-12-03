@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { PoppoLogo } from './PoppoLogo';
+import { KigioLogo } from './KigioLogo';
 import { useLanguage } from '@/lib/languageContext';
 import { ChevronDown, Globe, Menu, X, Coins, Sparkles, User, LogIn } from 'lucide-react';
 
@@ -62,7 +62,7 @@ export const PoppoHeader: React.FC<PoppoHeaderProps> = ({ onOpenLogin }) => {
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Logo */}
-        <PoppoLogo />
+        <KigioLogo />
 
         {/* Desktop Navigation Links */}
         <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-700">

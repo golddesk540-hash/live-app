@@ -3,7 +3,8 @@
 > **Date:** 1 December 2026  
 > **Status:** ACTIVE — Master cutover for 100% Poppo-class UX under **Kigio Live** brand  
 > **Surfaces:** Flutter phone (Android + iOS) + Next.js web (marketing + thin LIVE)  
-> **Source of truth for this cutover:** This file supersedes older “Popo Live” public brand wording in UI plans. Internal repo folder names may stay. Public product name is **Kigio Live**.
+> **Source of truth for this cutover:** This file supersedes older “Popo Live” public brand wording in UI plans. Internal repo folder names may stay. Public product name is **Kigio Live**.  
+> **Design sequence (scattered UI fix):** Follow `docs/KIGIO_LIVE_DESIGN_SEQUENCE_SAME_TO_SAME_PLAN.md` (S0→S11) for visual order before / beside K2–K4. PDF: `Kigio-Live-DESIGN-SEQUENCE-SAME-TO-SAME-PLAN.pdf`.
 
 ---
 

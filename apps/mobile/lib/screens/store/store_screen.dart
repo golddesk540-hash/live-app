@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../api/api_config.dart';
 import '../../api/services/store_api_service.dart';
 import '../../design/design_fixtures.dart';
+import '../../theme/popo_theme.dart';
 
 /// ============================================================================
 /// Popo Live — Phase 7 Module 7.9: Complete Virtual Store & Inventory Screen
@@ -36,8 +37,8 @@ class _StoreScreenState extends State<StoreScreen> {
   static const _bgTop = Color(0xFF0E0526);
   static const _bgBottom = Color(0xFF0A031B);
   static const _cardColor = Color(0xFF1A093B);
-  static const _neonPink = Color(0xFFFF2E74);
-  static const _goldAccent = Color(0xFFFBBF24);
+  static const _neonPink = PopoTheme.primary;
+  static const _goldAccent = PopoTheme.gold;
 
   late bool _isUrdu = widget.initialUrdu;
   late String _mainTab =

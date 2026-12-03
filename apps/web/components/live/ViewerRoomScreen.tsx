@@ -493,11 +493,11 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
   return (
     <div
       data-testid="web-live-viewer-screen"
-      className="min-h-screen bg-[#070814] text-white flex flex-col select-none overflow-hidden font-sans relative"
+      className="min-h-screen bg-bgPage text-textPrimary flex flex-col select-none overflow-hidden font-sans relative"
     >
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-black/90 backdrop-blur-md border border-primary/40 text-white text-xs font-semibold shadow-2xl animate-in fade-in slide-in-from-top-2 flex items-center gap-2">
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-textPrimary border border-primary/40 text-white text-xs font-semibold shadow-2xl animate-in fade-in slide-in-from-top-2 flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
           <span>{toastMessage}</span>
         </div>
@@ -506,35 +506,37 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
       {/* ========================================================================= */}
       {/* 1. TOP HEADER / VIEWER NAVIGATION BAR                                     */}
       {/* ========================================================================= */}
-      <header className="h-14 sm:h-16 px-3 sm:px-6 bg-[#0c0d1a]/95 backdrop-blur-md border-b border-white/10 flex items-center justify-between z-30 shrink-0">
+      <header className="h-14 sm:h-16 px-2.5 sm:px-6 bg-surface/95 backdrop-blur-md border-b border-divider flex items-center justify-between gap-1.5 sm:gap-3 z-30 shrink-0">
         {/* Left: Return to Live Discovery & Kigio Live Brand */}
-        <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink-0">
           <button
             type="button"
             onClick={handleCloseViewer}
-            className="p-1.5 sm:px-3 sm:py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition flex items-center gap-1 shrink-0"
+            className="p-1.5 sm:px-3 sm:py-1.5 rounded-full bg-searchFill hover:bg-divider text-textPrimary border border-divider text-xs font-bold transition flex items-center gap-1 shrink-0"
             title="Return to Live Discovery"
           >
-            <ChevronLeft className="w-4 h-4 text-[#9B4DFF]" />
-            <span className="hidden sm:inline">Live Discovery</span>
+            <ChevronLeft className="w-4 h-4 text-primary" />
+            <span className="hidden md:inline">Live Discovery</span>
           </button>
 
           {/* Kigio Live Brand Pill */}
-          <Link href="/live" className="flex items-center gap-2 group shrink-0">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-tr from-[#9B4DFF] via-[#9B4DFF] to-[#FF80AB] flex items-center justify-center text-white text-xs font-black shadow-md shadow-pink-500/20 group-hover:scale-105 transition-transform">
-              P
-            </div>
-            <span className="font-extrabold text-sm sm:text-base tracking-tight text-white hidden xl:inline">
-              Kigio Live
+          <Link href="/live" className="hidden sm:flex items-center gap-2 group shrink-0">
+            <img
+              src="/assets/brand/kigio-logo.png"
+              alt="Kigio Live"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl object-contain shrink-0 group-hover:scale-105 transition-transform"
+            />
+            <span className="font-extrabold text-sm sm:text-base tracking-tight text-textPrimary hidden xl:inline">
+              Kigio <span className="text-primary">Live</span>
             </span>
           </Link>
 
           {/* Room Title & Category Sub-bar (Desktop) */}
-          <div className="hidden lg:flex items-center gap-2 border-l border-white/10 pl-3 min-w-0">
-            <h1 className="text-xs sm:text-sm font-bold text-gray-100 truncate max-w-xs xl:max-w-md">
+          <div className="hidden lg:flex items-center gap-2 border-l border-divider pl-3 min-w-0">
+            <h1 className="text-xs sm:text-sm font-bold text-textPrimary truncate max-w-xs xl:max-w-md">
               {room.title}
             </h1>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/20 border border-primary/30 text-purple-300">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary/10 border border-primary/20 text-primary">
               {room.category}
             </span>
             <span className="text-xs">{room.flagEmoji}</span>
@@ -542,47 +544,47 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
         </div>
 
         {/* Center: Live Pulse & Audience Count */}
-        <div className="flex items-center gap-2">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white text-[10px] sm:text-xs font-black shadow-lg shadow-pink-500/30">
-            <span className="w-2 h-2 rounded-full bg-white animate-ping" />
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-liveBadge text-white text-[10px] sm:text-xs font-black shadow-sm whitespace-nowrap shrink-0">
+            <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white animate-ping" />
             <span>LIVE</span>
           </div>
 
-          <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 text-white text-xs font-semibold">
-            <Eye className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="hidden sm:flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-searchFill border border-divider text-textPrimary text-[11px] sm:text-xs font-semibold whitespace-nowrap shrink-0">
+            <Eye className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary shrink-0" />
             <span>{liveViewerCount.toLocaleString()}</span>
           </div>
 
           {room.isPkActive && (
-            <div className="hidden sm:flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-600/30 border border-purple-500/50 text-purple-300 text-[10px] font-black">
-              <Swords className="w-3 h-3 text-purple-400" />
+            <div className="hidden md:flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary/10 border border-primary/30 text-primary text-[10px] font-black whitespace-nowrap shrink-0">
+              <Swords className="w-3 h-3 text-primary" />
               <span>PK BATTLE</span>
             </div>
           )}
         </div>
 
         {/* Right: Host Capsule, Coin Balance, Safety & Exit */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {/* Host Info Capsule */}
-          <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-full pl-1 pr-2.5 sm:pr-3 py-1 shadow-sm">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full overflow-hidden relative ring-2 ring-primary/70">
+          <div className="flex items-center gap-1.5 sm:gap-2 bg-bgPage border border-divider rounded-full pl-1 pr-1.5 sm:pr-3 py-0.5 sm:py-1 shadow-xs shrink-0">
+            <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full overflow-hidden relative ring-2 ring-primary/70 shrink-0">
               <Image src={host.avatarUrl} alt={host.nickname} fill className="object-cover" />
             </div>
-            <div className="flex flex-col text-left">
-              <span className="text-white font-bold text-xs truncate max-w-[80px] sm:max-w-[110px]">
+            <div className="flex flex-col text-left min-w-0">
+              <span className="text-textPrimary font-bold text-[11px] sm:text-xs truncate max-w-[58px] sm:max-w-[110px]">
                 {host.nickname}
               </span>
-              <span className="text-[10px] text-zinc-400 leading-none">ID: {host.poppoId}</span>
+              <span className="hidden sm:block text-[10px] text-textSecondary leading-none">ID: {host.poppoId}</span>
             </div>
 
             {/* Follow / Following Toggle Button */}
             <button
               type="button"
               onClick={handleToggleFollow}
-              className={`ml-1 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-xs font-extrabold transition-all shadow-sm ${
+              className={`ml-0.5 sm:ml-1 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-extrabold whitespace-nowrap shrink-0 transition-all shadow-xs ${
                 isFollowing
-                  ? 'bg-white/20 text-white hover:bg-white/30'
-                  : 'bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white hover:brightness-110'
+                  ? 'bg-surface border border-divider text-textPrimary hover:bg-searchFill'
+                  : 'bg-gradient-to-r from-ctaStart to-ctaEnd text-white hover:brightness-110'
               }`}
             >
               {isFollowing ? 'Following' : '+ Follow'}
@@ -593,32 +595,32 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
           <button
             type="button"
             onClick={() => setShowGetCoinsModal(true)}
-            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 to-yellow-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold hover:brightness-125 transition"
+            className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold hover:bg-amber-100 transition whitespace-nowrap shrink-0"
             title="Click to view Coin Packages or Top Up"
           >
             <span>🪙</span>
             <span>{coinBalance.toLocaleString()}</span>
-            <Plus className="w-3 h-3 text-amber-400 ml-0.5" />
+            <Plus className="w-3 h-3 text-amber-600 ml-0.5" />
           </button>
 
           {/* Safety Tools Shield */}
           <button
             type="button"
             onClick={() => setShowSafetyTools(true)}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 hover:text-white flex items-center justify-center transition"
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-searchFill hover:bg-divider text-textSecondary hover:text-textPrimary border border-divider flex items-center justify-center transition shrink-0"
             title="Safety Tools (Report, Mute, Rules)"
           >
-            <Shield className="w-4 h-4" />
+            <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
 
           {/* Close Viewer X */}
           <button
             type="button"
             onClick={handleCloseViewer}
-            className="w-8 h-8 rounded-full bg-white/10 hover:bg-red-500/20 hover:text-red-400 text-zinc-300 flex items-center justify-center transition"
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-searchFill hover:bg-danger/10 hover:text-danger text-textSecondary border border-divider flex items-center justify-center transition shrink-0"
             title="Exit Room"
           >
-            <X className="w-4 h-4" />
+            <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>
         </div>
       </header>
@@ -705,7 +707,7 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
           {/* STAGE CENTER: LIVE SOUNDWAVE & HOST SHOWCASE */}
           <div className="relative z-10 flex flex-col items-center justify-center pointer-events-none my-auto p-4 text-center">
             {/* Host Glowing Center Ring */}
-            <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden relative ring-4 ring-primary shadow-[0_0_35px_rgba(255,26,108,0.6)] mb-3">
+            <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full overflow-hidden relative ring-4 ring-primary shadow-[0_0_35px_rgba(123,43,255,0.5)] mb-3">
               <Image src={host.avatarUrl} alt={host.nickname} fill className="object-cover" />
             </div>
 
@@ -721,7 +723,7 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
               {[40, 70, 95, 60, 85, 100, 45, 80, 50, 90, 65, 35].map((height, idx) => (
                 <div
                   key={idx}
-                  className="w-1 rounded-full bg-gradient-to-t from-[#9B4DFF] -purple- animate-pulse"
+                  className="w-1 rounded-full bg-gradient-to-t from-primary to-ctaStart animate-pulse"
                   style={{
                     height: `${height}%`,
                     animationDuration: `${0.4 + (idx % 4) * 0.2}s`,
@@ -735,7 +737,7 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
           {/* ACTIVE SENT GIFT BANNER OVERLAY ON STAGE */}
           {sentGiftBanner && (
             <div className="absolute top-20 left-4 sm:left-8 z-30 animate-in fade-in slide-in-from-left-4 duration-300 pointer-events-none">
-              <div className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-gradient-to-r from-black/90 via-purple-950/90 -purple-/90 border border-primary/60 shadow-[0_0_30px_rgba(255,26,108,0.5)]">
+              <div className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-black/85 backdrop-blur-md border border-primary/50 shadow-lg">
                 <div className="w-10 h-10 rounded-full overflow-hidden relative ring-2 ring-amber-400 shrink-0">
                   <Image
                     src={DesignFixtures.currentUserProfile.avatarUrl}
@@ -799,7 +801,7 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
               <button
                 type="button"
                 onClick={() => setShowGiftSheet(true)}
-                className="px-4 py-2 rounded-full bg-gradient-to-r from-[#9B4DFF] via-[#9B4DFF] to-[#F59E0B] hover:brightness-110 active:scale-95 text-white font-black text-xs sm:text-sm shadow-lg shadow-pink-500/40 flex items-center gap-2 shrink-0 transition-transform"
+                className="px-4 py-2 rounded-full bg-gradient-to-r from-ctaStart to-ctaEnd hover:brightness-110 active:scale-95 text-white font-black text-xs sm:text-sm shadow-md flex items-center gap-2 shrink-0 transition-transform"
                 title="Open Gift Sheet"
               >
                 <Gift className="w-4 h-4 text-white animate-bounce" />
@@ -814,7 +816,7 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
                 value={inputChat}
                 onChange={(e) => setInputChat(e.target.value)}
                 placeholder="Say something to host..."
-                className="flex-1 py-2 px-3 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white placeholder-zinc-400 text-xs focus:outline-none focus:border-primary/70"
+                className="flex-1 py-2 px-3 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white placeholder-zinc-300 text-xs focus:outline-none focus:border-primary/70"
               />
               <button
                 type="submit"
@@ -833,22 +835,22 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
         <div
           className={`${
             theatreMode ? 'hidden' : 'flex'
-          } w-full lg:w-[380px] xl:w-[420px] h-[340px] lg:h-auto bg-[#0c0d1a] border-t lg:border-t-0 lg:border-l border-white/10 flex flex-col shrink-0`}
+          } w-full lg:w-[380px] xl:w-[420px] h-[340px] lg:h-auto bg-surface border-t lg:border-t-0 lg:border-l border-divider flex flex-col shrink-0`}
         >
           {/* Chat Panel Header */}
-          <div className="p-3 sm:px-4 sm:py-3 bg-white/5 border-b border-white/10 flex items-center justify-between shrink-0">
+          <div className="p-3 sm:px-4 sm:py-3 bg-bgPage/60 border-b border-divider flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2">
-              <MessageCircle className="w-4 h-4 text-[#9B4DFF]" />
-              <h3 className="text-xs sm:text-sm font-bold text-white">Live Stream Chat</h3>
+              <MessageCircle className="w-4 h-4 text-primary" />
+              <h3 className="text-xs sm:text-sm font-bold text-textPrimary">Live Stream Chat</h3>
             </div>
-            <span className="text-[11px] text-zinc-400 font-semibold">
+            <span className="text-[11px] text-textSecondary font-semibold">
               {chatMessages.length} comments
             </span>
           </div>
 
           {/* Stream Notice Pill */}
-          <div className="px-3 py-1.5 bg-primary/10 border-b border-primary/20 text-[11px] text-purple-300 font-medium flex items-center gap-1.5 shrink-0">
-            <Sparkles className="w-3.5 h-3.5 text-[#9B4DFF] shrink-0" />
+          <div className="px-3 py-1.5 bg-primary/10 border-b border-primary/20 text-[11px] text-primary font-medium flex items-center gap-1.5 shrink-0">
+            <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
             <span className="truncate">
               Welcome to {room.title}! Follow community guidelines 💖
             </span>
@@ -857,21 +859,21 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
           {/* Scrollable Chat Stream */}
           <div
             ref={chatScrollRef}
-            className="flex-1 p-3 overflow-y-auto space-y-2.5 text-xs text-zinc-100"
+            className="flex-1 p-3 overflow-y-auto space-y-2.5 text-xs text-textPrimary"
           >
             {chatMessages.map((msg) => (
               <div
                 key={msg.id}
-                className={`p-2 rounded-xl transition ${
+                className={`p-2.5 rounded-xl transition ${
                   msg.isGift
-                    ? 'bg-gradient-to-r -purple-/60 to-purple-950/60 border border-primary/40 shadow-sm'
-                    : 'bg-white/5 hover:bg-white/10 border border-white/5'
+                    ? 'bg-primary/10 border border-primary/30 shadow-xs'
+                    : 'bg-bgPage hover:bg-searchFill border border-divider'
                 }`}
               >
                 {/* Sender Header */}
                 <div className="flex items-center justify-between mb-1">
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <div className="w-5 h-5 rounded-full overflow-hidden relative shrink-0 ring-1 ring-white/20">
+                    <div className="w-5 h-5 rounded-full overflow-hidden relative shrink-0 ring-1 ring-divider">
                       <Image
                         src={msg.senderAvatar}
                         alt={msg.senderNickname}
@@ -879,27 +881,27 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
                         className="object-cover"
                       />
                     </div>
-                    <span className="font-bold text-zinc-200 truncate">{msg.senderNickname}</span>
+                    <span className="font-bold text-textPrimary truncate">{msg.senderNickname}</span>
 
                     {/* Level Badge */}
-                    <span className="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-cyan-500/20 border border-cyan-500/30 text-cyan-300">
+                    <span className="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-primary/10 border border-primary/20 text-primary">
                       Lv.{msg.senderLevel}
                     </span>
 
                     {/* VIP Badge */}
                     {msg.isVip && (
-                      <span className="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300">
+                      <span className="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-amber-100 border border-amber-300 text-amber-800">
                         VIP
                       </span>
                     )}
                   </div>
 
-                  <span className="text-[10px] text-zinc-500">{msg.timestamp}</span>
+                  <span className="text-[10px] text-textSecondary">{msg.timestamp}</span>
                 </div>
 
                 {/* Message Content */}
                 {msg.isGift && msg.giftDetails ? (
-                  <div className="flex items-center gap-2 mt-1 text-purple-200 font-semibold text-xs">
+                  <div className="flex items-center gap-2 mt-1 text-primary font-semibold text-xs">
                     <span className="text-lg">{msg.giftDetails.icon}</span>
                     <span>
                       Sent {msg.giftDetails.name} x{msg.giftDetails.count} (🪙{' '}
@@ -907,26 +909,26 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
                     </span>
                   </div>
                 ) : (
-                  <p className="text-zinc-200 break-words leading-relaxed">{msg.content}</p>
+                  <p className="text-textPrimary break-words leading-relaxed">{msg.content}</p>
                 )}
               </div>
             ))}
           </div>
 
           {/* Desktop Chat Composer */}
-          <div className="p-3 bg-white/5 border-t border-white/10 shrink-0">
+          <div className="p-3 bg-surface border-t border-divider shrink-0">
             <form onSubmit={handleSendChat} className="flex items-center gap-2">
               <input
                 type="text"
                 value={inputChat}
                 onChange={(e) => setInputChat(e.target.value)}
                 placeholder="Say something in live chat..."
-                className="flex-1 py-2 px-3.5 rounded-full bg-white/10 border border-white/15 text-white placeholder-zinc-400 text-xs focus:outline-none focus:border-primary/70"
+                className="flex-1 py-2 px-3.5 rounded-full bg-searchFill border border-divider text-textPrimary placeholder-textSecondary text-xs focus:bg-surface focus:outline-none focus:border-primary"
               />
               <button
                 type="submit"
                 disabled={!inputChat.trim()}
-                className="w-9 h-9 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] disabled:opacity-40 text-white flex items-center justify-center shrink-0 transition active:scale-95 shadow-md shadow-pink-500/30"
+                className="w-9 h-9 rounded-full bg-gradient-to-r from-ctaStart to-ctaEnd disabled:opacity-40 text-white flex items-center justify-center shrink-0 transition active:scale-95 shadow-sm"
               >
                 <Send className="w-3.5 h-3.5" />
               </button>
@@ -939,19 +941,19 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
       {/* 3. COMPLETE POP-UP GIFT SELECTION SHEET (MODAL / DRAWER)                  */}
       {/* ========================================================================= */}
       {showGiftSheet && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm animate-in fade-in duration-200 p-0 sm:p-4">
-          <div className="w-full sm:max-w-xl bg-[#0f1124] border border-primary/30 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 p-0 sm:p-4">
+          <div className="w-full sm:max-w-xl bg-surface border border-divider rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
             {/* Sheet Header */}
-            <div className="p-4 bg-white/5 border-b border-white/10 flex items-center justify-between">
+            <div className="p-4 bg-bgPage border-b border-divider flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-primary/20 border border-primary/40 flex items-center justify-center text-[#9B4DFF]">
+                <div className="w-7 h-7 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
                   <Gift className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-extrabold text-white">
+                  <h3 className="text-sm font-extrabold text-textPrimary">
                     Send Gift to {host.nickname}
                   </h3>
-                  <p className="text-[10px] text-zinc-400">
+                  <p className="text-[10px] text-textSecondary">
                     Supports host and triggers stage animation
                   </p>
                 </div>
@@ -961,17 +963,18 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
               <button
                 type="button"
                 onClick={() => setShowGiftSheet(false)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 flex items-center justify-center transition"
+                aria-label="Close Gift Sheet"
+                className="w-8 h-8 rounded-full bg-searchFill hover:bg-divider text-textSecondary hover:text-textPrimary border border-divider flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Wallet Balance & Get Coins Bar */}
-            <div className="px-4 py-2.5 bg-gradient-to-r -purple-/40 via-purple-950/40 to-black border-b border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-1.5 text-xs text-zinc-200">
+            <div className="px-4 py-2.5 bg-bgPage/60 border-b border-divider flex items-center justify-between">
+              <div className="flex items-center gap-1.5 text-xs text-textPrimary">
                 <span>Coin Balance:</span>
-                <span className="font-extrabold text-amber-300 flex items-center gap-1">
+                <span className="font-extrabold text-amber-600 flex items-center gap-1">
                   <span>🪙</span>
                   <span>{coinBalance.toLocaleString()}</span>
                 </span>
@@ -980,7 +983,7 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
               <button
                 type="button"
                 onClick={() => setShowGetCoinsModal(true)}
-                className="px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-black text-[11px] font-black hover:brightness-110 active:scale-95 transition"
+                className="px-3 py-1 rounded-full bg-[#FFB800] hover:brightness-105 text-textPrimary text-[11px] font-black active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 + Get Coins
               </button>
@@ -993,10 +996,10 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
                   key={tab}
                   type="button"
                   onClick={() => setGiftCategoryTab(tab)}
-                  className={`px-3 py-1 rounded-full text-xs font-bold transition ${
+                  className={`px-3 py-1 rounded-full text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     giftCategoryTab === tab
-                      ? 'bg-primary text-white shadow-sm'
-                      : 'bg-white/5 text-zinc-400 hover:text-white'
+                      ? 'bg-primary text-white shadow-xs'
+                      : 'bg-searchFill text-textSecondary hover:text-textPrimary'
                   }`}
                 >
                   {tab}
@@ -1017,8 +1020,8 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
                     onClick={() => setSelectedGiftId(gift.id)}
                     className={`p-2 sm:p-2.5 rounded-2xl flex flex-col items-center justify-center text-center cursor-pointer transition relative group ${
                       isSelected
-                        ? 'bg-gradient-to-b from-[#7B2BFF]/30 to-purple-600/30 border-2 border-primary shadow-[0_0_15px_rgba(255,26,108,0.4)]'
-                        : 'bg-white/5 hover:bg-white/10 border border-white/10'
+                        ? 'bg-primary/10 border-2 border-primary shadow-sm'
+                        : 'bg-bgPage hover:bg-searchFill border border-divider'
                     }`}
                   >
                     {/* Selected Badge */}
@@ -1034,12 +1037,12 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
                     </div>
 
                     {/* Gift Title */}
-                    <span className="text-white font-bold text-[11px] truncate w-full leading-tight">
+                    <span className="text-textPrimary font-bold text-[11px] truncate w-full leading-tight">
                       {gift.name}
                     </span>
 
                     {/* Gift Price */}
-                    <span className="text-amber-300 font-extrabold text-[10px] flex items-center gap-0.5 mt-0.5">
+                    <span className="text-amber-600 font-extrabold text-[10px] flex items-center gap-0.5 mt-0.5">
                       <span>🪙</span>
                       <span>{gift.priceCoins.toLocaleString()}</span>
                     </span>
@@ -1049,18 +1052,18 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
             </div>
 
             {/* Multiplier / Quantity Selector */}
-            <div className="px-4 py-2 bg-white/5 border-t border-white/10 flex items-center justify-between">
-              <span className="text-xs text-zinc-300 font-medium">Quantity:</span>
+            <div className="px-4 py-2 bg-bgPage border-t border-divider flex items-center justify-between">
+              <span className="text-xs text-textSecondary font-medium">Quantity:</span>
               <div className="flex items-center gap-1.5">
                 {[1, 5, 10, 99].map((qty) => (
                   <button
                     key={qty}
                     type="button"
                     onClick={() => setGiftMultiplier(qty)}
-                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold transition ${
+                    className={`px-2.5 py-0.5 rounded-full text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       giftMultiplier === qty
                         ? 'bg-primary text-white'
-                        : 'bg-white/10 text-zinc-300 hover:text-white'
+                        : 'bg-surface border border-divider text-textSecondary hover:text-textPrimary'
                     }`}
                   >
                     x{qty}
@@ -1071,17 +1074,17 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
 
             {/* Insufficient Balance Notice Banner */}
             {insufficientBalanceNotice && (
-              <div className="px-4 py-2 bg-red-950/60 border-t border-red-500/40 text-red-200 text-xs font-semibold flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+              <div className="px-4 py-2 bg-danger/10 border-t border-danger/30 text-danger text-xs font-semibold flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-danger shrink-0" />
                 <span className="truncate">{insufficientBalanceNotice}</span>
               </div>
             )}
 
             {/* Sheet Footer Action */}
-            <div className="p-4 bg-white/5 border-t border-white/10 flex items-center justify-between gap-3">
+            <div className="p-4 bg-surface border-t border-divider flex items-center justify-between gap-3">
               <div className="flex flex-col">
-                <span className="text-[10px] text-zinc-400">Total Price:</span>
-                <span className="text-sm font-extrabold text-amber-300 flex items-center gap-1">
+                <span className="text-[10px] text-textSecondary">Total Price:</span>
+                <span className="text-sm font-extrabold text-amber-600 flex items-center gap-1">
                   <span>🪙</span>
                   <span>{totalGiftCost.toLocaleString()} Coins</span>
                 </span>
@@ -1092,7 +1095,7 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
                   <button
                     type="button"
                     onClick={() => setShowGetCoinsModal(true)}
-                    className="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-500 text-black text-xs font-black shadow-lg shadow-amber-500/30 hover:brightness-110 active:scale-95 transition"
+                    className="px-5 py-2.5 rounded-full bg-[#FFB800] text-textPrimary text-xs font-black shadow-sm hover:brightness-105 active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     Get Coins
                   </button>
@@ -1100,7 +1103,7 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
                   <button
                     type="button"
                     onClick={handleSendGift}
-                    className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#9B4DFF] to-[#5B1FD6] text-white text-xs font-black shadow-lg shadow-pink-500/40 hover:brightness-110 active:scale-95 transition flex items-center gap-1.5"
+                    className="px-6 py-2.5 rounded-full bg-gradient-to-r from-ctaStart to-ctaEnd text-white text-xs font-black shadow-md hover:brightness-110 active:scale-95 transition flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <Gift className="w-4 h-4" />
                     <span>Send Gift</span>
@@ -1116,14 +1119,14 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
       {/* 4. GET COINS / TOP-UP PACKAGES MODAL                                     */}
       {/* ========================================================================= */}
       {showGetCoinsModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm animate-in fade-in duration-200 p-0 sm:p-4">
-          <div className="w-full sm:max-w-md max-h-[90vh] bg-[#0f1124] border border-amber-500/30 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col">
-            <div className="p-4 bg-white/5 border-b border-white/10 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 p-0 sm:p-4">
+          <div className="w-full sm:max-w-md max-h-[90vh] bg-surface border border-divider rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+            <div className="p-4 bg-bgPage border-b border-divider flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-xl">🪙</span>
                 <div>
-                  <h3 className="text-sm font-extrabold text-white">Top Up Coins</h3>
-                  <p className="text-[10px] text-zinc-400">
+                  <h3 className="text-sm font-extrabold text-textPrimary">Top Up Coins</h3>
+                  <p className="text-[10px] text-textSecondary">
                     Current Balance: {coinBalance.toLocaleString()} Coins
                   </p>
                 </div>
@@ -1131,7 +1134,8 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
               <button
                 type="button"
                 onClick={() => setShowGetCoinsModal(false)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-zinc-300 flex items-center justify-center transition"
+                aria-label="Close Top Up Modal"
+                className="w-8 h-8 rounded-full bg-searchFill hover:bg-divider text-textSecondary hover:text-textPrimary border border-divider flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1143,20 +1147,20 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
                 <div
                   key={pkg.id}
                   onClick={() => handleTestTopUp(pkg.coins)}
-                  className="p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex flex-col justify-between cursor-pointer transition active:scale-95"
+                  className="p-3 rounded-2xl bg-bgPage hover:bg-searchFill border border-divider flex flex-col justify-between cursor-pointer transition active:scale-95"
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-sm">🪙</span>
                     {pkg.badgeLabel && (
-                      <span className="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-primary/20 text-purple-300">
+                      <span className="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-primary/10 text-primary">
                         {pkg.badgeLabel}
                       </span>
                     )}
                   </div>
-                  <span className="text-sm font-black text-white">
+                  <span className="text-sm font-black text-textPrimary">
                     {pkg.coins.toLocaleString()}
                   </span>
-                  <span className="text-[11px] font-bold text-amber-300 mt-1">
+                  <span className="text-[11px] font-bold text-amber-600 mt-1">
                     ${pkg.priceUsd.toFixed(2)} / Rs {pkg.pricePkr}
                   </span>
                 </div>
@@ -1164,12 +1168,12 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
             </div>
 
             {/* Quick Test Recharge Action */}
-            <div className="p-4 bg-white/5 border-t border-white/10 flex items-center justify-between">
-              <span className="text-[11px] text-zinc-400">Design Fixture Testing:</span>
+            <div className="p-4 bg-bgPage border-t border-divider flex items-center justify-between">
+              <span className="text-[11px] text-textSecondary">Design Fixture Testing:</span>
               <button
                 type="button"
                 onClick={() => handleTestTopUp(50000)}
-                className="px-4 py-2 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-black shadow-md hover:brightness-110 active:scale-95 transition"
+                className="px-4 py-2 rounded-full bg-gradient-to-r from-ctaStart to-ctaEnd text-white text-xs font-black shadow-sm hover:brightness-110 active:scale-95 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 + Add 50,000 Test Coins
               </button>
@@ -1182,8 +1186,8 @@ export default function ViewerRoomScreen({ roomId }: ViewerRoomScreenProps) {
       {/* 5. SAFETY TOOLS SCREEN MODAL                                             */}
       {/* ========================================================================= */}
       {showSafetyTools && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm animate-in fade-in duration-200 p-0 sm:p-4">
-          <div className="w-full sm:max-w-md max-h-[90vh] overflow-y-auto bg-[#0f1124] rounded-t-3xl sm:rounded-3xl shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm animate-in fade-in duration-200 p-0 sm:p-4">
+          <div className="w-full sm:max-w-md max-h-[90vh] overflow-y-auto bg-surface border border-divider rounded-t-3xl sm:rounded-3xl shadow-2xl">
             <SafetyToolsScreen
               roomId={room.roomNumber}
               hostName={host.nickname}

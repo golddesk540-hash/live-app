@@ -68,10 +68,10 @@ export const WithdrawalEmptyState: React.FC<WithdrawalEmptyStateProps> = ({
   return (
     <div
       data-testid={`withdrawal-empty-${kind}`}
-      className="rounded-3xl bg-[#1A0E33]/95 border border-purple-500/25 p-8 text-center shadow-lg"
+      className="rounded-3xl bg-surface border border-divider p-8 text-center shadow-lg"
     >
-      <div className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 via-purple-500/20 to-[#6A1BFF]/20 border border-amber-400/30 flex items-center justify-center">
-        <Icon className="w-7 h-7 text-amber-300" />
+      <div className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/15 via-ctaStart/15 to-ctaEnd/15 border border-primary/25 flex items-center justify-center">
+        <Icon className="w-7 h-7 text-primary" />
       </div>
       <h3 className="text-base font-bold text-white mb-1.5">{cfg.title}</h3>
       <p className="text-sm text-purple-200/75 max-w-md mx-auto">{cfg.description}</p>

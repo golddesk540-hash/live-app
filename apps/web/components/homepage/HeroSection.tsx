@@ -28,14 +28,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
   return (
     <section
       id="home"
-      className="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-16 md:py-24"
+      className="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-16 md:py-24 bg-bgPage text-textPrimary"
     >
       {/* Background Ambient Lighting Effects */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-gradient-to-tr from-popo-pink/20 via-purple-600/15 to-popo-cyan/20 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[350px] h-[350px] bg-popo-pink/10 blur-[100px] rounded-full pointer-events-none" />
-
-      {/* Grid Pattern Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,#000_70%,transparent_100%)] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-gradient-to-tr from-primary/15 via-ctaStart/10 to-primary/10 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-[350px] h-[350px] bg-primary/10 blur-[100px] rounded-full pointer-events-none" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -43,25 +40,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
           <div className={`lg:col-span-7 flex flex-col gap-6 text-center ${isUr ? 'lg:text-right' : 'lg:text-left'}`}>
             {/* Tag Badge */}
             <div className={`inline-flex items-center gap-2 self-center ${isUr ? 'lg:self-end' : 'lg:self-start'}`}>
-              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-popo-dark-850 border border-white/10 shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-popo-pink animate-live-pulse" />
-                <span className="text-xs font-bold text-popo-text-primary tracking-wide">
+              <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-divider shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-primary animate-live-pulse" />
+                <span className="text-xs font-bold text-textPrimary tracking-wide">
                   {t.tag}
                 </span>
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <Sparkles className="w-3.5 h-3.5 text-primary" />
               </div>
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12]">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-popo-pink via-purple-400 to-amber-300">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-textPrimary tracking-tight leading-[1.12]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-ctaStart to-primaryDeep">
                 {t.titleHighlight}
               </span>{' '}
               {t.titleRest}
             </h1>
 
             {/* Supporting Description */}
-            <p className="text-base sm:text-lg text-popo-text-secondary leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            <p className="text-base sm:text-lg text-textSecondary leading-relaxed max-w-2xl mx-auto lg:mx-0">
               {t.description}
             </p>
 
@@ -85,7 +82,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
                   const el = document.getElementById('live');
                   el?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                leftIcon={<Play className="w-4 h-4 fill-white" />}
+                leftIcon={<Play className="w-4 h-4 fill-primary" />}
                 className="w-full sm:w-auto text-base px-6 h-12 font-bold"
               >
                 {t.ctaSecondary}
@@ -93,24 +90,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
             </div>
 
             {/* Quick Metrics Bar */}
-            <div className={`grid grid-cols-3 gap-3 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0 text-left`}>
+            <div className={`grid grid-cols-3 gap-3 pt-6 border-t border-divider max-w-lg mx-auto lg:mx-0 text-left`}>
               <div className="flex flex-col">
-                <span className="text-xl sm:text-2xl font-black text-white flex items-center gap-1">
-                  12.4k<span className="text-popo-pink text-sm">🔴</span>
+                <span className="text-xl sm:text-2xl font-black text-textPrimary flex items-center gap-1">
+                  12.4k<span className="text-liveBadge text-sm">●</span>
                 </span>
-                <span className="text-xs text-popo-text-muted font-medium">{t.activeStreamers}</span>
+                <span className="text-xs text-textSecondary font-medium">{t.activeStreamers}</span>
               </div>
-              <div className="flex flex-col border-x border-white/10 px-3">
-                <span className="text-xl sm:text-2xl font-black text-white flex items-center gap-1">
-                  2.5M<span className="text-popo-cyan text-sm">✨</span>
+              <div className="flex flex-col border-x border-divider px-3">
+                <span className="text-xl sm:text-2xl font-black text-textPrimary flex items-center gap-1">
+                  2.5M<span className="text-primary text-sm">✨</span>
                 </span>
-                <span className="text-xs text-popo-text-muted font-medium">{t.activeUsers}</span>
+                <span className="text-xs text-textSecondary font-medium">{t.activeUsers}</span>
               </div>
               <div className="flex flex-col pl-2">
-                <span className="text-xl sm:text-2xl font-black text-amber-400 flex items-center gap-1">
-                  70%<span className="text-amber-400 text-xs">💎</span>
+                <span className="text-xl sm:text-2xl font-black text-primary flex items-center gap-1">
+                  70%<span className="text-primary text-xs">💎</span>
                 </span>
-                <span className="text-xs text-popo-text-muted font-medium">Host Gift Share</span>
+                <span className="text-xs text-textSecondary font-medium">Host Gift Share</span>
               </div>
             </div>
           </div>
@@ -190,19 +187,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
             </div>
 
             {/* Decorative Floating Badges */}
-            <div className="absolute -top-3 -left-4 hidden sm:flex items-center gap-2 p-3 rounded-2xl bg-popo-dark-850/90 backdrop-blur-xl border border-white/15 shadow-card-dark z-20">
+            <div className="absolute -top-3 -left-4 hidden sm:flex items-center gap-2 p-3 rounded-2xl bg-surface/95 backdrop-blur-xl border border-divider shadow-card-light z-20">
               <span className="text-xl">🎙️</span>
               <div className="text-left">
-                <span className="text-xs font-bold text-white block">9-Seat Party Room</span>
-                <span className="text-[10px] text-popo-cyan font-semibold">Stereo Voice Lounge</span>
+                <span className="text-xs font-bold text-textPrimary block">9-Seat Party Room</span>
+                <span className="text-[10px] text-primary font-semibold">Stereo Voice Lounge</span>
               </div>
             </div>
 
-            <div className="absolute -bottom-3 -right-4 hidden sm:flex items-center gap-2 p-3 rounded-2xl bg-popo-dark-850/90 backdrop-blur-xl border border-white/15 shadow-card-dark z-20">
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
+            <div className="absolute -bottom-3 -right-4 hidden sm:flex items-center gap-2 p-3 rounded-2xl bg-surface/95 backdrop-blur-xl border border-divider shadow-card-light z-20">
+              <ShieldCheck className="w-5 h-5 text-emerald-500" />
               <div className="text-left">
-                <span className="text-xs font-bold text-white block">Verified Host</span>
-                <span className="text-[10px] text-popo-text-secondary font-semibold">Strict 18+ Protection</span>
+                <span className="text-xs font-bold text-textPrimary block">Verified Host</span>
+                <span className="text-[10px] text-textSecondary font-semibold">Strict 18+ Protection</span>
               </div>
             </div>
           </div>

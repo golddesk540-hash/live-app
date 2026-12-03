@@ -20,6 +20,18 @@ interface DiscoveryBannerCarouselProps {
   className?: string;
 }
 
+const FALLBACK_BANNER: BannerItem = {
+  id: 'kigio-live-rankings',
+  title: 'Live Creator Rankings',
+  description: 'Discover top broadcasters and rising stars on Kigio Live.',
+  desktopImageUrl: '/assets/brand/kigio-logo.png',
+  mobileImageUrl: '/assets/brand/kigio-logo.png',
+  destination: '/ranking',
+  ctaText: 'View Now >',
+  badgeText: 'FEATURED',
+  displayOrder: 0,
+};
+
 export default function DiscoveryBannerCarousel({ className = '' }: DiscoveryBannerCarouselProps) {
   const router = useRouter();
   const [banners, setBanners] = useState<BannerItem[]>([]);
@@ -39,10 +51,14 @@ export default function DiscoveryBannerCarousel({ className = '' }: DiscoveryBan
           const data = await res.json();
           if (isMounted && data.success && Array.isArray(data.banners) && data.banners.length > 0) {
             setBanners(data.banners);
+          } else if (isMounted) {
+            setBanners([FALLBACK_BANNER]);
           }
+        } else if (isMounted) {
+          setBanners([FALLBACK_BANNER]);
         }
-      } catch (err) {
-        console.error('Failed to load discovery banners:', err);
+      } catch {
+        if (isMounted) setBanners([FALLBACK_BANNER]);
       } finally {
         if (isMounted) setLoading(false);
       }
@@ -109,7 +125,7 @@ export default function DiscoveryBannerCarousel({ className = '' }: DiscoveryBan
 
   if (loading) {
     return (
-      <div className={`w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[28/8] max-h-56 rounded-2xl sm:rounded-3xl bg-white/5 border border-white/5 animate-pulse ${className}`} />
+      <div className={`w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[28/8] max-h-56 rounded-2xl sm:rounded-3xl bg-searchFill border border-divider animate-pulse ${className}`} />
     );
   }
 
@@ -119,7 +135,7 @@ export default function DiscoveryBannerCarousel({ className = '' }: DiscoveryBan
 
   return (
     <div
-      className={`relative w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl group select-none ${className}`}
+      className={`relative w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg group select-none ${className}`}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
@@ -130,37 +146,41 @@ export default function DiscoveryBannerCarousel({ className = '' }: DiscoveryBan
       {/* Banner Canvas Card */}
       <div
         onClick={() => handleBannerClick(current)}
-        className="cursor-pointer relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[28/8] max-h-56 rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-r from-[#290d54] via-[#43167f] to-[#6d1bb5] border border-white/10 flex items-center justify-between p-4 sm:p-6 md:p-8"
+        className="cursor-pointer relative w-full aspect-[21/9] sm:aspect-[24/8] md:aspect-[28/8] max-h-56 rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-r from-ctaStart via-primary to-ctaEnd border border-primary/20 flex items-center justify-between py-4 px-11 sm:py-6 sm:px-14 md:py-8 md:px-14"
       >
-        {/* Subtle decorative galaxy glows */}
-        <div className="absolute top-0 right-1/4 w-48 h-48 rounded-full bg-primary/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-10 left-10 w-40 h-40 rounded-full bg-purple-600/30 blur-2xl pointer-events-none" />
+        {/* Subtle decorative purple glows */}
+        <div className="absolute top-0 right-1/4 w-48 h-48 rounded-full bg-white/15 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-10 left-10 w-40 h-40 rounded-full bg-ctaStart/30 blur-2xl pointer-events-none" />
 
         {/* LEFT TEXT & CTA CONTENT */}
-        <div className="relative z-10 flex flex-col justify-center items-start space-y-1.5 sm:space-y-2.5 max-w-[65%]">
+        <div className="relative z-10 flex flex-col justify-center items-start space-y-1.5 sm:space-y-2.5 max-w-[68%]">
           {current.badgeText && (
-            <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-[#FF2E74] to-[#ff6b8b] text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-white shadow-sm shadow-pink-500/30">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm border border-white/25 text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-white shadow-xs">
               {current.badgeText}
             </span>
           )}
 
-          <h2 className="text-lg sm:text-2xl md:text-3xl font-black text-white tracking-tight leading-tight drop-shadow-md">
+          <h2 className="text-lg sm:text-2xl md:text-3xl font-black text-white tracking-tight leading-tight drop-shadow-sm">
             {current.title}
           </h2>
 
-          <p className="text-xs sm:text-sm md:text-base text-purple-200/90 font-medium truncate max-w-full">
+          <p className="text-xs sm:text-sm md:text-base text-white/85 font-medium truncate max-w-full">
             {current.description}
           </p>
 
           <button
             type="button"
-            className="mt-1 sm:mt-2 px-3.5 py-1 sm:px-5 sm:py-2 rounded-full bg-gradient-to-r from-[#ff5e62] to-[#ff9966] hover:brightness-110 active:scale-95 text-white text-[11px] sm:text-xs md:text-sm font-bold shadow-lg shadow-orange-500/30 flex items-center gap-1 transition-all"
+            onClick={(e) => {
+              e.stopPropagation();
+              handleBannerClick(current);
+            }}
+            className="mt-1 sm:mt-2 px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full bg-surface hover:bg-bgPage active:scale-95 text-primary text-[11px] sm:text-xs md:text-sm font-extrabold shadow-md flex items-center gap-1 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span>{current.ctaText || 'View Now >'}</span>
           </button>
         </div>
 
-        {/* RIGHT REGAL ILLUSTRATION (Golden Crown matching 03_05 reference) */}
+        {/* RIGHT REGAL ILLUSTRATION (Golden Crown matching first-viewport reference) */}
         <div className="relative z-10 flex items-center justify-center pr-2 sm:pr-6 shrink-0">
           <div className="relative flex items-center justify-center">
             {/* Crown Glow Aura */}
@@ -175,8 +195,8 @@ export default function DiscoveryBannerCarousel({ className = '' }: DiscoveryBan
           </div>
         </div>
 
-        {/* Subtle Carousel Slide Transition Effect */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-transparent to-black/10 pointer-events-none" />
+        {/* Subtle Carousel Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-primaryDeep/15 via-transparent to-primaryDeep/10 pointer-events-none" />
       </div>
 
       {/* PREVIOUS & NEXT CONTROLS (Desktop & Tablet Hover) */}
@@ -186,7 +206,7 @@ export default function DiscoveryBannerCarousel({ className = '' }: DiscoveryBan
             type="button"
             onClick={handlePrev}
             aria-label="Previous banner"
-            className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white/80 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-white/10"
+            className="absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-surface/20 hover:bg-surface/35 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-white/25"
           >
             <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
@@ -195,7 +215,7 @@ export default function DiscoveryBannerCarousel({ className = '' }: DiscoveryBan
             type="button"
             onClick={handleNext}
             aria-label="Next banner"
-            className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-black/40 hover:bg-black/70 backdrop-blur-md text-white/80 hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-white/10"
+            className="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-surface/20 hover:bg-surface/35 backdrop-blur-md text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity border border-white/25"
           >
             <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
@@ -207,7 +227,7 @@ export default function DiscoveryBannerCarousel({ className = '' }: DiscoveryBan
                 key={i}
                 className={`transition-all duration-300 rounded-full ${
                   i === currentIndex
-                    ? 'w-5 sm:w-6 h-1.5 bg-gradient-to-r from-[#ff5e62] to-[#ff9966]'
+                    ? 'w-5 sm:w-6 h-1.5 bg-surface'
                     : 'w-1.5 h-1.5 bg-white/40'
                 }`}
               />

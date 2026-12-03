@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { PoppoLogo } from './PoppoLogo';
+import { KigioLogo } from './KigioLogo';
 import { useLanguage } from '@/lib/languageContext';
 import { 
   ShieldCheck, 
@@ -35,7 +35,7 @@ export const PoppoFooter: React.FC = () => {
           
           {/* Brand & Mission Column (Col 1 & 2 on wide screens) */}
           <div className="lg:col-span-2 space-y-5">
-            <PoppoLogo size="lg" />
+            <KigioLogo size="lg" />
             <p className="text-base font-medium text-gray-600 max-w-sm leading-relaxed">
               {isUr 
                 ? 'لائیو آئیں، نئے دوست بنائیں، خوشیوں سے لطف اندوز ہوں۔ سب کچھ کیگیو لائیو پر!' 

@@ -52,13 +52,13 @@ export const Badge: React.FC<BadgeProps> = ({
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-1 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 text-popo-dark-950 font-black shadow-glow-gold select-none uppercase tracking-wide',
+          'inline-flex items-center gap-1 bg-popo-gold text-textPrimary font-black shadow-glow-gold select-none uppercase tracking-wide',
           sizes[size],
           className
         )}
         {...props}
       >
-        <Crown className="w-3 h-3 fill-popo-dark-950 shrink-0" />
+        <Crown className="w-3 h-3 fill-textPrimary shrink-0" />
         <span>{children || 'VIP'}</span>
       </span>
     );
@@ -68,7 +68,7 @@ export const Badge: React.FC<BadgeProps> = ({
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-1.5 bg-gradient-to-r from-popo-live to-[#6A1BFF] text-white font-extrabold uppercase tracking-wider shadow-glow-purple select-none',
+          'inline-flex items-center gap-1.5 bg-liveBadge text-white font-extrabold uppercase tracking-wider shadow-sm select-none',
           sizes[size],
           className
         )}
@@ -84,7 +84,7 @@ export const Badge: React.FC<BadgeProps> = ({
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-1 bg-popo-purple-dark text-popo-purple-light border border-popo-purple-light/30 uppercase tracking-wider',
+          'inline-flex items-center gap-1 bg-primary/10 text-primary border border-primary/25 uppercase tracking-wider',
           sizes[size],
           className
         )}
@@ -100,7 +100,7 @@ export const Badge: React.FC<BadgeProps> = ({
     return (
       <span
         className={cn(
-          'inline-flex items-center gap-1 bg-gradient-to-r from-popo-purple to-popo-pink text-white font-bold',
+          'inline-flex items-center gap-1 bg-cta-gradient text-white font-bold',
           sizes[size],
           className
         )}
@@ -115,10 +115,10 @@ export const Badge: React.FC<BadgeProps> = ({
   if (variant === 'success') {
     return (
       <span
-        className={cn('inline-flex items-center gap-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20', sizes[size], className)}
+        className={cn('inline-flex items-center gap-1 bg-emerald-500/10 text-emerald-700 border border-emerald-500/25', sizes[size], className)}
         {...props}
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
         <span>{children}</span>
       </span>
     );
@@ -127,7 +127,7 @@ export const Badge: React.FC<BadgeProps> = ({
   return (
     <span
       className={cn(
-        'inline-flex items-center bg-white/5 hover:bg-white/10 text-popo-text-secondary border border-white/10 transition-colors',
+        'inline-flex items-center bg-searchFill hover:bg-divider/70 text-textSecondary border border-divider transition-colors',
         sizes[size],
         className
       )}

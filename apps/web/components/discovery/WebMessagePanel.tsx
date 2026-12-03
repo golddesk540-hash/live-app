@@ -567,25 +567,25 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
     return (
       <div className="max-w-3xl mx-auto space-y-4 animate-in fade-in duration-150" data-testid="official-notice-screen">
         {/* Header */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-white border border-gray-200/90 shadow-xs flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-3xl bg-surface border border-divider shadow-xs flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setActiveNoticeCategory(null)}
-              className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors cursor-pointer"
+              className="p-2 rounded-xl bg-searchFill hover:bg-divider text-textPrimary transition-colors cursor-pointer"
               title="Back to Inbox"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-2xl bg-gray-50 border border-gray-100">
-                {categoryIcons[activeNoticeCategory] || <Bell className="w-6 h-6 text-gray-600" />}
+              <div className="p-2 rounded-2xl bg-bgPage border border-divider">
+                {categoryIcons[activeNoticeCategory] || <Bell className="w-6 h-6 text-textSecondary" />}
               </div>
               <div>
-                <h2 className="text-base font-extrabold text-gray-900">
+                <h2 className="text-base font-extrabold text-textPrimary">
                   {activeNoticeCategory} Notice
                 </h2>
-                <p className="text-xs text-gray-400">Official verified Kigio Live notices</p>
+                <p className="text-xs text-textSecondary">Official verified Kigio Live notices</p>
               </div>
             </div>
           </div>
@@ -595,7 +595,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
               <button
                 type="button"
                 onClick={handleMarkAllCategoryRead}
-                className="text-xs font-bold px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors cursor-pointer"
+                className="text-xs font-bold px-3 py-1.5 rounded-xl bg-searchFill hover:bg-divider text-textPrimary transition-colors cursor-pointer"
               >
                 Mark Read
               </button>
@@ -704,14 +704,14 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
     const messages = threadMessages[currentChat.threadId] || [];
 
     return (
-      <div className="max-w-3xl mx-auto flex flex-col h-[640px] rounded-3xl bg-white border border-gray-200/90 shadow-xs overflow-hidden animate-in fade-in duration-150" data-testid="chat-thread-view">
+      <div className="max-w-3xl mx-auto flex flex-col h-[640px] rounded-3xl bg-surface border border-divider shadow-xs overflow-hidden animate-in fade-in duration-150" data-testid="chat-thread-view">
         {/* Chat Thread Header */}
-        <div className="p-3.5 sm:p-4 border-b border-gray-100 bg-white flex items-center justify-between">
+        <div className="p-3.5 sm:p-4 border-b border-divider bg-surface flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setActiveThreadId(null)}
-              className="p-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors"
+              className="p-2 rounded-xl bg-searchFill hover:bg-divider text-textPrimary transition-colors"
               title="Back to inbox"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -721,32 +721,32 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
               <img
                 src={currentChat.peerAvatar}
                 alt={currentChat.peerNickname}
-                className="w-10 h-10 rounded-full object-cover ring-1 ring-gray-200"
+                className="w-10 h-10 rounded-full object-cover ring-1 ring-divider"
               />
               {currentChat.isOnline && (
-                <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" />
+                <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-surface" />
               )}
             </div>
 
             <div>
-              <h3 className="text-sm font-extrabold text-gray-900">{currentChat.peerNickname}</h3>
-              <p className="text-[11px] text-gray-400">
+              <h3 className="text-sm font-extrabold text-textPrimary">{currentChat.peerNickname}</h3>
+              <p className="text-[11px] text-textSecondary">
                 {currentChat.isOnline ? 'Active now' : 'Offline'}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-searchFill text-textSecondary">
               Direct Chat
             </span>
           </div>
         </div>
 
         {/* Message Bubbles History */}
-        <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-gray-50/50">
+        <div className="flex-1 p-4 overflow-y-auto space-y-3 bg-bgPage/60">
           <div className="text-center my-2">
-            <span className="text-[10px] font-medium text-gray-400 bg-white px-2.5 py-1 rounded-full border border-gray-100 shadow-2xs">
+            <span className="text-[10px] font-medium text-textSecondary bg-surface px-2.5 py-1 rounded-full border border-divider shadow-2xs">
               End-to-end simulated fixture conversation
             </span>
           </div>
@@ -769,13 +769,13 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                   className={`px-4 py-2.5 rounded-2xl text-xs font-medium leading-relaxed shadow-2xs ${
                     msg.isMe
                       ? 'bg-primary text-white rounded-br-xs'
-                      : 'bg-white text-gray-800 border border-gray-200/80 rounded-bl-xs'
+                      : 'bg-surface text-textPrimary border border-divider rounded-bl-xs'
                   }`}
                 >
                   <p className="break-words">{msg.text}</p>
                 </div>
                 <div
-                  className={`flex items-center gap-1 text-[10px] text-gray-400 px-1 ${
+                  className={`flex items-center gap-1 text-[10px] text-textSecondary px-1 ${
                     msg.isMe ? 'justify-end' : 'justify-start'
                   }`}
                 >
@@ -788,13 +788,13 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
         </div>
 
         {/* Quick Emoji Bar */}
-        <div className="px-4 py-1.5 bg-white border-t border-gray-100 flex items-center gap-2 overflow-x-auto text-sm">
+        <div className="px-4 py-1.5 bg-surface border-t border-divider flex items-center gap-2 overflow-x-auto text-sm">
           {['💖', '🌹', '🎶', '🔥', '👏', '😂', '⭐', '☕'].map((emoji) => (
             <button
               key={emoji}
               type="button"
               onClick={() => handleAddEmoji(emoji)}
-              className="p-1 hover:bg-gray-100 rounded-lg transition-transform active:scale-125"
+              className="p-1 hover:bg-searchFill rounded-lg transition-transform active:scale-125"
             >
               {emoji}
             </button>
@@ -803,8 +803,8 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
 
         {/* Peer Typing Indicator */}
         {peerIsTyping && currentChat && (
-          <div className="px-4 py-1.5 flex items-center gap-2 text-xs text-purple-600 bg-purple-50 border-t border-purple-100 italic animate-pulse">
-            <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-ping" />
+          <div className="px-4 py-1.5 flex items-center gap-2 text-xs text-primary bg-primary/5 border-t border-divider italic animate-pulse">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
             <span>{currentChat.peerNickname} is typing...</span>
           </div>
         )}
@@ -815,7 +815,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
             wsClient.send(WS_EVENTS.TYPING, { convId: activeThreadId, isTyping: false });
           }
           handleSendMessage(e);
-        }} className="p-3 bg-white border-t border-gray-100 flex items-center gap-2">
+        }} className="p-3 bg-surface border-t border-divider flex items-center gap-2">
           <input
             type="text"
             value={composerText}
@@ -826,7 +826,7 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
               }
             }}
             placeholder="Write a message..."
-            className="flex-1 bg-gray-100 border border-gray-200 rounded-xl px-4 py-2.5 text-xs text-gray-900 focus:outline-none focus:border-primary"
+            className="flex-1 bg-searchFill border border-divider rounded-xl px-4 py-2.5 text-xs text-textPrimary placeholder-textSecondary focus:bg-surface focus:outline-none focus:border-primary"
           />
           <button
             type="submit"
@@ -847,17 +847,17 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
   return (
     <div className="max-w-3xl mx-auto space-y-5 animate-in fade-in duration-150" data-testid="message-inbox-screen">
       {/* 1. HEADER: Title, Search, Plus Action */}
-      <div className="p-5 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-4">
+      <div className="p-5 rounded-3xl bg-surface border border-divider shadow-xs space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <MessageSquare className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-lg font-black text-gray-900 tracking-tight">
+              <h1 className="text-lg font-black text-textPrimary tracking-tight">
                 {isUr ? 'پیغامات' : 'Messages'}
               </h1>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-textSecondary">
                 {chats.length} direct conversations · 4 official categories
               </p>
             </div>
@@ -876,20 +876,20 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
 
         {/* Search Control */}
         <div className="relative">
-          <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-textSecondary absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search conversations, creators or messages..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-50 border border-gray-200 text-xs text-gray-900 focus:outline-none focus:border-primary"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-searchFill border border-divider text-xs text-textPrimary placeholder-textSecondary focus:bg-surface focus:outline-none focus:border-primary"
           />
         </div>
       </div>
 
       {/* 2. HORIZONTAL PEOPLE ROW */}
-      <div className="p-4 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-2.5">
-        <span className="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider">
+      <div className="p-4 rounded-3xl bg-surface border border-divider shadow-xs space-y-2.5">
+        <span className="text-[11px] font-extrabold text-textSecondary uppercase tracking-wider">
           Broadcasters & Friends
         </span>
         <div className="flex items-center gap-4 overflow-x-auto no-scrollbar py-1">
@@ -903,13 +903,13 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                 <img
                   src={person.avatarUrl}
                   alt={person.nickname}
-                  className="w-12 h-12 rounded-full object-cover ring-2 ring-gray-100 group-hover:ring-primary transition-all"
+                  className="w-12 h-12 rounded-full object-cover ring-2 ring-divider group-hover:ring-primary transition-all"
                 />
                 {person.isOnline && (
-                  <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" />
+                  <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-surface" />
                 )}
               </div>
-              <span className="text-[11px] font-bold text-gray-700 max-w-[64px] truncate text-center group-hover:text-primary">
+              <span className="text-[11px] font-bold text-textPrimary max-w-[64px] truncate text-center group-hover:text-primary">
                 {person.nickname}
               </span>
             </div>
@@ -1069,17 +1069,17 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
         );
       })()}
 
-      {/* 4. TWELVE (12) INDIVIDUAL CHAT CONVERSATIONS */}
-      <div className="p-4 rounded-3xl bg-white border border-gray-200/90 shadow-xs space-y-2">
+      {/* 4. DIRECT CHAT CONVERSATIONS */}
+      <div className="p-4 rounded-3xl bg-surface border border-divider shadow-xs space-y-2">
         <div className="flex items-center justify-between px-1">
-          <span className="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider">
+          <span className="text-[11px] font-extrabold text-textSecondary uppercase tracking-wider">
             Direct Chats ({filteredChats.length})
           </span>
-          <span className="text-[11px] text-gray-400">Tap conversation to chat</span>
+          <span className="text-[11px] text-textSecondary">Tap conversation to chat</span>
         </div>
 
         {loadError && (
-          <div className="p-3 bg-red-50 text-red-600 text-xs rounded-xl flex items-center justify-between">
+          <div className="p-3 bg-danger/10 border border-danger/30 text-danger text-xs rounded-xl flex items-center justify-between" data-testid="message-error-state">
             <span>{loadError}</span>
             <button
               onClick={() => {
@@ -1094,18 +1094,18 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
         )}
 
         {isLoading && filteredChats.length === 0 ? (
-          <div className="py-8 text-center text-xs text-gray-400">Loading conversations...</div>
+          <div className="py-8 text-center text-xs text-textSecondary" data-testid="message-loading-state">Loading conversations...</div>
         ) : filteredChats.length === 0 ? (
-          <div className="py-8 text-center text-xs text-gray-400">
+          <div className="py-8 text-center text-xs text-textSecondary" data-testid="message-empty-state">
             {searchQuery.trim() ? 'No matching chat conversations found' : 'No conversations yet'}
           </div>
         ) : (
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-divider">
             {filteredChats.map((chat) => (
               <div
                 key={chat.threadId}
                 onClick={() => handleSelectChat(chat.threadId)}
-                className="flex items-center justify-between p-3.5 rounded-2xl hover:bg-gray-50/80 transition-colors cursor-pointer group select-none gap-3"
+                className="flex items-center justify-between p-3.5 rounded-2xl hover:bg-bgPage transition-colors cursor-pointer group select-none gap-3"
                 data-testid={`inbox-thread-${chat.threadId}`}
               >
                 <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -1113,24 +1113,24 @@ export const WebMessagePanel: React.FC<WebMessagePanelProps> = ({
                     <img
                       src={chat.peerAvatar}
                       alt={chat.peerNickname}
-                      className="w-12 h-12 rounded-full object-cover ring-1 ring-gray-200"
+                      className="w-12 h-12 rounded-full object-cover ring-1 ring-divider"
                     />
                     {chat.isOnline && (
-                      <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-white" />
+                      <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 ring-2 ring-surface" />
                     )}
                   </div>
 
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex items-center justify-between">
-                      <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-hover:text-primary transition-colors truncate">
+                      <h3 className="text-xs sm:text-sm font-bold text-textPrimary group-hover:text-primary transition-colors truncate">
                         {chat.peerNickname}
                       </h3>
-                      <span className="text-[10px] text-gray-400 shrink-0 ml-2">
+                      <span className="text-[10px] text-textSecondary shrink-0 ml-2">
                         {chat.lastMessageTime}
                       </span>
                     </div>
 
-                    <p className="text-xs text-gray-500 truncate">{chat.lastMessage}</p>
+                    <p className="text-xs text-textSecondary truncate">{chat.lastMessage}</p>
                   </div>
                 </div>
 

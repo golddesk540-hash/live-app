@@ -27,7 +27,7 @@ export function getWithdrawalStatusStyle(status: WithdrawalStatus): string {
     case 'Processing':
       return 'bg-sky-500/15 text-sky-300 border-sky-400/35';
     case 'Pending':
-      return 'bg-amber-500/15 text-amber-300 border-amber-400/35';
+      return 'bg-primary/10 text-primary border-primary/25';
     case 'Rejected':
       return 'bg-rose-500/15 text-rose-300 border-rose-400/35';
   }
@@ -67,22 +67,22 @@ export const WithdrawalDetailView: React.FC<WithdrawalDetailViewProps> = ({ reco
           type="button"
           data-testid="withdrawal-detail-back-btn"
           onClick={onBack}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1B1033] hover:bg-[#26164A] border border-purple-500/30 text-sm font-semibold text-white cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1B1033] hover:bg-[#26164A] border border-divider text-sm font-semibold text-white cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4 text-[#9B4DFF]" />
           Back
         </button>
 
-        <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-200">
+        <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary">
           Demo Withdrawal Details
         </span>
       </div>
 
-      <div className="rounded-3xl bg-gradient-to-br from-[#26144A] via-[#1B0E35] to-[#130926] border border-purple-500/30 p-5 md:p-6 space-y-5 shadow-xl">
+      <div className="rounded-3xl bg-surface border border-divider p-5 md:p-6 space-y-5 shadow-sm">
         {/* Header */}
-        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-white/10">
+        <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-divider">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-300">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary">
               Request Reference
             </p>
             <h2
@@ -111,24 +111,24 @@ export const WithdrawalDetailView: React.FC<WithdrawalDetailViewProps> = ({ reco
         </div>
 
         {/* Highlighted Amount */}
-        <div className="rounded-2xl bg-[#130926] border border-amber-400/30 p-4 flex items-center justify-between gap-3">
+        <div className="rounded-2xl bg-searchFill border border-primary/25 p-4 flex items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300/85">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-primary/85">
               Requested Demo Amount
             </p>
             <p className="text-2xl font-extrabold text-white mt-1 tabular-nums">
               {formatPts(record.amount)}{' '}
-              <span className="text-sm font-bold text-amber-300">{record.unitLabel} (Demo)</span>
+              <span className="text-sm font-bold text-primary">{record.unitLabel} (Demo)</span>
             </p>
           </div>
-          <div className="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center shrink-0">
-            <Coins className="w-5 h-5 text-amber-300" />
+          <div className="w-11 h-11 rounded-2xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0">
+            <Coins className="w-5 h-5 text-primary" />
           </div>
         </div>
 
         {/* Structured Details Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-          <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+          <div className="rounded-2xl bg-white/[0.03] border border-divider p-3.5">
             <p className="text-xs text-purple-300/80 flex items-center gap-1.5">
               <CreditCard className="w-3.5 h-3.5 text-[#9B4DFF]" />
               Payment Method
@@ -136,17 +136,17 @@ export const WithdrawalDetailView: React.FC<WithdrawalDetailViewProps> = ({ reco
             <p className="text-sm font-bold text-white mt-1">{record.paymentMethodName}</p>
           </div>
 
-          <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+          <div className="rounded-2xl bg-white/[0.03] border border-divider p-3.5">
             <p className="text-xs text-purple-300/80 flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-amber-300" />
+              <Lock className="w-3.5 h-3.5 text-primary" />
               Masked Account Details
             </p>
-            <p className="text-sm font-mono font-bold text-amber-300 mt-1">
+            <p className="text-sm font-mono font-bold text-primary mt-1">
               {record.maskedAccountDetails} · {record.accountHolderName}
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+          <div className="rounded-2xl bg-white/[0.03] border border-divider p-3.5">
             <p className="text-xs text-purple-300/80 flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-cyan-300" />
               Request Date & Time
@@ -156,7 +156,7 @@ export const WithdrawalDetailView: React.FC<WithdrawalDetailViewProps> = ({ reco
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+          <div className="rounded-2xl bg-white/[0.03] border border-divider p-3.5">
             <p className="text-xs text-purple-300/80 flex items-center gap-1.5">
               <Hash className="w-3.5 h-3.5 text-emerald-300" />
               Additional Demo Information
@@ -166,7 +166,7 @@ export const WithdrawalDetailView: React.FC<WithdrawalDetailViewProps> = ({ reco
         </div>
 
         {/* Status Timeline */}
-        <div data-testid="withdrawal-status-timeline" className="pt-2 border-t border-white/10 space-y-3">
+        <div data-testid="withdrawal-status-timeline" className="pt-2 border-t border-divider space-y-3">
           <h3 className="text-xs font-bold uppercase tracking-wider text-purple-200">
             Status Timeline (Frontend Preview)
           </h3>
@@ -177,14 +177,14 @@ export const WithdrawalDetailView: React.FC<WithdrawalDetailViewProps> = ({ reco
                 step.state === 'done'
                   ? 'bg-emerald-400 border-emerald-200'
                   : step.state === 'current'
-                  ? 'bg-amber-400 border-amber-200'
+                  ? 'bg-primary border-primary/30'
                   : step.state === 'rejected'
                   ? 'bg-rose-400 border-rose-200'
                   : 'bg-slate-600 border-slate-400';
               return (
                 <div
                   key={step.step}
-                  className="rounded-2xl bg-[#130926]/90 border border-white/10 p-3.5 flex items-start gap-3"
+                  className="rounded-2xl bg-searchFill border border-divider p-3.5 flex items-start gap-3"
                 >
                   <span className={`w-3 h-3 rounded-full border mt-1 shrink-0 ${dotClass}`} />
                   <div className="flex-1 min-w-0">
@@ -203,7 +203,7 @@ export const WithdrawalDetailView: React.FC<WithdrawalDetailViewProps> = ({ reco
         </div>
 
         <div className="rounded-2xl bg-purple-950/60 border border-purple-400/20 px-4 py-3 flex items-center gap-2 text-xs text-purple-200/80">
-          <ShieldAlert className="w-4 h-4 text-amber-300 shrink-0" />
+          <ShieldAlert className="w-4 h-4 text-primary shrink-0" />
           <span>
             This screen presents demo withdrawal records only. No real funds or payouts are
             executed.

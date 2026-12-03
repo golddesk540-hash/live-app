@@ -62,7 +62,7 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
     if (pathname.includes('/download')) return 'app';
 
     const tabParam = searchParams.get('tab');
-    if (tabParam === 'following' || pathname.includes('/live/following')) return 'following';
+    if (tabParam === 'following' || pathname.includes('/following') || pathname.includes('/live/following')) return 'following';
 
     // Default to 'live' for /live, /near, or root
     return 'live';
@@ -126,13 +126,13 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
 
   return (
     <aside
-      className={`hidden md:flex flex-col justify-between py-5 px-3 md:w-20 lg:w-60 shrink-0 bg-white border-r border-gray-200/80 min-h-[calc(100vh-64px)] transition-all duration-200 select-none ${className}`}
+      className={`hidden md:flex flex-col justify-between py-5 px-3 md:w-20 lg:w-60 shrink-0 bg-surface border-r border-divider min-h-[calc(100vh-64px)] transition-all duration-200 select-none ${className}`}
       dir={isUr ? 'rtl' : 'ltr'}
     >
       <div className="space-y-6">
         {/* Rail Title Header on Desktop */}
         <div className="hidden lg:block px-3">
-          <span className="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider">
+          <span className="text-[11px] font-extrabold text-textSecondary uppercase tracking-wider">
             {isUr ? 'مین مینو' : 'Main Navigation'}
           </span>
         </div>
@@ -159,11 +159,13 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
                 key={item.id}
                 href={item.href}
                 onClick={handleClick}
+                aria-label={isUr ? item.label_ur : item.label_en}
+                title={isUr ? item.label_ur : item.label_en}
                 aria-current={isActive ? 'page' : undefined}
-                className={`group relative flex items-center md:justify-center lg:justify-between px-3.5 py-3 rounded-2xl text-sm font-bold transition-all duration-150 ${
+                className={`group relative flex items-center md:justify-center lg:justify-between px-3.5 py-3 rounded-2xl text-sm font-bold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1 ${
                   isActive
                     ? 'bg-primary/10 text-primary border border-primary/20 shadow-xs'
-                    : 'text-gray-600 hover:text-gray-950 hover:bg-gray-100/70 border border-transparent'
+                    : 'text-textSecondary hover:text-textPrimary hover:bg-searchFill border border-transparent'
                 }`}
               >
                 {/* Left: Icon & Label */}
@@ -173,7 +175,7 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
                       className={`w-5 h-5 transition-transform duration-150 group-hover:scale-110 ${
                         isActive
                           ? 'text-primary'
-                          : 'text-gray-400 group-hover:text-gray-700'
+                          : 'text-textSecondary group-hover:text-textPrimary'
                       }`}
                     />
                     {/* Live pulse dot for Live tab */}
@@ -199,11 +201,9 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
                     className={`hidden lg:inline-flex text-[10px] font-black px-2 py-0.5 rounded-full ${
                       isActive
                         ? 'bg-primary text-white shadow-xs'
-                        : item.badge === 'HOT'
+                        : item.badge === 'HOT' || item.badge === '9-SEAT'
                         ? 'bg-primary/10 text-primary'
-                        : item.badge === '9-SEAT'
-                        ? 'bg-purple-100 text-purple-700'
-                        : 'bg-gray-100 text-gray-600'
+                        : 'bg-searchFill text-textSecondary'
                     }`}
                   >
                     {item.badge}
@@ -211,7 +211,7 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
                 )}
 
                 {/* Tablet Tooltip on hover */}
-                <span className="lg:hidden absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-gray-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-md z-50">
+                <span className="lg:hidden absolute left-full ml-3 px-2.5 py-1 rounded-lg bg-textPrimary text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity shadow-md z-50">
                   {isUr ? item.label_ur : item.label_en}
                 </span>
               </Link>
@@ -221,16 +221,16 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
       </div>
 
       {/* Bottom Promo Card & Secondary Links */}
-      <div className="space-y-4 pt-4 border-t border-gray-100">
+      <div className="space-y-4 pt-4 border-t border-divider">
         {/* Get App Card on Desktop */}
-        <div className="hidden lg:block p-3.5 rounded-2xl bg-gradient-to-br from-bgPage to-purple-50/40 border border-divider text-left">
+        <div className="hidden lg:block p-3.5 rounded-2xl bg-bgPage border border-divider text-left">
           <div className="flex items-center gap-2 text-primary mb-1">
             <Download className="w-4 h-4" />
-            <span className="text-xs font-bold text-gray-900">
+            <span className="text-xs font-bold text-textPrimary">
               {isUr ? 'موبائل ایپ انسٹال کریں' : 'Install Mobile App'}
             </span>
           </div>
-          <p className="text-[11px] text-gray-500 leading-relaxed mb-2.5">
+          <p className="text-[11px] text-textSecondary leading-relaxed mb-2.5">
             {isUr
               ? 'کیمرے اور ویڈیو کالز کے لیے فون ایپ ضروری ہے'
               : 'Broadcasting & camera seats are hosted on Android & iOS.'}
@@ -238,27 +238,27 @@ export const WebLeftRail: React.FC<WebLeftRailProps> = ({
           <button
             type="button"
             onClick={onOpenAppModal}
-            className="w-full py-1.5 px-3 rounded-xl bg-primary hover:bg-primaryDeep text-white text-xs font-bold transition-colors shadow-xs"
+            className="w-full py-1.5 px-3 rounded-xl bg-primary hover:bg-primaryDeep text-white text-xs font-bold transition-colors shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
           >
             {isUr ? 'ایپ حاصل کریں' : 'Get the App'}
           </button>
         </div>
 
         {/* Footer Legal & Help Links (Desktop) */}
-        <div className="hidden lg:flex flex-wrap gap-x-3 gap-y-1 px-2 text-[11px] text-gray-400">
-          <Link href="/help" className="hover:text-gray-700 transition-colors">
+        <div className="hidden lg:flex flex-wrap gap-x-3 gap-y-1 px-2 text-[11px] text-textSecondary">
+          <Link href="/help" className="hover:text-textPrimary transition-colors">
             {isUr ? 'مدد' : 'Help'}
           </Link>
           <span>·</span>
-          <Link href="/community-guidelines" className="hover:text-gray-700 transition-colors">
+          <Link href="/community-guidelines" className="hover:text-textPrimary transition-colors">
             {isUr ? 'اصول' : 'Rules'}
           </Link>
           <span>·</span>
-          <Link href="/policies/terms" className="hover:text-gray-700 transition-colors">
+          <Link href="/policies/terms" className="hover:text-textPrimary transition-colors">
             {isUr ? 'شرائط' : 'Terms'}
           </Link>
           <span>·</span>
-          <Link href="/policies/privacy" className="hover:text-gray-700 transition-colors">
+          <Link href="/policies/privacy" className="hover:text-textPrimary transition-colors">
             {isUr ? 'پرائیویسی' : 'Privacy'}
           </Link>
         </div>

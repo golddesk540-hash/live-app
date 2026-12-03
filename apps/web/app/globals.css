@@ -5,12 +5,12 @@
 @tailwind utilities;
 
 :root {
-  --background: #FFFFFF;
-  --foreground: #0F172A;
+  --background: #F4F0FA;
+  --foreground: #1A1228;
 
   /* ========================================================
-     POPO LIVE APPROVED PURPLE DESIGN TOKENS (PHASE U0/U1)
-     Single Source of Truth: docs/DESIGN_SYSTEM.md
+     KIGIO LIVE APPROVED LIGHT PURPLE DESIGN TOKENS (S0/S1)
+     Single Source of Truth: docs/KIGIO_LIVE_DESIGN_SEQUENCE_SAME_TO_SAME_PLAN.md
      ======================================================== */
   --bg-page: #F4F0FA;
   --bg-surface: #FFFFFF;
@@ -77,16 +77,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #F8F9FA;
+  background: var(--bg-page);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: var(--divider);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: var(--text-secondary);
 }
 
 /* Hide scrollbar for clean carousels */

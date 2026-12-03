@@ -87,7 +87,7 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
     final sampleMessages = [
       FixtureLiveChatMessage(
         id: 'msg_welcome',
-        senderNickname: 'Popo Assistant',
+        senderNickname: 'Kigio Assistant',
         senderAvatar:
             'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
         senderLevel: 99,
@@ -455,7 +455,16 @@ class _PartyRoomScreenState extends State<PartyRoomScreen> {
                           }
                         }
                       } catch (e) {
-                        _occupySeatLocally(seat.index);
+                        if (mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                  'Failed to request Seat #${seat.index}: $e'),
+                              backgroundColor: PopoTheme.dangerBadge,
+                              duration: const Duration(seconds: 2),
+                            ),
+                          );
+                        }
                       }
                     } else {
                       _occupySeatLocally(seat.index);

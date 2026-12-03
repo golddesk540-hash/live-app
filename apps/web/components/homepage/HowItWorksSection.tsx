@@ -14,7 +14,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ lang }) =>
   const steps = [
     {
       step: '01',
-      icon: <Download className="w-6 h-6 text-popo-pink" />,
+      icon: <Download className="w-6 h-6 text-primary" />,
       title: isUr ? 'ایپ حاصل کریں' : 'Download Kigio Live',
       desc: isUr
         ? 'گوگل پلے یا ایپل ایپ اسٹور سے آفیشل ایپ مفت میں انسٹال کریں۔'
@@ -22,7 +22,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ lang }) =>
     },
     {
       step: '02',
-      icon: <UserCheck className="w-6 h-6 text-purple-400" />,
+      icon: <UserCheck className="w-6 h-6 text-primary" />,
       title: isUr ? 'پروفائل بنائیں اور عمر تصدیق کریں' : 'Complete 18+ Verification',
       desc: isUr
         ? 'گوگل، فون نمبر یا ایپل آئی ڈی سے سائن اپ کریں اور محفوظ شناختی تصدیق مکمل کریں۔'
@@ -30,7 +30,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ lang }) =>
     },
     {
       step: '03',
-      icon: <Video className="w-6 h-6 text-popo-cyan" />,
+      icon: <Video className="w-6 h-6 text-primary" />,
       title: isUr ? 'لائیو جائیں یا پارٹی جوائن کریں' : 'Go Live or Join Rooms',
       desc: isUr
         ? 'ایک کلک پر اپنا سولو براڈکاسٹ شروع کریں یا ۹ سیٹوں والی پارٹی میں شامل ہوں۔'
@@ -38,7 +38,7 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ lang }) =>
     },
     {
       step: '04',
-      icon: <Gift className="w-6 h-6 text-amber-400" />,
+      icon: <Gift className="w-6 h-6 text-primary" />,
       title: isUr ? 'تحائف اور انعامات کی وصولی' : 'Receive Gifts & Cash Out',
       desc: isUr
         ? 'شائقین سے تھری ڈی تحائف وصول کریں اور ستر فیصد شیئر کے ساتھ فوری رقم نکلوائیں۔'
@@ -47,18 +47,18 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ lang }) =>
   ];
 
   return (
-    <section className="py-20 bg-[#0B0E17] relative border-t border-white/5">
+    <section className="py-20 bg-surface relative border-t border-divider">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-popo-cyan px-3.5 py-1.5 rounded-full bg-popo-cyan/10 border border-popo-cyan/20">
+          <span className="text-xs font-bold uppercase tracking-widest text-primary px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20">
             {isUr ? 'طریقہ کار' : 'How Kigio Live Works'}
           </span>
-          <h2 className={cn('text-3xl sm:text-4xl font-extrabold text-white mt-4', isUr && 'font-urdu')}>
+          <h2 className={cn('text-3xl sm:text-4xl font-extrabold text-textPrimary mt-4', isUr && 'font-urdu')}>
             {isUr
               ? 'چند آسان مراحل میں لائیو اسٹریمنگ کا سفر شروع کریں'
               : 'Start Your Live Journey in Four Simple Steps'}
           </h2>
-          <p className="text-sm sm:text-base text-popo-text-secondary mt-3">
+          <p className="text-sm sm:text-base text-textSecondary mt-3">
             {isUr
               ? 'چاہے آپ ناظر ہوں یا ہوسٹ، کیگیو لائیو پر شامل ہونا انتہائی آسان اور محفوظ ہے۔'
               : 'Whether you want to discover exciting content or build a global broadcasting career.'}
@@ -69,28 +69,28 @@ export const HowItWorksSection: React.FC<HowItWorksSectionProps> = ({ lang }) =>
           {steps.map((s, idx) => (
             <div
               key={idx}
-              className="relative p-6 rounded-3xl bg-[#131A2B]/80 border border-white/10 hover:border-popo-pink/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group shadow-xl"
+              className="relative p-6 rounded-3xl bg-bgPage border border-divider hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between group shadow-card-light hover:shadow-card-hover"
             >
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-popo-pink/15 group-hover:border-popo-pink/30 transition-colors">
+                  <div className="w-12 h-12 rounded-2xl bg-surface border border-divider flex items-center justify-center group-hover:bg-primary/10 group-hover:border-primary/30 transition-colors">
                     {s.icon}
                   </div>
-                  <span className="text-2xl font-black text-white/20 group-hover:text-popo-pink/40 transition-colors">
+                  <span className="text-2xl font-black text-primary/20 group-hover:text-primary/50 transition-colors">
                     {s.step}
                   </span>
                 </div>
 
-                <h3 className={cn('text-lg font-bold text-white mb-2 group-hover:text-popo-pink transition-colors', isUr && 'font-urdu')}>
+                <h3 className={cn('text-lg font-bold text-textPrimary mb-2 group-hover:text-primary transition-colors', isUr && 'font-urdu')}>
                   {s.title}
                 </h3>
-                <p className="text-sm text-popo-text-secondary leading-relaxed">
+                <p className="text-sm text-textSecondary leading-relaxed">
                   {s.desc}
                 </p>
               </div>
 
-              <div className="w-full h-1 rounded-full bg-white/5 mt-6 overflow-hidden">
-                <div className="w-1/3 h-full bg-gradient-to-r from-popo-pink to-popo-purple group-hover:w-full transition-all duration-500" />
+              <div className="w-full h-1 rounded-full bg-divider mt-6 overflow-hidden">
+                <div className="w-1/3 h-full bg-cta-gradient group-hover:w-full transition-all duration-500" />
               </div>
             </div>
           ))}

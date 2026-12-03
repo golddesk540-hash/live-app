@@ -7,6 +7,7 @@ import 'vip_history_screen.dart';
 import '../../api/api_config.dart';
 import '../../api/services/vip_api_service.dart';
 import '../../design/design_fixtures.dart';
+import '../../theme/popo_theme.dart';
 
 /// ============================================================================
 /// Popo Live — Phase 7 Module 7.7: Complete VIP Membership Screen
@@ -37,8 +38,8 @@ class _VipMembershipScreenState extends State<VipMembershipScreen> {
   static const _bgTop = Color(0xFF0C071E);
   static const _bgBottom = Color(0xFF080412);
   static const _cardColor = Color(0xFF160D35);
-  static const _goldAccent = Color(0xFFFBBF24);
-  static const _neonPink = Color(0xFFEC248F);
+  static const _goldAccent = PopoTheme.gold;
+  static const _neonPink = PopoTheme.primary;
 
   bool _loading = true;
   bool _busy = false;

@@ -55,7 +55,7 @@ export default function AboutAndContactPage() {
         <section className="pt-10 sm:pt-16 pb-12 bg-gradient-to-b from-purple-50/40 via-white to-white text-center">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <span className="text-[11px] font-bold text-[#5653FE] uppercase tracking-wider bg-purple-50 px-3 py-1 rounded-full border border-purple-100">
-              {isUr ? 'ہمارے بارے میں اور رابطہ' : 'About Poppo & Connect With Us'}
+              {isUr ? 'ہمارے بارے میں اور رابطہ' : 'About Kigio Live & Connect With Us'}
             </span>
             <h1 className="text-2xl sm:text-4xl md:text-[44px] font-extrabold text-gray-950 mt-3 tracking-tight uppercase">
               {isUr ? 'ہم سے رابطہ کریں' : 'GET IN TOUCH WITH US'}
