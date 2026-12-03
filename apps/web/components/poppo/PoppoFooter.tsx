@@ -39,7 +39,7 @@ export const PoppoFooter: React.FC = () => {
             <p className="text-base font-medium text-gray-600 max-w-sm leading-relaxed">
               {isUr 
                 ? 'لائیو آئیں، نئے دوست بنائیں، خوشیوں سے لطف اندوز ہوں۔ سب کچھ کیگیو لائیو پر!' 
-                : 'Go live. Make friends. Feel the fun. All on Poppo.'}
+                : 'Go live. Make friends. Feel the fun. All on Kigio Live.'}
             </p>
             <p className="text-xs text-gray-400 max-w-md leading-relaxed">
               {isUr

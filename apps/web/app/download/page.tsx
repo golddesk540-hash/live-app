@@ -142,7 +142,7 @@ function DownloadContent() {
                 <span className="text-gray-400">890</span>
               </div>
               <div className="mt-8 text-left">
-                <span className="font-bold text-white block truncate">Popo Party Lounge</span>
+                <span className="font-bold text-white block truncate">Kigio Party Lounge</span>
                 <span className="text-[9px] text-cyan-400">Party Audio</span>
               </div>
             </div>
@@ -295,7 +295,7 @@ function DownloadContent() {
       render: (
         <div className="w-full h-full bg-[#0D111D] flex flex-col justify-between text-white text-[11px] p-3 text-left">
           <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-            <span className="font-bold text-white text-[10px]">Popo Wallet</span>
+            <span className="font-bold text-white text-[10px]">Kigio Wallet</span>
             <span className="text-[8px] text-emerald-400">Verified Ledger</span>
           </div>
           {/* Balance Cards */}
@@ -350,7 +350,7 @@ function DownloadContent() {
               </div>
             </div>
             <div className="flex flex-col">
-              <span className="font-black text-white text-xs">PopoCreator_PK</span>
+              <span className="font-black text-white text-xs">KigioCreator_PK</span>
               <span className="text-[8px] text-amber-400 font-semibold">🏆 Wealth Level 5 &bull; Host</span>
             </div>
           </div>

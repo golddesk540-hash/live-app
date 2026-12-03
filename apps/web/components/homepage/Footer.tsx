@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { content } from './content';
 import { ShieldCheck, Heart, ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/lib/languageContext';
+import { KigioLogo } from '@/components/poppo/KigioLogo';
 
 export interface FooterProps {
   lang?: 'en' | 'ur';
@@ -28,21 +29,12 @@ export const Footer: React.FC<FooterProps> = ({ lang: propLang }) => {
   };
 
   return (
-    <footer id="footer" className="bg-[#0B0E17] border-t border-white/10 pt-12 sm:pt-16 pb-12 text-popo-text-secondary">
+    <footer id="footer" className="bg-white border-t border-divider pt-12 sm:pt-16 pb-12 text-textSecondary">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 pb-8 sm:pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 pb-8 sm:pb-12 border-b border-divider">
           {/* Brand Info */}
           <div className={`lg:col-span-2 flex flex-col gap-4 ${isUr ? 'text-right' : 'text-left'}`}>
-            <Link href="/" className={`flex items-center gap-3 ${isUr ? 'justify-end' : 'justify-start'}`}>
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-popo-pink via-purple-600 to-popo-cyan p-[2px] shadow-glow-purple">
-                <div className="w-full h-full bg-popo-dark-950 rounded-[14px] flex items-center justify-center font-black text-xl text-popo-pink">
-                  P
-                </div>
-              </div>
-              <span className="font-black text-2xl tracking-tight text-white">
-                POPO <span className="text-popo-pink">LIVE</span>
-              </span>
-            </Link>
+            <KigioLogo size="lg" />
 
             <p className="text-xs sm:text-sm text-popo-text-secondary leading-relaxed max-w-sm">
               {t.tagline}
